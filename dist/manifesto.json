@@ -37,16 +37,16 @@
    "fonte": "fcebdfb7688c642e"
   },
   "rod.css": {
-   "bytes": 69218,
-   "sha256": "08d88a1bda7f7dd775940384b7691cf37688a1ee74043a1a0517bb24a2f9a4c4",
+   "bytes": 71942,
+   "sha256": "4a035cc8366a6b0f36a2545ec320b02ee96f718f49872c5506323cd0fb34de6b",
    "minificado": true,
-   "fonte": "1aa25a8b48ee0fa3"
+   "fonte": "49ad7ce9554acfbd"
   },
   "rod.js": {
-   "bytes": 373263,
-   "sha256": "f0f992312571c2424fa9da66dfccc5935b22048fbead378e9a57dcb3f500dc08",
+   "bytes": 375821,
+   "sha256": "097b0e4eedff426a5142520ae1f5d622001238e54c9f6e9afb8ff4bd5554124b",
    "minificado": true,
-   "fonte": "d89c0b9081319ebb"
+   "fonte": "774052b429f2a15a"
   }
  },
  "codigos": [
@@ -333,6 +333,11 @@
   {
    "id": 1799010,
    "nome": "Decants Granado em neon no menu (computador e celular) — publicado 29/11 (só no repositório)",
+   "grupo": "rod"
+  },
+  {
+   "id": 1799011,
+   "nome": "Rodapé enxuto: páginas de cidade num bloco recolhido 'Atendemos Volta Redonda e região' (links continuam no HTML) (só no repositório)",
    "grupo": "rod"
   },
   {

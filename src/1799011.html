@@ -1,0 +1,88 @@
+<style>
+/* LOJABIT - Rodapé enxuto (29/11/2026): as páginas de cidade/região saem da coluna "Institucional" e vão para um bloco
+   recolhido "Atendemos Volta Redonda e região". Os links continuam no HTML, com o mesmo endereço e o mesmo texto
+   (o código só MUDA o lugar deles), então o Google segue enxergando e seguindo todos. O conteúdo fechado usa
+   hidden="until-found": a busca do navegador (Ctrl+F) acha o texto e abre o bloco sozinha.
+   Componente blindado (regra do README): estados definidos aqui, sem herdar efeitos dos vizinhos. */
+#rodape .lbrg{clear:both!important;float:none!important;width:100%!important;margin:22px 0 0!important;padding:18px 0 0!important;border-top:1px solid rgba(255,255,255,.1)!important;box-sizing:border-box!important}
+#rodape .lbrg:before,#rodape .lbrg:after,#rodape .lbrg *:before,#rodape .lbrg *:after{content:none!important;display:none!important}
+#rodape .lbrg>.titulo{display:flex!important;align-items:center!important;gap:10px!important;cursor:pointer!important;-webkit-user-select:none!important;user-select:none!important}
+#rodape .lbrg>.titulo .lbrg-mais{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;border:1px solid currentColor!important;border-radius:50%!important;font:400 14px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:0!important;opacity:.8!important;transition:transform .2s ease!important}
+#rodape .lbrg.lbx-ab>.titulo .lbrg-mais{transform:rotate(45deg)!important}
+#rodape .lbrg>.titulo:focus-visible{outline:2px solid #C9A55C!important;outline-offset:4px!important}
+#rodape .lbrg .lbrg-frase{margin:10px 0 0!important;font:400 13px/1.55 Jost,"Helvetica Neue",Arial,sans-serif!important;color:rgba(255,255,255,.62)!important;max-width:760px!important}
+#rodape .lbrg ul{list-style:none!important;margin:14px 0 0!important;padding:0!important}
+#rodape .lbrg ul:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 28px!important}
+#rodape .lbrg li{margin:0!important;padding:0!important;border:0!important;background:none!important}
+#rodape .lbrg li a{display:block!important;padding:4px 0!important;font:400 13px/1.45 Jost,"Helvetica Neue",Arial,sans-serif!important;color:rgba(255,255,255,.72)!important;text-decoration:none!important}
+#rodape .lbrg li a:hover,#rodape .lbrg li a:focus-visible{color:#C9A55C!important;text-decoration:none!important}
+/* celular: vira mais uma sanfona igual às outras (Sobre a loja, Categorias, Institucional) */
+html.lbmob #rodape .lbrg{margin:0!important;padding:0 2px!important;border-top:0!important}
+html.lbmob #rodape .lbrg>.titulo{justify-content:space-between!important}
+html.lbmob #rodape .lbrg>.titulo .lbrg-mais{width:auto!important;height:auto!important;border:0!important;font:400 22px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;opacity:.75!important;transform:none!important}
+html.lbmob #rodape .lbrg ul:not([hidden]){grid-template-columns:1fr!important}html.lbmob #rodape .lbrg ul{margin:6px 0 14px!important}
+html.lbmob #rodape .lbrg .lbrg-frase{margin:2px 0 0!important}
+html.lbmob #rodape .lbrg li a{padding:9px 0!important;font-size:14px!important}
+</style>
+<script>
+(function () {
+  var rod = document.getElementById('rodape');
+  if (!rod || rod.querySelector('.lbrg')) return;
+  var col = rod.querySelector('.links-rodape-paginas'); if (!col) return;
+  var ul = col.querySelector(':scope > ul'); if (!ul) return;
+  /* página de cidade/região: /pagina/...-em-<lugar>.html (página nova desse tipo entra sozinha) */
+  var lis = [].filter.call(ul.children, function (li) {
+    var a = li.querySelector('a'); return a && /\/pagina\/[^\/?#]*-em-[^\/?#]+\.html/.test(a.getAttribute('href') || '');
+  });
+  if (lis.length < 3) return;
+  var cidades = [];
+  lis.forEach(function (li) {
+    var m = /\bem ([A-ZÀ-Ý][^:|·]*?)\s*(?::|$)/.exec(li.textContent.replace(/\s+/g, ' ').trim());
+    if (m && cidades.indexOf(m[1]) < 0) cidades.push(m[1]);
+  });
+  var vr = cidades.indexOf('Volta Redonda');
+  if (vr > 0) { cidades.splice(vr, 1); cidades.unshift('Volta Redonda'); }
+  var outras = cidades.filter(function (c) { return c !== 'Volta Redonda'; });
+  var frase = (vr >= 0 ? 'Loja física em Volta Redonda' : 'Atendemos a região') +
+    (outras.length ? ' e entrega em 1 dia em ' + (outras.length > 1 ? outras.slice(0, -1).join(', ') + ' e ' + outras[outras.length - 1] : outras[0]) : '') + '.';
+  /* Volta Redonda primeiro, depois as outras cidades na ordem em que já vinham */
+  lis.sort(function (a, b) { return (/Volta Redonda/.test(b.textContent) ? 1 : 0) - (/Volta Redonda/.test(a.textContent) ? 1 : 0); });
+
+  var bloco = document.createElement('div');
+  bloco.className = 'span12 links-rodape lbrg lbx-ac';
+  var id = 'lbrgLista';
+  /* hidden="until-found" (Chrome/Edge): o Ctrl+F acha o texto fechado e abre o bloco; nos outros navegadores, hidden comum */
+  var ESC = ('onbeforematch' in document.body) ? 'until-found' : '';
+  bloco.innerHTML = '<span class="titulo" role="button" tabindex="0" aria-expanded="false" aria-controls="' + id + '">' +
+    'Atendemos Volta Redonda e região <span class="lbrg-mais" aria-hidden="true">+</span></span>' +
+    '<p class="lbrg-frase"></p><ul id="' + id + '"></ul>';
+  bloco.querySelector('.lbrg-frase').textContent = frase;
+  var lista = bloco.querySelector('ul');
+  lista.setAttribute('hidden', ESC);
+  lis.forEach(function (li) { lista.appendChild(li); });
+  /* logo depois da linha das colunas (fora dela): no computador fica embaixo de Sobre a loja / Categorias / Institucional;
+     no celular vira a última sanfona, antes das redes sociais */
+  var linha = col.parentNode;
+  linha.parentNode.insertBefore(bloco, linha.nextSibling);
+
+  var tit = bloco.querySelector('.titulo'), mais = bloco.querySelector('.lbrg-mais');
+  function sinal() { mais.textContent = bloco.classList.contains('lbx-ab') && mob() ? '\u2212' : '+'; } /* celular: + / − como as outras sanfonas */
+  function abre(sim) {
+    bloco.classList.toggle('lbx-ab', sim);
+    tit.setAttribute('aria-expanded', sim ? 'true' : 'false');
+    if (sim) lista.removeAttribute('hidden'); else lista.setAttribute('hidden', ESC);
+  }
+  /* no celular a sanfona do rodapé já é tratada por outro código (clique no .titulo troca lbx-ab): aqui só acompanha */
+  new MutationObserver(function () {
+    var ab = bloco.classList.contains('lbx-ab');
+    if (ab === lista.hasAttribute('hidden')) { if (ab) lista.removeAttribute('hidden'); else lista.setAttribute('hidden', ESC); }
+    sinal();
+  }).observe(bloco, { attributes: true, attributeFilter: ['class'] });
+  function mob() { return document.documentElement.classList.contains('lbmob'); }
+  tit.addEventListener('click', function () { if (!mob()) abre(!bloco.classList.contains('lbx-ab')); });
+  tit.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && !mob()) { e.preventDefault(); abre(!bloco.classList.contains('lbx-ab')); }
+  });
+  lista.addEventListener('beforematch', function () { abre(true); });
+})();
+</script>

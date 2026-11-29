@@ -10,6 +10,7 @@ Uso:  python3 build.py && python3 ferramentas/testa_estados.py            (arqui
 Para cada aparelho e página, põe o site em cada estado e confere cada COMPONENTE da lista abaixo:
   computador (1440, 1280, 1024, 980 px): repouso, mouse em cima, mouse nos vizinhos, foco pelo teclado, página rolada
   celular e tablet (360, 390, 768, 900 px): repouso, página rolada, menu ☰ aberto, toque segurado, folha "Categorias" aberta
+  rodapé (os dois): blocos recolhidos fechados e abertos
 Alertas (qualquer um = não publicar):
   A. pseudo-elemento intruso — ::before/::after visível dentro do componente que não está em PERMITIDOS (o bug do Granado)
   B. cor mudou — a cor do texto do componente mudou entre o repouso e o estado (o tema pintou por cima)
@@ -17,6 +18,7 @@ Alertas (qualquer um = não publicar):
   D. estouro — a barra do menu do computador não cabe na largura da tela
   E. sumiu — o componente não aparece onde deveria, ou sai da tela
   F. erro de JavaScript na página
+  G. link de página sumiu — uma página (/pagina/) que o servidor põe no rodapé não está mais na página (SEO)
 A folha de provas (PNG com recortes de todos os estados) fica na pasta de saída para olhar de relance.
 Componente novo injetado no tema? Acrescente uma linha em COMPONENTES. Saída 0 = nenhum alerta; 1 = alerta.
 """
@@ -37,6 +39,9 @@ COMPONENTES = [
     {'nome': 'neon do menu (computador)', 'sel': '.main-menu-desktop li.lbgn-li', 'onde': 'pc', 'texto': ['.lbgn-neon', '.lbgn-k']},
     {'nome': 'neon do menu ☰ (celular)', 'sel': '.main-menu-mobile li.lbgn-li', 'onde': 'menu', 'texto': ['.lbgn-neon', '.lbgn-k', '.lbgn-sub']},
     {'nome': 'neon da folha Categorias', 'sel': '#lbxCats a.lbgn-tile', 'onde': 'cats', 'texto': ['.lbgn-neon', '.lbgn-k']},
+    # rodapé: sel_cobre = parte que precisa estar livre (a barra fixa do celular pode passar por cima da lista aberta, e tudo bem)
+    {'nome': 'rodapé: Atendemos a região', 'sel': '#rodape .lbrg', 'onde': 'rodape', 'texto': ['.titulo', '.lbrg-frase', 'li a'],
+     'sel_cobre': '#rodape .lbrg > .titulo'},
 ]
 PERMITIDOS = set()  # ex.: {'lbgn-a::after'} se um componente usar um pseudo-elemento de propósito
 
@@ -51,7 +56,7 @@ APARELHOS = [
     ('tablet-900', {'viewport': {'width': 900, 'height': 1200}, 'device_scale_factor': 1, 'is_mobile': True, 'has_touch': True, 'user_agent': UA_CEL}),
 ]
 
-LER = r"""([sel, texto]) => {
+LER = r"""([sel, texto, selCobre]) => {
   const raiz = document.querySelector(sel);
   if (!raiz) return {existe: false};
   const r = raiz.getBoundingClientRect(), cs = getComputedStyle(raiz);
@@ -67,7 +72,8 @@ LER = r"""([sel, texto]) => {
   }
   const cores = {};
   for (const t of texto) { const e = raiz.querySelector(t) || (raiz.matches(t) ? raiz : null); if (e) cores[t] = getComputedStyle(e).color; }
-  const pts = [[r.left + 6, r.top + 6], [r.right - 6, r.top + 6], [r.left + r.width / 2, r.top + r.height / 2], [r.left + 6, r.bottom - 6], [r.right - 6, r.bottom - 6]];
+  const alvo = (selCobre && document.querySelector(selCobre)) || raiz, rc = alvo.getBoundingClientRect();
+  const pts = [[rc.left + 6, rc.top + 6], [rc.right - 6, rc.top + 6], [rc.left + rc.width / 2, rc.top + rc.height / 2], [rc.left + 6, rc.bottom - 6], [rc.right - 6, rc.bottom - 6]];
   const cobre = [];
   for (const [x, y] of pts) {
     if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
@@ -97,7 +103,7 @@ class Teste:
         self.recortes.append((nome, arq))
 
     async def confere(self, pg, onde, comp, estado, base=None):
-        d = await pg.evaluate(LER, [comp['sel'], comp['texto']])
+        d = await pg.evaluate(LER, [comp['sel'], comp['texto'], comp.get('sel_cobre')])
         tag = f'{onde} · {comp["nome"]} · {estado}'
         if not d['existe'] or not d['visivel']:
             self.alerta(tag, 'E. sumiu (componente não aparece)'); return d
@@ -130,6 +136,34 @@ async def abre(b, opts, path, local, erros):
     return ctx, pg
 
 
+SEO_RODAPE = r"""async () => {
+  const t = await (await fetch(location.href, {credentials: 'include'})).text();
+  const d = new DOMParser().parseFromString(t, 'text/html');
+  const srv = [...d.querySelectorAll('#rodape a[href*="/pagina/"]')].map(a => a.getAttribute('href'));
+  const dom = new Set([...document.querySelectorAll('#rodape a[href*="/pagina/"]')].map(a => a.getAttribute('href')));
+  return {servidor: srv.length, faltando: srv.filter(h => !dom.has(h))};
+}"""
+
+
+async def rodape(t, pg, onde):
+    """Componentes do rodapé: fechado e aberto (clique no título) e o teste de SEO: toda página (/pagina/) que o servidor
+    põe no rodapé continua como link na página depois dos códigos (G. link de página sumiu)."""
+    for comp in [c for c in COMPONENTES if c['onde'] == 'rodape']:
+        await pg.evaluate('(s) => { const e = document.querySelector(s); e && e.scrollIntoView({block: "center"}); }', comp['sel'])
+        await pg.wait_for_timeout(700)
+        base = await t.confere(pg, onde, comp, 'fechado')
+        if not base.get('visivel'): continue
+        tit = await pg.query_selector(comp['sel'] + ' > .titulo')
+        if tit:
+            await tit.click(); await pg.wait_for_timeout(700)
+            d = await t.confere(pg, onde, comp, 'aberto', base)
+            aberto = await pg.evaluate('(s) => { const u = document.querySelector(s + " ul"); return !!u && u.getBoundingClientRect().height > 0; }', comp['sel'])
+            if not aberto: t.alerta(f'{onde} · {comp["nome"]}', 'E. clicou no título e a lista não abriu')
+            await tit.click(); await pg.wait_for_timeout(500)
+    seo = await pg.evaluate(SEO_RODAPE)
+    if seo['faltando']: t.alerta(f'{onde} · rodapé', f'G. link de página sumiu do rodapé (SEO): {", ".join(seo["faltando"][:4])}')
+
+
 async def pc(t, pg, onde):
     for comp in [c for c in COMPONENTES if c['onde'] == 'pc']:
         base = await t.confere(pg, onde, comp, 'repouso')
@@ -152,6 +186,7 @@ async def pc(t, pg, onde):
         await pg.evaluate('() => window.scrollTo(0, 1400)'); await pg.wait_for_timeout(1200)
         await t.confere(pg, onde, comp, 'página rolada', base)
         await pg.evaluate('() => window.scrollTo(0, 0)'); await pg.wait_for_timeout(600)
+    await rodape(t, pg, onde)
 
 
 async def cel(t, pg, onde):
@@ -171,9 +206,11 @@ async def cel(t, pg, onde):
             await pg.mouse.move(x + w / 2, y + h / 2); await pg.mouse.down(); await pg.wait_for_timeout(250)
             await t.confere(pg, onde, comp, 'toque segurado', base)
             await pg.mouse.move(2, 2); await pg.mouse.up()
+    await pg.goto(pg.url, wait_until='load', timeout=150000); await pg.wait_for_timeout(5000)  # página limpa (menu ☰ fechado)
+    await rodape(t, pg, onde)
+    await pg.evaluate('() => window.scrollTo(0, 0)'); await pg.wait_for_timeout(600)
     cats = [c for c in COMPONENTES if c['onde'] == 'cats']
     if cats:
-        await pg.goto(pg.url, wait_until='load', timeout=150000); await pg.wait_for_timeout(5000)
         bt = await pg.query_selector('#lbxBar [data-k="cats"]')
         if not bt:
             t.alerta(onde, 'E. botão Categorias da barra de baixo não apareceu'); return

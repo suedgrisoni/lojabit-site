@@ -235,6 +235,19 @@ a prévia saía sem foto. Nos produtos ela já põe a foto do produto (800x800),
   "blindado" (ver abaixo), tem anel de foco rosa para quem navega pelo teclado e também aparece na folha
   "Categorias" da barra de baixo do celular (vaga ao lado de Promoções; no tablet, faixa inteira).
 
+## Rodapé enxuto (29/11/2026)
+
+- `src/1799011.html` (grupo `rod`): as páginas de cidade/região (`/pagina/...-em-<lugar>.html`) saem da coluna
+  "Institucional" e vão para o bloco recolhido "Atendemos Volta Redonda e região", logo abaixo das colunas (no celular,
+  mais uma sanfona igual às outras). A frase visível ("Loja física em Volta Redonda e entrega em 1 dia em …") é montada
+  sozinha com as cidades dos títulos das páginas: página nova de cidade entra sozinha.
+- SEO: os links não são apagados nem trocados; o código só muda o lugar deles (mesmo endereço, mesmo texto). No
+  computador o bloco usa `hidden="until-found"` (o Ctrl+F acha o texto e abre o bloco). No celular, que é a versão que o
+  Google usa, os links já ficavam numa sanfona fechada; nada muda para ele. Os guias continuam escondidos do rodapé pelo
+  código do painel "Rodape - guias no indice" (eles ficam na página Guias de Perfume).
+- O `testa_estados.py` confere o bloco fechado e aberto e acusa se alguma página (/pagina/) que o servidor põe no rodapé
+  sumir da página (alerta G).
+
 ## Antes de publicar (regra desde 29/11/2026)
 
 Para bug de estado (hover, foco, menu aberto, página rolada) não chegar mais ao site:
