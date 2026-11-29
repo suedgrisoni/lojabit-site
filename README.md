@@ -217,3 +217,16 @@ a prévia saía sem foto. Nos produtos ela já põe a foto do produto (800x800),
   página do produto (src/1799009, link com utm_source=compartilhar&utm_campaign=indicacao).
 - Container novo sem terser: o build.py deixa o JS sem minificar (e muda cab/rel/rex à toa). Antes do build:
   `npm i -g terser@5 && export NODE_PATH=$(npm root -g)`.
+
+## Decants Granado em neon no menu (29/11/2026)
+
+- `src/1799010.html` (grupo `rod`, logo depois do 1799007): põe o item "Decants Granado" logo depois de "Decants"
+  no menu do computador (placa neon de duas linhas) e no menu do celular (cartão escuro com "Novo" e a frase
+  "Perfumaria brasileira desde 1870 · 5, 10 e 30 ml"), com letreiro que pisca de vez em quando, e um pontinho neon no
+  botão do menu do celular que some depois que a pessoa visita /decants-granado (guardado no aparelho).
+- Movimento reduzido no aparelho: o neon fica aceso, sem piscar. Computador estreito (980–1199 px): os itens do menu
+  chegam mais perto para a placa caber sem empurrar Relógios.
+- `PUBLICADO = true` desde 29/11 (junto com a ativação dos 34 Granado). Para tirar do ar: `PUBLICADO = false`, build,
+  commit, carregador e colar o rodapé 1718611 (com false, a prévia continua em `?lbgn=1`).
+- O menu do computador é refeito por outro código depois que a página abre: o script confere de novo (tempos, `load`,
+  mudança no cabeçalho e toque no botão do menu do celular) e nunca duplica o item.
