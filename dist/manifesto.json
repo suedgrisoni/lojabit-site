@@ -7,9 +7,9 @@
    "fonte": "6517512d43b8c295"
   },
   "cab.js": {
-   "bytes": 208438,
-   "sha256": "f2f012d9db10f0307e786ed92f726e1b93e255c13e68f69cb971685ee24cef17",
-   "minificado": true,
+   "bytes": 228684,
+   "sha256": "7131c5fb4534dbed535c4134da6e43a8a530bd378afaf0d7d26ca2cf1d73a4eb",
+   "minificado": false,
    "fonte": "37325e1ec2b23af9"
   },
   "rel.css": {

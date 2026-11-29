@@ -2,7 +2,7 @@
 """Gera o conteúdo dos 2 códigos carregadores do painel (painel/cabecalho.html e painel/rodape.html)
 e o das tags da prévia do link nas redes (painel/compartilhar.html, 2 códigos: home e categorias).
 
-Cada arquivo de dist/ é chamado pelo commit em que ele mudou pela última vez (git log),
+Cada arquivo de dist/ é chamado pelo commit mais antigo que tem exatamente o conteúdo atual dele (git log --find-object),
 assim, depois de uma mudança, o celular do cliente só baixa de novo o arquivo que mudou.
 Rode depois do commit + push:   python3 ferramentas/carregador.py
 """
@@ -32,6 +32,18 @@ def commit_de(arquivo):
     pend = subprocess.run(['git', 'status', '--porcelain', '--', 'dist/' + arquivo], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
     if pend:
         sys.exit(f'dist/{arquivo} mudou e não foi para o commit — faça o commit e o push antes')
+    # 29/11/2026: se o arquivo voltou a ser IGUAL a uma versão antiga (ex.: build que só re-minificou e foi desfeito),
+    # aponta para o commit mais antigo que já tinha exatamente este conteúdo — assim o endereço não muda à toa e o
+    # carregador do painel só muda quando o arquivo muda de verdade.
+    blob = subprocess.run(['git', 'rev-parse', f'{sha}:dist/{arquivo}'], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
+    if blob:
+        cs = subprocess.run(['git', 'log', '--format=%H', '--find-object=' + blob, '--', 'dist/' + arquivo], cwd=RAIZ,
+                            capture_output=True, text=True).stdout.split()
+        for c in reversed(cs):  # do mais antigo para o mais novo: o primeiro que tem o conteúdo igual
+            if raso(c): break
+            igual = subprocess.run(['git', 'rev-parse', f'{c}:dist/{arquivo}'], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
+            if igual == blob:
+                return c
     return sha
 
 
