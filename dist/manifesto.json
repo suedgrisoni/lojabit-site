@@ -31,13 +31,13 @@
    "minificado": true
   },
   "rod.css": {
-   "bytes": 62117,
-   "sha256": "ea18b3916f1102b99430b2371b1fa78dbde85f1f0b581d8de0a2be8c74d2e743",
+   "bytes": 67435,
+   "sha256": "99a24f4c9bedc421a5e794169f6c83ae78cd616b25b2d9b19c4663ed9a9da551",
    "minificado": true
   },
   "rod.js": {
-   "bytes": 370513,
-   "sha256": "67512e7bf63a31d70bcb90b744dce36b5904b7b3c8b437d18993a2f0e7e1c691",
+   "bytes": 372572,
+   "sha256": "6db8b540921239e98614233850ffa66b9191263d61356ee838b2b007b414de9b",
    "minificado": true
   }
  },
@@ -320,6 +320,11 @@
   {
    "id": 1799007,
    "nome": "Menu Relógios em dois grupos (por marca / por tipo) — prévia ?lbmenu=1 (só no repositório)",
+   "grupo": "rod"
+  },
+  {
+   "id": 1799010,
+   "nome": "Decants Granado em neon no menu (computador e celular) — prévia ?lbgn=1 (só no repositório)",
    "grupo": "rod"
   },
   {

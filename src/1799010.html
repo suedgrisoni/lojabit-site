@@ -1,0 +1,110 @@
+<style>
+/* LOJABIT - "Decants Granado" em neon no menu (29/11/2026).
+   Um item novo logo depois de "Decants", no menu do computador e no do celular, com letreiro neon que pisca de vez em quando,
+   e um pontinho neon no botão do menu do celular até a pessoa visitar /decants-granado.
+   Vale quando o <html> tem a classe lbgn (ver o script). Com movimento reduzido no aparelho, o neon fica aceso sem piscar. */
+html.lbgn li.lbgn-li{order:4!important;list-style:none!important}
+html.lbgn .lbgn-a{text-decoration:none!important}
+html.lbgn .lbgn-pl{display:inline-flex!important;align-items:center!important;gap:.5em!important;white-space:nowrap!important}
+html.lbgn .lbgn-k{font:600 9px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.32em!important;text-transform:uppercase!important;color:#FBEAF6!important;text-shadow:0 0 4px rgba(255,79,216,.55)!important}
+html.lbgn .lbgn-neon{font:600 13.5px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#FFE3F6!important;
+  text-shadow:0 0 1px #fff,0 0 5px #FF4FD8,0 0 11px #FF2FC0,0 0 22px #FF2FC0,0 0 34px rgba(255,47,192,.55)!important;animation:lbgnPisca 6s linear infinite!important}
+html.lbgn .lbgn-novo{font:600 8.5px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:#FF7FE2!important;border:1px solid rgba(255,79,216,.7)!important;border-radius:99px!important;padding:4px 7px 3px!important}
+/* o letreiro: tubo apagado (opacidade baixa) por instantes, como neon de verdade; o resto do tempo aceso */
+@keyframes lbgnPisca{0%,9%,12%,15%,17%,100%{opacity:1}10%,11%{opacity:.25}13.5%{opacity:.5}16%{opacity:.18}}
+@keyframes lbgnMoldura{0%,9%,12%,15%,17%,100%{box-shadow:0 0 0 1px rgba(255,79,216,.55),0 0 12px rgba(255,47,192,.45),inset 0 0 10px rgba(255,47,192,.22)}10%,11%,16%{box-shadow:0 0 0 1px rgba(255,79,216,.25),0 0 4px rgba(255,47,192,.15),inset 0 0 4px rgba(255,47,192,.08)}}
+@keyframes lbgnPulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.55}}
+
+/* computador: placa pequena de neon dentro da barra do menu (duas linhas, para caber ao lado dos outros itens) */
+html.lbgn .main-menu-desktop li.lbgn-li{display:flex!important;align-items:center!important;flex:0 0 auto!important}
+html.lbgn .main-menu-desktop .lbgn-a{display:flex!important;align-items:center!important;gap:8px!important;height:auto!important;padding:6px 12px 6px 13px!important;margin:0 2px!important;
+  background:#0A0A0B!important;border-radius:10px!important;animation:lbgnMoldura 6s linear infinite!important;transition:transform .15s ease!important}
+html.lbgn .main-menu-desktop .lbgn-a:hover{transform:translateY(-1px)!important}
+html.lbgn .main-menu-desktop .lbgn-pl{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+html.lbgn .main-menu-desktop .lbgn-novo{display:none!important}
+@media (max-width:1279px){html.lbgn .main-menu-desktop .lbgn-neon{font-size:12px!important;letter-spacing:.14em!important}html.lbgn .main-menu-desktop .lbgn-k{font-size:8px!important}html.lbgn .main-menu-desktop .lbgn-a{padding:5px 9px!important}}
+/* computador estreito (tablet deitado, notebook pequeno): os itens do menu chegam um pouco mais perto para a placa caber sem empurrar o último item */
+@media (max-width:1199px){html.lbgn .main-menu-desktop ul.nivel-um>li:not(.lbgn-li)>a{padding-left:3px!important;padding-right:3px!important}html.lbgn .main-menu-desktop .lbgn-neon{font-size:11px!important;letter-spacing:.1em!important}html.lbgn .main-menu-desktop .lbgn-k{font-size:7.5px!important;letter-spacing:.24em!important}html.lbgn .main-menu-desktop .lbgn-a{padding:5px 7px!important;margin:0!important}}
+@media (max-width:1023px){html.lbgn .main-menu-desktop ul.nivel-um>li:not(.lbgn-li)>a{padding-left:1px!important;padding-right:1px!important}html.lbgn .main-menu-desktop .lbgn-neon{letter-spacing:.06em!important}html.lbgn .main-menu-desktop .lbgn-a{padding:5px 6px!important}}
+
+/* celular e tablet: cartão escuro na lista "Compre por departamento", logo depois de Decants */
+html.lbgn .main-menu-mobile li.lbgn-li{display:block!important;width:auto!important;margin:6px 0 8px!important;padding:0!important;border:0!important}
+html.lbgn .main-menu-mobile .lbgn-a{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;row-gap:6px!important;column-gap:10px!important;padding:14px 16px!important;
+  background:#0A0A0B!important;border-radius:14px!important;animation:lbgnMoldura 6s linear infinite!important;-webkit-tap-highlight-color:transparent!important}
+html.lbgn .main-menu-mobile .lbgn-pl{grid-column:1!important;gap:.6em!important}
+html.lbgn .main-menu-mobile .lbgn-k{font-size:10px!important}
+html.lbgn .main-menu-mobile .lbgn-neon{font-size:17px!important;letter-spacing:.16em!important}
+html.lbgn .main-menu-mobile .lbgn-novo{grid-column:2!important;grid-row:1!important}
+html.lbgn .main-menu-mobile .lbgn-sub{grid-column:1/-1!important;font:400 13px/1.35 Jost,"Helvetica Neue",Arial,sans-serif!important;color:#CBBFCC!important}
+html.lbgn .main-menu-desktop .lbgn-sub{display:none!important}
+
+/* pontinho neon no botão do menu do celular: some depois que a pessoa visita a página dos decants Granado */
+html.lbgn:not(.lbgn-visto) button.menu-mobile{position:relative!important}
+html.lbgn:not(.lbgn-visto) button.menu-mobile:after{content:""!important;position:absolute!important;top:-9px!important;right:-12px!important;width:9px!important;height:9px!important;border-radius:50%!important;background:#FF4FD8!important;
+  box-shadow:0 0 0 2px #fff,0 0 8px 1px #FF2FC0!important;animation:lbgnPulso 2.4s ease-in-out infinite!important;pointer-events:none!important}
+
+@media (prefers-reduced-motion:reduce){html.lbgn .main-menu-desktop .lbgn-a,html.lbgn .main-menu-mobile .lbgn-a{box-shadow:0 0 0 1px rgba(255,79,216,.55),0 0 12px rgba(255,47,192,.45),inset 0 0 10px rgba(255,47,192,.22)!important}html.lbgn .main-menu-desktop .lbgn-neon,html.lbgn .main-menu-mobile .lbgn-neon,html.lbgn .lbgn-neon,html.lbgn .main-menu-desktop .lbgn-a,html.lbgn .main-menu-mobile .lbgn-a,html.lbgn:not(.lbgn-visto) button.menu-mobile:after{animation:none!important}}
+</style>
+<script>
+/* "Decants Granado" em neon no menu. PUBLICADO = false: só aparece em prévia (liga com ?lbgn=1 e desliga com ?lbgn=0,
+   guardado no aparelho). Com PUBLICADO = true aparece para todos (ligar junto com a ativação dos produtos Granado). */
+(function () {
+  var PUBLICADO = false;
+  var HREF = '/decants-granado';
+  var de = document.documentElement, on = PUBLICADO;
+  try {
+    var s = location.search;
+    if (/[?&]lbgn=1(&|$)/.test(s)) localStorage.setItem('lbGn', '1');
+    if (/[?&]lbgn=0(&|$)/.test(s)) localStorage.removeItem('lbGn');
+    on = PUBLICADO || localStorage.getItem('lbGn') === '1';
+  } catch (e) {}
+  if (!on || window.__lbGn) return;
+  window.__lbGn = 1;
+  de.classList.add('lbgn');
+  try {
+    if (location.pathname.indexOf(HREF) === 0) localStorage.setItem('lbGnVisto', '1');
+    if (localStorage.getItem('lbGnVisto') === '1') de.classList.add('lbgn-visto');
+  } catch (e) {}
+
+  function item(mob) {
+    var li = document.createElement('li');
+    li.className = 'lbgn-li';
+    li.innerHTML = '<a class="lbgn-a" href="' + HREF + '" title="Decants Granado: novidade na LOJABIT">' +
+      '<span class="lbgn-pl"><span class="lbgn-k">Decants</span><span class="lbgn-neon">Granado</span></span>' +
+      '<span class="lbgn-novo">Novo</span>' +
+      (mob ? '<span class="lbgn-sub">Perfumaria brasileira desde 1870 · 5, 10 e 30 ml</span>' : '') + '</a>';
+    return li;
+  }
+  /* põe o item logo depois de "Decants" (ou no fim, se Decants não estiver no menu); não duplica */
+  function poe() {
+    [['.main-menu-desktop', 0], ['.main-menu-mobile', 1]].forEach(function (c) {
+      var m = document.querySelector(c[0]); if (!m) return;
+      var ul = m.querySelector('ul.nivel-um') || m.querySelector('ul.primary-menu'); if (!ul) return;
+      if (ul.querySelector(':scope > li.lbgn-li')) return;
+      var dec = null, lis = ul.children;
+      for (var i = 0; i < lis.length; i++) {
+        var a = lis[i].querySelector(':scope > a'), h = a ? (a.getAttribute('href') || '') : '';
+        if (/\/decants\/?$/.test(h.split('?')[0])) { dec = lis[i]; break; }
+      }
+      var li = item(c[1]);
+      if (dec && dec.nextSibling) ul.insertBefore(li, dec.nextSibling); else ul.appendChild(li);
+    });
+  }
+  poe();
+  /* o menu do computador é refeito por outro código depois que a página abre: confere de novo algumas vezes,
+     quando o cabeçalho muda e quando o menu do celular é aberto */
+  [300, 1200, 3000, 6000].forEach(function (t) { setTimeout(poe, t); });
+  window.addEventListener('load', poe);
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('button.menu-mobile')) poe(); }, true);
+  try {
+    var cab = document.getElementById('cabecalho') || (document.querySelector('.main-menu-desktop') || {}).parentNode;
+    if (cab && window.MutationObserver) {
+      var pend = 0;
+      new MutationObserver(function () {
+        if (pend) return; pend = 1;
+        (window.requestAnimationFrame || setTimeout)(function () { pend = 0; poe(); });
+      }).observe(cab, { childList: true, subtree: true });
+    }
+  } catch (e) {}
+})();
+</script>
