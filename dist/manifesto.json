@@ -32,12 +32,12 @@
   },
   "rod.css": {
    "bytes": 67435,
-   "sha256": "99a24f4c9bedc421a5e794169f6c83ae78cd616b25b2d9b19c4663ed9a9da551",
+   "sha256": "5404f1d464ede8493be7f7eee622180059aef3b2b87619bc053bc648425be63c",
    "minificado": true
   },
   "rod.js": {
-   "bytes": 372572,
-   "sha256": "6db8b540921239e98614233850ffa66b9191263d61356ee838b2b007b414de9b",
+   "bytes": 372539,
+   "sha256": "27f2c214e520ca954d4e53cce69057d7ffe4896d55ff2b6a343d28232061fd0f",
    "minificado": true
   }
  },
@@ -324,7 +324,7 @@
   },
   {
    "id": 1799010,
-   "nome": "Decants Granado em neon no menu (computador e celular) — prévia ?lbgn=1 (só no repositório)",
+   "nome": "Decants Granado em neon no menu (computador e celular) — publicado 29/11 (só no repositório)",
    "grupo": "rod"
   },
   {
