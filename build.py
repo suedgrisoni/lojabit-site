@@ -119,6 +119,13 @@ def main():
                 sys.exit(f"código {c['id']} {c['nome']}: tem {tipo} — não pode ir para o arquivo (deixe no painel)")
     os.makedirs(os.path.join(AQUI, 'dist'), exist_ok=True)
     man = {'arquivos': {}, 'codigos': ordem, 'troca_tablet': tablet}
+    # BUILD ESTÁVEL (29/11/2026): cada arquivo guarda no manifesto a impressão digital da FONTE (o texto antes de minificar).
+    # Se a fonte não mudou e o arquivo de dist/ é o mesmo do manifesto, ele fica exatamente como está — assim uma versão
+    # diferente do terser em outro computador não muda cab/rel/rex à toa (antes era preciso voltar esses arquivos na mão).
+    try:
+        antigo = json.load(open(os.path.join(AQUI, 'dist', 'manifesto.json'), encoding='utf-8')).get('arquivos', {})
+    except Exception:
+        antigo = {}
     # rel antes de rod: a "versão" dos arquivos dos relógios vai dentro do rod.js (__REL_V__ no código 1799005), assim toda
     # mudança em rel.* também muda o rod.js e entra no mesmo commit que o carregador do painel aponta
     relv = ''
@@ -128,6 +135,17 @@ def main():
         if (g, t) == ('rod', 'js'):
             texto = texto.replace('__REL_V__', relv)
         minif = False
+        nome = f'{g}.{t}'
+        fonte = hashlib.sha256(texto.encode()).hexdigest()[:16]
+        ant, arq_dist = antigo.get(nome, {}), os.path.join(AQUI, 'dist', nome)
+        if ant.get('fonte') == fonte and os.path.exists(arq_dist):
+            atual = open(arq_dist, encoding='utf-8').read()
+            if hashlib.sha256(atual.encode()).hexdigest() == ant.get('sha256'):
+                man['arquivos'][nome] = dict(ant)
+                if g in ('rel', 'rex'):
+                    relv = hashlib.sha256((relv + atual).encode()).hexdigest()[:10]
+                print(f"dist/{nome}: sem mudança na fonte (mantido)")
+                continue
         if t == 'js':
             texto, minif = terser(texto)
             # marca de "arquivo rodou até o fim": se faltar, o carregador do painel tenta o endereço reserva
@@ -135,9 +153,8 @@ def main():
                      + texto.rstrip().rstrip(';') + ';\nwindow.lbE3' + {'cab': 'c', 'rod': 'r', 'rel': 'l', 'rex': 'x'}[g] + '=1;\n')
         else:
             texto = '/* LOJABIT - estilos do ' + NOMES[g] + ' (fonte: github.com/suedgrisoni/lojabit-site, src/) */\n' + texto + '\n'
-        nome = f'{g}.{t}'
-        open(os.path.join(AQUI, 'dist', nome), 'w', encoding='utf-8').write(texto)
-        man['arquivos'][nome] = {'bytes': len(texto.encode()), 'sha256': hashlib.sha256(texto.encode()).hexdigest(), 'minificado': minif or t == 'css'}
+        open(arq_dist, 'w', encoding='utf-8').write(texto)
+        man['arquivos'][nome] = {'bytes': len(texto.encode()), 'sha256': hashlib.sha256(texto.encode()).hexdigest(), 'minificado': minif or t == 'css', 'fonte': fonte}
         if g in ('rel', 'rex'):
             relv = hashlib.sha256((relv + texto).encode()).hexdigest()[:10]
         print(f"dist/{nome}: {len(texto.encode())/1024:.0f} KB{' (minificado)' if minif else ''}")

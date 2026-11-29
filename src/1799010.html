@@ -5,6 +5,16 @@
    Vale quando o <html> tem a classe lbgn (ver o script). Com movimento reduzido no aparelho, o neon fica aceso sem piscar. */
 html.lbgn li.lbgn-li{order:4!important;list-style:none!important}
 html.lbgn .lbgn-a{text-decoration:none!important}
+/* BLINDAGEM (29/11/2026): o item mora dentro do menu do tema, então herda os efeitos que o tema dá a TODOS os itens
+   (ex.: o sublinhado dourado .nivel-um>li>a:after que aparece no hover e riscava o "GRANADO").
+   Regra da casa para componente injetado: desligar todo pseudo-elemento herdado e definir cada estado
+   (repouso, hover, foco, aberto, pressionado) aqui mesmo. Conferido por ferramentas/testa_estados.py. */
+html.lbgn li.lbgn-li:before,html.lbgn li.lbgn-li:after,html.lbgn .lbgn-a:before,html.lbgn .lbgn-a:after,
+html.lbgn .lbgn-a *:before,html.lbgn .lbgn-a *:after,html.lbgn a.lbgn-tile:before,html.lbgn a.lbgn-tile:after,
+html.lbgn a.lbgn-tile *:before,html.lbgn a.lbgn-tile *:after{content:none!important;display:none!important}
+html.lbgn li.lbgn-li,html.lbgn li.lbgn-li:hover,html.lbgn li.lbgn-li.open{background:transparent!important;border:0!important}
+html.lbgn .lbgn-a,html.lbgn .lbgn-a:hover,html.lbgn .lbgn-a:focus,html.lbgn .lbgn-a:active,html.lbgn li.lbgn-li.open>.lbgn-a{color:#FFE3F6!important;text-decoration:none!important;outline:0!important}
+html.lbgn .lbgn-a:focus-visible,html.lbgn a.lbgn-tile:focus-visible{outline:2px solid #FF4FD8!important;outline-offset:3px!important}
 html.lbgn .lbgn-pl{display:inline-flex!important;align-items:center!important;gap:.5em!important;white-space:nowrap!important}
 html.lbgn .lbgn-k{font:600 9px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.32em!important;text-transform:uppercase!important;color:#FBEAF6!important;text-shadow:0 0 4px rgba(255,79,216,.55)!important}
 html.lbgn .lbgn-neon{font:600 13.5px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#FFE3F6!important;
@@ -38,12 +48,23 @@ html.lbgn .main-menu-mobile .lbgn-novo{grid-column:2!important;grid-row:1!import
 html.lbgn .main-menu-mobile .lbgn-sub{grid-column:1/-1!important;font:400 13px/1.35 Jost,"Helvetica Neue",Arial,sans-serif!important;color:#CBBFCC!important}
 html.lbgn .main-menu-desktop .lbgn-sub{display:none!important}
 
+/* celular: o mesmo neon na folha "Categorias" (botão da barra de baixo). Celular (2 colunas): ocupa a vaga vazia ao lado
+   de Promoções; tablet em pé (3 colunas): faixa inteira numa linha nova; tablet maior (4 colunas): as 3 vagas depois de Promoções */
+html.lbgn #lbxCats a.lbgn-tile{background:#0A0A0B!important;border-color:rgba(255,79,216,.6)!important;color:#FFE3F6!important;animation:lbgnMoldura 6s linear infinite!important;-webkit-tap-highlight-color:transparent!important}
+html.lbgn #lbxCats a.lbgn-tile i{background:rgba(255,79,216,.16)!important;color:#FF7FE2!important}
+html.lbgn #lbxCats a.lbgn-tile .lbgn-tt{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+html.lbgn #lbxCats a.lbgn-tile .lbgn-k{font-size:8.5px!important;letter-spacing:.28em!important}
+html.lbgn #lbxCats a.lbgn-tile .lbgn-neon{font-size:14px!important;letter-spacing:.12em!important}
+html.lbgn #lbxCats a.lbgn-tile.lbx-aqui{box-shadow:inset 0 0 0 1px #FF4FD8!important}
+@media (min-width:600px){html.lbgn #lbxCats a.lbgn-tile{grid-column:1/-1!important}}
+@media (min-width:880px){html.lbgn #lbxCats a.lbgn-tile{grid-column:span 3/-1!important}}
+
 /* pontinho neon no botão do menu do celular: some depois que a pessoa visita a página dos decants Granado */
 html.lbgn:not(.lbgn-visto) button.menu-mobile{position:relative!important}
 html.lbgn:not(.lbgn-visto) button.menu-mobile:after{content:""!important;position:absolute!important;top:-9px!important;right:-12px!important;width:9px!important;height:9px!important;border-radius:50%!important;background:#FF4FD8!important;
   box-shadow:0 0 0 2px #fff,0 0 8px 1px #FF2FC0!important;animation:lbgnPulso 2.4s ease-in-out infinite!important;pointer-events:none!important}
 
-@media (prefers-reduced-motion:reduce){html.lbgn .main-menu-desktop .lbgn-a,html.lbgn .main-menu-mobile .lbgn-a{box-shadow:0 0 0 1px rgba(255,79,216,.55),0 0 12px rgba(255,47,192,.45),inset 0 0 10px rgba(255,47,192,.22)!important}html.lbgn .main-menu-desktop .lbgn-neon,html.lbgn .main-menu-mobile .lbgn-neon,html.lbgn .lbgn-neon,html.lbgn .main-menu-desktop .lbgn-a,html.lbgn .main-menu-mobile .lbgn-a,html.lbgn:not(.lbgn-visto) button.menu-mobile:after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html.lbgn #lbxCats a.lbgn-tile{animation:none!important}html.lbgn .main-menu-desktop .lbgn-a,html.lbgn .main-menu-mobile .lbgn-a,html.lbgn #lbxCats a.lbgn-tile{box-shadow:0 0 0 1px rgba(255,79,216,.55),0 0 12px rgba(255,47,192,.45),inset 0 0 10px rgba(255,47,192,.22)!important}html.lbgn .main-menu-desktop .lbgn-neon,html.lbgn .main-menu-mobile .lbgn-neon,html.lbgn .lbgn-neon,html.lbgn .main-menu-desktop .lbgn-a,html.lbgn .main-menu-mobile .lbgn-a,html.lbgn:not(.lbgn-visto) button.menu-mobile:after{animation:none!important}}
 </style>
 <script>
 /* "Decants Granado" em neon no menu. PUBLICADO = false: só aparece em prévia (liga com ?lbgn=1 e desliga com ?lbgn=0,
@@ -89,13 +110,24 @@ html.lbgn:not(.lbgn-visto) button.menu-mobile:after{content:""!important;positio
       var li = item(c[1]);
       if (dec && dec.nextSibling) ul.insertBefore(li, dec.nextSibling); else ul.appendChild(li);
     });
+    /* folha "Categorias" da barra de baixo do celular: um quadrado neon depois de Promoções */
+    var cats = document.querySelector('#lbxCats nav.lbx-cats');
+    if (cats && !cats.querySelector('a.lbgn-tile')) {
+      var aqui = location.pathname.indexOf(HREF) === 0, t = document.createElement('a');
+      t.href = HREF; t.className = 'lbgn-tile' + (aqui ? ' lbx-aqui' : '');
+      if (aqui) t.setAttribute('aria-current', 'page');
+      t.innerHTML = '<i><svg class="lbx-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="9" y="2.5" width="6" height="3" rx="1"/><rect x="8" y="5.5" width="8" height="16" rx="2"/><path d="M8 12h8"/></svg></i>' +
+        '<span class="lbgn-tt"><span class="lbgn-k">Decants</span><span class="lbgn-neon">Granado</span></span>';
+      cats.appendChild(t);
+    }
   }
   poe();
   /* o menu do computador é refeito por outro código depois que a página abre: confere de novo algumas vezes,
      quando o cabeçalho muda e quando o menu do celular é aberto */
   [300, 1200, 3000, 6000].forEach(function (t) { setTimeout(poe, t); });
   window.addEventListener('load', poe);
-  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('button.menu-mobile')) poe(); }, true);
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('button.menu-mobile,[data-k="cats"]')) poe(); }, true);
   try {
     var cab = document.getElementById('cabecalho') || (document.querySelector('.main-menu-desktop') || {}).parentNode;
     if (cab && window.MutationObserver) {

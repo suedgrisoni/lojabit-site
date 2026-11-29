@@ -230,3 +230,26 @@ a prévia saía sem foto. Nos produtos ela já põe a foto do produto (800x800),
   commit, carregador e colar o rodapé 1718611 (com false, a prévia continua em `?lbgn=1`).
 - O menu do computador é refeito por outro código depois que a página abre: o script confere de novo (tempos, `load`,
   mudança no cabeçalho e toque no botão do menu do celular) e nunca duplica o item.
+- 29/11 (correção): no hover, o item herdava o sublinhado dourado que o tema dá a todo item do menu
+  (`.nivel-um>li>a:after`, código 1717240) e ficava com uma faixa riscando o "GRANADO". Agora o componente é
+  "blindado" (ver abaixo), tem anel de foco rosa para quem navega pelo teclado e também aparece na folha
+  "Categorias" da barra de baixo do celular (vaga ao lado de Promoções; no tablet, faixa inteira).
+
+## Antes de publicar (regra desde 29/11/2026)
+
+Para bug de estado (hover, foco, menu aberto, página rolada) não chegar mais ao site:
+
+1. **Componente injetado é blindado.** Todo elemento que um código põe dentro do tema (menu, cabeçalho, barra do
+   celular) usa classes próprias e desliga no próprio CSS tudo o que o tema dá aos vizinhos: `::before`/`::after`
+   herdados (`content:none`), fundo/borda do `li`, cor e sublinhado do link em `:hover`, `:focus`, `:active` e `.open`,
+   e define o seu `:focus-visible`. O tema muda; o componente não pode depender dele.
+2. **Build estável.** O `build.py` guarda no manifesto a impressão digital da fonte de cada arquivo; arquivo cuja fonte
+   não mudou fica idêntico (antes, outra versão do terser mudava cab/rel/rex à toa e era preciso voltá-los na mão).
+3. **Dois testes, os dois sem alerta:**
+   - `python3 ferramentas/testa.py` — a página parada, A (no ar) × B (dist/ local).
+   - `python3 ferramentas/testa_estados.py` — mexe na página: computador (1440/1280/1024/980: repouso, mouse em cima,
+     mouse nos vizinhos, foco pelo teclado, página rolada) e celular/tablet (360/390/768/900: menu ☰ aberto, toque
+     segurado, folha Categorias, cabeçalho rolado), em home, categoria e produto. Acusa pseudo-elemento intruso, cor que
+     mudou, componente coberto, menu que estoura a tela, componente que sumiu e erro de JavaScript, e grava uma folha
+     de provas (PNG) para olhar de relance. Componente novo injetado no tema = uma linha nova em `COMPONENTES`.
+4. **Depois de colar o carregador**, conferir o site no ar: `python3 ferramentas/testa_estados.py --no-ar --rapido`.

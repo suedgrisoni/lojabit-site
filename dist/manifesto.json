@@ -3,42 +3,50 @@
   "cab.css": {
    "bytes": 91999,
    "sha256": "5a6e5b6d9c3aeb8b7b31b9464a0a36e5ce08973c5a640f6fbaa8ba0a6fbf3e47",
-   "minificado": true
+   "minificado": true,
+   "fonte": "6517512d43b8c295"
   },
   "cab.js": {
    "bytes": 208438,
    "sha256": "f2f012d9db10f0307e786ed92f726e1b93e255c13e68f69cb971685ee24cef17",
-   "minificado": true
+   "minificado": true,
+   "fonte": "37325e1ec2b23af9"
   },
   "rel.css": {
    "bytes": 28712,
    "sha256": "d28d3b8bc65cf27617517390450e6dda3e98048f3903958159fb47deaa55c065",
-   "minificado": true
+   "minificado": true,
+   "fonte": "8b9b93f8ea409e6f"
   },
   "rel.js": {
    "bytes": 65942,
    "sha256": "dfc7eae84b61a50661021dbeaacbfe347c13a7aad7850d2065768e44ee0c1f4a",
-   "minificado": true
+   "minificado": true,
+   "fonte": "aae3c69f29de570a"
   },
   "rex.css": {
    "bytes": 12967,
    "sha256": "9f11ff9ab3cb94736d2876d3a646ea1c63f0a6d0d543b0c00ba00b78d9292fdf",
-   "minificado": true
+   "minificado": true,
+   "fonte": "e7cb17538fe1f3be"
   },
   "rex.js": {
    "bytes": 23821,
    "sha256": "a0e71cd3dc81d89c32b60255f026b62f83a59e1370ca51c729e0c8cfe8ff0e35",
-   "minificado": true
+   "minificado": true,
+   "fonte": "fcebdfb7688c642e"
   },
   "rod.css": {
-   "bytes": 67435,
-   "sha256": "5404f1d464ede8493be7f7eee622180059aef3b2b87619bc053bc648425be63c",
-   "minificado": true
+   "bytes": 69218,
+   "sha256": "08d88a1bda7f7dd775940384b7691cf37688a1ee74043a1a0517bb24a2f9a4c4",
+   "minificado": true,
+   "fonte": "1aa25a8b48ee0fa3"
   },
   "rod.js": {
-   "bytes": 372539,
-   "sha256": "27f2c214e520ca954d4e53cce69057d7ffe4896d55ff2b6a343d28232061fd0f",
-   "minificado": true
+   "bytes": 373263,
+   "sha256": "f0f992312571c2424fa9da66dfccc5935b22048fbead378e9a57dcb3f500dc08",
+   "minificado": true,
+   "fonte": "d89c0b9081319ebb"
   }
  },
  "codigos": [
