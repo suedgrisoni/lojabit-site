@@ -29,7 +29,9 @@ LER = r"""() => { const vis = e => { const r = e.getBoundingClientRect(); const 
 async def carga(b, disp, path, local):
     kw = {'cel': {'viewport': {'width': 390, 'height': 844}, 'device_scale_factor': 3, 'is_mobile': True, 'has_touch': True,
                   'user_agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'},
-          'pc': {'viewport': {'width': 1440, 'height': 900}}}[disp]
+          # o site barra o navegador "HeadlessChrome" no computador (página de segurança): usa o nome de um Chrome comum
+          'pc': {'viewport': {'width': 1440, 'height': 900},
+                 'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'}}[disp]
     ctx = await b.new_context(**kw); pg = await ctx.new_page(); erros = []; cons = []; usados = []
     pg.on('pageerror', lambda e: erros.append(str(e)[:160]))
     pg.on('console', lambda m: cons.append(m.text[:160]) if m.type == 'error' and 'NSTheme' not in m.text else None)
@@ -78,7 +80,8 @@ async def main():
                 a = await carga(b, disp, PAGS[n], False); a2 = await carga(b, disp, PAGS[n], False); bb = await carga(b, disp, PAGS[n], True)
                 ruido = diferencas(a, a2); dif = diferencas(a, bb, a2)
                 probl = []
-                if bb['erros']: probl.append('ERROS JS: ' + ' | '.join(bb['erros'][:3]))
+                novos = [e for e in bb['erros'] if e not in a['erros'] and e not in a2['erros']]  # erro que já existe no ar não é da mudança
+                if novos: probl.append('ERROS JS novos: ' + ' | '.join(novos[:3]))
                 if set(bb['console']) - set(a['console']): probl.append('console novo: ' + ' | '.join(sorted(set(bb['console']) - set(a['console']))[:3]))
                 if bb['usados'] != ['cab.css', 'cab.js', 'rod.css', 'rod.js']: probl.append(f"arquivos locais usados: {bb['usados']}")
                 if bb['e3'][:2] != [True, True]: probl.append(f"marcas lbE3c/lbE3r: {bb['e3']}")
