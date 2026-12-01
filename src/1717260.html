@@ -1,5 +1,5 @@
 <script type="text/javascript" charset="utf-8">
-      /*LB busca v1.4*/
+      /*LB busca v1.5*/
 (function () {
 var PUBLICADO=true;
 var ROBO='https://script.google.com/macros/s/AKfycbz38mCpIBq9a1tlmwBAZG3LdmhTaKQRKDDAAbz5DCAU3Jw-7HpZZJkssxODPcK8zUBi/exec?arquivo=produtos';
@@ -16,6 +16,8 @@ if (/[?&]lbbusca=0(&|$)/.test(qs)) { try { ls.removeItem(TESTE); } catch (e) {} 
 var teste=lsGet(TESTE) === '1';
 if (!PUBLICADO && !teste) return;
 var OPC=' de da do das dos d e a o the of for com para pra perfume perfumes ml original originais decant decants frasco parecido parecida similar inspirado inspirada tipo eua ';
+/* palavras que sozinhas não dizem qual é o perfume (na busca parcial, a palavra que fica tem de ser outra) */
+var FRACO=' eau parfum parfums extrait elixir intense intenso edition exclusif exclusive man men woman women homme femme pour him her noir black gold silver rose pink blue red white oud new vip collector collection colecao special absolu absolute sport limited limitada edicao ';
 var NAO_CORRIGIR=' noturno noturna doce doces noite dia fresco floral amadeirado baunilha cafe oud masculino feminino presente barato ';
 /* Apelidos e formatos de frasco (04/11/2026; fonte: Radar de Apelidos, pesquisa e Search Console). O mais específico primeiro. */
 var APELIDOS_EXTRA=[[/\b(de|com) cafe\b|\bqahwa\b/g, 'khamrah qahwa'],
@@ -52,11 +54,20 @@ var APELIDOS_EXTRA=[[/\b(de|com) cafe\b|\bqahwa\b/g, 'khamrah qahwa'],
   [/\b(adaga|punhal)\b/g, 'khanjar'],
   [/\bleao\b/g, 'asad'],
   [/\byara (rosa|rosinha)\b/g, 'yara'],
-  [/\basad (preto|black)\b/g, 'asad']];
+  [/\basad (preto|black)\b/g, 'asad'],
+  [/\bborboleta\b/g, 'la bomba']];
 var APELIDOS=[[/\bone (?=mil)/g, '1 '], [/\bcdni\b/g, 'club de nuit intense'], [/\bcdn\b/g, 'club de nuit'],
 [/\bedp\b/g, 'eau de parfum'], [/\bedt\b/g, 'eau de toilette'], [/\bysl\b/g, 'yves saint laurent'], [/\bjpg\b/g, 'jean paul gaultier'],
 [/\bmfk\b/g, 'maison francis kurkdjian'], [/\bpdm\b/g, 'parfums de marly'], [/\bafrica\b/g, 'afrique'],
-[/\bla(ffa|fae|dra)\b/g,'lattafa'],[/\bpadra\b/g,'prada'],[/\brpse\b/g,'rose'],[/\bintnese\b/g,'intense'],[/\bean\b/g,'jean'],[/\bvicotri\b/g,'victoria'],[/\bcloe\b/g,'chloe'],[/\basad preto\b/g,'asad'],[/\b(miniatura|mini|decanter)s?\b/g,'decant'],[/\b(sangria|sun ?gria\d*)\b/g,'sun gria'],[/\bvers(acd|en|em)\b/g,'versace'],[/\bmuit\b/g,'nuit'],[/\bmyself( le)?\b/g,'myslf'],[/\bcedar blanc\b/g,'cedrus blanc']];
+[/\bla(fae|dra|f{1,2}(a(t{1,2}a?h?)?)?|t{1,2}af{2}ah?|t{1,2}af{1,2}ah)\b/g,'lattafa'],
+/* 01/12/2026: erros de digitação vistos no relatório de buscas sem sugestão (e os parecidos das outras marcas) */
+[/\bs(ua|ao)vag[ei]\b/g,'sauvage'],[/\bdol?ce+ ?(e )?gab{1,2}ana?\b|\bdol?ceeg[a-z]*\b/g,'dolce gabbana'],[/\bha(u|r)as\b/g,'hawas'],
+[/\bamarf\b/g,'armaf'],[/\bclclub\b/g,'club'],[/\b(club|clube) de (luit|nuite|noite|nut)\b/g,'club de nuit'],[/\bimpe(ria|ia|rial)\b/g,'imperiale'],
+[/\bintense mam\b/g,'intense man'],[/\bmar(sh?|x)mel+(on|ow|ou)\b/g,'marshmallow'],[/\bcerdat\b/g,'cedrat'],[/\b(pbilos|filosic|philo)\b/g,'philos'],
+[/\b(aeef|afif|afeif)\b/g,'afeef'],[/\b(agua|aqua|acqua) d[ei] (gio|gioia|parma)\b/g,'acqua di $2'],[/\b(lhgit|ligth|ligt)\b/g,'light'],
+[/\bgud\b/g,'good'],[/\b(gilr|gurl)\b/g,'girl'],[/\b(on|uan|wan) (?=mil)/g,'1 '],[/\bgolt(ier|ie)\b/g,'gaultier'],[/\bjan paul\b/g,'jean paul'],
+[/\b(jorgio|georgio|jiorgio|giorgo)\b/g,'giorgio'],[/\bloren\b/g,'lauren'],[/\byves sant\b/g,'yves saint'],[/\bla vida (e|eh) bela\b/g,'la vie est belle'],
+[/\bblue de chanel\b/g,'bleu de chanel'],[/\buard\b/g,'ward'],[/\becler\b/g,'eclaire'],[/\bdevine\b/g,'divine'],[/\bpadra\b/g,'prada'],[/\brpse\b/g,'rose'],[/\bintnese\b/g,'intense'],[/\bean\b/g,'jean'],[/\bvicotri\b/g,'victoria'],[/\bcloe\b/g,'chloe'],[/\basad preto\b/g,'asad'],[/\b(miniatura|mini|decanter)s?\b/g,'decant'],[/\b(sangria|sun ?gria\d*)\b/g,'sun gria'],[/\bvers(acd|en|em)\b/g,'versace'],[/\bmuit\b/g,'nuit'],[/\bmyself( le)?\b/g,'myslf'],[/\bcedar blanc\b/g,'cedrus blanc']];
 function norm(s) {
 return String(s).toLowerCase().replace(/['’´\x60]/g, ' ').normalize('NFD')
 .replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -68,17 +79,19 @@ return w.replace(/ph/g, 'f').replace(/qu/g, 'k').replace(/[cs]h/g, 'x').replace(
 }
 function dist(a, b, lim) {
 if (Math.abs(a.length - b.length) > lim) return lim + 1;
-var p=[], c, i, j;
+var p=[], pp = [], c, i, j;
 for (j = 0; j <= b.length; j++) p[j] = j;
 for (i = 1; i <= a.length; i++) {
 c = [i];
 var min=i;
 for (j = 1; j <= b.length; j++) {
 c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+/* 01/12/2026: duas letras trocadas de lugar contam como 1 erro (suavage = sauvage) */
+if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] && pp[j - 2] + 1 < c[j]) c[j] = pp[j - 2] + 1;
 if (c[j] < min) min = c[j];
 }
 if (min > lim) return lim + 1;
-p = c;
+pp = p; p = c;
 }
 return p[b.length];
 }
@@ -136,8 +149,8 @@ if (t[i + 1] && (voc[j] || vocSk[sk(j)]) && !(voc[t[i]] && voc[t[i + 1]])) { out
 return out;
 }
 function opcional(w) { return OPC.indexOf(' ' + w + ' ') !== -1 || /^\d+ml$/.test(w); }
-function nota(w, ws, it, ult) {
-var best=0, n = w.length, lim = limite(n), t = it.t, s = it.s, pre = ult ? (ult > 1 ? 1 : 2) : 3;
+function nota(w, ws, it, ult, semErro) {
+var best=0, n = w.length, lim = semErro ? 0 : limite(n), t = it.t, s = it.s, pre = ult ? (ult > 1 ? 1 : 2) : 3;
 for (var i=0; i < t.length && best < 10; i++) {
 var v=0;
 if (t[i] === w) v = 10;
@@ -146,7 +159,8 @@ else if (t[i + 1] && (t[i] + t[i + 1] === w || s[i] + s[i + 1] === ws)) v = 8;
 else if (n >= pre && (t[i].indexOf(w) === 0 || (ws.length > 2 && s[i].indexOf(ws) === 0))) v = 7;
 else if (ult && t[i + 1] && n >= 4 && (t[i] + t[i + 1]).indexOf(w) === 0) v = 6;
 else if (lim && dist(ws, s[i], lim) <= lim) v = 5;
-else if (ult && n >= 6 && s[i].length > ws.length && dist(ws, s[i].slice(0, ws.length), 1) <= 1) v = 4;
+else if (lim && n >= 6 && s[i + 1] && /^[a-z]+$/.test(t[i] + t[i + 1]) && dist(ws, s[i] + s[i + 1], lim) <= lim) v = 5; /* 01/12/2026: duas palavras grudadas com erro (doceegabana) */
+else if (ult && !semErro && n >= 6 && s[i].length > ws.length && dist(ws, s[i].slice(0, ws.length), 1) <= 1) v = 4;
 if (v > best) best = v;
 }
 return best;
@@ -161,20 +175,60 @@ var ts=termos(q), obrig = ts.filter(function (w) { return !opcional(w); });
 if (!obrig.length) obrig = ts;
 if (!obrig.length || !itens) return [];
 var querSec=/creme|hidrat|body|splash|kit|locao/.test(norm(q));
+var n=obrig.length, ult = !/\s$/.test(q);
+function u(k) { return k === n - 1 && ult ? (n > 1 ? 2 : 1) : 0; }
+function lista(res, nk) {
+res.sort(function (a, b) { return b.v - a.v; });
+var piso=res.length ? res[0].v - 4 * nk : 0;
+return res.filter(function (r) { return r.v >= piso; }).slice(0, MAX).map(function (r) { return r.it; });
+}
 var res=[];
 itens.forEach(function (it) {
 var soma=0;
-for (var k=0; k < obrig.length; k++) {
-var v=nota(obrig[k], sk(obrig[k]), it, k === obrig.length - 1 && !/\s$/.test(q) ? (obrig.length > 1 ? 2 : 1) : 0);
+for (var k=0; k < n; k++) {
+var v=nota(obrig[k], sk(obrig[k]), it, u(k));
 if (!v) return;
 soma += v;
 }
 if (it.sec && !querSec) soma -= 3;
 res.push({ it: it, v: soma - it.nome.length / 60 });
 });
-res.sort(function (a, b) { return b.v - a.v; });
-var piso=res.length ? res[0].v - 4 * obrig.length : 0;
-return res.filter(function (r) { return r.v >= piso; }).slice(0, MAX).map(function (r) { return r.it; });
+if (res.length || n < 2 || n > 6) return lista(res, n);
+/* 01/12/2026: busca parcial. Nada tem TODAS as palavras (ex.: "club de nuit milestone", "polo 67", "lacoste rose"):
+   mostra o mais próximo sem a(s) palavra(s) que a loja não tem, com o aviso "Não achamos ...". Regras para não sugerir bobagem:
+   fica ao menos 1 palavra forte (3+ letras, fora de FRACO), sai no máximo metade das palavras (número não conta, ex.: preço)
+   e cada palavra que fica tem de bater de verdade (igual, mesmo som, grudada ou começo da palavra; erro de letra não vale). */
+var notas=obrig.map(function (w, k) { var ws=sk(w); return itens.map(function (it) { return nota(w, ws, it, u(k), 1); }); }); /* sem erro de letra: mais rápido no celular */
+var forte=obrig.map(function (w) { return w.length > 2 && !/^\d+$/.test(w) && FRACO.indexOf(' ' + w + ' ') === -1; });
+var palavras=obrig.filter(function (w) { return !/^\d+$/.test(w); }).length, melhor = null;
+for (var m=(1 << n) - 2; m > 0; m--) {
+var ks=[], fora = [], fortes = 0, tirou = 0, pos = 0;
+for (var k=0; k < n; k++) {
+if (m & (1 << k)) { ks.push(k); pos += k; if (forte[k]) fortes++; }
+else { fora.push(obrig[k]); if (!/^\d+$/.test(obrig[k])) tirou++; }
+}
+if (!fortes || tirou * 2 > palavras) continue;
+var pts=fortes * 100 + ks.length * 10 - pos / 10;
+if (melhor && pts <= melhor.pts) continue;
+var r=[];
+itens.forEach(function (it, i) {
+var soma=0;
+for (var a=0; a < ks.length; a++) {
+var k2=ks[a], v = notas[k2][i], w2 = obrig[k2];
+/* bate de verdade: igual, mesmo som ou grudada (8+); começo de palavra só vale na última palavra, ainda sendo digitada, com 4+ letras */
+if (v < 7 || (v === 7 && !(u(k2) && w2.length > 3 && it.t.some(function (x) { return x.indexOf(w2) === 0; })))) return;
+soma += v;
+}
+if (it.sec && !querSec) soma -= 3;
+r.push({ it: it, v: soma - it.nome.length / 60 });
+});
+if (r.length) melhor = { pts: pts, r: lista(r, ks.length), fora: fora };
+}
+if (!melhor) return [];
+melhor.r.parcial = melhor.fora;
+/* só saiu a última palavra, curtinha, que a pessoa ainda está digitando ("vanilla po"): mostra sem o aviso */
+melhor.r.digitando = ult && melhor.fora.length === 1 && melhor.fora[0] === obrig[n - 1] && obrig[n - 1].length < 4;
+return melhor.r;
 }
 function corrigir(q) {
 if (!itens) return q;
@@ -197,7 +251,8 @@ if (/@|\d{6}/.test(q) || n.length < 3) return;
 try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, 1); } catch (e) {}
 try { fetch(ROBO.replace('produtos', 'registro') + '&t=' + t + '&q=' + encodeURIComponent(n), { mode: 'no-cors', keepalive: true }); } catch (e) {}
 }
-function semNada(q) { return itens && !buscar(q).length && !buscarCats(q).length; }
+/* busca parcial também é anotada: o relatório semanal continua vendo o que a loja não tem (ex.: "milestone") */
+function semNada(q) { if (!itens) return false; var r=buscar(q); return !!r.parcial || (!r.length && !buscarCats(q).length); }
 var cats=null;
 function categorias() {
 if (cats) return cats;
@@ -262,8 +317,9 @@ if (norm(q).length < 2) return fechar();
 if (!itens) { carregar(); return; }
 var ps=buscar(q), cs = buscarCats(q), h = '';
 clearTimeout(nota2s);
-if (!ps.length && !cs.length) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
+if ((!ps.length && !cs.length) || ps.parcial) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
 if (cs.length) h += '<div class="lbC">' + cs.map(function (c) { return '<a href="' + c.h + '">' + esc(c.nome) + '</a>'; }).join('') + '</div>';
+if (ps.parcial && ps.length && !ps.digitando) h +='<div class="lbHd" style="padding:10px 14px 2px;font:400 12.5px/1.35 Jost,Arial,sans-serif;color:#8a8178">Não achamos “' + esc(ps.parcial.join(' ')) + '”. Veja os mais próximos:</div>';
 var dec=soDecant(q) && ps.length;
 if (dec) h += '<div class="lbHd" style="padding:9px 12px 3px;font:600 10.5px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8F6E2E">Decants mais vendidos</div>';
 h += ps.map(function (it) {
@@ -272,6 +328,10 @@ return '<a role="option" href="/' + esc(x[1]) + '"><img src="' + esc(foto(x)) + 
 '</span><span class="lbR">' + esc(it.rot) + (it.rot && preco ? ' · ' : '') + preco + '</span></span></a>';
 }).join('');
 if (!ps.length && !cs.length) h += '<div class="lbV">Nenhuma sugestão para “' + esc(q.trim()) + '”.</div>';
+/* 01/12/2026: o que a loja não tem vira conversa no WhatsApp (1 toque, mensagem pronta com o que a pessoa buscou) */
+if ((!ps.length && !cs.length) || (ps.parcial && !ps.digitando)) h += '<a class="lbT" href="https://wa.me/5524981226521?text=' +
+encodeURIComponent('Olá! Procurei "' + q.trim() + '" no site da @LOJABIT e não achei. Vocês têm ou conseguem encomendar?') +
+'" target="_blank" rel="noopener" style="color:#1f7a4d">Não achou? Pergunte no WhatsApp</a>';
 h += dec ? '<a class="lbT" href="/decants">Ver todos os decants</a>' : '<a class="lbT" href="#" data-todos="1">Ver todos os resultados para “' + esc(q.trim()) + '”</a>';
 el().innerHTML = h;
 links = [].slice.call(caixa.querySelectorAll('a'));
