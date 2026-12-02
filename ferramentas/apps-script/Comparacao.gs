@@ -259,6 +259,11 @@ function cpRefazerComparacao(dadosOf) {
     var meu = meus[id];
     if (meu) { row[4] = meu; row[5] = cpR_(meu * (1 - CP.PIX_LOJABIT)); }
     var seu = Number(row[4]) || 0, seuPix = Number(row[5]) || seu * (1 - CP.PIX_LOJABIT);
+    // tira preços fora da curva (menos da metade ou mais do dobro da mediana: costuma ser decant, kit ou vendedor avulso)
+    if (ofs.length >= 3) {
+      var ord = ofs.map(function (o) { return o.cartao; }).sort(function (a, b) { return a - b; }), med = cpQuantil_(ord, 0.5);
+      ofs = ofs.filter(function (o) { return o.cartao >= med * 0.5 && o.cartao <= med * 2; });
+    }
     ofs.sort(function (a, b) { return a.prio - b.prio || a.cartao - b.cartao; });
     ofs = ofs.slice(0, CP.MAX_LOJAS);
     var c = ofs.map(function (o) { return o.cartao; }).sort(function (a, b) { return a - b; });
