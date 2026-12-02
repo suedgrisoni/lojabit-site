@@ -15,7 +15,7 @@
     M = false; MT = Date.now();
     try {
       var t = +localStorage.getItem('lbFil1t') || 0, j = localStorage.getItem('lbFil1');
-      if (!j || Date.now() - t > 864e5) return M;
+      if (!j || Date.now() - t > 72e5) return M; /* 01/12/2026: base com mais de 2 h no aparelho não é usada */
       var d = JSON.parse(j), m = {};
       (d.p || []).forEach(function (r) { m[r[1]] = r; });
       M = m;

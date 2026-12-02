@@ -42,7 +42,7 @@ function foto(s,t){return/cdn\.awsli\.com\.br/.test(s)?s.replace(/\/\d{2,4}x\d{2
 /* cartão no mesmo formato da listagem da loja: o código 8 põe as linhas de tamanho (decants e frasco) com preço e botão de sacola.
    Nome, foto e preço vêm da base dos filtros quando ela está no navegador (sempre atualizados); sem ela, do que foi guardado. */
 var IMG="https://cdn.awsli.com.br/300x300/278/278816/produto/",BS=null,PRE={"Perfume árabe":"Perfume Árabe ","Perfume de nicho":"Perfume de Nicho ","Perfume importado":"Perfume Importado ","Body splash":"Body Splash ","Kit":"Kit ","Relógio":"Relógio ","Perfume":"Perfume "};
-function bas(){if(BS)return BS;BS={};try{JSON.parse(localStorage.getItem("lbFil1")).p.forEach(function(r){BS[r[1]]=r})}catch(e){}return BS}
+function bas(){if(BS)return BS;BS={};try{if(Date.now()-(+localStorage.getItem("lbFil1t")||0)>72e5)return BS;JSON.parse(localStorage.getItem("lbFil1")).p.forEach(function(r){BS[r[1]]=r})}catch(e){}return BS}
 function cartao(d){var r=bas()[d.u],n=r?r[2]:d.n||(PRE[d.tipo]||"")+d.nome,src=r?IMG+r[0]+"/"+r[3]:foto(d.src,"300x300"),pv=d.pv,ap=d.ap,po=0;
 if(r){var ok=(r[7]||[]).filter(function(v){return v[3]&&v[1]>0});pv=ok.length?Math.min.apply(null,ok.map(function(v){return v[1]})):r[8];ap=ok.length>1;po=!ap&&r[9]>pv?r[9]:0}
 var u=esc(d.u),nm=esc(n),pr=!pv?'<strong class="preco-venda cor-principal titulo">Ver tamanhos</strong>':po?'<s class="preco-venda">'+brl(po)+'</s> <strong class="preco-promocional cor-principal titulo">'+brl(pv)+"</strong>":ap?'<span class="preco-a-partir"><span>A partir de</span> <strong class="preco-venda cor-principal titulo">'+brl(pv)+"</strong></span>":'<strong class="preco-promocional cor-principal titulo">'+brl(pv)+"</strong>";

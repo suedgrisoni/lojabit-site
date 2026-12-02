@@ -248,6 +248,34 @@ a prévia saía sem foto. Nos produtos ela já põe a foto do produto (800x800),
 - O `testa_estados.py` confere o bloco fechado e aberto e acusa se alguma página (/pagina/) que o servidor põe no rodapé
   sumir da página (alerta G).
 
+## Validade dos dados guardados no aparelho do cliente (01/12/2026)
+
+Pedido do Nevander: "o site está salvando preços durante muito tempo". Antes, cada parte do visual tinha a sua validade
+(tamanhos nos cartões do computador até 7 dias, sem trocar na tela; sugestões da busca 6 h sem conferir; carrossel com o
+preço da tarefa de 5x por dia). Agora vale **uma regra só** para tudo que é dado da loja (preço, tamanhos, esgotado):
+
+| Idade do dado salvo | O que o site faz |
+|---|---|
+| até 30 min | usa o salvo na hora |
+| de 30 min a 2 h | mostra o salvo, confere a página do produto por trás e **troca na tela** se mudou |
+| mais de 2 h | não usa: busca de novo antes de mostrar (enquanto isso fica o preço que a própria loja mandou) |
+
+- `1717246` (tamanhos nos cartões do computador, `lbv2:`): 7 dias -> 2 h; depois de conferir, refaz os tamanhos do cartão
+  (`lbTroca`). Nos cartões montados pelo nosso código (filtros `[data-id]` e carrossel `.lbsm`), o preço principal do cartão
+  também é acertado pelo menor tamanho disponível conferido (`lbPreco`). Os cartões da própria loja já vêm com o preço dela.
+- `1717521` (cartões do celular, `lbxP2`): 7 dias -> 2 h; conferido há menos de 30 min vale direto; o que vem da base dos
+  filtros aparece na hora e é conferido por trás (`lbConf`), trocando o cartão se mudou.
+- `1717281` (preços nas sugestões da busca, `lbPrecos4`): 6 h -> regra acima; depois de conferir troca a sugestão (`lbRepinta`).
+- `1721435` (`__lbS`, base dos filtros nas sugestões) e `1718168` (carrossel no computador): só usam a base se ela tiver
+  menos de 2 h no aparelho. `1718611` (semente dos tamanhos pela base): 6 h -> 2 h.
+- `1717661` (foto do tamanho, `lbFotos1`): continua 48 h (foto quase não muda); se a foto guardada não carregar (ex.: foto
+  trocada no painel), volta para a foto original e apaga o guardado daquele produto (`lbFE`), que é buscado de novo.
+- Escolhas do cliente (CEP, favoritos, vistos, pulso, filtros escolhidos) não têm validade: nunca são apagadas.
+- A base dos filtros (`lbFil1`, robô "Vitrine LojaBit") continua sendo baixada a cada 2 h. **Atenção:** o robô relê cada
+  produto ~1 vez por dia, então a base pode ter preço de tamanho velho; por isso ela nunca é mostrada sem conferência.
+- Testes: `python3 ferramentas/testes/teste_validade.py` planta dados velhos com preço errado
+  (40 min e 3 h) e confere que o site troca/descarta — computador, celular, carrossel e busca.
+
 ## Antes de publicar (regra desde 29/11/2026)
 
 Para bug de estado (hover, foco, menu aberto, página rolada) não chegar mais ao site:
