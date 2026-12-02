@@ -49,5 +49,19 @@
     };
   };
   window.__lbS.novo = function () { M = null; };
+  /* 01/12/2026: quando o site confere a página de um produto e o preço/tamanhos estão diferentes do que tinha guardado,
+     avisa o robô "Vitrine LojaBit" para reler esse produto (?arquivo=reler). 1 aviso por produto por visita; o robô
+     aceita o mesmo produto 1 vez a cada 15 min e relê em até ~30 min. */
+  window.__lbReler = function (u) {
+    try {
+      var p = new URL(u, location.href).pathname.replace(/\/+$/, '');
+      if (!/^\/[a-z0-9][a-z0-9-]{2,180}$/.test(p)) return;
+      var k = 'lbRl:' + p;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      fetch('https://script.google.com/macros/s/AKfycbz38mCpIBq9a1tlmwBAZG3LdmhTaKQRKDDAAbz5DCAU3Jw-7HpZZJkssxODPcK8zUBi/exec?arquivo=reler&u=' +
+        encodeURIComponent(p), { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {});
+    } catch (e) {}
+  };
 })();
 </script>

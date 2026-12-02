@@ -273,6 +273,12 @@ preço da tarefa de 5x por dia). Agora vale **uma regra só** para tudo que é d
 - Escolhas do cliente (CEP, favoritos, vistos, pulso, filtros escolhidos) não têm validade: nunca são apagadas.
 - A base dos filtros (`lbFil1`, robô "Vitrine LojaBit") continua sendo baixada a cada 2 h. **Atenção:** o robô relê cada
   produto ~1 vez por dia, então a base pode ter preço de tamanho velho; por isso ela nunca é mostrada sem conferência.
+- **Reler na hora (01/12/2026):** quando o site confere a página de um produto e acha preço/tamanhos diferentes do que tinha
+  (base ou guardado), `window.__lbReler(u)` (no `1721435`) avisa o robô: `?arquivo=reler&u=/caminho` (1 aviso por produto
+  por visita). No robô "Vitrine LojaBit" (Apps Script, versão 9 da implantação): `registrarReler` põe o caminho numa fila
+  (Propriedades `FLR:...`, até 60; o mesmo caminho 1 vez a cada 15 min), `relerFila` (rotina a cada 10 min, criada por
+  `instalarReler`) relê esses produtos e refaz a base no máximo 1 vez a cada 30 min. Na rodada normal de 2 h, produto cujo
+  preço na listagem mudou desde a última leitura (`flSig`/`flMudou`) é relido primeiro.
 - Testes: `python3 ferramentas/testes/teste_validade.py` planta dados velhos com preço errado
   (40 min e 3 h) e confere que o site troca/descarta — computador, celular, carrossel e busca.
 
