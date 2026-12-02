@@ -122,7 +122,7 @@ function cpRodada() {
       var resps;
       try { resps = UrlFetchApp.fetchAll(reqs); } catch (e) { resps = reqs.map(function (q) { try { return UrlFetchApp.fetch(q.url, q); } catch (e2) { return null; } }); }
       pedaco.forEach(function (p, j) {
-        var resp = resps[j], cod = resp ? resp.getResponseCode() : 0, txt = cod === 200 ? resp.getContentText() : '';
+        var resp = resps[j], cod = resp ? resp.getResponseCode() : 0, okc = cod >= 200 && cod < 300, txt = okc ? resp.getContentText() : '';
         var achados = {};
         try { if (txt) achados = cpLerLote_(p.plat, txt, p, dados); } catch (e) { achados = {}; }
         if (p.plat === 'shopify') {
@@ -142,7 +142,7 @@ function cpRodada() {
             r[CPO.PARC - 1] = res.parcelas || L.parcelas || '';
             r[CPO.DISP - 1] = res.disp ? 'Sim' : 'Não';
             r[CPO.SIT - 1] = 'ok';
-          } else if (cod === 200) {
+          } else if (okc) {
             r[CPO.SIT - 1] = 'não achado na loja'; r[CPO.DISP - 1] = 'Não';
           } else {
             r[CPO.SIT - 1] = cod === 404 ? 'página saiu do ar' : (cod ? 'erro ' + cod : 'sem resposta');
@@ -405,7 +405,7 @@ function cpProcurarNovos() {
         try { resps = resps.concat(UrlFetchApp.fetchAll(reqs.slice(b, b + CP.LOTE))); } catch (e) { resps = resps.concat(reqs.slice(b, b + CP.LOTE).map(function () { return null; })); }
       }
       faltam.forEach(function (k, j) {
-        var resp = resps[j]; if (!resp || resp.getResponseCode() !== 200) return;
+        var resp = resps[j]; if (!resp || resp.getResponseCode() < 200 || resp.getResponseCode() >= 300) return;
         var ofs = []; try { ofs = cpOfertasBusca_(lojas[k], resp.getContentText()); } catch (e) { return; }
         var melhor = null;
         ofs.forEach(function (o) {
@@ -504,7 +504,7 @@ function cpOfertasBusca_(L, s) {
     var res = {}; try { res = JSON.parse(s); } catch (e) { return out; }
     var prods = (((res.resources || {}).results || {}).products || []).slice(0, 6);
     prods.forEach(function (pp) {
-      var r = UrlFetchApp.fetch('https://' + L.host + '/products/' + pp.handle + '.js', { muteHttpExceptions: true }); if (r.getResponseCode() !== 200) return;
+      var r = UrlFetchApp.fetch('https://' + L.host + '/products/' + pp.handle + '.js', { muteHttpExceptions: true }); if (r.getResponseCode() >= 300) return;
       var j = JSON.parse(r.getContentText());
       (j.variants || []).forEach(function (v) {
         out.push({ titulo: (j.title || '') + ' ' + (v.title === 'Default Title' ? '' : v.title || ''), ml: cpMl_(v.title) || cpMl_(j.title), preco: v.price / 100, disp: !!v.available, url: 'https://' + L.host + '/products/' + pp.handle, chave: pp.handle, opcao: v.id });
@@ -515,7 +515,7 @@ function cpOfertasBusca_(L, s) {
     var links = {}; var re = /href="(https?:\/\/[^"]+\/produtos\/[^"\/]+\/?)"[^>]*title="([^"]+)"/g, mm;
     while ((mm = re.exec(s))) links[mm[1]] = cpDesesc_(mm[2]);
     Object.keys(links).slice(0, 6).forEach(function (u) {
-      var r = UrlFetchApp.fetch(u, { muteHttpExceptions: true }); if (r.getResponseCode() !== 200) return;
+      var r = UrlFetchApp.fetch(u, { muteHttpExceptions: true }); if (r.getResponseCode() >= 300) return;
       var h = r.getContentText(); var dv = h.match(/data-variants="([^"]+)"/); if (!dv) return;
       var pid = (h.match(/data-product-id="(\d+)"/) || [])[1] || u;
       JSON.parse(cpDesesc_(dv[1])).forEach(function (v) {
