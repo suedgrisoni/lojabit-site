@@ -37,16 +37,16 @@
    "fonte": "fcebdfb7688c642e"
   },
   "rod.css": {
-   "bytes": 78320,
-   "sha256": "bba0c090fcb617ae7ecf39c6d196635c0059ee6870304bb1fdb98a19c798841f",
+   "bytes": 78302,
+   "sha256": "f6b4f62849259212059fe4cc3b817657ba5f56bf8be17982f2911466ada6a337",
    "minificado": true,
-   "fonte": "8b314282f6401996"
+   "fonte": "d8b9488d94571f84"
   },
   "rod.js": {
-   "bytes": 385891,
-   "sha256": "c7ca0e46a4a9d81204bd4b5637a447a0ce28499c7ae6dfef537a9d9c4d822084",
+   "bytes": 385858,
+   "sha256": "850706d12821714bc719bc5e6d8804ff160ee6c1d3cf92a1e2f0dcb04d47b274",
    "minificado": true,
-   "fonte": "599cc19440097850"
+   "fonte": "3174b9b37b4bd9a9"
   }
  },
  "codigos": [
@@ -337,7 +337,7 @@
   },
   {
    "id": 1799012,
-   "nome": "Skincare Coreano (Medicube) em neon no menu (computador e celular), depois de Hidratantes — prévia ?lbkb=1 até a ativação (só no repositório)",
+   "nome": "Skincare Coreano (Medicube) em neon no menu (computador e celular), depois de Hidratantes — publicado 05/12 (só no repositório)",
    "grupo": "rod"
   },
   {
