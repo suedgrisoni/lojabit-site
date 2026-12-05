@@ -37,16 +37,16 @@
    "fonte": "fcebdfb7688c642e"
   },
   "rod.css": {
-   "bytes": 71942,
-   "sha256": "4a035cc8366a6b0f36a2545ec320b02ee96f718f49872c5506323cd0fb34de6b",
+   "bytes": 78320,
+   "sha256": "bba0c090fcb617ae7ecf39c6d196635c0059ee6870304bb1fdb98a19c798841f",
    "minificado": true,
-   "fonte": "49ad7ce9554acfbd"
+   "fonte": "8b314282f6401996"
   },
   "rod.js": {
-   "bytes": 382411,
-   "sha256": "1fbb578d99b940bb296af95f0dd3a880eb5e80b9c6536a07a711534530b78571",
+   "bytes": 385891,
+   "sha256": "c7ca0e46a4a9d81204bd4b5637a447a0ce28499c7ae6dfef537a9d9c4d822084",
    "minificado": true,
-   "fonte": "d4e2bb4068488623"
+   "fonte": "599cc19440097850"
   }
  },
  "codigos": [
@@ -333,6 +333,11 @@
   {
    "id": 1799010,
    "nome": "Decants Granado em neon no menu (computador e celular) — publicado 29/11 (só no repositório)",
+   "grupo": "rod"
+  },
+  {
+   "id": 1799012,
+   "nome": "Skincare Coreano (Medicube) em neon no menu (computador e celular), depois de Hidratantes — prévia ?lbkb=1 até a ativação (só no repositório)",
    "grupo": "rod"
   },
   {

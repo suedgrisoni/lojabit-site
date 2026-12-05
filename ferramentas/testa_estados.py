@@ -39,6 +39,9 @@ COMPONENTES = [
     {'nome': 'neon do menu (computador)', 'sel': '.main-menu-desktop li.lbgn-li', 'onde': 'pc', 'texto': ['.lbgn-neon', '.lbgn-k']},
     {'nome': 'neon do menu ☰ (celular)', 'sel': '.main-menu-mobile li.lbgn-li', 'onde': 'menu', 'texto': ['.lbgn-neon', '.lbgn-k', '.lbgn-sub']},
     {'nome': 'neon da folha Categorias', 'sel': '#lbxCats a.lbgn-tile', 'onde': 'cats', 'texto': ['.lbgn-neon', '.lbgn-k']},
+    {'nome': 'neon Skincare Coreano (computador)', 'sel': '.main-menu-desktop li.lbkb-li', 'onde': 'pc', 'texto': ['.lbkb-neon', '.lbkb-k']},
+    {'nome': 'neon Skincare Coreano ☰ (celular)', 'sel': '.main-menu-mobile li.lbkb-li', 'onde': 'menu', 'texto': ['.lbkb-neon', '.lbkb-k', '.lbkb-sub']},
+    {'nome': 'neon Skincare Coreano na folha Categorias', 'sel': '#lbxCats a.lbkb-tile', 'onde': 'cats', 'texto': ['.lbkb-neon', '.lbkb-k']},
     # rodapé: sel_cobre = parte que precisa estar livre (a barra fixa do celular pode passar por cima da lista aberta, e tudo bem)
     {'nome': 'rodapé: Atendemos a região', 'sel': '#rodape .lbrg', 'onde': 'rodape', 'texto': ['.titulo', '.lbrg-frase', 'li a'],
      'sel_cobre': '#rodape .lbrg > .titulo'},

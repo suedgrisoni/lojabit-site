@@ -1,0 +1,154 @@
+<style>
+/* LOJABIT - "Skincare Coreano" (Medicube) em neon no menu (05/12/2026), no mesmo molde do "Decants Granado" (1799010).
+   Um item novo logo depois de "Hidratantes", no menu do computador e no do celular, e um cartão na folha "Categorias" do celular.
+   Neon azul-água ("pele de vidro"), para não se confundir com o rosa do Granado, e piscando fora de fase com ele.
+   Vale quando o <html> tem a classe lbkb (ver o script). Com movimento reduzido no aparelho, o neon fica aceso sem piscar.
+   ESPAÇO NO COMPUTADOR: a barra do menu já estava cheia. O script mede a barra e, só se não couber, aperta em degraus:
+   lbkb-a1 = botão Departamentos só com o ícone (o mesmo visual que ele já tem abaixo de 1280 px);
+   lbkb-a2 = tira as setinhas dos itens; lbkb-a3 = esconde esta placa no computador (último recurso; o link segue em Hidratantes). */
+html.lbkb li.lbkb-li{order:6!important;list-style:none!important}
+html.lbkb .lbkb-a{text-decoration:none!important}
+/* BLINDAGEM (regra da casa, ver 1799010): nenhum pseudo-elemento herdado do tema; cada estado definido aqui. */
+html.lbkb li.lbkb-li:before,html.lbkb li.lbkb-li:after,html.lbkb .lbkb-a:before,html.lbkb .lbkb-a:after,
+html.lbkb .lbkb-a *:before,html.lbkb .lbkb-a *:after,html.lbkb a.lbkb-tile:before,html.lbkb a.lbkb-tile:after,
+html.lbkb a.lbkb-tile *:before,html.lbkb a.lbkb-tile *:after{content:none!important;display:none!important}
+html.lbkb li.lbkb-li,html.lbkb li.lbkb-li:hover,html.lbkb li.lbkb-li.open{background:transparent!important;border:0!important}
+html.lbkb .lbkb-a,html.lbkb .lbkb-a:hover,html.lbkb .lbkb-a:focus,html.lbkb .lbkb-a:active,html.lbkb li.lbkb-li.open>.lbkb-a{color:#E3FBFF!important;text-decoration:none!important;outline:0!important}
+html.lbkb .lbkb-a:focus-visible,html.lbkb a.lbkb-tile:focus-visible{outline:2px solid #4FE3FF!important;outline-offset:3px!important}
+html.lbkb .lbkb-pl{display:inline-flex!important;align-items:center!important;gap:.5em!important;white-space:nowrap!important}
+html.lbkb .lbkb-k{font:600 9px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.32em!important;text-transform:uppercase!important;color:#EAFBFF!important;text-shadow:0 0 4px rgba(79,227,255,.55)!important}
+html.lbkb .lbkb-neon{font:600 13.5px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#E3FBFF!important;
+  text-shadow:0 0 1px #fff,0 0 5px #4FE3FF,0 0 11px #19C6F0,0 0 22px #19C6F0,0 0 34px rgba(25,198,240,.55)!important;animation:lbkbPisca 6s linear -3s infinite!important}
+html.lbkb .lbkb-novo{font:600 8.5px/1 Jost,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:#7FE9FF!important;border:1px solid rgba(79,227,255,.7)!important;border-radius:99px!important;padding:4px 7px 3px!important}
+@keyframes lbkbPisca{0%,9%,12%,15%,17%,100%{opacity:1}10%,11%{opacity:.25}13.5%{opacity:.5}16%{opacity:.18}}
+@keyframes lbkbMoldura{0%,9%,12%,15%,17%,100%{box-shadow:0 0 0 1px rgba(79,227,255,.55),0 0 12px rgba(25,198,240,.45),inset 0 0 10px rgba(25,198,240,.22)}10%,11%,16%{box-shadow:0 0 0 1px rgba(79,227,255,.25),0 0 4px rgba(25,198,240,.15),inset 0 0 4px rgba(25,198,240,.08)}}
+
+/* computador: placa pequena de neon na barra do menu (duas linhas). Seletor mais forte que o do Granado porque as regras dele
+   para "os outros itens" (li:not(.lbgn-li)) também pegam esta placa e apertariam o espaçamento dela. */
+html.lbkb .main-menu-desktop li.lbkb-li{display:flex!important;align-items:center!important;flex:0 0 auto!important}
+html.lbkb .main-menu-desktop ul.nivel-um>li.lbkb-li>a.lbkb-a{display:flex!important;align-items:center!important;gap:8px!important;height:auto!important;padding:6px 7px!important;margin:0 2px!important;
+  background:#0A0A0B!important;border-radius:10px!important;animation:lbkbMoldura 6s linear -3s infinite!important;transition:transform .15s ease!important}
+html.lbkb .main-menu-desktop .lbkb-a:hover{transform:translateY(-1px)!important}
+html.lbkb .main-menu-desktop .lbkb-pl{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+html.lbkb .main-menu-desktop .lbkb-novo,html.lbkb .main-menu-desktop .lbkb-sub{display:none!important}
+@media (max-width:1279px){html.lbkb .main-menu-desktop .lbkb-neon{font-size:12px!important;letter-spacing:.14em!important}html.lbkb .main-menu-desktop .lbkb-k{font-size:8px!important}html.lbkb .main-menu-desktop ul.nivel-um>li.lbkb-li>a.lbkb-a{padding:5px 7px!important}}
+@media (max-width:1199px){html.lbkb .main-menu-desktop .lbkb-neon{font-size:11px!important;letter-spacing:.1em!important}html.lbkb .main-menu-desktop .lbkb-k{font-size:7.5px!important;letter-spacing:.24em!important}html.lbkb .main-menu-desktop ul.nivel-um>li.lbkb-li>a.lbkb-a{margin:0!important}}
+@media (max-width:1023px){html.lbkb .main-menu-desktop .lbkb-neon{letter-spacing:.06em!important}}
+/* degraus de aperto (o script só liga se a barra não couber) */
+html.lbkb.lbkb-a1 .main-menu-desktop li.all-categories>a strong{display:none!important}
+html.lbkb.lbkb-a1 .main-menu-desktop li.all-categories>a{padding:0 12px!important}
+html.lbkb.lbkb-a1 .main-menu-desktop li.all-categories{margin-right:4px!important}
+html.lbkb.lbkb-a2 .main-menu-desktop .nivel-um>li:not(.all-categories)>a>i{display:none!important}
+html.lbkb.lbkb-a3 .main-menu-desktop li.lbkb-li{display:none!important}
+
+/* celular e tablet: cartão escuro na lista do menu, logo depois de Hidratantes */
+html.lbkb .main-menu-mobile li.lbkb-li{display:block!important;width:auto!important;margin:6px 0 8px!important;padding:0!important;border:0!important}
+html.lbkb .main-menu-mobile .lbkb-a{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;row-gap:6px!important;column-gap:10px!important;padding:14px 16px!important;
+  background:#0A0A0B!important;border-radius:14px!important;animation:lbkbMoldura 6s linear -3s infinite!important;-webkit-tap-highlight-color:transparent!important}
+html.lbkb .main-menu-mobile .lbkb-pl{grid-column:1!important;gap:.6em!important}
+html.lbkb .main-menu-mobile .lbkb-k{font-size:10px!important}
+html.lbkb .main-menu-mobile .lbkb-neon{font-size:17px!important;letter-spacing:.16em!important}
+html.lbkb .main-menu-mobile .lbkb-novo{grid-column:2!important;grid-row:1!important}
+html.lbkb .main-menu-mobile .lbkb-sub{grid-column:1/-1!important;font:400 13px/1.35 Jost,"Helvetica Neue",Arial,sans-serif!important;color:#C3D3D8!important}
+
+/* folha "Categorias" do celular: faixa inteira numa linha própria, depois do Granado */
+html.lbkb #lbxCats a.lbkb-tile{grid-column:1/-1!important;background:#0A0A0B!important;border-color:rgba(79,227,255,.6)!important;color:#E3FBFF!important;animation:lbkbMoldura 6s linear -3s infinite!important;-webkit-tap-highlight-color:transparent!important}
+html.lbkb #lbxCats a.lbkb-tile i{background:rgba(79,227,255,.16)!important;color:#7FE9FF!important}
+html.lbkb #lbxCats a.lbkb-tile .lbkb-tt{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+html.lbkb #lbxCats a.lbkb-tile .lbkb-k{font-size:8.5px!important;letter-spacing:.28em!important}
+html.lbkb #lbxCats a.lbkb-tile .lbkb-neon{font-size:14px!important;letter-spacing:.12em!important}
+html.lbkb #lbxCats a.lbkb-tile.lbx-aqui{box-shadow:inset 0 0 0 1px #4FE3FF!important}
+
+@media (prefers-reduced-motion:reduce){html.lbkb .main-menu-desktop .lbkb-a,html.lbkb .main-menu-mobile .lbkb-a,html.lbkb #lbxCats a.lbkb-tile{animation:none!important;box-shadow:0 0 0 1px rgba(79,227,255,.55),0 0 12px rgba(25,198,240,.45),inset 0 0 10px rgba(25,198,240,.22)!important}html.lbkb .lbkb-neon{animation:none!important}}
+</style>
+<script>
+/* "Skincare Coreano" (Medicube) em neon no menu. PUBLICADO = false: só aparece em prévia (liga com ?lbkb=1 e desliga com ?lbkb=0,
+   guardado no aparelho). Com PUBLICADO = true aparece para todos (ligar junto com a ativação dos produtos Medicube). */
+(function () {
+  var PUBLICADO = false;
+  var HREF = '/skincare-coreano';
+  var de = document.documentElement, on = PUBLICADO;
+  try {
+    var s = location.search;
+    if (/[?&]lbkb=1(&|$)/.test(s)) localStorage.setItem('lbKb', '1');
+    if (/[?&]lbkb=0(&|$)/.test(s)) localStorage.removeItem('lbKb');
+    on = PUBLICADO || localStorage.getItem('lbKb') === '1';
+  } catch (e) {}
+  if (!on || window.__lbKb) return;
+  window.__lbKb = 1;
+  de.classList.add('lbkb');
+
+  function item(mob) {
+    var li = document.createElement('li');
+    li.className = 'lbkb-li';
+    li.innerHTML = '<a class="lbkb-a" href="' + HREF + '" title="Skincare coreano Medicube original: novidade na LOJABIT">' +
+      '<span class="lbkb-pl"><span class="lbkb-k">Skincare</span><span class="lbkb-neon">Coreano</span></span>' +
+      '<span class="lbkb-novo">Novo</span>' +
+      (mob ? '<span class="lbkb-sub">Medicube original · cremes em cápsulas, toner pad e máscara em gel</span>' : '') + '</a>';
+    return li;
+  }
+  /* a barra do computador cabe? (tudo dentro da largura do menu) */
+  function cabe(ul) {
+    if (!ul || !ul.offsetWidth) return true;
+    if (ul.scrollWidth > ul.clientWidth + 1) return false;
+    var r = ul.getBoundingClientRect().right + 1, lis = ul.children;
+    for (var i = 0; i < lis.length; i++) { var b = lis[i].getBoundingClientRect(); if (b.width && b.right > r) return false; }
+    return true;
+  }
+  var ajustando = 0;
+  function ajusta() {
+    if (ajustando) return; ajustando = 1;
+    try {
+      var ul = document.querySelector('.main-menu-desktop ul.nivel-um');
+      de.classList.remove('lbkb-a1', 'lbkb-a2', 'lbkb-a3');
+      if (ul && ul.querySelector(':scope > li.lbkb-li')) {
+        ['lbkb-a1', 'lbkb-a2', 'lbkb-a3'].some(function (c) { if (cabe(ul)) return true; de.classList.add(c); return false; });
+      }
+    } catch (e) {}
+    ajustando = 0;
+  }
+  /* põe o item logo depois de "Hidratantes" (ou no fim, se Hidratantes não estiver no menu); não duplica */
+  function poe() {
+    [['.main-menu-desktop', 0], ['.main-menu-mobile', 1]].forEach(function (c) {
+      var m = document.querySelector(c[0]); if (!m) return;
+      var ul = m.querySelector('ul.nivel-um') || m.querySelector('ul.primary-menu'); if (!ul) return;
+      if (ul.querySelector(':scope > li.lbkb-li')) return;
+      var hid = null, lis = ul.children;
+      for (var i = 0; i < lis.length; i++) {
+        var a = lis[i].querySelector(':scope > a'), h = a ? (a.getAttribute('href') || '') : '';
+        if (/\/hidratantes\/?$/.test(h.split('?')[0])) { hid = lis[i]; break; }
+      }
+      var li = item(c[1]);
+      if (hid && hid.nextSibling) ul.insertBefore(li, hid.nextSibling); else ul.appendChild(li);
+    });
+    var cats = document.querySelector('#lbxCats nav.lbx-cats');
+    if (cats && !cats.querySelector('a.lbkb-tile')) {
+      var aqui = location.pathname.indexOf(HREF) === 0 || location.pathname.indexOf('/medicube') === 0, t = document.createElement('a');
+      t.href = HREF; t.className = 'lbkb-tile' + (aqui ? ' lbx-aqui' : '');
+      if (aqui) t.setAttribute('aria-current', 'page');
+      t.innerHTML = '<i><svg class="lbx-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M12 3.2c2.9 3.6 5.6 6.7 5.6 9.9a5.6 5.6 0 0 1-11.2 0c0-3.2 2.7-6.3 5.6-9.9z"/><path d="M9.6 14.2a2.6 2.6 0 0 0 2.4 2.2"/></svg></i>' +
+        '<span class="lbkb-tt"><span class="lbkb-k">Skincare</span><span class="lbkb-neon">Coreano</span></span>';
+      cats.appendChild(t);
+    }
+    ajusta();
+  }
+  poe();
+  [300, 1200, 3000, 6000].forEach(function (t) { setTimeout(poe, t); });
+  window.addEventListener('load', poe);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta); } catch (e) {}
+  var tr = 0;
+  window.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(ajusta, 150); });
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('button.menu-mobile,[data-k="cats"]')) poe(); }, true);
+  try {
+    var cab = document.getElementById('cabecalho') || (document.querySelector('.main-menu-desktop') || {}).parentNode;
+    if (cab && window.MutationObserver) {
+      var pend = 0;
+      new MutationObserver(function () {
+        if (pend) return; pend = 1;
+        (window.requestAnimationFrame || setTimeout)(function () { pend = 0; poe(); });
+      }).observe(cab, { childList: true, subtree: true });
+    }
+  } catch (e) {}
+})();
+</script>
