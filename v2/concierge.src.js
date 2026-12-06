@@ -476,10 +476,11 @@
     var b = d.createElement('div'); b.className = 'lbcn-rl'; b.innerHTML = lote.map(function (x) { return cartao(x[1]); }).join(''); CONV.appendChild(b);
     lote.forEach(function (x) { confere(x[1], b); });
     var op = [];
+    if (lote.length >= 2) op.push(['cmp', 'Comparar lado a lado']);
     if (VISTOS < LISTA.length && VISTOS < 12) op.push(['mais', 'Ver mais três']);
     if (!modoDec()) op.push(['dec', 'Prefiro provar antes (decant)']);
     op.push(['est', 'Trocar o estilo'], ['quando', 'Trocar a ocasião'], ['teto', 'Mudar o valor'], ['zap', 'Falar com a loja']);
-    var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'ajuste'); CONV.appendChild(o);
+    var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'ajuste').replace('data-a="ajuste" data-v="cmp"', 'data-a="cmp" data-v="cmp"'); CONV.appendChild(o);
     var rs = CONV.querySelectorAll('.lbcn-res'); rola(VISTOS <= 3 && rs.length ? rs[rs.length - 1] : b);
   }
   function confere(p, caixa, ia, pg) {
@@ -535,6 +536,18 @@
     }
     else if (a === 'ref') { eu(rot); E.passo = 3.5; pergunta(); }
     else if (a === 'pick') { eu(rot); if (E.modo === 'presente' && E.passo === 3) { E.ref = v; E.passo = 3.5; diz('<p>Ótimo: vou procurar na linha do ' + esc(POR[v].n) + '.</p>'); pergunta(); } else abreDet(v); }
+    else if (a === 'cmp') {                          // compara os cartões do bloco logo acima destes botões
+      var blk = t.closest('.lbcn-o'); while (blk && !(blk.classList && blk.classList.contains('lbcn-rl'))) blk = blk.previousElementSibling;
+      if (!blk) { var bs = CONV.querySelectorAll('.lbcn-rl'); blk = bs[bs.length - 1]; }
+      var ids = blk ? [].map.call(blk.querySelectorAll('article[data-id]'), function (x) { return x.getAttribute('data-id'); }) : [];
+      eu(rot); compara(ids);
+    }
+    else if (a === 'addc') {
+      if (t.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
+      var idc = t.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando…';
+      fetch('/carrinho/produto/' + idc + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola'; })
+        .catch(function () { location.href = '/carrinho/produto/' + idc + '/adicionar'; });
+    }
     else if (a === 'ajuste') {
       eu(rot);
       if (v === 'mais') mais();
@@ -657,7 +670,7 @@
       itens.forEach(function (x) { confere(POR[x.i], b, 1); });
     }
     var op = (r.sugestoes || []).slice(0, 3).map(function (x) { return [x, x]; });
-    if (op.length) { var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'iaq'); CONV.appendChild(o); }
+    if (op.length || itens.length >= 2) { var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (itens.length >= 2 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + chips(op, 'iaq'); CONV.appendChild(o); }
   }
   function addTodos(bt) {
     if (bt.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
@@ -752,6 +765,53 @@
     if (iaLigada()) h += '<form class="lbcn-pf" data-id="' + p.i + '"><label for="lbcnpf' + p.i + '">Ficou alguma dúvida sobre o ' + esc(p.n) + '?</label><div><input id="lbcnpf' + p.i + '" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ex.: dá para usar no trabalho?"><button type="submit" aria-label="Perguntar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div></form>';
     h += '<p class="lbcn-fo"><a href="' + esc(p.u) + '">Abrir a página do ' + esc(p.n) + '</a></p></article>';
     return h;
+  }
+
+  /* ---------------- COMPARADOR LADO A LADO (06/12/2026) ----------------
+     Os 2 ou 3 perfumes do último resultado, lado a lado: doçura, frescor, amadeirado, fixação, projeção, quando usar e o
+     fundo (a parte que fica). Só o lado bom: cada linha destaca quem vai mais longe nela; nada de "fraco" ou "ruim". */
+  var EIXOS = [
+    ['Doçura', { 'doce': 1, 'gourmand': 1, 'baunilha': .85, 'caramelo': .9, 'mel': .85, 'chocolate': .9, 'cacau': .85, 'lactônico': .7, 'amêndoa': .75, 'coco': .75 }, 'o mais doce', 'doce'],
+    ['Frescor', { 'cítrico': 1, 'fresco': 1, 'aquático': 1, 'marinho': 1, 'ozônico': 1, 'verde': .85, 'especiado fresco': .8, 'herbal': .6, 'lavanda': .6, 'aromático': .5 }, 'o mais fresco', 'fresco'],
+    ['Amadeirado', { 'amadeirado': 1, 'oud': .95, 'patchouli': .8, 'couro': .7, 'terroso': .7, 'esfumaçado': .7, 'tabaco': .7, 'musgo': .7, 'balsâmico': .6 }, 'o mais amadeirado', 'amadeirado']
+  ];
+  var NFIX = ['', 'suave', 'suave', 'moderada', 'longa', 'muito longa'], NPRO = ['', 'suave', 'suave', 'moderada', 'forte', 'muito forte'];
+  function eixo(p, pesos) { var m = 0, k; for (k in pesos) { var v = (p.ac[k] || 0) * pesos[k]; if (v > m) m = v; } return Math.round(m); }
+  function quandoP(p) {
+    var tem = function (i) { return p.o.indexOf(i) >= 0; }, r = [];
+    r.push((tem(0) && tem(2)) || tem(1) ? 'dia e noite' : tem(0) ? 'dia' : tem(2) ? 'noite' : '');
+    r.push(tem(4) && tem(5) ? 'o ano todo' : tem(4) ? 'calor' : tem(5) ? 'frio' : '');
+    r = r.filter(Boolean);
+    return r.length ? r.join(' · ') : 'versátil';
+  }
+  function palavraEixo(v, nome) { return v >= 80 ? 'muito ' + nome : v >= 55 ? nome : v >= 30 ? nome + ' na medida' : v >= 15 ? 'um toque ' + nome : ''; }
+  function compara(ids) {
+    var ps = ids.map(function (i) { return POR[i]; }).filter(function (p) { return p && p.s.length; }).slice(0, 3), n = ps.length;
+    if (n < 2) { diz('<p>Para comparar, peça pelo menos dois perfumes.</p>'); return; }
+    var nome = function (p) { return esc(p.n); }, lin = [], dest = [];
+    EIXOS.forEach(function (e) { var vs = ps.map(function (p) { return eixo(p, e[1]); }); lin.push([e[0], vs, vs.map(function (v) { return palavraEixo(v, e[3]); }), e[2]]); });
+    lin.push(['Fixação', ps.map(function (p) { return (p.x || 0) * 20; }), ps.map(function (p) { return NFIX[p.x] || ''; }), 'o que dura mais na pele']);
+    lin.push(['Projeção', ps.map(function (p) { return (p.j || 0) * 20; }), ps.map(function (p) { return NPRO[p.j] || ''; }), 'o de rastro mais presente']);
+    var h = '<div class="lbcn-cmp" style="--n:' + n + '"><p class="lbcn-cmk">Lado a lado</p><div class="lbcn-cg">';
+    ps.forEach(function (p) { var t = tamanhoIdeal(p); h += '<div class="lbcn-ch"><a href="' + esc(p.u) + '"><img loading="lazy" src="' + esc(fotoTam(p, t, '200x200')) + '" alt=""></a><span class="lbcn-rm">' + esc(p.m) + '</span><b>' + nome(p) + '</b></div>'; });
+    lin.forEach(function (l) {
+      var mx = Math.max.apply(null, l[1]), seg = l[1].slice().sort(function (a, b) { return b - a; })[1];
+      if (!mx) return;
+      var lider = mx >= 40 && mx - seg >= 12 ? l[1].indexOf(mx) : -1;
+      if (lider >= 0) dest.push([ps[lider], l[3]]);
+      h += '<p class="lbcn-cl">' + l[0] + '</p>' + l[1].map(function (v, i) {
+        return '<div class="lbcn-cc' + (i === lider ? ' lbcn-cw' : '') + '"><i><u style="width:' + Math.max(6, Math.min(100, v)) + '%"></u></i>' + (l[2] && l[2][i] ? '<small>' + l[2][i] + '</small>' : '') + '</div>';
+      }).join('');
+    });
+    h += '<p class="lbcn-cl">Quando usar</p>' + ps.map(function (p) { return '<div class="lbcn-cc lbcn-ct">' + esc(quandoP(p)) + '</div>'; }).join('');
+    h += '<p class="lbcn-cl">O que fica na pele</p>' + ps.map(function (p) { return '<div class="lbcn-cc lbcn-ct">' + esc(lista(p.notas[2].slice(0, 3)) || lista(p.notas[1].slice(0, 3))) + '</div>'; }).join('');
+    h += ps.map(function (p) { var t = tamanhoIdeal(p); return '<div class="lbcn-cb" data-id="' + p.i + '"><span>' + (t[2] ? 'decant ' : 'frasco ') + t[0] + ' ml<br><b>' + brl(t[1]) + '</b></span><button type="button" class="lbcn-add" data-a="addc" data-s="' + t[3] + '">Adicionar</button></div>'; }).join('');
+    h += '</div>';
+    var vis = {}, fr = [];
+    dest.forEach(function (x) { if (fr.length < 3 && !vis[x[0].i + x[1]]) { vis[x[0].i + x[1]] = 1; fr.push((fr.length ? 'o ' : 'O ') + esc(x[0].n) + ' é ' + x[1]); } });
+    if (fr.length) h += '<p class="lbcn-cr">' + fr.join('; ') + '.</p>';
+    h += '</div>';
+    diz(h, chips([['zap', 'Falar com a loja']], 'ajuste'));
   }
 
   /* ---------------- página do perfume esgotado: "Na mesma pegada, pronto para enviar" ----------------

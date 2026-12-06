@@ -182,6 +182,29 @@
 @@ #lbcon .lbcn-pgk b { font: 500 10.5px/1.3 var(--v2-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--v2-gold-d) }
 @@ #lbcon .lbcn-pq { font: 500 12.5px/1.35 var(--v2-sans); color: #2B2722 }
 
+/* comparador lado a lado */
+@@ #lbcon .lbcn-b:has(.lbcn-cmp) { max-width: 100%; width: 100% }
+@@ #lbcon .lbcn-cmp { padding: 14px 12px 12px; background: #fff; border: 1px solid #E2D9C8; border-radius: 16px }
+@@ #lbcon .lbcn-cmk { margin: 0 0 10px; font: 500 10.5px/1.3 var(--v2-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-cg { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 6px 10px; align-items: start }
+@@ #lbcon .lbcn-ch { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; min-width: 0 }
+@@ #lbcon .lbcn-ch a { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 92px; aspect-ratio: 1; background: var(--v2-stone); border-radius: 10px; overflow: hidden }
+@@ #lbcon .lbcn-ch img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply }
+@@ #lbcon .lbcn-ch .lbcn-rm { font-size: 8.5px; letter-spacing: .12em }
+@@ #lbcon .lbcn-ch b { font: 600 16px/1.05 var(--v2-serif); color: var(--v2-ink); overflow-wrap: anywhere }
+@@ #lbcon .lbcn-cl { grid-column: 1 / -1; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid #F0EADF; font: 500 10px/1.2 var(--v2-sans); letter-spacing: .16em; text-transform: uppercase; color: #6B645A }
+@@ #lbcon .lbcn-cc { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
+@@ #lbcon .lbcn-cc i { display: block; height: 7px; background: #EFE8DB; border-radius: 4px; overflow: hidden }
+@@ #lbcon .lbcn-cc u { display: block; height: 100%; background: var(--v2-gold-l); border-radius: 4px; text-decoration: none }
+@@ #lbcon .lbcn-cw u { background: var(--v2-gold) }
+@@ #lbcon .lbcn-cc small { font: 400 11.5px/1.2 var(--v2-sans); color: #4A443C }
+@@ #lbcon .lbcn-cw small { font-weight: 600; color: var(--v2-ink) }
+@@ #lbcon .lbcn-ct { font: 400 12px/1.3 var(--v2-sans); color: #2B2722 }
+@@ #lbcon .lbcn-cb { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 10px 0 0; text-align: center; font: 400 11.5px/1.25 var(--v2-sans); color: #5A5349 }
+@@ #lbcon .lbcn-cb b { font-size: 13px; color: var(--v2-ink) }
+@@ #lbcon .lbcn-cb .lbcn-add { min-height: 38px; padding: 0 6px; font-size: 13px }
+@@ #lbcon .lbcn-cr { margin: 12px 0 0; padding: 10px 12px; background: #F7F2E8; border-radius: 10px; font: 400 13.5px/1.45 var(--v2-sans); color: #2B2722 }
+
 /* ============================ PERFUME ESGOTADO: NA MESMA PEGADA ============================ */
 @@ .lbpg { display: block; margin: 16px 0 8px; padding: 16px 14px 14px; background: #FBF8F2; border: 1px solid #E2D6BF; border-radius: 18px; font-family: var(--v2-sans); text-align: left; clear: both }
 @@ .lbpg[hidden] { display: none }
