@@ -620,6 +620,66 @@
     "https://www.swatchgroup.com/en/services/archive/2023/mido-multifort-tv-big-date",
     "https://en.wikipedia.org/wiki/Mido_(watch)"
    ]
+  },
+  "speedtimer_auto": {
+   "titulo": "O dossiê do Seiko Speedtimer",
+   "cats": [
+    "dia_a_dia",
+    "mergulho"
+   ],
+   "p": [
+    "O nome Speedtimer nasceu na cronometragem esportiva: em 1969 a Seiko lançou o Speedtimer de calibre 6139, que a marca apresenta como o primeiro cronógrafo automático do mundo com roda de colunas e embreagem vertical. Em 2021 o nome voltou na linha Prospex e, em 2025, a família ganhou uma versão de três ponteiros, mais simples e pronta para o dia a dia.",
+    "Esse Speedtimer automático tem um anel interno giratório de contagem regressiva de 60 minutos, movido pela coroa das 4 horas, com os últimos 15 minutos em laranja: é só alinhar o 60 com o ponteiro dos minutos e acompanhar quanto tempo falta. Por dentro bate o calibre 6R55, com cerca de 72 horas de reserva de marcha, e a caixa de 39,5 mm em aço com tratamento antirrisco aguenta 200 metros de água."
+   ],
+   "vs": [
+    [
+     "Herança do Seiko 5 Sports",
+     "O anel interno giratório e o ponteiro dos segundos com ponto luminoso lembram a série Seiko 5 Sports 6319, fabricada de 1968 a 1982."
+    ],
+    [
+     "Anel raro na Seiko",
+     "A Seiko quase não usa anel interno giratório: a outra família atual da marca com esse recurso é o Alpinist, com sua bússola."
+    ],
+    [
+     "Um calibre de 2023",
+     "O 6R55 estreou em 2023, no relançamento do King Seiko, e é uma evolução do 6R35 usado no Alpinist moderno."
+    ]
+   ],
+   "fontes": [
+    "https://www.seikowatches.com/global-en/products/prospex/spb515j1",
+    "https://tech.yahoo.com/cameras/articles/seiko-tool-watch-leveled-version-220106252.html",
+    "https://www.seikowatches.com/global-en/news/20210929"
+   ]
+  },
+  "alpinist": {
+   "titulo": "O dossiê do Seiko Alpinist",
+   "cats": [
+    "campo"
+   ],
+   "p": [
+    "O Alpinist nasceu em 1959 como Laurel Alpinist, o primeiro relógio esportivo da Seiko. Foi feito para os yama-otoko, os homens da montanha do Japão, numa época em que o alpinismo e o esqui ganhavam força no país: corda manual, caixa de aço de 35 mm, muito material luminoso no mostrador e pulseira de couro com proteção sob o relógio.",
+    "O Alpinist moderno guarda esse espírito de aventura com um toque mais elegante. Tem anel interno de bússola giratório, coroa rosqueada, 200 metros de resistência à água, vidro de safira e o calibre automático 6R55, com cerca de 72 horas de reserva de marcha. O desenho da caixa atual estreou em 1995, assinado pelo designer Shigeo Sakai."
+   ],
+   "vs": [
+    [
+     "Feito para os homens da montanha",
+     "Yama-otoko, o público do Alpinist de 1959, quer dizer homens da montanha em japonês."
+    ],
+    [
+     "Bússola no mostrador",
+     "O anel interno do Alpinist moderno é uma bússola giratória, um recurso raro nos relógios da Seiko."
+    ],
+    [
+     "Uma reedição de 1.959 peças",
+     "Em 2021 a Seiko recriou o Laurel Alpinist numa edição limitada de 1.959 peças, número que lembra o ano de nascimento do modelo."
+    ]
+   ],
+   "fontes": [
+    "https://www.seikowatches.com/global-en/products/prospex/alpinist-design",
+    "https://monochrome-watches.com/introducing-seiko-alpinist-prospex-1959-reedition-sje085j1-spb241j1-spb243j1-spb245j1-price",
+    "https://watchesbysjx.com/?p=307105",
+    "https://www.seikowatches.com/global-en/products/prospex/hbc006j1"
+   ]
   }
  },
  "produtos": {
@@ -791,6 +851,28 @@
   },
   "403369306": {
    "f": "mido_tv"
+  },
+  "405537530": {
+   "f": "speedtimer_auto",
+   "vs": [
+    [
+     "Preto desbotado",
+     "O mostrador preto tem um leve escovado vertical, que muda de tom conforme a luz."
+    ]
+   ]
+  },
+  "405537534": {
+   "f": "alpinist",
+   "vs": [
+    [
+     "Roxo de Edo",
+     "O mostrador lembra o roxo de Edo, cor ligada à antiga Tóquio, e esta é uma edição limitada a 7.000 peças pelos 145 anos da Seiko."
+    ],
+    [
+     "Fundo com recado",
+     "A tampa traseira traz a gravação LIMITED EDITION."
+    ]
+   ]
   }
  }
 }
