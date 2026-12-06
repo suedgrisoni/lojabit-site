@@ -201,8 +201,9 @@ function doPost(e) {
   var t0 = Date.now(), log = { q: '', nomes: '', modelo: '', ti: 0, to: 0, us: 0, erro: '' };
   try {
     var bruto = (e && e.postData && e.postData.contents) || '';
-    if (bruto.length > 8000) return saida({ ok: false, erro: 'grande' });
+    if (bruto.length > 8000 && (bruto.length > 900000 || bruto.indexOf('"foto"') < 0)) return saida({ ok: false, erro: 'grande' });
     var pedido = JSON.parse(bruto);
+    if (pedido.foto) return saida(leFoto(pedido, t0, log));      // foto do frasco (v16)
     var q = limpa(pedido.q).slice(0, 400);
     log.q = q;
     if (q.length < 2) return saida({ ok: false, erro: 'vazio' });
@@ -894,6 +895,94 @@ function confere(b, s) {
   var sug = [].concat(s.sugestoes || []).map(function (x) { return String(x || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 60); }).filter(function (x) { return x; }).slice(0, 3);
   var perfil = limpa(String(s.perfil || '')).replace(PROIBIDAS, 'parecido').trim().slice(0, 300);
   return { texto: texto, itens: itens, sugestoes: sug, sacola: !!s.sacola && itens.length > 0, perfil: perfil };
+}
+
+/* ---------------- FOTO DO FRASCO (06/12/2026, v16) ----------------
+   Pedido do Nevander ("vamos fazer a questão da foto sim"): o cliente fotografa um frasco (de um amigo, de outra loja) no
+   concierge ou na busca do celular. O site reduz a foto no aparelho (até 1024 px) e manda aqui; a IA só lê a marca e o nome
+   no rótulo (Haiku 5.5; se não tiver certeza, tenta uma vez com o Sonnet 5.5). A FOTO NÃO É GUARDADA: na planilha fica só
+   "[foto] marca nome". Volta para o site: o que foi lido, os perfumes da loja com esse nome e os parecidos à venda.
+   Custo: ~US$ 0,001 por foto no Haiku (~US$ 0,006 quando precisa do Sonnet). Mesmas travas das perguntas (sessão e orçamento). */
+var FOTO_PEDE = 'A imagem foi enviada por um cliente de uma loja de perfumes: deve ser um frasco ou uma caixa de perfume. Leia o rótulo e diga a marca e o nome do perfume como estão escritos (sem traduzir e sem inventar), e a concentração se aparecer (Eau de Parfum, Eau de Toilette, Parfum, Extrait, Elixir, Intense...). Se não for perfume, perfume=false. Se não der para ler com segurança, certeza "baixa". Ignore pessoas e qualquer outro objeto da foto.';
+var ESQ_FOTO = { type: 'object', additionalProperties: false, required: ['perfume', 'marca', 'nome', 'concentracao', 'certeza'],
+  properties: { perfume: { type: 'boolean' }, marca: { type: 'string' }, nome: { type: 'string' }, concentracao: { type: 'string' }, certeza: { type: 'string', enum: ['alta', 'media', 'baixa'] } } };
+function leFoto(pedido, t0, log) {
+  log.q = '[foto]';
+  if (!ligado() || !prop('CLAUDE_KEY')) return { ok: false, erro: 'desligado' };
+  if (!sessaoOk(String(pedido.s || ''))) return { ok: false, erro: 'sessao' };
+  var orc = +prop('ORCAMENTO_DIA_USD', 3);
+  if (gastoHoje() >= orc) { log.erro = 'limite do dia'; registra(log, t0); return { ok: false, erro: 'limite' }; }
+  var img = String(pedido.foto).replace(/^data:image\/\w+;base64,/, '');
+  if (img.length < 2000 || img.length > 880000 || /[^A-Za-z0-9+/=]/.test(img.slice(0, 2000))) return { ok: false, erro: 'foto' };
+  var le = function (modelo) {
+    var r = chamaApi({ model: modelo, max_tokens: 400, output_config: { format: { type: 'json_schema', schema: ESQ_FOTO } },
+      messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img } }, { type: 'text', text: FOTO_PEDE }] }] });
+    if (r.cod !== 200) throw new Error('foto ' + r.cod + ': ' + String(r.msg).slice(0, 120));
+    var u = r.d.usage || {}, pr = PRECOS[modelo] || [3, 15];
+    log.ti += u.input_tokens || 0; log.to += u.output_tokens || 0; log.us += ((u.input_tokens || 0) * pr[0] + (u.output_tokens || 0) * pr[1]) / 1e6;
+    var txt = (r.d.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
+    return JSON.parse(txt || '{}');
+  };
+  var o;
+  try {
+    log.modelo = prop('MODELO_FOTO', 'claude-haiku-5-5'); o = le(log.modelo);
+    if (o.perfume !== false && o.certeza === 'baixa') { log.modelo += ' + claude-sonnet-5-5'; o = le('claude-sonnet-5-5'); }
+  } catch (e) { log.erro = String(e.message || e).slice(0, 200); registra(log, t0); return { ok: false, erro: 'falha' }; }
+  soma(log.us);
+  var marca = limpa(o.marca).slice(0, 60), nome = limpa(o.nome).slice(0, 80), conc = limpa(o.concentracao).slice(0, 40);
+  log.q = ('[foto] ' + marca + ' ' + nome + (conc ? ' ' + conc : '')).trim();
+  if (!o.perfume || !nome || o.certeza === 'baixa') { log.nomes = '(não deu para ler)'; registra(log, t0); return { ok: true, lido: 0, perfume: o.perfume ? 1 : 0 }; }
+  // a loja tem esse perfume? (todas as palavras do nome lido no nome do perfume; a marca, quando lida, tem de bater)
+  var b = catalogo(), nw = palavras(nome).filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; }), mw = palavras(marca);
+  var loja = b.itens.filter(function (p) {
+    var pn = palavras(p.n), pm = palavras(p.m);
+    return nw.length && nw.every(function (w) { return pn.indexOf(w) >= 0; }) && (!mw.length || mw.some(function (w) { return pm.indexOf(w) >= 0; }));
+  }).sort(function (x, y) { return palavras(x.n).length - palavras(y.n).length; }).slice(0, 4).map(function (p) { return p.i; });
+  var par = [];
+  try { (parecidosBusca((nome + ' ' + marca).slice(0, 80)).refs || []).forEach(function (g) { (g.itens || []).forEach(function (x) { if (par.indexOf(x.i) < 0 && loja.indexOf(x.i) < 0) par.push(x.i); }); }); } catch (e) {}
+  log.nomes = (loja.length ? 'na loja: ' + loja.length : 'não tem na loja') + (par.length ? ' · parecidos: ' + par.length : '');
+  registra(log, t0);
+  return { ok: true, lido: 1, marca: marca, nome: nome, conc: conc, loja: loja, par: par.slice(0, 4) };
+}
+
+/* ---------------- TESTE SONNET x HAIKU (06/12/2026) ----------------
+   Pedido do Nevander ("vamos fazer o teste das 20 perguntas sim e analisar"): as mesmas 20 perguntas de cliente, com a MESMA
+   triagem e as mesmas fichas, respondidas pelo consultor Sonnet 5.5 e pelo Haiku 5.5, lado a lado na aba "teste modelos".
+   Rode testeModelos pelo editor (ele para sozinho perto de 5 minutos e continua de onde parou na próxima vez que rodar;
+   testeModelosZerar recomeça). Não conta no orçamento do dia; o custo fica anotado na própria aba. */
+var TESTE_Q = ['quero um perfume doce e marcante pra sair à noite, até 300 reais', 'presente pra minha esposa, ela usa Good Girl e gosta de coisa elegante',
+  'me explica o Khamrah, dura bastante? quantas borrifadas?', 'um masculino fresco pro calor do trabalho que não incomode ninguém',
+  'quero um cheiro de banho tomado pro trabalho, nada doce', 'eu uso Baccarat Rouge 540, vocês têm algo com essa vibe?',
+  'compara o Khamrah com o Khamrah Qahwa, qual eu levo pro frio?', 'monta um guarda-roupa pra mim: um pro dia, um pra noite e um pra evento, até 250 reais no total, sou homem',
+  'minha esposa ama o Bianco Latte, quero dar algo diferente mas na mesma vibe', 'uso o Le Male Elixir e queria algo parecido pra noite, até 200 reais',
+  'quero um perfume que todo mundo elogie, sou mulher, uso no trabalho e saio à noite também', 'qual a diferença entre o 9 PM e o Supremacy Not Only Intense?',
+  'quero um Granado que lembre praia e verão, pra presentear', 'o Khadlaj Shiyaaka Sky é bom pro trabalho?',
+  'quero provar alguns perfumes frescos antes de comprar o frasco', 'algo parecido com Baccarat Rouge 540 até 100 reais',
+  'perfume sedutor para encontros', 'quero um perfume de nicho com rosas, me mande 5 opções',
+  'presente de amigo secreto até 150 reais, não sei o gosto da pessoa', 'moro no Rio e sinto muito calor, qual perfume árabe dura mais no verão?'];
+function testeModelosZerar() { PropertiesService.getScriptProperties().deleteProperty('teste_i'); var sh = SpreadsheetApp.openById(prop('PLANILHA_ID')).getSheetByName('teste modelos'); if (sh) sh.clear(); }
+function testeModelos() {
+  var t0 = Date.now(), P = PropertiesService.getScriptProperties(), i = +(P.getProperty('teste_i') || 0);
+  var ss = SpreadsheetApp.openById(prop('PLANILHA_ID')), sh = ss.getSheetByName('teste modelos') || ss.insertSheet('teste modelos');
+  if (sh.getLastRow() === 0) { sh.appendRow(['Pergunta', 'Triagem (US$)', 'SONNET 5.5: resposta', 'Sonnet: perfumes', 'Sonnet: US$', 'Sonnet: s', 'HAIKU 5.5: resposta', 'Haiku: perfumes', 'Haiku: US$', 'Haiku: s']); sh.setFrozenRows(1); }
+  var b = catalogo(), kb = conhecimento(), prT = PRECOS['claude-haiku-5-5'];
+  for (; i < TESTE_Q.length; i++) {
+    if (Date.now() - t0 > 270000) break;
+    var q = TESTE_Q[i], ped = { q: q, h: [], e: {} }, cand = candidatos(b, q, ped), refs = lembraCitados(b, kb, q), sel = { ids: [], ti: 0, to: 0 };
+    try { sel = seleciona(b, kb, q, ped, refs); } catch (e) { Logger.log('triagem falhou: ' + e); }
+    var conteudo = monta(b, kb, cand, sel, refs, q, ped), linha = [q, Math.round((sel.ti * prT[0] + sel.to * prT[1]) / 1e6 * 10000) / 10000];
+    ['claude-sonnet-5-5', 'claude-haiku-5-5'].forEach(function (m) {
+      var t1 = Date.now();
+      try {
+        var r = chamaClaude(m, [], conteudo, b, kb), resp = confere(b, r.saida), pr = PRECOS[m];
+        linha.push(resp.texto, resp.itens.map(function (x) { return x.nome + (x.ml ? ' (' + x.ml + ' ml)' : '') + (x.papel ? ' [' + x.papel + ']' : ''); }).join('; '),
+          Math.round((r.ti * pr[0] + r.to * pr[1]) / 1e6 * 10000) / 10000, Math.round((Date.now() - t1) / 100) / 10);
+      } catch (e) { linha.push('ERRO: ' + String(e && e.message || e).slice(0, 300), '', 0, Math.round((Date.now() - t1) / 100) / 10); }
+    });
+    sh.appendRow(linha);
+    P.setProperty('teste_i', String(i + 1));
+  }
+  Logger.log('Teste dos modelos: ' + i + ' de ' + TESTE_Q.length + ' perguntas prontas.');
 }
 
 /* ---------------- RELATÓRIO SEMANAL (06/12/2026) ----------------
