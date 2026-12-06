@@ -100,11 +100,11 @@
         }).join('') + '</div></div>';
     }).join('');
   }
-  function pedePar(q, cb) {
+  function pedePar(q, cb, extra) {
     var k = normQ(q);
-    if (k.length < 4) return cb(null);
-    if (PAR[k]) return cb(PAR[k]);
-    fetch(IA + '?parecido=' + encodeURIComponent(k)).then(function (r) { return r.json(); }).then(function (r) { PAR[k] = r || { refs: [] }; cb(PAR[k]); }).catch(function () { cb(null); });
+    if (k.length < 4 && !extra) return cb(null);
+    if (PAR[k] && !extra) return cb(PAR[k]);
+    fetch(IA + '?parecido=' + encodeURIComponent(k) + (extra || '')).then(function (r) { return r.json(); }).then(function (r) { PAR[k] = r || { refs: [] }; cb(PAR[k]); }).catch(function () { cb(null); });
   }
   function poePar() {
     var cx = d.getElementById('lbSug'), r = PAR[normQ(parQ)];
@@ -135,13 +135,15 @@
     // página de resultados (/buscar?q=...): o bloco entra em cima (ou embaixo, se a loja tem o perfume)
     if (/^\/buscar/.test(location.pathname)) {
       var q = (location.search.match(/[?&]q=([^&]*)/) || [])[1];
+      // a busca feita entra no relatório semanal do que os clientes procuram (sem dados pessoais): quantos produtos a loja mostrou
+      var h1 = d.querySelector('#corpo h1'), nRes = h1 && /n[ãa]o encontrou nenhum resultado/i.test(h1.textContent || '') ? 0 : d.querySelectorAll('#corpo .listagem .listagem-item').length;
       if (q) pedePar(decodeURIComponent(q.replace(/\+/g, ' ')), function (r) {
         var h = blocoPar(r, 1); if (!h) return;
         var lista = d.querySelector('#corpo .listagem') || d.querySelector('#corpo .conteudo') || d.querySelector('#corpo');
         if (!lista) return;
         var e = d.createElement('section'); e.className = 'lbParPg'; e.innerHTML = h;
         if (r.loja) lista.parentNode.insertBefore(e, lista.nextSibling); else lista.parentNode.insertBefore(e, lista);
-      });
+      }, '&log=1&n=' + nRes);
     }
   }
 
