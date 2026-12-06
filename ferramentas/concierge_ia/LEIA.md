@@ -1,6 +1,11 @@
 # Concierge com IA — o intermediário (Google Apps Script)
 
 O concierge do site conversa com a IA por meio deste script, que fica no Google do Nevander (Apps Script).
+
+**Conta: suedgrisoni@gmail.com** (tudo da LOJABIT fica nela; nada na nevanderg@gmail.com).
+- Projeto: "Concierge LOJABIT (IA)" — https://script.google.com/u/1/home/projects/1T7FeNAHwNhAkZQuuNevs0rJmFyswNG0VUF1EPMX6gXYvn7TZyADcdrzt/edit
+- Implantação "Concierge v1 - site" (versão 1, 06/12/2026): https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec
+- Planilha das perguntas: https://docs.google.com/spreadsheets/d/1KZVsC7kXj5tck0WWEvTat0RRwNcGJT4DhB74HScy91o
 A chave da IA fica só nas Propriedades do script; nunca no site nem neste repositório.
 
 ## O que ele faz em cada pergunta
