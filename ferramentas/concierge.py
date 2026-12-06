@@ -334,6 +334,28 @@ def montar(no_ar, saber, cats, feed, acordes, carr, frescos, avisos):
     return {'v': 1, 'fam': [familias[k] for k in fam_ids], 'ac': ac_l, 'nl': nl, 'oc': ocs, 'itens': base}, cont
 
 
+def dossie_em_dia(ids):
+    """Dossiê robusto (ferramentas/perfumes_dossie*.json): história, quem criou, a casa e "Você sabia?" entram no detalhe de cada
+    perfume direto dos arquivos do dossiê, sem esperar a releitura da página."""
+    try:
+        sys.path.insert(0, os.path.join(RAIZ, 'ferramentas'))
+        import perfumes_dossie as PD
+    except Exception:
+        return
+    for pid in ids:
+        arq = os.path.join(SAIDA, 'p', pid + '.json')
+        if not os.path.exists(arq):
+            continue
+        try:
+            det = json.load(open(arq, encoding='utf-8'))
+        except Exception:
+            continue
+        novo = {k: v for k, v in det.items() if k not in ('hist', 'cri', 'casa', 'vs')}
+        novo.update(PD.textos(pid))
+        if novo != det:
+            grava_json(arq, novo)
+
+
 def finaliza(saida, cont, saber, avisos, extra):
     """Trava de segurança + gravação. Nada é gravado se a base vier pequena demais ou encolher muito de uma vez."""
     ant = carrega('base.json', {'itens': []})
@@ -351,6 +373,7 @@ def finaliza(saida, cont, saber, avisos, extra):
     for f in os.listdir(os.path.join(SAIDA, 'p')):       # tira o detalhe de quem saiu do ar (volta sozinho quando o perfume voltar)
         if f.endswith('.json') and f[:-5] not in ids and f[:-5] not in saber:
             os.remove(os.path.join(SAIDA, 'p', f))
+    dossie_em_dia(ids)
     c = collections.Counter(l['t'] for l in saida['itens'])
     it = saida['itens']
     rel = ['Concierge — base de conhecimento', 'perfumes à venda na base: %d (árabes %d, nicho %d, importados %d)' % (n, c['A'], c['N'], c['I']),

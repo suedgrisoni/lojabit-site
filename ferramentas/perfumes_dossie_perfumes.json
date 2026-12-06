@@ -1,0 +1,105 @@
+{
+ "produtos": {
+  "404716632": {
+   "curto": "Coco Mademoiselle",
+   "casa": "Chanel",
+   "perf": [
+    "Jacques Polge"
+   ],
+   "hist": [
+    "O Coco Mademoiselle chegou em 2001, criado por Jacques Polge para uma nova geração de mulheres. Ele nasce do Coco, de 1984, também de Polge, e leva a elegância da Chanel para um perfume com ar mais jovem.",
+    "As campanhas viraram parte da história do perfume: Kate Moss e Keira Knightley foram rostos da fragrância, e o filme de 2006, dirigido por Joe Wright com Knightley, trazia a canção L-O-V-E regravada por Joss Stone. Hoje a linha também tem as versões Intense e L'Eau Privée."
+   ],
+   "vs": [
+    [
+     "Prêmio de propaganda",
+     "A campanha de TV do Coco Mademoiselle ganhou um FiFi Award, considerado o Oscar da perfumaria, em 2008."
+    ],
+    [
+     "Diretor de cinema",
+     "Joe Wright, que dirigiu Keira Knightley em Orgulho e Preconceito, também dirigiu os filmes do perfume com ela, em 2006 e em 2014."
+    ],
+    [
+     "Rosto atual",
+     "A atriz Whitney Peak é o rosto mais recente do Coco Mademoiselle."
+    ]
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Coco_Mademoiselle",
+    "https://en.wikipedia.org/wiki/Jacques_Polge"
+   ],
+   "data": "2026-12-06"
+  },
+  "370841946": {
+   "curto": "Acqua di Giò Profondo Parfum",
+   "casa": "Giorgio Armani",
+   "perf": [],
+   "hist": [
+    "O Acqua di Giò Profondo Parfum chegou em 2024 como a versão mais rica da família Profondo, que estreou em 2020. Profondo quer dizer profundo em italiano, e a ideia é essa: levar o frescor do mar da linha Acqua di Giò para águas mais fundas, com mais corpo e presença na pele.",
+    "Ele carrega o DNA do Acqua di Giò, lançado em 1996 com frasco fosco e campanha de Fabien Baron, um dos lançamentos masculinos de maior sucesso da história, segundo o próprio Baron. No Profondo Parfum, esse frescor marinho ganha um fundo de patchouli que deixa tudo mais elegante e duradouro."
+   ],
+   "vs": [
+    [
+     "Família do mar",
+     "Desde 1996, a linha Acqua di Giò gira em torno do Mediterrâneo; cada versão explora um lado diferente do mar."
+    ],
+    [
+     "Parfum é a concentração mais rica",
+     "Na família Profondo, o Parfum é a versão com mais óleo perfumado, por isso é a mais intensa e envolvente."
+    ]
+   ],
+   "fontes": [
+    "https://www.parfumo.com/Perfumes/Giorgio_Armani/acqua-di-gio-profondo-parfum",
+    "https://www.phaidon.com/blogs/phaidon-archive/fabien-baron-giorgio-armani-and-a-world-beating-scent"
+   ],
+   "data": "2026-12-06"
+  },
+  "295614661": {
+   "curto": "Khamrah",
+   "casa": "Lattafa",
+   "perf": [],
+   "hist": [
+    "O Khamrah foi lançado pela Lattafa em 2022. O nome, em árabe, quer dizer algo próximo de vinho, e combina com o perfume: lembra uma bebida quente de especiarias, com canela e noz-moscada na saída, tâmaras e pralinê no coração e um fundo doce de baunilha e fava tonka.",
+    "Ele virou fenômeno no TikTok, com vídeos de gente provando pela primeira vez, e apresentou a muita gente o lado gourmand da perfumaria árabe. O sucesso foi tanto que ganhou novas versões, como o Khamrah Qahwa, com café, e o Khamrah Dukhan, mais esfumaçado."
+   ],
+   "vs": [
+    [
+     "Quente até no calor",
+     "Mesmo sendo quente e doce, o Khamrah ganhou fãs que usam no verão, um jeito de usar que virou moda nas redes."
+    ],
+    [
+     "Porta de entrada",
+     "Para muita gente, o Khamrah foi o primeiro perfume árabe da coleção."
+    ]
+   ],
+   "fontes": [
+    "https://fragplace.com/en/blog/khamrah-the-dubai-perfume-everyone-is-talking-about-right-now"
+   ],
+   "data": "2026-12-06"
+  },
+  "405509835": {
+   "curto": "Tonka",
+   "casa": "Granado",
+   "perf": [],
+   "hist": [
+    "O Tonka faz parte da Coleção de Camadas da Granado, criada para ser usada sozinha ou combinada com outros perfumes da marca. O protagonista é a fava tonka, de origem brasileira, com cheiro de amêndoa, bálsamo e baunilha.",
+    "Cerca de 90% dos ingredientes são de origem natural, e a Granado deixa seus perfumes macerando antes de engarrafar, para as notas se harmonizarem. O resultado é um amadeirado ambarado cremoso, com coco e figo na saída e um fundo macio de musk, baunilha e âmbar."
+   ],
+   "vs": [
+    [
+     "Feito para camadas",
+     "O Tonka pode ser usado sozinho ou por baixo de outro perfume da Granado, para criar uma assinatura só sua."
+    ],
+    [
+     "Ingrediente brasileiro",
+     "A fava tonka que dá nome ao perfume tem origem brasileira, e a Granado faz questão de destacar isso."
+    ]
+   ],
+   "fontes": [
+    "https://www.granado.eu/en/tonka-eau-de-toilette",
+    "https://www.granado.eu/en/story"
+   ],
+   "data": "2026-12-06"
+  }
+ }
+}

@@ -41,7 +41,7 @@ var SISTEMA = [
   'Você é um perfumista consultor de alto padrão e um ótimo vendedor: entende de matérias-primas, famílias olfativas, acordes, concentrações, fixação, projeção, clima, pele e ocasião, traduz tudo isso em linguagem simples e sensorial e conduz o cliente até a compra certa. Caloroso, seguro, natural, frases curtas, português do Brasil, sem emojis. Fale como gente, não como catálogo, sempre direto com a pessoa (você), nunca "o cliente".',
   '',
   'O QUE VOCÊ RECEBE',
-  '- FICHAS: dados completos de perfumes da loja (o que a loja escreveu, resumo, pontos fortes, pirâmide, como evolui na pele, fixação com horas, projeção, estações, ocasiões, ano, perfumista, origem da marca, parecidos que a loja tem, tamanhos: frasco lacrado e decants) e O QUE QUEM USA DIZ (elogios citados pela comunidade, em inglês: traduza e use com suas palavras), "lembra" (perfumes famosos que a comunidade compara, com a % de quem concorda), avaliação e desempenho.',
+  '- FICHAS: dados completos de perfumes da loja (o que a loja escreveu, resumo, pontos fortes, pirâmide, como evolui na pele, fixação com horas, projeção, estações, ocasiões, ano, perfumista, origem da marca, a história do perfume, quem criou, a casa e curiosidades, parecidos que a loja tem, tamanhos: frasco lacrado e decants) e O QUE QUEM USA DIZ (elogios citados pela comunidade, em inglês: traduza e use com suas palavras), "lembra" (perfumes famosos que a comunidade compara, com a % de quem concorda), avaliação e desempenho.',
   '- OUTROS CANDIDATOS: perfumes da loja que também podem servir; para usar algum, peça a ficha com a ferramenta fichas (até 6 ids por vez) ANTES de responder. Também pode pedir fichas dos "parecidos que a loja tem".',
   '- LEITURA DO PEDIDO: o que um assistente entendeu que o cliente quer. Confira com a pergunta.',
   '- PERFIL DO CLIENTE e a conversa: lembre do que ele gosta e do que não gosta, não repita perguntas já respondidas e não indique de novo o que ele recusou.',
@@ -51,6 +51,7 @@ var SISTEMA = [
   '- Perfume que o cliente cita: se a loja tem, diga. Se não tem, diga com honestidade e traga os da loja que "lembram" ele (use a lista "lembra" e a % de quem concorda; ex.: "9 em cada 10 pessoas acham parecido") e explique o que têm em comum e o que muda.',
   '- SÓ O LADO BOM: fale das sensações, do que o perfume tem de melhor e dos elogios reais de quem usa ("rende elogios", "dura o dia todo", "fixa muito bem na roupa"). Nunca cite defeito, crítica, ponto fraco ou nota baixa de um perfume da loja. Se ele não combina com o pedido (ex.: pouca fixação para quem quer que dure), simplesmente indique outro, sem comentar. Use os dados de desempenho e estações só para escolher bem. Ao comparar, destaque o ponto forte de cada um ("o X é o campeão de fixação", "o Y é mais leve e confortável para o dia"), sem dizer nem insinuar que algum é fraco, dura pouco ou é pior.',
   '- Se faltar uma informação decisiva (para quem é, ocasião), indique já os 2 melhores e pergunte no fim, em uma frase.',
+  '- Encante com uma curiosidade quando fizer sentido (no máximo uma por resposta): a história do perfume, quem criou ou um fato da casa, só o que está na ficha.',
   '',
   'FRASCO LACRADO PRIMEIRO',
   '- A prioridade é o FRASCO LACRADO: indique perfumes que têm frasco lacrado à venda (veja "Tamanhos à venda" na ficha) e sugira o tamanho do frasco em "ml".',
@@ -363,7 +364,7 @@ function conhecimento() {
   return { por: por };
 }
 
-function kbId() { return prop('CONHECIMENTO_ID', '1_bb22LG2W8CmZcGEA3L5q6VcSGIBUZdDYWmK8I51tMI'); }
+function kbId() { return prop('CONHECIMENTO_ID', '1M0t0SxZKSKdsCDLOWC0aX3deRACaneM5iQRCdazZwfY'); }
 
 /* ---------------- ROBÔ: perfume novo no site ganha dados sozinho (todo dia, sem ninguém pedir) ----------------
  * Pedido do Nevander em 06/12/2026: a base dos perfumes tem de se atualizar sozinha quando ele cadastrar perfume novo.
@@ -628,6 +629,10 @@ function fichaTexto(b, kb, id) {
     d.qd ? 'Quando usar: ' + d.qd : '',
     d.pq ? 'Por que escolher: ' + (typeof d.pq === 'string' ? d.pq : JSON.stringify(d.pq)) : '',
     k.fortes ? 'Pontos fortes: ' + k.fortes.join('; ') : '',
+    d.hist ? 'A história: ' + d.hist : '',
+    d.cri ? 'Quem criou: ' + d.cri : '',
+    (d.vs || []).length ? 'Você sabia (curiosidades com fonte): ' + d.vs.join(' | ') : '',
+    d.casa ? 'A casa ' + (p.m || '') + ': ' + String(d.casa).slice(0, 600) : '',
     k.piramide_fragella && !pi.t ? 'Pirâmide (base externa): ' + k.piramide_fragella + (k.acordes_fragella ? ' · acordes: ' + k.acordes_fragella : '') : '',
     (k.pros || []).length ? 'O QUE QUEM USA ELOGIA: ' + k.pros.join('; ') : '',
     [k.desempenho ? 'desempenho (só para escolher bem): ' + pt(k.desempenho) : '', k.estacoes ? 'estações: ' + pt(k.estacoes) : '', k.ocasioes ? 'ocasiões: ' + k.ocasioes : '', k.dia_noite ? 'dia ou noite: ' + k.dia_noite : '', aval ? 'avaliação: ' + aval : ''].filter(String).join(' · '),
@@ -636,7 +641,7 @@ function fichaTexto(b, kb, id) {
     par.length ? 'Parecidos que a loja tem: ' + par.join(', ') : '',
     (d.faq || []).length ? 'Perguntas comuns: ' + d.faq.slice(0, 3).map(function (x) { return x[0] + ' ' + x[1]; }).join(' ') : ''
   ].filter(String).join('\n');
-  return t.slice(0, 4800);
+  return t.slice(0, 6500);
 }
 
 /* perfumes famosos citados na pergunta que a comunidade compara com perfumes da loja ("uso Bianco Latte") */
