@@ -169,6 +169,31 @@
     })();
   }
 
+  /* ---------------- estoque conferido na hora ----------------
+     A base é atualizada várias vezes por dia, mas quem manda é a página do perfume: antes de indicar, o concierge
+     olha nela quais tamanhos estão à venda agora e por quanto. Tamanho sem estoque some; perfume sem nenhum tamanho
+     à venda dá lugar ao próximo da lista. Se a página não responder, vale a base (não trava a conversa). */
+  var VIVO = {};
+  function aoVivo(p, cb) {
+    if (VIVO[p.i]) { cb(VIVO[p.i]); return; }
+    fetch(p.u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+      var doc = new DOMParser().parseFromString(h, 'text/html'), bl = doc.querySelectorAll('.acoes-produto[data-produto-id]'), tem = {}, vistos = 0, mudou = false;
+      [].forEach.call(bl, function (b) {
+        var id = b.getAttribute('data-produto-id'), v = b.getAttribute('data-variacao-id'), pr = b.querySelector('[data-sell-price]');
+        if (!v && bl.length > 1) return;
+        tem[id] = { ok: v ? b.classList.contains('disponivel') : !b.classList.contains('indisponivel'), p: pr ? parseFloat(pr.getAttribute('data-sell-price')) : 0 };
+      });
+      p.s.forEach(function (x) { if (tem[x[3]]) vistos++; });
+      if (!vistos) { VIVO[p.i] = { ok: true, conf: false }; cb(VIVO[p.i]); return; }      // página fora do padrão: fica com a base
+      var antes = p.s.length;
+      p.s = p.s.filter(function (x) { return !tem[x[3]] || tem[x[3]].ok; });
+      p.s.forEach(function (x) { var t = tem[x[3]]; if (t && t.p > 0 && Math.abs(t.p - x[1]) > 0.004) { if (x[4] && x[4] <= t.p) x.length = 4; x[1] = t.p; mudou = true; } });
+      if (p.s.length !== antes) mudou = true;
+      if (p.s.length) p.min = Math.min.apply(null, p.s.map(function (x) { return x[1]; }));
+      VIVO[p.i] = { ok: p.s.length > 0, conf: true, mudou: mudou }; cb(VIVO[p.i]);
+    }).catch(function () { cb({ ok: true, conf: false }); });
+  }
+
   /* ---------------- o raciocínio ---------------- */
   function forcaEstilo(p, k) {
     var e = ESTK[k], pos = -1, forca = 0;
@@ -183,6 +208,7 @@
     return b ? a / b : 0;
   }
   function pontua(p) {
+    if (!p.s.length || (VIVO[p.i] && !VIVO[p.i].ok)) return -1;
     if (E.quem && p.g !== 'U' && p.g !== E.quem) return -1;
     if (E.teto && p.min > E.teto) return -1;
     if (E.tipo && p.t !== E.tipo) return -1;
@@ -215,6 +241,7 @@
   }
   function tamanhoIdeal(p) {      // o maior tamanho que cabe no limite; sem limite: o primeiro decant (para provar) ou o menor
     var ok = p.s.filter(function (s) { return !E.teto || s[1] <= E.teto; });
+    if (!p.s.length) return [0, 0, 0, ''];
     if (!ok.length) return p.s[0];
     if (E.modo === 'presente') return ok[ok.length - 1];
     if (!E.teto || E.modo === 'provar') return ok[0];
@@ -334,6 +361,7 @@
       (mot.length ? '<ul class="lbcn-rq"><li class="lbcn-rk">Por que este</li>' + mot.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="lbcn-rb"><b>' + b.n + ' borrifadas</b>' + (E.quando ? ' para ' + QDOK[E.quando][1].toLowerCase() : ' no dia a dia') + (b.por ? ': ' + b.por : '') + '. O de ' + t[0] + ' ml rende cerca de ' + usos + ' usos.</p>' +
       '<div class="lbcn-rs">' + p.s.map(function (s) { return '<button type="button" data-a="tam" data-s="' + s[3] + '"' + (s === t ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + s[0] + ' ml</b><span>' + brl(s[1]) + '</span></button>'; }).join('') + '</div>' +
+      '<p class="lbcn-rv"' + (VIVO[p.i] && VIVO[p.i].conf ? '' : ' hidden') + '><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7.5l3 3 6-7"/></svg>Estoque e preço conferidos agora</p>' +
       '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">Adicionar ' + t[0] + ' ml · ' + brl(t[1]) + '</button><button type="button" class="lbcn-mais" data-a="det">Me explica este perfume</button></div></article>';
   }
   function resultado() {
@@ -349,11 +377,26 @@
   function mais() {
     var lote = LISTA.slice(VISTOS, VISTOS + 3); VISTOS += lote.length;
     var b = d.createElement('div'); b.className = 'lbcn-rl'; b.innerHTML = lote.map(function (x) { return cartao(x[1]); }).join(''); CONV.appendChild(b);
+    lote.forEach(function (x) { confere(x[1], b); });
     var op = [];
     if (VISTOS < LISTA.length && VISTOS < 12) op.push(['mais', 'Ver mais três']);
     op.push(['est', 'Trocar o estilo'], ['quando', 'Trocar a ocasião'], ['teto', 'Mudar o valor'], ['zap', 'Falar com a loja']);
     var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'ajuste'); CONV.appendChild(o);
     var rs = CONV.querySelectorAll('.lbcn-res'); rola(VISTOS <= 3 && rs.length ? rs[rs.length - 1] : b);
+  }
+  function confere(p, caixa) {
+    aoVivo(p, function (r) {
+      var art = caixa.querySelector('[data-id="' + p.i + '"]'); if (!art) return;
+      if (!r.ok) {                                   // acabou o estoque de todos os tamanhos: entra o próximo da lista
+        var prox = null;
+        while (VISTOS < LISTA.length && !prox) { var c = LISTA[VISTOS++][1]; if (c.s.length && !(VIVO[c.i] && !VIVO[c.i].ok)) prox = c; }
+        if (prox) { var t = d.createElement('div'); t.innerHTML = cartao(prox); art.parentNode.replaceChild(t.firstChild, art); confere(prox, caixa); }
+        else art.parentNode.removeChild(art);
+        return;
+      }
+      if (r.mudou) { var t2 = d.createElement('div'); t2.innerHTML = cartao(p); art.parentNode.replaceChild(t2.firstChild, art); }
+      else if (r.conf) { var selo = art.querySelector('.lbcn-rv'); if (selo) selo.hidden = false; }
+    });
   }
   function foca() { var i = EL.querySelector('.lbcn-f input'); try { i.focus({ preventScroll: true }); } catch (e) {} }
 
@@ -472,7 +515,9 @@
     var p = POR[id], x = EL.querySelector('.lbcn-d'); if (!p) return;
     x.hidden = false; x.scrollTop = 0;
     x.innerHTML = '<button type="button" class="lbcn-v" data-a="volta"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Voltar à conversa</button><p class="lbcn-car">Buscando o que a loja escreveu sobre ele…</p>';
-    detalhe(id, function (k) { if (x.hidden) return; x.innerHTML = fichaHtml(p, k || {}); x.scrollTop = 0; });
+    var feito = 0, kk = null, fim = function () { if (++feito < 2 || x.hidden) return; x.innerHTML = fichaHtml(p, kk || {}); x.scrollTop = 0; };
+    detalhe(id, function (k) { kk = k; fim(); });
+    aoVivo(p, fim);
   }
   function bloco(tit, corpo) { return corpo ? '<section><h4>' + tit + '</h4>' + corpo + '</section>' : ''; }
   function fichaHtml(p, k) {
@@ -482,7 +527,8 @@
       '<span class="lbcn-rm">' + esc(p.m) + ' · ' + { A: 'perfume árabe', N: 'perfume de nicho', I: 'perfume importado' }[p.t] + (p.c ? ' · ' + esc(p.c) : '') + '</span><h3>' + esc(p.n) + '</h3>' +
       '<p class="lbcn-es">' + esc(p.fams.slice(0, 3).join(' · ').toLowerCase()) + '</p>' +
       '<div class="lbcn-rs">' + p.s.map(function (s) { return '<button type="button" data-a="tam" data-s="' + s[3] + '"' + (s === t ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + s[0] + ' ml</b><span>' + brl(s[1]) + '</span></button>'; }).join('') + '</div>' +
-      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">Adicionar ' + t[0] + ' ml · ' + brl(t[1]) + '</button></div>';
+      (p.s.length ? '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">Adicionar ' + t[0] + ' ml · ' + brl(t[1]) + '</button></div>' : '<p class="lbcn-mi">Este perfume ficou sem estoque agora há pouco. Veja os da mesma linha logo abaixo.</p>') +
+      (VIVO[p.i] && VIVO[p.i].conf && p.s.length ? '<p class="lbcn-rv"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7.5l3 3 6-7"/></svg>Estoque e preço conferidos agora</p>' : '');
     h += bloco('Em poucas palavras', k.sen ? '<p>' + esc(k.sen) + '</p>' : '');
     var cam = '';
     [['t', 's', 0], ['c', 'c', 1], ['f', 'f', 2]].forEach(function (c) {
