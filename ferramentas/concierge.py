@@ -241,8 +241,10 @@ def main():
         fams.sort(key=peso)
         oc = sorted({OCASIAO[c] for c in cids if c in OCASIAO})
         curto, conc = nome_curto(p.get('nome'), marca)
-        if pid in carr.get('c', {}):
-            curto = carr['c'][pid][0] or curto
+        cc = (carr.get('c', {}).get(pid) or [''])[0]
+        # o nome curto dos carrosséis só vale quando é mesmo curto (sem a marca na frente e sem "Eau de Parfum" no fim)
+        if cc and not sem_acento(cc).startswith(sem_acento(marca) + ' ') and not re.search(r'(Eau de|Parfum|Toilette)\s*$', cc, re.I):
+            curto = cc
         tam = sorted(({'ml': v['ml'], 'p': v['preco'], 'id': filho.get(v['sku'], '')} | ({'de': v['cheio']} if v['cheio'] > v['preco'] else {})
                       for v in vars_ if filho.get(v['sku'])), key=lambda v: v['ml'])
         if not tam:
