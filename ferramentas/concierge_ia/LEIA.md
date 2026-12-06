@@ -38,6 +38,16 @@ NÃO vão para o GitHub. Para atualizar: rodar o script e subir o CSV como plani
 - Por que isso existe: os perfumes novos dependiam da tarefa "Dossiê diário dos perfumes novos", pausada em 24/11/2026 a pedido do
   Nevander (limite de uso do Claude). Em 06/12 havia 103 perfumes ativos sem dados.
 
+**Regras de venda pedidas pelo Nevander (06/12/2026, versão 9):**
+- Frasco lacrado primeiro: a triagem vê no catálogo "F" (tem frasco, preço do frasco) ou "D" (só decant) e o consultor sugere
+  o ml do frasco. Decant só quando o cliente quer provar, pede decant/kit, o valor não alcança o frasco ou recusa o frasco;
+  na primeira vez explica o que é decant com o texto da loja. No site (v2/concierge.src.js) os cartões mostram só os
+  tamanhos de frasco, com "Prefere provar antes? Ver decants"; ao escolher um decant a foto vira a do decant do anúncio.
+- Só o lado bom: os contras não vão para a ficha; avaliação só quando é boa (`positivos()`); comparações pelo ponto forte.
+- A ficha usa também o compilado da loja (resumo, ano, perfumista, origem da marca, público, fixação com horas, projeção,
+  frio/calor, popularidade, nota), gravado na planilha por `concierge_conhecimento.py ... --campos resumo,ano,...`
+  (passa pela aba "entrada"). Termos em inglês das bases viram português na hora (`pt()`).
+
 Custo médio: ~US$ 0,03 por pergunta (triagem ~US$ 0,005 + consultor ~US$ 0,025); tempo ~10 a 12 s. A planilha das perguntas
 mostra o custo e o tempo de cada etapa (coluna "Etapas").
 
