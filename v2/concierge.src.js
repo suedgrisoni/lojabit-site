@@ -687,6 +687,11 @@
       (frascos(p).length ? '<p class="lbcn-mi">O frasco lacrado sai bem mais em conta por uso. E quem leva o frasco pode pedir um decant de 3 ml grátis do mesmo perfume para testar antes de abrir o lacre.</p>' : '') +
       (decs(p).length ? '<p class="lbcn-mi"><b>Decant:</b> ' + DECANT + ' ' + DECANT_PRA + '</p>' : ''));
     h += bloco('Para quem é', (fic.quem ? '<p>' + esc(fic.quem.charAt(0).toUpperCase() + fic.quem.slice(1)) + '.</p>' : '') + (k.pq ? '<p>' + esc(k.pq) + '</p>' : '') + (k.imp ? '<p class="lbcn-ci"><b>Nossa impressão.</b> ' + esc(k.imp) + '</p>' : ''));
+    // dossiê robusto (ferramentas/perfumes_dossie.py): a história, quem criou, curiosidades e a casa
+    h += bloco('A história', k.hist ? '<p>' + esc(k.hist) + '</p>' : '');
+    h += bloco('Quem criou', k.cri ? '<p>' + esc(k.cri) + '</p>' : '');
+    h += bloco('Você sabia?', (k.vs || []).length ? '<ul class="lbcn-vs">' + k.vs.map(function (x) { var i = x.indexOf('. '); return '<li>' + (i > 0 ? '<b>' + esc(x.slice(0, i)) + '.</b> ' + esc(x.slice(i + 2)) : esc(x)) + '</li>'; }).join('') + '</ul>' : '');
+    h += bloco('A casa ' + esc(p.m), k.casa ? '<p>' + esc(k.casa.length > 700 ? k.casa.slice(0, k.casa.lastIndexOf('. ', 700) + 1) : k.casa) + '</p>' : '');
     var par = (k.par_ids || []).map(function (i) { return POR[i]; }).filter(Boolean).slice(0, 4);
     h += bloco('Com o que ele parece', (k.par ? '<p>' + esc(k.par) + '</p>' : '') + (par.length ? '<p class="lbcn-mi">Na mesma linha, à venda na loja:</p><div class="lbcn-o lbcn-pp">' + chips(par.map(function (q) { return [q.i, nomeC(q) + ' · ' + brl(q.min)]; }), 'pick') + '</div>' : ''));
     h += bloco('Perguntas frequentes', (k.faq || []).map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join(''));

@@ -601,6 +601,7 @@
 @@ #lbcon .lbcn-rs button small { font-size: 9.5px; line-height: 1; letter-spacing: .05em; text-transform: uppercase; color: #8A8173 }
 @@ #lbcon .lbcn-rs button[aria-pressed="true"] span, @@ #lbcon .lbcn-rs button[aria-pressed="true"] small { color: rgba(255, 255, 255, .78) }
 @@ #lbcon .lbcn-vd { grid-column: 1 / -1; justify-self: start; align-self: flex-start; min-height: 36px; padding: 0; background: none; border: 0; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; color: #5A5349; cursor: pointer }
+@@ #lbcon .lbcn-vs { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5 }
 @@ #lbcon .lbcn-dx { grid-column: 1 / -1; margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(169, 132, 69, .09); font-size: 12.5px; line-height: 1.5; color: #3F3A32 }
 @@ #lbcon .lbcn-rs button[aria-pressed="true"] span { color: var(--v2-gold-l) }
 @@ #lbcon .lbcn-ra { display: flex; flex-direction: column; gap: 6px }
