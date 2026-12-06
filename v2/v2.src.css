@@ -187,6 +187,8 @@
 @@ #lbcon .lbcn-ro .lbcn-mi, @@ #lbcon .lbcn-ro .lbcn-vd { grid-column: 1 / -1 }
 @@ #lbcon .lbcn-ro .lbcn-ra .lbcn-mais { display: inline-flex; align-items: center; justify-content: center; text-decoration: underline }
 @@ #lbcon .lbcn-mc { margin: 6px 0 14px }
+@@ #lbcon .lbcn-vs1 { grid-column: 1 / -1; padding: 9px 11px; background: #F7F2E8; border-radius: 10px; font: 400 13px/1.45 var(--v2-sans); color: #2B2722 }
+@@ #lbcon .lbcn-vs1 b { font-weight: 600; color: var(--v2-gold-d) }
 @@ #lbcon .lbcn-zq { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #14120F; color: #fff; font: 500 13.5px var(--v2-sans); text-decoration: none }
 
 /* presente de Natal: prazo pelo CEP e mensagem do cartão */

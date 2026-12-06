@@ -970,6 +970,7 @@
       (linha ? '<p class="lbcn-rb">' + esc(linha) + '</p>' : '') +
       (x.t === 'pele' && x.ben ? '<ul class="lbcn-rq">' + x.ben.slice(0, 3).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
       (x.uso && x.t !== 'relogio' ? '<p class="lbcn-mi">' + esc(x.uso) + '</p>' : '') +
+      (x.vs && x.vs[0] ? '<p class="lbcn-vs1"><b>Você sabia?</b> ' + esc(x.vs[0].replace(/^[^.]{1,40}\.\s/, '')) + '</p>' : x.casa ? '<p class="lbcn-vs1"><b>A marca.</b> ' + esc(x.casa) + '</p>' : '') +
       (pf ? '<button type="button" class="lbcn-vd" data-a="det" data-id="' + pf.i + '">Mesma fragrância do perfume ' + esc(pf.n) + ' (' + esc(pf.m) + ')</button>' : '') +
       '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="addo" data-s="' + x.i + '">Adicionar · ' + brl(x.p) + '</button><a class="lbcn-mais" href="' + esc(x.u) + '">Ver na loja</a></div></article>';
   }
