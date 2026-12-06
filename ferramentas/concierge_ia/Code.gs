@@ -468,6 +468,33 @@ function deFragella(f, conf, dia) {
   return k;
 }
 
+/* junta na planilha de conhecimento uma planilha "de entrada" (ex.: coleta grande refeita pelo Claude).
+ * Propriedade IMPORTAR_ID = id da planilha de entrada (aba 1: id | JSON só com os campos novos). Escolha "importarConhecimento"
+ * no editor e clique em Executar. Cada campo novo substitui o antigo; nada é apagado; linha nova entra no fim. */
+function importarConhecimento() {
+  var origem = prop('IMPORTAR_ID');
+  if (!origem) { Logger.log('Defina IMPORTAR_ID nas Propriedades do script.'); return; }
+  var vin = SpreadsheetApp.openById(origem).getSheets()[0].getDataRange().getValues();
+  var sh = SpreadsheetApp.openById(kbId()).getSheets()[0], v = sh.getDataRange().getValues(), pos = {}, novas = [], muda = 0;
+  for (var i = 1; i < v.length; i++) pos[String(v[i][0]).replace(/\D/g, '')] = i;
+  for (var j = 1; j < vin.length; j++) {
+    var id = String(vin[j][0]).replace(/\D/g, ''), add = {};
+    if (!id) continue;
+    try { add = JSON.parse(vin[j][1] || '{}'); } catch (e) { continue; }
+    if (pos[id] != null) {
+      var atual = {}; try { atual = JSON.parse(v[pos[id]][1] || '{}'); } catch (e) {}
+      for (var k in add) if (add[k] != null && add[k] !== '' && !(Array.isArray(add[k]) && !add[k].length)) atual[k] = add[k];
+      if (add.lembra || add.pros || add.estacoes) delete atual.sem_dados;
+      v[pos[id]][1] = JSON.stringify(atual); muda++;
+    } else novas.push([id, JSON.stringify(add)]);
+  }
+  sh.getRange(1, 1, v.length, 2).setValues(v.map(function (r) { return [r[0], r[1]]; }));
+  if (novas.length) sh.getRange(v.length + 1, 1, novas.length, 2).setValues(novas);
+  var pp = PropertiesService.getScriptProperties();
+  pp.setProperty('KB_VER', String(+prop('KB_VER', '1') + 1)); pp.deleteProperty('IMPORTAR_ID');
+  Logger.log('Importado: %s linhas atualizadas, %s novas.', muda, novas.length);
+}
+
 /* rode UMA vez pelo editor (escolha "instalarRobo" e clique em Executar): cria o gatilho diário das 6h */
 function instalarRobo() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'atualizarConhecimento') ScriptApp.deleteTrigger(t); });
