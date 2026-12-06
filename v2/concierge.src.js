@@ -475,7 +475,7 @@
       return;
     }
     diz('<h2>O que você procura <em>hoje?</em></h2><p>Eu conheço os ' + (D ? D.itens.length : '') + ' perfumes à venda na loja. Respondo em poucos toques e explico o porquê de cada indicação.</p>',
-      chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção']]), 'modo'));
+      chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção'], ['outros', 'Cremes, skincare e relógios']]), 'modo'));
   }
   function pergunta() {
     var m = E.modo;
@@ -589,10 +589,23 @@
     if (a === 'mem') {
       var me = memLe() || {}; eu(rot);
       if (v === 'esquecer') { try { localStorage.removeItem(MEMK); sessionStorage.removeItem('lbcon_pf'); } catch (x) {} E = novo(); LISTA = []; diz('<p>Pronto, esqueci. Nada do que você escolheu fica guardado neste aparelho.</p>'); inicio(); return; }
-      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção']]), 'modo')); return; }
+      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção'], ['outros', 'Cremes, skincare e relógios']]), 'modo')); return; }
       if (v === 'continua' && me.E) { E = novo(); for (var kk in me.E) E[kk] = me.E[kk]; E.passo = 9; resultado(); return; }
       if (v === 'parecidos') { var g0 = POR[(me.sac || []).concat(me.viu || []).filter(function (i) { return POR[i]; })[0]]; if (g0) { E = novo(); E.ref = g0.i; E.quem = g0.g !== 'U' ? g0.g : ''; E.est = []; var l = pegada(g0, 6, {}); LISTA = l.map(function (p, i) { return [100 - i, p]; }); VISTOS = 0; diz('<p>Na mesma pegada do <b>' + esc(g0.n) + '</b>, com frasco pronto para enviar:</p>'); mais(); } return; }
       if (v === 'novos' && me.E) { E = novo(); for (var k2 in me.E) E[k2] = me.E[k2]; var nv = {}; (NOVOS || []).forEach(function (p) { nv[p.i] = 1; }); LISTA = escolhe().filter(function (x) { return nv[x[1].i]; }); VISTOS = 0; if (!LISTA.length) { diz('<p>Dos que chegaram, nenhum bate com o seu estilo de antes. Veja os que mais combinam com você hoje:</p>'); resultado(); } else { diz('<p>Chegaram depois da sua última visita e combinam com o que você procura:</p>'); mais(); } return; }
+      return;
+    }
+    if (a === 'modo' && v === 'outros') { eu(rot); outrosInicio(); return; }
+    if (a === 'oset') { eu(rot); E = novo(); E.modo = 'outros'; E.om = v; outrosPasso(); return; }
+    if (a === 'otp') { eu(rot); E.ot = v; outrosPasso(); return; }
+    if (a === 'oest') { eu(rot); E.oe = v; outrosPasso(); return; }
+    if (a === 'og') { eu(rot); E.og = v; outrosPasso(); return; }
+    if (a === 'otet') { eu(rot); E.otet = +v; outrosPasso(); return; }
+    if (a === 'addo') {
+      if (t.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
+      var ido = t.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando na sacola…';
+      fetch('/carrinho/produto/' + ido + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola · ver sacola'; })
+        .catch(function () { location.href = '/carrinho/produto/' + ido + '/adicionar'; });
       return;
     }
     if (a === 'modo') { E = novo(); LISTA = []; E.modo = v === 'natal' ? 'presente' : v; E.natal = v === 'natal' ? 1 : 0; eu(rot); if (E.natal) diz('<p>Que bom presentear no Natal. Eu indico o perfume, confiro se chega antes do dia 24 e escrevo a mensagem do cartão.</p>'); pergunta(); }
@@ -649,6 +662,7 @@
       else if (v === 'est') { E.est = []; E.passo = 1; diz('<p>Vamos trocar. Qual destes cheiros te atrai? Toque em até dois.</p>', quizEst()); E.passo = 4; }
       else if (v === 'quando') diz('<p>Para quando é esse perfume?</p>', quizQdo());
       else if (v === 'teto') diz('<p>Até quanto você quer investir?</p>', chips(modoDec() ? TETOS_DEC : TETOS, 'teto'));
+      else if (v === 'outros') outrosInicio();
       else if (v === 'natalfr') natalFrete();
       else if (v === 'cartao') cartaoPergunta();
       else if (v === 'zap') diz('<p>Nevander e Carla respondem pelo WhatsApp e indicam pelo seu gosto.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>');
@@ -674,7 +688,7 @@
       fetch('/carrinho/produto/' + idv + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola · ver sacola'; })
         .catch(function () { location.href = '/carrinho/produto/' + idv + '/adicionar'; });
     }
-    else if (a === 'det') abreDet(t.closest('[data-id]').getAttribute('data-id'));
+    else if (a === 'det') abreDet(t.getAttribute('data-id') || t.closest('[data-id]').getAttribute('data-id'));
     else if (a === 'iaq') { eu(v); perguntaIA(v); }
     else if (a === 'addtodos') addTodos(t);
     else if (a === 'volta') voltar();
@@ -827,7 +841,16 @@
     memPoe('viu', id);
     x.hidden = false; x.scrollTop = 0;
     x.innerHTML = '<button type="button" class="lbcn-v" data-a="volta"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Voltar à conversa</button><p class="lbcn-car">Buscando o que a loja escreveu sobre ele…</p>';
-    var feito = 0, kk = null, fim = function () { if (++feito < 2 || x.hidden) return; x.innerHTML = fichaHtml(p, kk || {}); x.scrollTop = 0; };
+    var feito = 0, kk = null, fim = function () {
+      if (++feito < 2 || x.hidden) return; x.innerHTML = fichaHtml(p, kk || {}); x.scrollTop = 0;
+      mesmoCheiro(p.i, function (l) {
+        var alvo = x.querySelector('.lbcn-ef'); if (!l.length || !alvo || x.querySelector('.lbcn-mc')) return;
+        var sec = d.createElement('section'); sec.className = 'lbcn-mc';
+        sec.innerHTML = '<h4>O mesmo cheiro no corpo</h4><p class="lbcn-mi">Passar o creme ou o body splash da mesma fragrância antes do perfume faz o cheiro durar mais e ficar mais presente.</p><div class="lbcn-rl">' + l.slice(0, 2).map(function (z) { return cartaoO(z); }).join('') + '</div>';
+        [].forEach.call(sec.querySelectorAll('.lbcn-vd'), function (bt) { bt.parentNode.removeChild(bt); });   // aqui já é a ficha do próprio perfume
+        var ref = x.querySelector('section'); if (ref) ref.parentNode.insertBefore(sec, ref); else x.appendChild(sec);
+      });
+    };
     detalhe(id, function (k) { kk = k; fim(); });
     aoVivo(p, fim);
   }
@@ -912,6 +935,90 @@
     CONV.appendChild(b); sug.forEach(function (x) { confere(x[0], b); });
     var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (sug.length > 1 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + chips([['zap', 'Falar com a loja']], 'ajuste'); CONV.appendChild(o);
   }
+
+  /* ---------------- CREMES, BODY SPLASH, SKINCARE E RELÓGIOS (06/12/2026) ----------------
+     Base: concierge/outros.json (ferramentas/concierge_outros.py, só o que a loja escreveu nas páginas). Cremes e body
+     splash pelo cheiro (as mesmas figuras do quiz) e com o perfume da mesma fragrância; skincare pelo cuidado que a pessoa
+     quer; relógios por para quem, estilo e valor. O perfume ganha "o mesmo cheiro no corpo" na ficha e na sacola. */
+  var OUT = null, OPOR = {}, opedido = null, OXQ = {};
+  function carregaOutros(cb) {
+    if (OUT) { cb(OUT); return; }
+    if (opedido) { opedido.push(cb); return; }
+    opedido = [cb];
+    var urls = [BASE + 'concierge/outros.json', BASE.replace('//cdn.', '//fastly.') + 'concierge/outros.json'];
+    (function tenta() {
+      var u = urls.shift();
+      if (!u) { var f = opedido; opedido = null; f.forEach(function (c) { c(null); }); return; }
+      fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (o) {
+        o.itens.forEach(function (x) { OPOR[x.i] = x; (x.perf || []).forEach(function (pi) { (OXQ[pi] = OXQ[pi] || []).push(x); }); });
+        OUT = o; var f = opedido; opedido = null; f.forEach(function (c) { c(OUT); });
+      }).catch(tenta);
+    })();
+  }
+  var OTIPO = { creme: 'Creme hidratante', body: 'Body splash', pele: 'Skincare coreano', relogio: 'Relógio' };
+  var MOVN = { auto: 'Automático', quartzo: 'Quartzo', solar: 'Solar' };
+  function curtoO(x) { return curtoO0(x).replace(/\s+\d+\s?(ml|g|unidades)\b.*$/i, '').trim() || curtoO0(x); }
+  function curtoO0(x) { return x.n.replace(/^(Creme (Hidratante|Corporal|Facial Coreano)|Body Splash|T[ôo]nico em Disco Coreano|M[áa]scara Facial Coreana|Rel[óo]gio (Masculino|Feminino|Unissex))\s+/i, '').replace(new RegExp('^' + (x.m || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), ''); }
+  function fotoO(x, t) { return FOTO + (t || '300x300') + x.f; }
+  function cartaoO(x, rot) {
+    var linha = x.t === 'relogio' ? [MOVN[x.mov] || '', x.diam ? String(x.diam).replace('.', ',') + ' mm' : '', x.agua ? x.agua + ' m' : '', x.vidro === 'safira' ? 'vidro de safira' : ''].filter(Boolean).join(' · ')
+      : x.t === 'pele' ? (x.at ? 'Ativos: ' + x.at : '') : (x.nt || []).slice(0, 3).join(' · ');
+    var pf = (x.perf || []).map(function (i) { return POR[i]; }).filter(Boolean)[0];
+    return '<article class="lbcn-r lbcn-ro" data-oid="' + x.i + '"><a class="lbcn-ri" href="' + esc(x.u) + '"><img loading="lazy" src="' + esc(fotoO(x)) + '" alt="' + esc(x.n) + '"></a>' +
+      '<div class="lbcn-rt">' + (rot ? '<span class="lbcn-pp">' + esc(rot) + '</span>' : '') + '<span class="lbcn-rm">' + esc(x.m) + ' · ' + OTIPO[x.t].toLowerCase() + '</span><h3>' + esc(curtoO(x)) + '</h3>' +
+      (x.sub ? '<p class="lbcn-rn">' + esc(x.sub) + '</p>' : '') + '</div>' +
+      (linha ? '<p class="lbcn-rb">' + esc(linha) + '</p>' : '') +
+      (x.t === 'pele' && x.ben ? '<ul class="lbcn-rq">' + x.ben.slice(0, 3).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
+      (x.uso && x.t !== 'relogio' ? '<p class="lbcn-mi">' + esc(x.uso) + '</p>' : '') +
+      (pf ? '<button type="button" class="lbcn-vd" data-a="det" data-id="' + pf.i + '">Mesma fragrância do perfume ' + esc(pf.n) + ' (' + esc(pf.m) + ')</button>' : '') +
+      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="addo" data-s="' + x.i + '">Adicionar · ' + brl(x.p) + '</button><a class="lbcn-mais" href="' + esc(x.u) + '">Ver na loja</a></div></article>';
+  }
+  function mostraO(lista, txt, extra) {
+    if (!lista.length) { diz('<p>Com essas escolhas não achei nada à venda agora. Quer trocar alguma coisa?</p>', chips([['outros', 'Começar de novo'], ['zap', 'Falar com a loja']], 'ajuste')); return; }
+    diz('<p>' + txt + '</p>');
+    var b = d.createElement('div'); b.className = 'lbcn-rl'; b.innerHTML = lista.slice(0, 3).map(function (z) { return cartaoO(z[1], z[2]); }).join(''); CONV.appendChild(b);
+    var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (extra || '') + chips([['outros', 'Ver outra categoria'], ['zap', 'Falar com a loja']], 'ajuste'); CONV.appendChild(o);
+    rola(b);
+  }
+  function estiloDe(x) {                           // cheiro de cremes e body splash pelas notas e pela fragrância que a loja escreveu
+    var t = [x.sub || '', x.fr || '', (x.nt || []).join(', ')].join(', '), r = {};
+    t.split(/,|\s+e\s+|·/).forEach(function (n) { var q = nota(n.trim()); if (q) q[2].forEach(function (k) { r[k] = (r[k] || 0) + 1; }); });
+    EST.forEach(function (e) { if (new RegExp(sa(e[1]).split(/[ ,]/)[0]).test(sa(t))) r[e[0]] = (r[e[0]] || 0) + 2; });
+    return r;
+  }
+  var PELE = [['manchas', 'Manchas e tom uniforme', /mancha|uniform|clare|kojic|k[óo]jic|txa|tranex|c[úu]rcuma|vitamina c|niacinamida/], ['firmeza', 'Firmeza e viço', /firme|elastic|pdrn|col[áa]geno|pept[íi]d|rejuvenesc|vi[çc]o/],
+    ['hidratacao', 'Hidratação e pele de vidro', /hidrat|vidro|glass|hialur|barreira/], ['acalmar', 'Acalmar a pele', /acalm|calm|sens[íi]vel|irrit|vermelh/]];
+  var REL = [['social', 'Social e clássico', function (x) { return /s|i/.test(x.ct) || /n/.test(x.oi); }], ['esporte', 'Esportivo e mergulho', function (x) { return /m|c/.test(x.ct) || x.agua >= 200; }],
+    ['crono', 'Cronógrafo', function (x) { return /k/.test(x.ct); }], ['dia', 'Para o dia a dia', function (x) { return /d|t/.test(x.oi + x.oc); }], ['viagem', 'Viagem (GMT)', function (x) { return /g/.test(x.ct) || /v/.test(x.oi); }]];
+  function outrosInicio() { E = novo(); E.modo = 'outros'; diz('<p>Além dos perfumes, eu conheço os cremes e body splash, o skincare coreano e os relógios da loja. O que você procura?</p>', chips([['corpo', 'Cremes e body splash'], ['pele', 'Skincare coreano'], ['relogio', 'Relógios']], 'oset')); }
+  function outrosPasso() {
+    carregaOutros(function (o) {
+      if (!o) { diz('<p>Não consegui abrir essa parte do catálogo agora. Tente de novo em instantes.</p>'); return; }
+      var it = o.itens, m = E.om;
+      if (m === 'corpo') {
+        if (!E.ot) return diz('<p>Prefere creme ou body splash? O creme hidrata e segura o cheiro na pele por mais tempo; o body splash é mais leve e refresca ao longo do dia.</p>', chips([['creme', 'Creme'], ['body', 'Body splash'], ['ambos', 'Tanto faz']], 'otp'));
+        if (!E.oe) return diz('<p>Qual cheiro te atrai?</p>', quadros(QZE.filter(function (q) { return /doce|baunilha|fresco|floral|frutado|ambar|atalcado/.test(q[0]); }).map(function (q) { return [q[0], q[1], q[2], q[3], q[4], '']; }), 'oest'));
+        var l = it.filter(function (x) { return (x.t === 'creme' || x.t === 'body') && (E.ot === 'ambos' || x.t === E.ot); }).map(function (x) { var r = estiloDe(x); return [(r[E.oe] || 0) * 10 + (x.perf ? 3 : 0), x, x.perf ? 'Mesma fragrância de um perfume da loja' : '']; }).filter(function (z) { return z[0] >= 10; }).sort(function (a, b) { return b[0] - a[0]; });
+        return mostraO(l, 'Estes têm o cheiro que você escolheu' + (E.ot === 'creme' ? ' e hidratam a pele' : '') + ':');
+      }
+      if (m === 'pele') {
+        if (!E.oe) return diz('<p>O que você quer cuidar na pele?</p>', chips(PELE.map(function (x) { return [x[0], x[1]]; }), 'oest'));
+        var rx = PELE.filter(function (x) { return x[0] === E.oe; })[0][2];
+        var lp = it.filter(function (x) { return x.t === 'pele'; }).map(function (x) { var t = sa([x.sub, x.at, (x.ben || []).join(' '), (x.ing || []).join(' '), x.para].join(' ')), n = (t.match(new RegExp(rx.source, 'g')) || []).length; return [n, x, '']; }).filter(function (z) { return z[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; });
+        return mostraO(lp, 'Do skincare coreano da loja, estes cuidam disso:');
+      }
+      if (m === 'relogio') {
+        if (!E.og) return diz('<p>O relógio é para quem?</p>', chips([['M', 'Masculino'], ['F', 'Feminino'], ['', 'Tanto faz']], 'og'));
+        if (!E.oe) return diz('<p>Qual estilo?</p>', chips(REL.map(function (x) { return [x[0], x[1]]; }), 'oest'));
+        if (E.otet == null) return diz('<p>Até quanto você quer investir?</p>', chips([[2500, 'Até R$ 2.500'], [5000, 'Até R$ 5.000'], [0, 'Sem limite']], 'otet'));
+        var f = REL.filter(function (x) { return x[0] === E.oe; })[0][2];
+        var lr = it.filter(function (x) { return x.t === 'relogio' && (!E.og || x.g === E.og || x.g === 'U') && (!E.otet || x.p <= E.otet); }).map(function (x) { return [(f(x) ? 10 : 0) + (x.vidro === 'safira' ? 1 : 0), x, f(x) ? REL.filter(function (y) { return y[0] === E.oe; })[0][1] : '']; }).filter(function (z) { return z[0] >= 10; }).sort(function (a, b) { return b[0] - a[0] || a[1].p - b[1].p; });
+        return mostraO(lr, 'Estes relógios combinam com o que você pediu:', lr.length ? '<a class="lbcn-zap lbcn-zq" href="' + esc(lr[0][1].u) + '#quiz">Fazer o quiz completo dos relógios</a>' : '');
+      }
+    });
+  }
+  // na ficha do perfume e na sacola: o mesmo cheiro no corpo (creme e body splash da mesma fragrância)
+  function mesmoCheiro(pid, cb) { carregaOutros(function (o) { cb(o ? (OXQ[pid] || []) : []); }); }
 
   /* ---------------- PRESENTE DE NATAL COMPLETO (06/12/2026) ----------------
      De 15/11 a 24/12: "Presente de Natal" no menu. Indica (fluxo do presente), mostra se chega antes do Natal pelo CEP
@@ -1140,6 +1247,17 @@
       E.dec = antes.dec;
       h += '<button type="button" class="lbsc-con">Dúvida antes de fechar? Pergunte ao concierge</button>';
       box.innerHTML = h; box.hidden = false;
+      // frasco na sacola com creme ou body splash da mesma fragrância: "o mesmo cheiro no corpo" (faz o perfume durar mais)
+      carregaOutros(function (o) {
+        if (!o) return;
+        var naSac = {}; vids.forEach(function (v) { naSac[v[0]] = 1; });
+        var par = null; frs.some(function (x) { var l = (OXQ[x[0].i] || []).filter(function (z) { return !naSac[z.i]; }); if (l.length) { par = [x[0], l]; return true; } return false; });
+        if (!par) return;
+        var sec = d.createElement('div'); sec.className = 'lbsc-sg';
+        sec.innerHTML = '<span class="lbsc-k">O mesmo cheiro no corpo</span><p class="lbsc-t">Com o ' + esc(par[0].n) + ' na pele por mais tempo</p><p class="lbcn-mi">Passe o creme ou o body splash da mesma fragrância antes do perfume: o cheiro fica mais presente e dura mais.</p><div class="lbpg-l">' +
+          par[1].slice(0, 2).map(function (z) { return '<article class="lbpg-i"><a class="lbpg-f" href="' + esc(z.u) + '"><img loading="lazy" src="' + esc(fotoO(z, '200x200')) + '" alt=""></a><div class="lbpg-t"><span class="lbpg-m">' + esc(z.m) + ' · ' + OTIPO[z.t].toLowerCase() + '</span><a class="lbpg-n" href="' + esc(z.u) + '">' + esc(curtoO(z)) + '</a>' + (z.sub ? '<span class="lbpg-q">' + esc(z.sub) + '</span>' : '') + '<span class="lbpg-p"><b>' + brl(z.p) + '</b></span></div><button type="button" class="lbpg-add" data-s="' + z.i + '">Adicionar à sacola</button></article>'; }).join('') + '</div>';
+        var con = box.querySelector('.lbsc-con'); box.insertBefore(sec, con);
+      });
       box.addEventListener('click', function (ev) {
         var bt = ev.target.closest ? ev.target.closest('.lbpg-add') : null;
         if (bt) {
