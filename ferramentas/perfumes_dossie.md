@@ -103,3 +103,16 @@ Regras sobre as fontes:
 - **Fontes:** não cite o nome delas no texto ("segundo a Fragella").
 - **Nomes:** sem letras com mácron (escreva "Kintaro", não "Kintarō").
 - **Conferência:** `--conferir` barra palavras proibidas e parágrafos longos demais.
+
+## Cremes, body splash e skincare (desde 06/12/2026)
+
+- Fila: `python3 ferramentas/perfumes_dossie.py --fila-outros 10` (itens de `concierge/outros.json` sem dossiê e marcas que faltam).
+- Na página entram 2 seções antes de "Perguntas frequentes": a marca ("A {marca} em N momentos" ou "Conheça a {marca}", da mesma
+  `perfumes_dossie_casas.json`) e "Você sabia?" (curiosidades do item + 1 da marca).
+- Item em `perfumes_dossie_perfumes.json`: `curto`, `casa`, `art: "o"`, `perf: []`, `hist: []`, `vs` (1 a 3), `fontes`, `data`.
+  - Boas curiosidades: a linha ou o perfume que dá nome à fragrância (quando é da mesma marca ou a página já cita), o ativo do
+    skincare (o que é, de onde vem, quando surgiu).
+  - Sem promessa de resultado de saúde e sem comparar com marca de outra empresa como cópia.
+- O concierge mostra a 1ª curiosidade nos cartões desses itens (`concierge/outros.json`, campo `vs`).
+- Já feitos em 06/12/2026: Medicube (5 itens) e o Creme Corporal Angel (Mugler); marcas com ficha: Medicube, Victoria's Secret,
+  Mugler, Armaf. Sem fonte confiável ainda: Maison Alhambra, Ard Al Zaafaran, Isabelle La Belle.
