@@ -379,7 +379,7 @@ function atualizarConhecimento() {
   alvo.forEach(function (p) {
     if (Date.now() - t0 > 4.5 * 60000) return;            // folga para o limite de 6 min do Apps Script
     try {
-      var cands = buscaFragella(key, p), esc = cands.length ? confereCandidato(b, p, cands) : { i: -1, motivo: 'nada na busca' };
+      var cands = buscaFragella(key, p).filter(function (c) { return candidatoPlausivel(p, c); }), esc = cands.length ? confereCandidato(b, p, cands) : { i: -1, motivo: 'nenhum candidato da mesma marca com o nome inteiro' };
       var novo = esc.i >= 0 ? deFragella(cands[esc.i], esc.confianca, dia) : null;
       var atual = linha[p.i] ? linha[p.i].d : {};
       if (novo) { delete atual.sem_dados; for (var k in novo) if (!(k in atual) || k === 'fonte_fragella') atual[k] = novo[k]; }
@@ -416,15 +416,27 @@ function buscaFragella(key, p) {
   return out.slice(0, 12);
 }
 
+/* trava antes da IA: mesma marca e todas as palavras do nome da loja aparecem no nome do candidato
+ * (ex.: "Atlas Canyon" não casa com "Atlas"; "Amazonica" da Rayhaan não casa com "Amazonica" da Nose Clan) */
+function candidatoPlausivel(p, c) {
+  var tira = /\b(eau de parfum|eau de toilette|eau de cologne|extrait de parfum|parfum|extrato|edp|edt|for women and men|for women|for men|unisex)\b/g;
+  var marca = palavras(String(p.m || '').replace('Lattafa Pride', 'Lattafa')).filter(function (w) { return w.length > 2 && ['parfums', 'perfumes', 'paris', 'parfum'].indexOf(w) < 0; });
+  var mc = palavras(c.Brand);
+  if (marca.length && !marca.some(function (w) { return mc.indexOf(w) >= 0; }) && !(p.m === 'Paco Rabanne' && mc.indexOf('rabanne') >= 0)) return false;
+  var nomeLoja = palavras(sa(p.n).replace(tira, ' ')).filter(function (w) { return marca.indexOf(w) < 0; });
+  var nomeCand = palavras(sa(c.Name).replace(tira, ' '));
+  return nomeLoja.length > 0 && nomeLoja.every(function (w) { return nomeCand.indexOf(w) >= 0; });
+}
+
 /* o Claude Haiku confere se o candidato da Fragella é o MESMO perfume da loja (regra de ouro: na dúvida, nenhum) */
 function confereCandidato(b, p, cands) {
   var notas = p.nt.map(function (c) { return c.map(function (i) { return b.nl[i]; }).join(', '); });
   var t = 'PERFUME DA LOJA: marca ' + p.m + ' · nome ' + p.n + ' · concentração ' + (p.c || '?') + ' · ' + ({ M: 'masculino', F: 'feminino' }[p.g] || 'compartilhável') +
     ' · notas da loja: saída ' + notas[0] + ' | coração ' + notas[1] + ' | fundo ' + notas[2] + '\n\nCANDIDATOS DA BASE:\n' +
-    cands.map(function (c, i) { var n = c.Notes || {}; return i + ') ' + c.Name + ' | marca ' + c.Brand + ' | ' + (c.OilType || '?') + ' | ' + (c.Year || '?') + ' | ' + (c.Gender || '?') + ' | notas: ' + [].concat(n.Top || [], n.Middle || [], n.Base || []).slice(0, 9).join(', '); }).join('\n');
+    cands.map(function (c, i) { var n = c.Notes || {}; return i + ') ' + c.Name + ' | marca ' + c.Brand + ' | ' + (c.OilType || '?') + ' | ' + (c.Year || '?') + ' | ' + (c.Gender || '?') + ' | notas: ' + [].concat(n.Top || [], n.Middle || [], n.Base || []).map(function (x) { return (x && x.name) || x; }).slice(0, 9).join(', '); }).join('\n');
   var corpo = {
     model: prop('MODELO_TRIAGEM', 'claude-haiku-5-5'), max_tokens: 600,
-    system: 'Você confere cadastros de perfumes. Diga qual candidato é EXATAMENTE o mesmo perfume da loja. Regras: a marca tem de ser a mesma (Lattafa Pride = Lattafa; Paco Rabanne = Rabanne); flankers são outros perfumes (Intense, Elixir, Extrait, Noir, Gold, Silver, Sport, Absolu, Rouge, Night, Edition, edições de ano, Pour Homme x Pour Femme); concentração diferente escrita no nome é outro perfume; gênero oposto pesa contra; as notas ajudam a confirmar. Na dúvida, responda -1. Responda só com o JSON.',
+    system: 'Você confere cadastros de perfumes. Diga qual candidato é EXATAMENTE o mesmo perfume da loja (confianca "alta" só quando não há dúvida; versão parecida ou da mesma linha = -1). Regras: a marca tem de ser a mesma (Lattafa Pride = Lattafa; Paco Rabanne = Rabanne); flankers são outros perfumes (Intense, Elixir, Extrait, Noir, Gold, Silver, Sport, Absolu, Rouge, Night, Edition, edições de ano, Pour Homme x Pour Femme); concentração diferente escrita no nome é outro perfume; gênero oposto pesa contra; as notas ajudam a confirmar. Na dúvida, responda -1. Responda só com o JSON.',
     output_config: { effort: 'low', format: { type: 'json_schema', schema: { type: 'object', additionalProperties: false, required: ['indice', 'confianca', 'motivo'], properties: { indice: { type: 'integer' }, confianca: { type: 'string', enum: ['alta', 'media', 'nenhuma'] }, motivo: { type: 'string' } } } } },
     messages: [{ role: 'user', content: t }]
   };
@@ -432,7 +444,7 @@ function confereCandidato(b, p, cands) {
   if (r.cod !== 200) throw new Error('conferência ' + r.cod + ': ' + r.msg.slice(0, 60));
   var o = JSON.parse(((r.d.content || []).filter(function (c) { return c.type === 'text'; })[0] || {}).text || '{}');
   var i = +o.indice;
-  if (!(i >= 0 && i < cands.length) || o.confianca === 'nenhuma') return { i: -1, motivo: o.motivo || 'nenhum é o mesmo' };
+  if (!(i >= 0 && i < cands.length) || o.confianca !== 'alta') return { i: -1, motivo: o.motivo || 'nenhum é o mesmo com certeza' };
   return { i: i, confianca: o.confianca, motivo: o.motivo };
 }
 
@@ -450,7 +462,8 @@ function deFragella(f, conf, dia) {
   if (ex.length) k.fragella = ex.join(', ');
   if (f.perfumers) k.perfumistas = f.perfumers;
   var n = f.Notes || {};
-  if (n.Top || n.Middle || n.Base) k.piramide_fragella = 'saída ' + (n.Top || []).join(', ') + ' | coração ' + (n.Middle || []).join(', ') + ' | fundo ' + (n.Base || []).join(', ');
+  var nm = function (l) { return [].concat(l || []).map(function (x) { return (x && x.name) || x; }).filter(function (x) { return typeof x === 'string'; }).join(', '); };
+  if (n.Top || n.Middle || n.Base) k.piramide_fragella = 'saída ' + nm(n.Top) + ' | coração ' + nm(n.Middle) + ' | fundo ' + nm(n.Base);
   if (f['Main Accords']) k.acordes_fragella = [].concat(f['Main Accords']).slice(0, 8).join(', ');
   return k;
 }

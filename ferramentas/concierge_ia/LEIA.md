@@ -24,6 +24,16 @@ suedgrisoni (id na propriedade `CONHECIMENTO_ID`; padrão no código). Feita com
 das bases que a loja já puxou (ScentRev, Fragella e base compilada, na pasta Projetos Claude do PC). Os dados de terceiros
 NÃO vão para o GitHub. Para atualizar: rodar o script e subir o CSV como planilha nova (ou substituir o conteúdo) e trocar o id.
 
+**A base se atualiza sozinha (desde 06/12/2026):**
+- Robô diário no próprio Apps Script (`atualizarConhecimento`, gatilho das 6h criado por `instalarRobo`): perfume à venda que
+  ainda não está na planilha é buscado na Fragella (`FRAGELLA_KEY` nas Propriedades, colada pelo Nevander), o Claude Haiku confere
+  se é MESMO aquele perfume (flanker, concentração, gênero) e a linha entra na planilha. Não achou: `{"sem_dados": data}` e tenta
+  de novo em 30 dias. Relatório de cada rodada na aba "robô" da planilha. Até 20 perfumes por dia (`ROBO_POR_DIA`).
+- Tarefa semanal do Claude ("Concierge: parecidos da ScentRev"): no Chrome do Nevander (Playground da ScentRev logado), puxa os
+  "lembra" e o que quem usa diz dos perfumes que ainda não têm (`ferramentas/concierge_scentrev.py` + `concierge_scentrev.js`).
+- Por que isso existe: os perfumes novos dependiam da tarefa "Dossiê diário dos perfumes novos", pausada em 24/11/2026 a pedido do
+  Nevander (limite de uso do Claude). Em 06/12 havia 103 perfumes ativos sem dados.
+
 Custo médio: ~US$ 0,03 por pergunta (triagem ~US$ 0,005 + consultor ~US$ 0,025); tempo ~10 a 12 s. A planilha das perguntas
 mostra o custo e o tempo de cada etapa (coluna "Etapas").
 
