@@ -182,6 +182,25 @@
 @@ #lbcon .lbcn-pgk b { font: 500 10.5px/1.3 var(--v2-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--v2-gold-d) }
 @@ #lbcon .lbcn-pq { font: 500 12.5px/1.35 var(--v2-sans); color: #2B2722 }
 
+/* presente de Natal: prazo pelo CEP e mensagem do cartão */
+@@ #lbcon .lbcn-cep { display: flex; gap: 8px; margin: 4px 0 0 }
+@@ #lbcon .lbcn-cep input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; background: #fff; border: 1px solid #D9CFBC; border-radius: 23px; font: 400 16px var(--v2-sans); color: #14120F }
+@@ #lbcon .lbcn-cep button { height: 46px; padding: 0 18px; background: #14120F; border: 0; border-radius: 23px; font: 500 14px var(--v2-sans); color: #fff }
+@@ #lbcon .lbcn-fr { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 4px; padding: 0; list-style: none }
+@@ #lbcon .lbcn-fr li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #fff; border: 1px solid #E8E0D1; border-radius: 12px; font: 400 13px/1.3 var(--v2-sans); color: #2B2722 }
+@@ #lbcon .lbcn-fr li span { display: flex; flex-direction: column; gap: 2px }
+@@ #lbcon .lbcn-fr li span:last-child { align-items: flex-end; text-align: right; white-space: nowrap; font-weight: 600 }
+@@ #lbcon .lbcn-fr small { font-size: 12px; font-weight: 400; color: #5A5349 }
+@@ #lbcon .lbcn-fr em { font: 500 10.5px/1.2 var(--v2-sans); font-style: normal; color: #1E6B37 }
+@@ #lbcon .lbcn-fr .lbcn-fbom { border-color: #1E7A3E; box-shadow: 0 0 0 1px #1E7A3E inset }
+@@ #lbcon .lbcn-ct2 { padding: 16px 16px 14px; background: #fff; border: 1px solid var(--v2-gold-l); border-radius: 16px; box-shadow: 0 6px 18px rgba(122, 94, 42, .08) }
+@@ #lbcon .lbcn-ct2 .lbcn-k { display: block; margin: 0 0 6px; font: 500 10.5px/1.3 var(--v2-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-ct2 p { font: italic 500 19px/1.35 var(--v2-serif); color: #14120F }
+@@ #lbcon .lbcn-cta { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0 }
+@@ #lbcon .lbcn-cta .lbcn-mais, @@ #lbcon .lbcn-cta .lbcn-zap { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border-radius: 22px; font: 500 13.5px/1.2 var(--v2-sans); text-align: center; text-decoration: none }
+@@ #lbcon .lbcn-cta .lbcn-mais { background: #fff; border: 1px solid #D9CFBC; color: #14120F }
+@@ #lbcon .lbcn-cta .lbcn-zap { background: #1E7A3E; border: 0; color: #fff }
+
 /* quiz por imagens */
 @@ #lbcon .lbcn-o:has(> .lbcn-qz) { display: block; width: 100% }
 @@ #lbcon .lbcn-qz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100% }

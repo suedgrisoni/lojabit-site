@@ -7,14 +7,14 @@
   'use strict';
   var w = window, d = document;
   if (w.__lbCon) return;
-  var BASE = w.__lbV2Base || '', FOTO = 'https://cdn.awsli.com.br/', ZAP = 'https://wa.me/message/IDYQCXOLYE4QO1';
+  var BASE = w.__lbV2Base || '', FOTO = 'https://cdn.awsli.com.br/', ZAP = 'https://wa.me/message/IDYQCXOLYE4QO1', ZAPN = 'https://wa.me/5524981226521?text=';
   var D = null, POR = {}, pedido = null, EL = null, CONV = null, E = novo();
   /* IA ao vivo: o intermediário (Google Apps Script do Nevander, ferramentas/concierge_ia/Code.gs) guarda a chave e conversa
      com a IA. Vazio = IA desligada (o concierge segue só com as regras da casa, aqui no aparelho). */
   // intermediário no Apps Script (conta suedgrisoni@gmail.com, projeto "Concierge LOJABIT (IA)"); w.__lbConIA = '' desliga
   var IA = w.__lbConIA != null ? w.__lbConIA : 'https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec', HIST = [], MLIA = {};
 
-  function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0, dec: 0 }; }
+  function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0, dec: 0, natal: 0, cartao: 0 }; }
 
   /* ---------------- saber da casa ---------------- */
   // estilo: [chave, rótulo, famílias do site, acordes medidos, o porquê]
@@ -470,11 +470,12 @@
       if (gostou.length) op.push(['parecidos', 'Mais na pegada do ' + gostou[0].n]);
       if (novos.length && m.E) op.push(['novos', 'Ver o que chegou no meu estilo']);
       op.push(['zero', 'Começar do zero']);
-      diz(txt, chips(op, 'mem') + '<button type="button" class="lbcn-esq" data-a="mem" data-v="esquecer">Esquecer minhas preferências</button>');
+      if (NATAL) op.splice(op.length - 1, 0, ['natal', 'Presente de Natal']);
+      diz(txt, chips(op, 'mem').replace('data-a="mem" data-v="natal"', 'data-a="modo" data-v="natal"') + '<button type="button" class="lbcn-esq" data-a="mem" data-v="esquecer">Esquecer minhas preferências</button>');
       return;
     }
     diz('<h2>O que você procura <em>hoje?</em></h2><p>Eu conheço os ' + (D ? D.itens.length : '') + ' perfumes à venda na loja. Respondo em poucos toques e explico o porquê de cada indicação.</p>',
-      chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção']], 'modo'));
+      chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção']]), 'modo'));
   }
   function pergunta() {
     var m = E.modo;
@@ -552,6 +553,8 @@
     var b = d.createElement('div'); b.className = 'lbcn-rl'; b.innerHTML = lote.map(function (x) { return cartao(x[1]); }).join(''); CONV.appendChild(b);
     lote.forEach(function (x) { confere(x[1], b); });
     var op = [];
+    if (E.modo === 'presente' && (E.natal || NATAL)) op.push(['natalfr', 'Chega antes do Natal?'], ['cartao', 'Escrever a mensagem do cartão']);
+    else if (E.modo === 'presente') op.push(['cartao', 'Escrever a mensagem do cartão']);
     if (lote.length >= 2) op.push(['cmp', 'Comparar lado a lado']);
     if (VISTOS < LISTA.length && VISTOS < 12) op.push(['mais', 'Ver mais três']);
     if (!modoDec()) op.push(['dec', 'Prefiro provar antes (decant)']);
@@ -581,17 +584,18 @@
   function clique(ev) {
     var t = ev.target.closest ? ev.target.closest('[data-a]') : null; if (!t) return;
     var a = t.getAttribute('data-a'), v = t.getAttribute('data-v'), rot = t.textContent;
+    if (E.cartao === 2 && a !== 'iaq' && a !== 'ccopia') E.cartao = 0;
     if (a === 'colv') { var ml = memLe(); eu(rot); if (ml && ml.col) colecao(ml.col.join(', ')); return; }
     if (a === 'mem') {
       var me = memLe() || {}; eu(rot);
       if (v === 'esquecer') { try { localStorage.removeItem(MEMK); sessionStorage.removeItem('lbcon_pf'); } catch (x) {} E = novo(); LISTA = []; diz('<p>Pronto, esqueci. Nada do que você escolheu fica guardado neste aparelho.</p>'); inicio(); return; }
-      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção']], 'modo')); return; }
+      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção']]), 'modo')); return; }
       if (v === 'continua' && me.E) { E = novo(); for (var kk in me.E) E[kk] = me.E[kk]; E.passo = 9; resultado(); return; }
       if (v === 'parecidos') { var g0 = POR[(me.sac || []).concat(me.viu || []).filter(function (i) { return POR[i]; })[0]]; if (g0) { E = novo(); E.ref = g0.i; E.quem = g0.g !== 'U' ? g0.g : ''; E.est = []; var l = pegada(g0, 6, {}); LISTA = l.map(function (p, i) { return [100 - i, p]; }); VISTOS = 0; diz('<p>Na mesma pegada do <b>' + esc(g0.n) + '</b>, com frasco pronto para enviar:</p>'); mais(); } return; }
       if (v === 'novos' && me.E) { E = novo(); for (var k2 in me.E) E[k2] = me.E[k2]; var nv = {}; (NOVOS || []).forEach(function (p) { nv[p.i] = 1; }); LISTA = escolhe().filter(function (x) { return nv[x[1].i]; }); VISTOS = 0; if (!LISTA.length) { diz('<p>Dos que chegaram, nenhum bate com o seu estilo de antes. Veja os que mais combinam com você hoje:</p>'); resultado(); } else { diz('<p>Chegaram depois da sua última visita e combinam com o que você procura:</p>'); mais(); } return; }
       return;
     }
-    if (a === 'modo') { E = novo(); LISTA = []; E.modo = v; eu(rot); pergunta(); }
+    if (a === 'modo') { E = novo(); LISTA = []; E.modo = v === 'natal' ? 'presente' : v; E.natal = v === 'natal' ? 1 : 0; eu(rot); if (E.natal) diz('<p>Que bom presentear no Natal. Eu indico o perfume, confiro se chega antes do dia 24 e escrevo a mensagem do cartão.</p>'); pergunta(); }
     else if (a === 'quem') { E.quem = v; E.passo = Math.max(E.passo, 1); eu(rot); pergunta(); }
     else if (a === 'est') {
       if (v === '?') { eu(rot); diz('<p>Claro. Cada estilo passa uma sensação diferente:</p><dl class="lbcn-g">' + EST.map(function (e) { return '<dt>' + esc(e[1]) + '</dt><dd>' + esc(e[4]) + '</dd>'; }).join('') + '</dl><p>Qual deles combina mais com você? Escolha até dois.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }), 'est', true)); return; }
@@ -628,6 +632,10 @@
       var ids = blk ? [].map.call(blk.querySelectorAll('article[data-id]'), function (x) { return x.getAttribute('data-id'); }) : [];
       eu(rot); compara(ids);
     }
+    else if (a === 'ccopia') {
+      var bx = t.closest('.lbcn-b'), msg = bx && bx.getAttribute('data-msg');
+      if (msg) { try { navigator.clipboard.writeText(msg).then(function () { t.textContent = 'Mensagem copiada'; }, function () { t.textContent = 'Selecione e copie o texto'; }); } catch (x) { t.textContent = 'Selecione e copie o texto'; } }
+    }
     else if (a === 'addc') {
       if (t.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
       var cb = t.closest('[data-id]'); if (cb) memPoe('sac', cb.getAttribute('data-id'));
@@ -641,6 +649,8 @@
       else if (v === 'est') { E.est = []; E.passo = 1; diz('<p>Vamos trocar. Qual destes cheiros te atrai? Toque em até dois.</p>', quizEst()); E.passo = 4; }
       else if (v === 'quando') diz('<p>Para quando é esse perfume?</p>', quizQdo());
       else if (v === 'teto') diz('<p>Até quanto você quer investir?</p>', chips(modoDec() ? TETOS_DEC : TETOS, 'teto'));
+      else if (v === 'natalfr') natalFrete();
+      else if (v === 'cartao') cartaoPergunta();
       else if (v === 'zap') diz('<p>Nevander e Carla respondem pelo WhatsApp e indicam pelo seu gosto.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>');
       else if (v === 'dec') { E.dec = 1; if (E.teto && E.teto > 150) E.teto = 0; DECX = 1; diz('<p>' + DECANT + ' ' + DECANT_PRA + ' Comprando 3 decants você ganha 5% de desconto; 6, 10%; 9, 15%.</p>'); resultado(); }
     }
@@ -660,7 +670,7 @@
       var ar = t.closest('[data-id]'), sel2 = ar.querySelector('[data-a="tam"][aria-pressed="true"]');
       if (t.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
       if (!sel2) return;
-      var idv = sel2.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando na sacola…'; memPoe('sac', ar.getAttribute('data-id'));
+      var idv = sel2.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando na sacola…'; memPoe('sac', ar.getAttribute('data-id')); if (E.modo === 'presente') PRES_ID = ar.getAttribute('data-id');
       fetch('/carrinho/produto/' + idv + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola · ver sacola'; })
         .catch(function () { location.href = '/carrinho/produto/' + idv + '/adicionar'; });
     }
@@ -694,7 +704,9 @@
   }
   function livre(t) {
     if (!D) return;
+    if (E.cartao === 2 && !/mensag|cartao|curt|roman|divert|carinh|formal|\btom\b|emocion|engracad/.test(sa(t))) E.cartao = 0;
     if (E.modo === 'colecao' && E.passo === 1) return colecao(t);
+    if (E.cartao === 1) return cartaoTexto(t);
     if (!iaLigada() || (E.modo === 'presente' && E.passo === 3)) return livreLocal(t);
     var ach = achaPerfume(t), st = sa(t);
     // só o nome de um perfume: abre a explicação completa dele (é mais rico e não gasta IA)
@@ -750,6 +762,7 @@
     HIST.push({ r: 'u', t: q });
     HIST.push({ r: 'a', t: r.texto + (itens.length ? ' [indiquei: ' + itens.map(function (x) { return nomeC(POR[x.i]); }).join(', ') + ']' : '') });
     if (HIST.length > 12) HIST = HIST.slice(-12);
+    if (E.cartao === 2 && r.texto && !itens.length) { mostraCartao(String(r.texto).replace(/\*\*/g, '').trim()); var opc = (r.sugestoes || []).slice(0, 3).map(function (x) { return [x, x]; }); if (opc.length) { var oc = d.createElement('div'); oc.className = 'lbcn-o'; oc.innerHTML = chips(opc, 'iaq'); CONV.appendChild(oc); } E.cartao = 2; return; }
     diz('<div class="lbcn-ia">' + fmt(r.texto || '') + '</div>');
     if (itens.length) {
       itens.forEach(function (x) { if (x.ml) MLIA[x.i] = x.ml; });
@@ -779,6 +792,7 @@
   }
 
   function livreLocal(t) {
+    if (E.cartao === 1) return cartaoTexto(t);
     var s = sa(t), mudou = [], est = [];
     if (E.modo === 'entender' || /\b(explica|explique|me fala|fala do|fala sobre|como e o|o que e o|notas do|notas da|entender)\b/.test(s) || (E.modo === 'presente' && E.passo === 3)) {
       var ach = achaPerfume(t);
@@ -899,6 +913,86 @@
     var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (sug.length > 1 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + chips([['zap', 'Falar com a loja']], 'ajuste'); CONV.appendChild(o);
   }
 
+  /* ---------------- PRESENTE DE NATAL COMPLETO (06/12/2026) ----------------
+     De 15/11 a 24/12: "Presente de Natal" no menu. Indica (fluxo do presente), mostra se chega antes do Natal pelo CEP
+     (o mesmo cálculo de frete do site, /carrinho/frete; o CEP não vai para a IA nem fica guardado), e escreve a mensagem
+     do cartão com a IA (a loja faz o cartão com a mensagem quando o cliente pede; o pedido vai pelo WhatsApp). */
+  var NATAL = (function () { var a = new Date(Date.now() - 108e5), m = a.getUTCMonth(), d0 = a.getUTCDate(); return (m === 10 && d0 >= 15) || (m === 11 && d0 <= 24); })();
+  var FER = ['2026-12-25', '2027-01-01', '2027-02-08', '2027-02-09', '2027-03-26', '2027-04-21', '2027-05-01', '2027-05-27', '2027-09-07', '2027-10-12', '2027-11-02', '2027-11-15', '2027-11-20', '2027-12-25'];
+  var DSEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  function diaUtil(x) { var w = x.getUTCDay(); return w && w < 6 && FER.indexOf(x.toISOString().slice(0, 10)) < 0; }
+  function maisDia(x) { return new Date(x.getTime() + 864e5); }
+  function chegaEm(n, base) {                      // mesma conta do site: conta a partir do próximo dia útil (pedido depois das 13h vai para o dia seguinte)
+    var a = base || new Date(Date.now() - 108e5), x = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()));
+    if (!diaUtil(x) || (!base && a.getUTCHours() >= 13)) { do x = maisDia(x); while (!diaUtil(x)); }
+    for (var i = 0; i < n; i++) { do x = maisDia(x); while (!diaUtil(x)); }
+    return x;
+  }
+  function natalLimite() { var a = new Date(Date.now() - 108e5); return Date.UTC(a.getUTCFullYear(), 11, 23); }
+  function fmtDia(x) { return DSEM[x.getUTCDay()] + '., ' + ('0' + x.getUTCDate()).slice(-2) + '/' + ('0' + (x.getUTCMonth() + 1)).slice(-2); }
+  function ultimoDia(n) {                          // último dia para pedir e ainda chegar até 23/12
+    var lim = natalLimite(), a = new Date(Date.now() - 108e5), x = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate())), ult = null;
+    for (var k = 0; k < 40; k++) { if (diaUtil(x) && chegaEm(n, x).getTime() <= lim) ult = x; x = maisDia(x); }
+    return ult;
+  }
+  function presenteAtual() {                       // o perfume do presente: o que foi para a sacola agora, senão o 1º do último resultado
+    var m = memLe() || {}, ult = CONV ? [].slice.call(CONV.querySelectorAll('.lbcn-rl')).pop() : null, a = ult && ult.querySelector('article[data-id]');
+    var id = (PRES_ID && POR[PRES_ID]) ? PRES_ID : a ? a.getAttribute('data-id') : (m.sac || [])[0];
+    return POR[id] || null;
+  }
+  var PRES_ID = '';
+  function natalFrete() {
+    var p = presenteAtual(); if (!p) { diz('<p>Escolha primeiro o perfume do presente que eu confiro o prazo.</p>'); return; }
+    var t = tamanhoIdeal(p);
+    var b = diz('<p>Para saber se o <b>' + esc(p.n) + '</b> chega antes do Natal, digite o CEP de quem vai receber. Ele serve só para calcular o frete, como na página do perfume.</p>' +
+      '<form class="lbcn-cep"><input type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-label="CEP de entrega"><button type="submit">Ver prazos</button></form><div class="lbcn-cepr"></div>');
+    var f = b.querySelector('form'), out = b.querySelector('.lbcn-cepr');
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var cep = (f.querySelector('input').value || '').replace(/\D/g, '');
+      if (cep.length !== 8) { out.innerHTML = '<p class="lbcn-mi">Confira o CEP: são 8 números.</p>'; return; }
+      out.innerHTML = '<p class="lbcn-mi">Calculando…</p>';
+      fetch('/carrinho/frete?cep=' + cep + '&produto_id=' + encodeURIComponent(t[3]) + '&quantidade=1', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (l) {
+        if (!l || !l.length || l.estado === 'erro') { out.innerHTML = '<p class="lbcn-mi">Não achei formas de envio para esse CEP. Confira o número ou fale com a loja.</p>'; return; }
+        var lim = natalLimite(), linhas = l.filter(function (x) { return x.name; }).map(function (x) {
+          var n = parseInt(x.deliveryTime, 10) || 0, ret = /retir/i.test(x.name), dt = chegaEm(n), ok = dt.getTime() <= lim;
+          return { nome: ret ? 'Retirar na loja (Volta Redonda)' : x.name, preco: +x.price || 0, dt: dt, ok: ok, n: n, ret: ret, gratis: !+x.price && !ret };
+        }).sort(function (a, b) { return (b.ok - a.ok) || a.preco - b.preco || a.dt - b.dt; });
+        var melhor = linhas.filter(function (x) { return x.ok; })[0], gr = linhas.filter(function (x) { return x.gratis; })[0];
+        var h = '<ul class="lbcn-fr">' + linhas.slice(0, 5).map(function (x) {
+          return '<li' + (x === melhor ? ' class="lbcn-fbom"' : '') + '><span><b>' + esc(x.nome) + '</b><small>' + (x.ret ? 'pronto a partir de ' : 'chega até ') + fmtDia(x.dt) + '</small></span><span>' + (x.preco ? brl(x.preco) : 'grátis') + (x.ok ? '<em>a tempo para o Natal</em>' : '') + '</span></li>';
+        }).join('') + '</ul>';
+        if (melhor) h += '<p class="lbcn-mi">' + (melhor.gratis ? 'Com o frete grátis ele já chega a tempo.' : 'A opção marcada é a mais em conta que chega a tempo.') + '</p>';
+        else h += '<p class="lbcn-mi">Pelo prazo de hoje, nenhuma forma de envio chega até 23/12 nesse CEP. Fale com a loja: dá para ver uma alternativa.</p>';
+        if (gr && !gr.ok) { var ud = ultimoDia(gr.n); if (ud) h += '<p class="lbcn-mi">Com frete grátis, pedidos até ' + fmtDia(ud) + ' chegam antes do Natal.</p>'; }
+        else if (gr && gr.ok) { var ud2 = ultimoDia(gr.n); if (ud2) h += '<p class="lbcn-mi">Com frete grátis, dá para pedir até ' + fmtDia(ud2) + ' e ainda chegar antes do Natal.</p>'; }
+        out.innerHTML = h;
+      }).catch(function () { out.innerHTML = '<p class="lbcn-mi">Não consegui calcular agora. Tente de novo em instantes.</p>'; });
+    });
+    try { f.querySelector('input').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function cartaoPergunta() {
+    var p = presenteAtual();
+    E.cartao = 1;
+    diz('<p>Vamos escrever a mensagem do cartão' + (p ? ' do <b>' + esc(p.n) + '</b>' : '') + '. Para quem é e qual o tom? Escreva aqui embaixo, por exemplo: <i>minha mãe, carinhoso</i> ou <i>meu namorado, romântico</i>.</p>');
+    foca();
+  }
+  function cartaoTexto(t) {
+    var p = presenteAtual(); E.cartao = 2;
+    var q = 'Escreva a mensagem do cartão de ' + (E.natal || NATAL ? 'Natal' : 'presente') + ' que vai junto do presente' + (p ? ' (o perfume ' + nomeC(p) + ')' : '') + '. Para quem e tom: ' + t;
+    if (iaLigada()) return perguntaIA(q);
+    var tom = sa(t), ab = /roman|namor|espos|marido|amor/.test(tom) ? 'Para você, que deixa tudo mais bonito' : /divert|amig|brinc/.test(tom) ? 'Para alguém que é pura alegria' : 'Para você, com todo o carinho';
+    var msg = ab + ': que este ' + (NATAL ? 'Natal' : 'presente') + ' traga momentos tão especiais quanto você.' + (p ? ' Escolhi o ' + p.n + ' pensando em você, para te acompanhar nos melhores dias.' : '') + ' Com carinho,';
+    mostraCartao(msg);
+  }
+  function mostraCartao(msg) {
+    E.cartao = 0;
+    var b = diz('<div class="lbcn-ct2"><span class="lbcn-k">Mensagem do cartão</span><p>' + esc(msg) + '</p></div>' +
+      '<div class="lbcn-cta"><button type="button" class="lbcn-mais" data-a="ccopia">Copiar mensagem</button><a class="lbcn-zap" target="_blank" rel="noopener" href="' + ZAPN + encodeURIComponent('Olá! Fiz (ou vou fazer) um pedido de presente e gostaria do cartão com esta mensagem: "' + msg + '"') + '">Pedir o cartão no WhatsApp</a></div>' +
+      '<p class="lbcn-mi">A loja embala o presente e faz o cartão com a sua mensagem: é só pedir no WhatsApp.</p>');
+    b.setAttribute('data-msg', msg);
+  }
+
   /* ---------------- COMPARADOR LADO A LADO (06/12/2026) ----------------
      Os 2 ou 3 perfumes do último resultado, lado a lado: doçura, frescor, amadeirado, fixação, projeção, quando usar e o
      fundo (a parte que fica). Só o lado bom: cada linha destaca quem vai mais longe nela; nada de "fraco" ou "ruim". */
@@ -1009,7 +1103,6 @@
      2) decants na sacola sem fechar a faixa de desconto: indica os que faltam, na mesma pegada do que já está lá;
         só frascos: indica um para a outra hora do dia (dia ou noite), com o mesmo gosto;
      3) atalho para tirar dúvida com o concierge. O frete grátis e a faixa dos decants o site já mostra. */
-  var ZAPN = 'https://wa.me/5524981226521?text=';
   function sacola(box, vids) {
     carrega(function (b) {
       var some = function () { if (box.parentNode) box.parentNode.removeChild(box); };
@@ -1073,7 +1166,7 @@
       var vazio = !CONV.querySelector('.lbcn-u') && !CONV.querySelector('.lbcn-rl');
       if (arg.id && POR[arg.id]) { if (vazio) { CONV.innerHTML = ''; inicio(); } abreDet(String(arg.id)); return; }
       if (arg.texto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; eu(arg.texto); livre(arg.texto); return; }
-      if (arg.modo) { voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; E.modo = arg.modo; diz('<h2>' + { mim: 'Vamos achar o seu perfume', presente: 'Vamos acertar no presente', provar: 'Provar antes do frasco', entender: 'Entender um perfume' }[arg.modo] + '</h2>'); pergunta(); return; }
+      if (arg.modo) { voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; E.modo = arg.modo === 'natal' ? 'presente' : arg.modo; E.natal = arg.modo === 'natal' || (arg.modo === 'presente' && NATAL) ? 1 : 0; diz('<h2>' + ({ mim: 'Vamos achar o seu perfume', presente: E.natal ? 'Vamos acertar no presente de Natal' : 'Vamos acertar no presente', natal: 'Vamos acertar no presente de Natal', provar: 'Provar antes do frasco', entender: 'Entender um perfume', colecao: 'Completar minha coleção' }[arg.modo] || '') + '</h2>'); pergunta(); return; }
       if (vazio) { CONV.innerHTML = ''; E = novo(); inicio(); }
     });
   }

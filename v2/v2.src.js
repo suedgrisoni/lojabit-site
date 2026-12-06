@@ -57,12 +57,13 @@
     if (!host) return;
     var depois = cel() ? host.querySelector('.lbx-hero') : null;      // no celular: logo abaixo do quadro preto do topo
     var e = d.createElement('section'); e.id = 'lbconHome'; e.setAttribute('aria-label', 'Concierge de perfumes');
-    var t = [['mim', 'Para mim', 'achar meu próximo perfume'], ['presente', 'Para presente', 'acertar no gosto de alguém'], ['provar', 'Provar antes do frasco', 'decants de 5, 10 e 30 ml'], ['entender', 'Entender um perfume', 'notas, quando usar e borrifadas']];
+    var a0 = new Date(Date.now() - 108e5), natal = (a0.getUTCMonth() === 10 && a0.getUTCDate() >= 15) || (a0.getUTCMonth() === 11 && a0.getUTCDate() <= 24);
+    var t = [['mim', 'Para mim', 'achar meu próximo perfume'], natal ? ['natal', 'Presente de Natal', 'indico, vejo o prazo e escrevo o cartão'] : ['presente', 'Para presente', 'acertar no gosto de alguém'], ['provar', 'Provar antes do frasco', 'decants de 5, 10 e 30 ml'], ['entender', 'Entender um perfume', 'notas, quando usar e borrifadas']];
     e.innerHTML = '<div class="lbch-in"><div class="lbch-tx"><span class="lbch-k">Concierge @LOJABIT</span><h2>O que você procura <em>hoje?</em></h2>' +
       '<p>Eu te ajudo a escolher em poucos toques, com o porquê de cada indicação.</p>' +
       (voltou() ? '<button type="button" class="lbch-volta" data-m="">Continuar de onde parei</button>' : '') +
       '<form class="lbch-f"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Escreva o que procura" placeholder="Ou escreva: doce para a noite até R$ 300"><button type="submit" aria-label="Perguntar ao concierge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></form></div>' +
-      '<div class="lbch-g">' + t.map(function (x, i) { return '<button type="button" class="lbch-t' + (i === 0 ? ' lbch-t1' : '') + '" data-m="' + x[0] + '">' + ICO[x[0]] + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>'; }).join('') + '</div></div>';
+      '<div class="lbch-g">' + t.map(function (x, i) { return '<button type="button" class="lbch-t' + (i === 0 ? ' lbch-t1' : '') + '" data-m="' + x[0] + '">' + (ICO[x[0]] || ICO.presente) + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>'; }).join('') + '</div></div>';
     if (depois && depois.parentNode === host) host.insertBefore(e, depois.nextSibling); else host.insertBefore(e, host.firstChild);
     r.classList.add('lbcon-h');
     e.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-m]') : null; if (b) concierge(b.getAttribute('data-m') ? { modo: b.getAttribute('data-m') } : {}); });
