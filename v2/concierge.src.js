@@ -44,6 +44,38 @@
     ['frio', 'Frio', [5], 'No frio os perfumes quentes e doces ficam mais gostosos e duram mais.']
   ];
   var QDOK = {}; QDO.forEach(function (q) { QDOK[q[0]] = q; });
+  /* QUIZ POR IMAGENS (06/12/2026): no celular, "como você quer cheirar" e "para quando" viram figuras de sensação.
+     Desenhos próprios (SVG, sem foto de terceiros): [chave do estilo/ocasião, nome da sensação, cor 1, cor 2, desenho] */
+  var SV = function (d) { return '<svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var QZE = [
+    ['doce', 'Café e chocolate', '#F3E4D3', '#E2C6A6', SV('<path d="M14 30h30v7a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z"/><path d="M44 33h3a5 5 0 0 1 0 10h-4"/><path d="M22 24c-2-3 2-5 0-8M30 24c-2-3 2-5 0-8M38 24c-2-3 2-5 0-8M10 55h40"/>')],
+    ['baunilha', 'Baunilha cremosa', '#FAF1DC', '#EEDDB2', SV('<path d="M12 56c10-14 20-26 34-36M18 58c10-14 20-26 34-36"/><circle cx="44" cy="12" r="4"/><circle cx="51" cy="17" r="4"/><circle cx="48" cy="25" r="4"/><circle cx="39" cy="24" r="4"/><circle cx="37" cy="16" r="4"/><circle cx="44" cy="19" r="1.5"/>')],
+    ['fresco', 'Mar e brisa', '#E3F0F4', '#BFDCE6', SV('<circle cx="44" cy="18" r="7"/><path d="M44 5v3M55 18h3M52 10l2-2M36 10l-2-2"/><path d="M6 38c6-5 10-5 16 0s10 5 16 0 10-5 16 0M6 48c6-5 10-5 16 0s10 5 16 0 10-5 16 0"/>')],
+    ['amadeirado', 'Madeira e floresta', '#E6EADF', '#C9D1BC', SV('<path d="M32 6l-11 15h6l-9 13h8l-9 12h30l-9-12h8l-9-13h6z"/><path d="M32 46v12M24 58h16"/>')],
+    ['especiado', 'Especiarias', '#F5E1D6', '#E5B9A2', SV('<path d="M32 10l4 14 12-8-8 12 14 4-14 4 8 12-12-8-4 14-4-14-12 8 8-12-14-4 14-4-8-12 12 8z"/><circle cx="32" cy="32" r="3"/>')],
+    ['floral', 'Jardim de flores', '#F7E3E6', '#EBC2C9', SV('<circle cx="32" cy="16" r="6"/><circle cx="42" cy="24" r="6"/><circle cx="38" cy="35" r="6"/><circle cx="26" cy="35" r="6"/><circle cx="22" cy="24" r="6"/><circle cx="32" cy="27" r="3"/><path d="M32 41v17M32 52c-6-1-10-5-11-10 6 0 10 4 11 10z"/>')],
+    ['frutado', 'Frutas maduras', '#FBE6DC', '#F2C3AE', SV('<circle cx="23" cy="45" r="8"/><circle cx="42" cy="47" r="8"/><path d="M23 37c1-12 8-21 17-25M42 39c-1-10-2-19-2-27"/><path d="M40 12c5-4 11-3 14 1-5 3-10 3-14-1z"/>')],
+    ['ambar', 'Âmbar e resinas', '#F8E7CC', '#EBC48A', SV('<path d="M32 8c9 13 15 21 15 30a15 15 0 0 1-30 0c0-9 6-17 15-30z"/><path d="M25 40a8 8 0 0 0 6 7"/>')],
+    ['oud', 'Oud e incenso', '#ECE2EA', '#CDB6C8', SV('<path d="M16 58l22-22M38 36l4-4"/><path d="M44 28c4-4-2-7 2-11s-2-7 2-11M36 26c3-3-1-6 2-9"/>')],
+    ['couro', 'Couro e tabaco', '#EADFD5', '#C7AE98', SV('<path d="M8 30h24v5a11 11 0 0 1-11 11h-2A11 11 0 0 1 8 35z"/><path d="M32 33h14l8-6"/><path d="M16 24c-2-3 2-5 0-8M24 24c-2-3 2-5 0-8"/>')],
+    ['aromatico', 'Lavanda e ervas', '#ECE7F4', '#CFC3E6', SV('<path d="M32 58V22"/><ellipse cx="32" cy="12" rx="3" ry="4"/><ellipse cx="27" cy="19" rx="3" ry="4"/><ellipse cx="37" cy="19" rx="3" ry="4"/><ellipse cx="27" cy="27" rx="3" ry="4"/><ellipse cx="37" cy="27" rx="3" ry="4"/><path d="M32 46c-7 0-11-4-12-9 6 0 11 3 12 9zM32 50c6 0 10-4 11-8-5 0-10 3-11 8z"/>')],
+    ['atalcado', 'Roupa limpa', '#EEF2F5', '#D5DEE5', SV('<circle cx="26" cy="34" r="12"/><circle cx="44" cy="22" r="7"/><circle cx="46" cy="44" r="5"/><path d="M19 29a7 7 0 0 1 6-5M40 19a4 4 0 0 1 3-2"/>')]
+  ];
+  var QZQ = {
+    dia: ['Dia a dia', '#FBF0D9', '#F1DCA9', SV('<path d="M8 44h48"/><path d="M18 44a14 14 0 0 1 28 0"/><path d="M32 18v6M14 26l4 4M50 26l-4 4M8 36h4M52 36h4"/><path d="M14 52h36"/>')],
+    trabalho: ['Trabalho', '#E9EDF1', '#C9D3DD', SV('<rect x="10" y="22" width="44" height="30" rx="4"/><path d="M24 22v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5M10 34h44M30 34v4h4v-4"/>')],
+    noite: ['Noite e festa', '#E4E1EE', '#B9B2D3', SV('<path d="M38 10a20 20 0 1 0 16 28A16 16 0 0 1 38 10z"/><path d="M16 14v6M13 17h6M50 50v4M48 52h4"/>')],
+    encontro: ['Encontro', '#F6E1E3', '#E6B9BE', SV('<path d="M14 10h14l-1 10a6 6 0 0 1-12 0zM21 26v20M15 46h12M36 10h14l-1 10a6 6 0 0 1-12 0zM43 26v20M37 46h12"/><path d="M32 54c-3-3-6-4-6-7a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 3-3 4-6 7z"/>')],
+    calor: ['Calor', '#FCE7D3', '#F4C29A', SV('<circle cx="32" cy="30" r="10"/><path d="M32 8v6M32 46v6M10 30h6M48 30h6M16 14l4 4M48 14l-4 4M16 46l4-4M48 46l-4-4"/><path d="M14 58c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0"/>')],
+    frio: ['Frio', '#E6EFF6', '#C2D6E8', SV('<path d="M32 8v48M11 20l42 24M11 44l42-24"/><path d="M26 12l6 6 6-6M26 52l6-6 6 6M10 28l8 0-4-7M54 36l-8 0 4 7M10 36l8 0-4 7M54 28l-8 0 4-7"/>')]
+  };
+  function quadros(lst, ac, multi) {   // lst: [[valor, nome, cor1, cor2, desenho, legenda]]
+    return '<div class="lbcn-qz">' + lst.map(function (x) {
+      return '<button type="button" class="lbcn-qt" data-a="' + ac + '" data-v="' + esc(x[0]) + '"' + (multi ? ' aria-pressed="false"' : '') + ' style="--q1:' + x[2] + ';--q2:' + x[3] + '">' + x[4] + '<b>' + esc(x[1]) + '</b>' + (x[5] ? '<small>' + esc(x[5]) + '</small>' : '') + '</button>';
+    }).join('') + (multi ? '<button type="button" class="lbcn-ok" data-a="' + ac + '-ok" disabled>Continuar</button>' : '') + '</div>';
+  }
+  function quizEst() { return quadros(QZE.map(function (q) { return [q[0], q[1], q[2], q[3], q[4], ESTK[q[0]][1].replace(/,.*/, '').toLowerCase()]; }), 'est', true); }
+  function quizQdo() { return quadros(QDO.map(function (q) { var z = QZQ[q[0]]; return [q[0], z[0], z[1], z[2], z[3], '']; }), 'quando'); }
   // frasco lacrado primeiro (pedido do Nevander, 06/12/2026): as faixas de valor são de frasco; decant só quando o cliente quer provar
   var TETOS = [[300, 'Até R$ 300'], [500, 'Até R$ 500'], [1000, 'Até R$ 1.000'], [0, 'Sem limite']];
   var TETOS_DEC = [[50, 'Até R$ 50 por decant'], [100, 'Até R$ 100 por decant'], [0, 'Sem limite']];
@@ -461,8 +493,8 @@
       return resultado();
     }
     if (E.passo < 1) return diz('<p>' + (m === 'provar' ? 'Boa escolha. ' + DECANT + ' Com ele você usa o perfume por vários dias antes de decidir pelo frasco. ' : '') + 'Para começar: você prefere perfumes…</p>', chips([['M', 'Masculinos'], ['F', 'Femininos'], ['', 'Tanto faz']], 'quem'));
-    if (E.passo < 2) return diz('<p>Como você quer cheirar? Escolha até dois estilos.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }).concat([['?', 'Não sei, me explica']]), 'est', true));
-    if (E.passo < 3) return diz('<p>Para quando é esse perfume?</p>', chips(QDO.map(function (q) { return [q[0], q[1]]; }), 'quando'));
+    if (E.passo < 2) return diz('<p>Qual destes cheiros te atrai? Toque em até dois.</p>', quizEst());
+    if (E.passo < 3) return diz('<p>Para quando é esse perfume?</p>', quizQdo());
     if (E.passo < 4) return diz('<p>' + (m === 'provar' ? 'Até quanto por decant?' : 'Até quanto você quer investir no frasco?') + '</p>', chips(m === 'provar' ? TETOS_DEC : TETOS, 'teto'));
     resultado();
   }
@@ -570,7 +602,7 @@
     }
     else if (a === 'est-ok') {
       var s = t.parentNode.querySelectorAll('[data-a="est"][aria-pressed="true"]'); E.est = [].map.call(s, function (x) { return x.getAttribute('data-v'); });
-      eu([].map.call(s, function (x) { return x.textContent; }).join(' e ')); E.passo = Math.max(E.passo, 2);
+      eu([].map.call(s, function (x) { var b = x.querySelector('b'); return (b || x).textContent; }).join(' e ')); E.passo = Math.max(E.passo, 2);
       diz('<p>' + E.est.map(function (k) { return '<b>' + esc(ESTK[k][1]) + '.</b> ' + esc(ESTK[k][4]); }).join('<br>') + '</p>');
       if (E.passo >= 4 || E.quando) { E.passo = 4; resultado(); } else pergunta();
     }
@@ -606,8 +638,8 @@
     else if (a === 'ajuste') {
       eu(rot);
       if (v === 'mais') mais();
-      else if (v === 'est') { E.est = []; E.passo = 1; diz('<p>Vamos trocar. Como você quer cheirar? Escolha até dois estilos.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }), 'est', true)); E.passo = 4; }
-      else if (v === 'quando') diz('<p>Para quando é esse perfume?</p>', chips(QDO.map(function (q) { return [q[0], q[1]]; }), 'quando'));
+      else if (v === 'est') { E.est = []; E.passo = 1; diz('<p>Vamos trocar. Qual destes cheiros te atrai? Toque em até dois.</p>', quizEst()); E.passo = 4; }
+      else if (v === 'quando') diz('<p>Para quando é esse perfume?</p>', quizQdo());
       else if (v === 'teto') diz('<p>Até quanto você quer investir?</p>', chips(modoDec() ? TETOS_DEC : TETOS, 'teto'));
       else if (v === 'zap') diz('<p>Nevander e Carla respondem pelo WhatsApp e indicam pelo seu gosto.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>');
       else if (v === 'dec') { E.dec = 1; if (E.teto && E.teto > 150) E.teto = 0; DECX = 1; diz('<p>' + DECANT + ' ' + DECANT_PRA + ' Comprando 3 decants você ganha 5% de desconto; 6, 10%; 9, 15%.</p>'); resultado(); }
