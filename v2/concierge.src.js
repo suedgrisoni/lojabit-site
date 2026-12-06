@@ -411,6 +411,7 @@
       ev.preventDefault(); var i = EL.querySelector('.lbcn-f input'), t = i.value.trim(); if (!t) return; i.value = ''; i.blur(); eu(t); livre(t);
     });
     if (w.__lbMic) w.__lbMic(EL.querySelector('.lbcn-f'), function (t) { eu(t); livre(t); });   // perguntar por voz (v2.js)
+    if (w.__lbCam) w.__lbCam(EL.querySelector('.lbcn-f'), function (f) { fotoFrasco(f); });    // foto do frasco (v2.js)
     CONV.addEventListener('click', clique);
     EL.querySelector('.lbcn-d').addEventListener('click', clique);
     EL.querySelector('.lbcn-d').addEventListener('submit', function (ev) {
@@ -635,11 +636,15 @@
     if (a === 'modo' && v === 'kits') { eu(rot); kitsInicio(); return; }
     if (a === 'kit') {
       eu(rot); E.modo = 'kits'; E.kit = v;
-      if (v.indexOf('_') < 0 && !E.quem) { diz('<p>Para quem é o kit?</p>', chips([['F', 'Para ela'], ['M', 'Para ele'], ['U', 'Tanto faz']], 'kitg')); return; }
-      mostraKit(v, v.indexOf('_') > 0 ? (v.indexOf('ela') === 0 ? 'F' : 'M') : (E.quem || 'U')); return;
+      carregaKits(function () {
+        if (kitTemG(v) && !E.quem) { diz('<p>Para quem é o kit?</p>', chips([['F', 'Para ela'], ['M', 'Para ele'], ['U', 'Tanto faz']], 'kitg')); return; }
+        mostraKit(v, v === 'casal' ? 'C' : v.indexOf('_') > 0 ? (v.indexOf('ela') === 0 ? 'F' : 'M') : (E.quem || 'U'));
+      });
+      return;
     }
     if (a === 'kitg') { eu(rot); E.quem = v === 'U' ? '' : v; mostraKit(E.kit, v); return; }
     if (a === 'kitadd') { kitAdd(t); return; }
+    if (a === 'foto') { var fi = EL.querySelector('.lbcn-f .lbcam-f'); if (fi) { fi.value = ''; fi.click(); } return; }
     if (a === 'ktam') {
       var ak = t.closest('.lbkt'), nk = d.createElement('div');
       nk.innerHTML = kitHtml(ak.getAttribute('data-ids').split(','), 'dec', ak.querySelector('h3').textContent, (ak.querySelector('.lbkt-d') || {}).textContent, +v, ak.getAttribute('data-kc'));
@@ -1281,10 +1286,21 @@
      esgotou e põe o kit inteiro na sacola com um toque, indo direto para a finalização.
      O "kit de descoberta" usa o mesmo cartão com os 3 primeiros da indicação da pessoa, em decant. */
   var KITS = null, kpedido = null;
-  var KTEMA = [['doce', 'Doce', 'Baunilha, caramelo e gourmand: os que rendem elogio.'], ['citrico', 'Cítrico', 'Limpos e frescos, de banho tomado, para o calor e o dia.'],
-    ['amadeirado', 'Amadeirado', 'Madeiras, oud e couro: presença e elegância.'], ['tudo', 'Um pouco de tudo', 'Um cítrico, um doce e um amadeirado: o guarda-roupa completo.'],
-    ['ela_noite', 'Ela de noite', 'Sedutores e marcantes, para sair e para encontros.'], ['ele_noite', 'Ele de noite', 'Quentes e intensos, para a noite e para encontros.'],
-    ['ela_dia', 'Ela de dia', 'Florais e frescos, leves para o trabalho e o dia a dia.'], ['ele_dia', 'Ele de dia', 'Frescos e aromáticos, que não incomodam ninguém.']];
+  // [tema, nome no botão, frase, grupo] — os ids dos perfumes vêm do robô (concierge/kits.json); aqui só os nomes e as frases
+  var KTEMA = [['doce', 'Doce', 'Baunilha, caramelo e gourmand: os que rendem elogio.', 'e'], ['citrico', 'Cítrico', 'Limpos e frescos, para o calor e o dia.', 'e'],
+    ['amadeirado', 'Amadeirado', 'Madeiras, oud e couro: presença e elegância.', 'e'], ['baunilha', 'Baunilha', 'Para quem ama baunilha: cremosos, quentes e viciantes.', 'e'],
+    ['oud', 'Oud', 'O oud, o ingrediente mais nobre da perfumaria árabe, em três versões.', 'e'], ['floral', 'Florais', 'Rosas, flores brancas e buquês elegantes.', 'e'],
+    ['banho', 'Banho tomado', 'Limpos, de sabonete e almíscar, sem doce.', 'e'], ['tudo', 'Um pouco de tudo', 'Um cítrico, um doce e um amadeirado: o guarda-roupa completo.', 'e'],
+    ['familias', 'Uma de cada família', 'Um cítrico, um floral, um doce, um amadeirado, um oriental e um aromático: o jeito mais rápido de descobrir do que você gosta, com 10% off.', 'e'],
+    ['ela_noite', 'Ela de noite', 'Sedutores e marcantes, para sair e para encontros.', 'm'], ['ele_noite', 'Ele de noite', 'Quentes e intensos, para a noite e para encontros.', 'm'],
+    ['ela_dia', 'Ela de dia', 'Florais e frescos, leves para o trabalho e o dia a dia.', 'm'], ['ele_dia', 'Ele de dia', 'Frescos e aromáticos, que não incomodam ninguém.', 'm'],
+    ['trabalho', 'Para o trabalho', 'Discretos e agradáveis: presença sem invadir a sala.', 'm'], ['encontros', 'Para encontros', 'Sedutores, com rastro: para a noite a dois.', 'm'],
+    ['verao', 'Verão', 'Frescos e solares para o calor brasileiro.', 'm'], ['frio', 'Noites de frio', 'Quentes e envolventes para quando esfria.', 'm'],
+    ['vendidos', 'Os mais vendidos', 'Os mais vendidos da @LOJABIT, com 10% off nos 6 decants.', 'p'], ['exoticos', 'Os mais exóticos', 'Tabaco, couro, defumado e outros acordes fora do comum.', 'p'],
+    ['longa', 'Duram o dia todo', 'Fixação muito longa: do café da manhã ao jantar.', 'p'], ['arabes_grifes', 'Árabes que lembram grifes', 'Árabes na mesma linha de perfumes famosos de grife.', 'p'],
+    ['nicho', 'Nicho para começar', 'A porta de entrada para a alta perfumaria, em decant.', 'p'], ['classicos', 'Clássicos importados', 'Os importados famosos que todo mundo conhece.', 'p'],
+    ['novos', 'Chegaram agora', 'Os perfumes que acabaram de chegar na loja.', 'p'], ['casal', 'Kit casal', '3 para ela e 3 para ele com 10% off, ou um frasco para cada um.', 'p']];
+  var KGRUPO = [['e', 'Por estilo'], ['m', 'Por momento'], ['p', 'Para descobrir']];
   var KTK = {}; KTEMA.forEach(function (x) { KTK[x[0]] = x; });
   function carregaKits(cb) {
     if (KITS) { cb(KITS); return; }
@@ -1297,14 +1313,24 @@
       fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (o) { KITS = o; var f = kpedido; kpedido = null; f.forEach(function (c) { c(KITS); }); }).catch(tenta);
     })();
   }
+  function kitsChips(fora) {
+    return KGRUPO.map(function (g) {
+      var l = KTEMA.filter(function (x) { return x[3] === g[0] && x[0] !== fora && (!KITS || KITS.kits.some(function (k) { return k.k === x[0] && ((k.dec || []).length || (k.fr || []).length); })); });
+      return l.length ? '<p class="lbkt-g">' + g[1] + '</p>' + chips(l.map(function (x) { return [x[0], x[1]]; }), 'kit') : '';
+    }).join('');
+  }
   function kitsInicio() {
     E = novo(); E.modo = 'kits'; LISTA = [];
-    diz('<p>Kits montados pelo concierge com o que está à venda agora, em <b>decants</b> (para provar, com os 5% dos 3 decants) ou em <b>frascos lacrados</b>. Qual estilo?</p>', chips(KTEMA.map(function (x) { return [x[0], x[1]]; }), 'kit'));
+    carregaKits(function () {
+      diz('<p>Kits montados pelo concierge com o que está à venda agora, em <b>decants</b> (para provar: 3 decants têm 5% off e 6 têm 10%) ou em <b>frascos lacrados</b>. Qual combina com você?</p>', kitsChips());
+    });
   }
+  function kitTemG(k) { return !!(KITS && KITS.kits.some(function (x) { return x.k === k && x.g === 'F'; })) && k.indexOf('_') < 0; }
   function kitTam(p, ml) { var d5 = decs(p).filter(function (s) { return s[0] === ml; })[0]; return d5 || decs(p).filter(function (s) { return s[0] === 5; })[0] || decs(p)[0]; }
   function porqueKit(p) {
     var a = []; for (var k in p.ac) a.push([k, p.ac[k]]); a.sort(function (x, y) { return y[1] - x[1]; });
-    var t = lista(a.slice(0, 2).map(function (x) { return x[0]; }));
+    var t = lista(a.slice(0, 2).map(function (x) { return x[0]; })), lb = KITS && KITS.lembra && KITS.lembra[p.i];
+    if (lb) return 'Lembra o ' + lb + (p.x >= 4 ? ' · fixação ' + (p.x >= 5 ? 'muito longa' : 'longa') : '');
     return (t ? t.charAt(0).toUpperCase() + t.slice(1) : '') + (p.x >= 4 ? ' · fixação ' + (p.x >= 5 ? 'muito longa' : 'longa') : '');
   }
   function kitHtml(ids, fmt, tit, sub, ml, chave) {
@@ -1343,16 +1369,15 @@
   }
   function mostraKit(k, g) {
     carregaKits(function (o) {
-      var kt = o && o.kits.filter(function (x) { return x.k === k && x.g === g; })[0], tema = KTK[k];
-      if (!kt || !tema) { diz('<p>Não consegui abrir os kits agora. Posso indicar pelo seu gosto:</p>', chips([['mim', 'Indicar um perfume para mim'], ['provar', 'Provar antes do frasco']], 'modo')); return; }
-      var tit = 'Kit ' + tema[1].toLowerCase() + (g === 'F' && k.indexOf('_') < 0 ? ' para ela' : g === 'M' && k.indexOf('_') < 0 ? ' para ele' : '');
-      tit = tit.replace('Kit ela', 'Kit Ela').replace('Kit ele', 'Kit Ele').replace('Kit um', 'Kit Um');
+      var acha = function (gg) { return o && o.kits.filter(function (x) { return x.k === k && x.g === gg && ((x.dec || []).length || (x.fr || []).length); })[0]; };
+      var kt = acha(g) || acha('U') || acha('C') || acha('F') || acha('M'), tema = KTK[k];
+      if (!kt || !tema) { diz('<p>Não consegui abrir esse kit agora. Veja os outros:</p>', kitsChips(k)); return; }
+      var tit = kt.n + (kt.g === 'F' && k.indexOf('_') < 0 ? ' para ela' : kt.g === 'M' && k.indexOf('_') < 0 ? ' para ele' : '');
       var h = kitHtml(kt.dec || [], 'dec', tit, tema[2], 5, k + '/' + g) + kitHtml(kt.fr || [], 'fr', tit, tema[2], 0, k + '/' + g);
-      if (!h) { diz('<p>Esse kit está sendo remontado agora. Veja outro estilo:</p>', chips(KTEMA.map(function (x) { return [x[0], x[1]]; }), 'kit')); return; }
+      if (!h) { diz('<p>Esse kit está sendo remontado agora. Veja os outros:</p>', kitsChips(k)); return; }
       var b = d.createElement('div'); b.className = 'lbcn-rl lbkt-b'; b.innerHTML = h; CONV.appendChild(b); rola(b);
       [].forEach.call(b.querySelectorAll('.lbkt'), confereKit);
-      var op = KTEMA.filter(function (x) { return x[0] !== k; }).slice(0, 7).map(function (x) { return [x[0], x[1]]; });
-      var oo = d.createElement('div'); oo.className = 'lbcn-o'; oo.innerHTML = '<p class="lbcn-mi">Outros kits:</p>' + chips(op, 'kit'); CONV.appendChild(oo);
+      var oo = d.createElement('div'); oo.className = 'lbcn-o'; oo.innerHTML = '<p class="lbkt-g">Outros kits</p>' + kitsChips(k); CONV.appendChild(oo);
     });
   }
   function kitDescoberta(ids, tit, sub) {           // 3 da indicação da pessoa, em decant, num cartão só
@@ -1377,6 +1402,79 @@
       fetch('/carrinho/produto/' + vs[n] + '/adicionar', { credentials: 'same-origin', redirect: 'manual' })
         .then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; feitos++; }).catch(function () {}).then(function () { prox(n + 1); });
     })(0);
+  }
+
+  /* ---------------- FOTO DO FRASCO (06/12/2026) ----------------
+     A foto é reduzida aqui no aparelho (até 1024 px, JPEG) e vai para o intermediário, que só lê a marca e o nome (a foto não
+     fica guardada). Volta: o que foi lido, os perfumes da loja com esse nome e os parecidos à venda. */
+  function reduzFoto(f, cb) {
+    var url; try { url = URL.createObjectURL(f); } catch (e) { cb(null); return; }
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var lado = Math.max(im.naturalWidth, im.naturalHeight), k = Math.min(1, 1024 / (lado || 1)), c = d.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); cb(c.toDataURL('image/jpeg', 0.82));
+      } catch (e) { cb(null); }
+    };
+    im.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} cb(null); };
+    im.src = url;
+  }
+  function fotoFrasco(f) {
+    carrega(function (b) {
+      if (!b) return;
+      if (!iaLigada() || !IA) { diz('<p>A leitura de fotos está pausada agora. Escreva o nome do perfume aqui embaixo que eu procuro.</p>'); foca(); return; }
+      reduzFoto(f, function (url) {
+        if (!url) { diz('<p>Não consegui abrir essa foto. Tente outra, ou escreva o nome do perfume.</p>'); return; }
+        var o = CONV.querySelectorAll('.lbcn-o'); for (var i = 0; i < o.length; i++) o[i].parentNode.removeChild(o[i]);
+        var u = d.createElement('div'); u.className = 'lbcn-u lbcn-uf'; u.innerHTML = '<img alt="Foto do frasco" src="' + url + '">'; CONV.appendChild(u);
+        var pensa = diz('<p class="lbcn-pensa"><i></i><i></i><i></i><span>Lendo o rótulo do frasco…</span></p>'), feito = false;
+        var tm = setTimeout(function () { if (feito) return; feito = true; tira(pensa); diz('<p>A leitura demorou demais. Tente de novo em instantes, ou escreva o nome do perfume.</p>'); }, 40000);
+        fetch(IA, { method: 'POST', body: JSON.stringify({ foto: url.split(',')[1], s: sessao() }), headers: { 'Content-Type': 'text/plain;charset=utf-8' } })
+          .then(function (r) { return r.json(); })
+          .then(function (r) { if (feito) return; feito = true; clearTimeout(tm); tira(pensa); mostraFoto(r || {}); })
+          .catch(function () { if (feito) return; feito = true; clearTimeout(tm); tira(pensa); diz('<p>Não consegui enviar a foto agora. Confira a internet e tente de novo, ou escreva o nome do perfume.</p>'); });
+      });
+    });
+  }
+  function mostraFoto(r) {
+    var outra = '<button type="button" data-a="foto">Mandar outra foto</button>';
+    if (!r.ok) {
+      if (/sem_chave|limite|desligado|sessao/.test(r.erro || '')) iaOff(r.erro, 30);
+      diz('<p>A leitura de fotos está indisponível agora. Escreva o nome do perfume aqui embaixo que eu procuro.</p>'); foca(); return;
+    }
+    if (!r.lido) {
+      diz('<p>' + (r.perfume === 0 ? 'Essa foto não parece de um frasco de perfume.' : 'Não consegui ler o nome no frasco.') + ' Tente uma foto mais de perto, de frente para o rótulo e com boa luz, ou escreva o nome aqui embaixo.</p>', outra); return;
+    }
+    var bonito = function (t) { t = String(t || ''); return t && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s'-])(\S)/g, function (m, a, c) { return a + c.toUpperCase(); }) : t; };
+    r.nome = bonito(r.nome); r.marca = bonito(r.marca); r.conc = bonito(r.conc);
+    var nome = r.nome + (r.marca ? ', da ' + r.marca : ''), loja = (r.loja || []).filter(function (i) { return POR[i] && POR[i].s.length; }), par = (r.par || []).filter(function (i) { return POR[i] && POR[i].s.length; });
+    HIST.push({ r: 'u', t: '(mandei a foto de um frasco: ' + r.nome + (r.marca ? ' ' + r.marca : '') + ')' });
+    var bloco = function (ids, pp) {
+      var b = d.createElement('div'); b.className = 'lbcn-rl';
+      b.innerHTML = ids.map(function (i) { var h = cartao(POR[i], 1); return pp ? h.replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-pp">' + esc(pp) + '</span>') : h; }).join('');
+      CONV.appendChild(b); ids.forEach(function (i) { confere(POR[i], b, 1); }); return b;
+    };
+    if (loja.length) {
+      var p0 = POR[loja[0]]; if (p0) { r.nome = p0.n; nome = p0.n + (p0.m ? ', da ' + p0.m : ''); }
+      diz('<p>É o <b>' + esc(nome) + '</b>' + (r.conc ? ' (' + esc(r.conc) + ')' : '') + '. A loja tem:</p>');
+      var b1 = bloco(loja.slice(0, 3)); rola(b1.previousElementSibling || b1);
+      HIST.push({ r: 'a', t: 'A loja tem: ' + loja.slice(0, 3).map(function (i) { return nomeC(POR[i]); }).join(', ') });
+    }
+    if (par.length) {
+      diz('<p>' + (loja.length ? 'E na mesma linha, à venda:' : 'É o <b>' + esc(nome) + '</b>. Esse a loja não tem, mas estes estão na mesma linha e estão à venda:') + '</p>');
+      bloco(par.slice(0, 3), 'Lembra o ' + r.nome);
+      if (!loja.length) HIST.push({ r: 'a', t: 'Lembram o ' + r.nome + ': ' + par.slice(0, 3).map(function (i) { return nomeC(POR[i]); }).join(', ') });
+    }
+    if (!loja.length && !par.length) {
+      diz('<p>É o <b>' + esc(nome) + '</b>. Esse a loja não tem e eu ainda não achei parecidos à venda. Me conta o que você gosta nele (doce, fresco, amadeirado…) que eu procuro pelo estilo.</p>', outra + chips([['mim', 'Indicar pelo meu gosto']], 'modo'));
+      return;
+    }
+    var ids = loja.slice(0, 3).concat(par.slice(0, 3)), comDec = ids.filter(function (i) { return decs(POR[i]).length; });
+    var uf = CONV.querySelectorAll('.lbcn-uf'); if (uf.length) { var ini = uf[uf.length - 1].nextElementSibling; setTimeout(function () { if (ini) rola(ini); }, 160); }   // volta para o começo da resposta
+    var op = d.createElement('div'); op.className = 'lbcn-o';
+    op.innerHTML = (ids.length >= 2 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + (comDec.length >= 2 ? '<button type="button" data-a="kitdesc" data-ids="' + comDec.join(',') + '">Provar em decant (kit)</button>' : '') + outra;
+    CONV.appendChild(op);
   }
 
   /* ---------------- CONCIERGE NA SACOLA (06/12/2026) ----------------
@@ -1460,10 +1558,12 @@
       EL.querySelector('.lbcn-t small').textContent = '@LOJABIT · ' + b.itens.length + ' perfumes à venda';
       memNovos();                                    // anota o que existe hoje, para a próxima visita mostrar o que chegou
       barra();
-      if (iaLigada()) { EL.querySelector('.lbcn-pv').hidden = false; EL.querySelector('.lbcn-f input').placeholder = EL.querySelector('.lbcn-f.lbmic-on') ? 'Escreva ou fale sua pergunta' : 'Pergunte o que quiser sobre perfumes'; }
+      if (iaLigada()) { EL.querySelector('.lbcn-pv').hidden = false; EL.querySelector('.lbcn-f input').placeholder = EL.querySelector('.lbcn-f.lbcam-on') ? 'Escreva, fale ou fotografe' : EL.querySelector('.lbcn-f.lbmic-on') ? 'Escreva ou fale sua pergunta' : 'Pergunte o que quiser sobre perfumes'; }
+      var cb = EL.querySelector('.lbcn-f .lbcam'); if (cb) cb.hidden = !iaLigada();
       var vazio = !CONV.querySelector('.lbcn-u') && !CONV.querySelector('.lbcn-rl');
       if (arg.id && POR[arg.id]) { if (vazio) { CONV.innerHTML = ''; inicio(); } abreDet(String(arg.id)); return; }
       if (arg.texto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; eu(arg.texto); livre(arg.texto); return; }
+      if (arg.foto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; fotoFrasco(arg.foto); return; }
       if (arg.modo === 'kits') { voltar(); CONV.innerHTML = ''; diz('<h2>Kits <em>prontos</em></h2>'); kitsInicio(); return; }
       if (arg.modo) { voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; E.modo = arg.modo === 'natal' ? 'presente' : arg.modo; E.natal = arg.modo === 'natal' || (arg.modo === 'presente' && NATAL) ? 1 : 0; diz('<h2>' + ({ mim: 'Vamos achar o seu perfume', presente: E.natal ? 'Vamos acertar no presente de Natal' : 'Vamos acertar no presente', natal: 'Vamos acertar no presente de Natal', provar: 'Provar antes do frasco', entender: 'Entender um perfume', colecao: 'Completar minha coleção' }[arg.modo] || '') + '</h2>'); pergunta(); return; }
       if (vazio) { CONV.innerHTML = ''; E = novo(); inicio(); }

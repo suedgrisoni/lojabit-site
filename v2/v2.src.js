@@ -78,6 +78,30 @@
     });
   }
   window.__lbMic = mic;
+  /* ---------------- FOTO DO FRASCO (06/12/2026) ----------------
+     Pedido do Nevander ("vamos fazer a questão da foto sim"): câmera no campo do concierge (home e janela) e na busca do
+     celular. A pessoa tira (ou escolhe) a foto de um frasco; o concierge abre, lê a marca e o nome (IA no intermediário, a
+     foto não fica guardada) e mostra o perfume, se a loja tiver, ou os parecidos à venda. */
+  var CAM = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg>';
+  function cam(form, quando, antes) {
+    if (!form || form.querySelector('.lbcam') || !window.FileReader || !window.HTMLCanvasElement) return;
+    var bt = d.createElement('button'), inp = d.createElement('input');
+    bt.type = 'button'; bt.className = 'lbcam'; bt.setAttribute('aria-label', 'Mandar a foto de um frasco'); bt.innerHTML = CAM;
+    inp.type = 'file'; inp.accept = 'image/*'; inp.className = 'lbcam-f'; inp.tabIndex = -1; inp.setAttribute('aria-hidden', 'true');
+    inp.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';
+    form.appendChild(inp);
+    if (antes && antes.parentNode === form) form.insertBefore(bt, antes); else form.appendChild(bt);
+    form.classList.add('lbcam-on');
+    var ip = form.querySelector('input[type="text"], input[type="search"]');
+    if (ip && form.classList.contains('lbmic-on')) ip.placeholder = 'Escreva, fale ou fotografe';
+    bt.addEventListener('click', function () { inp.value = ''; inp.click(); });
+    inp.addEventListener('change', function () { var f = inp.files && inp.files[0]; if (f) quando(f); });
+  }
+  window.__lbCam = cam;
+  function camBusca() {                       // busca do celular (folha "Buscar" do rodapé)
+    var f = d.querySelector('#lbxBusca form.lbx-bx'); if (!f || f.querySelector('.lbcam')) return;
+    cam(f, function (arq) { try { if (window.__lbx && window.__lbx.fecha) window.__lbx.fecha(); } catch (e) {} concierge({ foto: arq }); }, f.querySelector('button[type="submit"]'));
+  }
   // quem já usou o concierge neste aparelho (memória entre visitas, v2/concierge.js) ganha o atalho "Continuar de onde parei"
   function voltou() { try { var m = JSON.parse(localStorage.getItem('lbcon_mem') || 'null'); return !!(m && Date.now() - (m.t || 0) < 90 * 864e5 && (m.E || (m.sac || []).length || (m.viu || []).length)); } catch (e) { return false; } }
   function conciergeInicio() {
@@ -87,7 +111,7 @@
     var depois = cel() ? host.querySelector('.lbx-hero') : null;      // no celular: logo abaixo do quadro preto do topo
     var e = d.createElement('section'); e.id = 'lbconHome'; e.setAttribute('aria-label', 'Concierge de perfumes');
     var a0 = new Date(Date.now() - 108e5), natal = (a0.getUTCMonth() === 10 && a0.getUTCDate() >= 15) || (a0.getUTCMonth() === 11 && a0.getUTCDate() <= 24);
-    var t = [['mim', 'Para mim', 'achar meu próximo perfume'], natal ? ['natal', 'Presente de Natal', 'indico, vejo o prazo e escrevo o cartão'] : ['presente', 'Para presente', 'acertar no gosto de alguém'], ['provar', 'Provar antes do frasco', 'decants de 5, 10 e 30 ml'], ['entender', 'Entender um perfume', 'notas, quando usar e borrifadas'], ['kits', 'Kits prontos', 'combos de decants e de frascos: doce, cítrico, ela de noite…']];
+    var t = [['mim', 'Para mim', 'achar meu próximo perfume'], natal ? ['natal', 'Presente de Natal', 'indico, vejo o prazo e escrevo o cartão'] : ['presente', 'Para presente', 'acertar no gosto de alguém'], ['provar', 'Provar antes do frasco', 'decants de 5, 10 e 30 ml'], ['entender', 'Entender um perfume', 'notas, quando usar e borrifadas'], ['kits', 'Kits prontos', 'mais vendidos, exóticos, uma de cada família e mais 20 combos']];
     e.innerHTML = '<div class="lbch-in"><div class="lbch-tx"><span class="lbch-k">Concierge @LOJABIT</span><h2>O que você procura <em>hoje?</em></h2>' +
       '<p>Eu te ajudo a escolher em poucos toques, com o porquê de cada indicação.</p>' +
       (voltou() ? '<button type="button" class="lbch-volta" data-m="">Continuar de onde parei</button>' : '') +
@@ -98,6 +122,7 @@
     e.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-m]') : null; if (b) concierge(b.getAttribute('data-m') ? { modo: b.getAttribute('data-m') } : {}); });
     e.querySelector('form').addEventListener('submit', function (ev) { ev.preventDefault(); var i = e.querySelector('input'), v = i.value.trim(); i.value = ''; i.blur(); concierge(v ? { texto: v } : {}); });
     mic(e.querySelector('form'), function (v) { concierge({ texto: v }); });
+    cam(e.querySelector('form'), function (arq) { concierge({ foto: arq }); });
   }
   function conciergeProduto() {
     if (d.getElementById('lbconPP') || !d.body || !d.body.classList.contains('pagina-produto')) return;
@@ -218,6 +243,6 @@
 
   function conciergeHash() { if (/^#concierge/.test(location.hash) && !conciergeHash.ja) { conciergeHash.ja = 1; concierge({}); } }
 
-  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { sacola(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
+  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { sacola(); } catch (e) {} try { conciergeHash(); } catch (e) {} try { camBusca(); } catch (e) {} }
   pronto(function () { try { selo(); } catch (e) {} tudo(); setTimeout(tudo, 800); setTimeout(tudo, 2500); setTimeout(tudo, 6000); });
 })();
