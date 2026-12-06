@@ -7,10 +7,10 @@
    "fonte": "454ab3b0d52ba402"
   },
   "cab.js": {
-   "bytes": 208438,
-   "sha256": "f2f012d9db10f0307e786ed92f726e1b93e255c13e68f69cb971685ee24cef17",
+   "bytes": 210293,
+   "sha256": "c4d58ba5adf9c6d00ca6c180a9a6a9b425fc0861ae01bd5253a688382a43b9c5",
    "minificado": true,
-   "fonte": "37325e1ec2b23af9"
+   "fonte": "5925c93287abd02d"
   },
   "rel.css": {
    "bytes": 28712,
@@ -243,6 +243,11 @@
   {
    "id": "e3-sem-pulo-celular",
    "nome": "Sem pulo no celular (topo e filtros)",
+   "grupo": "cab"
+  },
+  {
+   "id": 1799013,
+   "nome": "Vitrine (v2): interruptor do modo de teste — ?lbv2=1 liga só no aparelho, ?lbv2=0 desliga (só no repositório)",
    "grupo": "cab"
   },
   {

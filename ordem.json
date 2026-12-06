@@ -195,6 +195,11 @@
   "grupo": "cab"
  },
  {
+  "id": 1799013,
+  "nome": "Vitrine (v2): interruptor do modo de teste — ?lbv2=1 liga só no aparelho, ?lbv2=0 desliga (só no repositório)",
+  "grupo": "cab"
+ },
+ {
   "id": 1718611,
   "nome": "Filtros 4 - extras",
   "grupo": "rod"
