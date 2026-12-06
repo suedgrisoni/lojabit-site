@@ -4,7 +4,7 @@ O concierge do site conversa com a IA por meio deste script, que fica no Google 
 
 **Conta: suedgrisoni@gmail.com** (tudo da LOJABIT fica nela; nada na nevanderg@gmail.com).
 - Projeto: "Concierge LOJABIT (IA)" — https://script.google.com/u/1/home/projects/1T7FeNAHwNhAkZQuuNevs0rJmFyswNG0VUF1EPMX6gXYvn7TZyADcdrzt/edit
-- Implantação "Concierge v1 - site" (versão 1, 06/12/2026): https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec
+- Implantação do App da Web (o endereço não muda; versão 14 em 06/12/2026): https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec
 - Planilha das perguntas: https://docs.google.com/spreadsheets/d/1KZVsC7kXj5tck0WWEvTat0RRwNcGJT4DhB74HScy91o
 A chave da IA fica só nas Propriedades do script; nunca no site nem neste repositório.
 
@@ -76,3 +76,27 @@ Preço e estoque: quem mostra é o site, conferindo na página do perfume na hor
    Para atualizar o código: Implantar → Gerenciar implantações → editar → Nova versão (o endereço não muda).
 5. O endereço `/exec` vai em `v2/concierge.src.js` (variável `IA`) → `python3 v2/publicar.py "..."`.
 6. Teste: executar `testar` no editor, ou `curl -L -d '{"q":"doce para a noite"}' <endereço>`.
+
+## Melhorias de 06/12/2026 (versões 11 a 14 do intermediário; site em v2/, modo de teste ?lbv2=1)
+Pedidas pelo Nevander, todas pensadas para o celular e sem mudar a cara do site:
+1. **"Eu uso o X" na busca** (`?parecido=` no intermediário, sem IA): quem digita um perfume famoso vê os da loja que lembram ele,
+   frasco lacrado primeiro, na lista da busca e na página de resultados.
+2. **Na mesma pegada** (v2/concierge.src.js, `pegada()`): perfume que esgota na hora (ou cujo frasco esgota) é trocado por outro à
+   venda com os mesmos acordes e notas, mesmo público e valor parecido. Na página de um perfume esgotado entram 3 "na mesma pegada"
+   com "Adicionar à sacola", acima do "avise-me".
+3. **Comparador lado a lado**: doçura, frescor, amadeirado, fixação, projeção, quando usar e o fundo (só o lado bom).
+4. **Concierge na sacola**: presente da casa (decant de 3 ml grátis com o frasco, pedido pelo WhatsApp), decants que faltam para a
+   faixa de desconto na mesma pegada do que está na sacola, ou um frasco para a outra hora do dia.
+5. **Memória entre visitas** (só no aparelho, `localStorage` "lbcon_mem", 90 dias, sem dados pessoais): último pedido, o que levou
+   ou quis entender, perfil da IA e o que chegou depois; "Continuar de onde parei" e "Esquecer minhas preferências".
+6. **Completar minha coleção** (modo `colecao` no intermediário, v12): a pessoa diz o que já tem; a IA mostra o que falta e indica
+   os frascos que preenchem.
+7. **Quiz por imagens**: os estilos e as ocasiões viraram figuras desenhadas (SVG próprio).
+8. **Presente de Natal** (15/11 a 24/12; v13 escreve a mensagem do cartão): indica, confere pelo CEP se chega antes do Natal (o
+   mesmo `/carrinho/frete` do site; o CEP não vai para a IA nem fica guardado) e escreve a mensagem do cartão (copiar ou pedir no
+   WhatsApp; a loja faz o cartão quando o cliente pede).
+9. **Relatório semanal do que os clientes pedem** (v14): `relatorioSemanal` toda segunda por volta das 7h (gatilho criado por
+   `instalarRelatorio`), na aba "relatório semanal" da planilha das perguntas (a mais nova em cima): números, perfumes mais
+   indicados, buscas sem resultado, famosos procurados e um resumo com 3 ações (Claude Haiku, ~US$ 0,01). As buscas feitas na
+   página de resultados entram na aba "buscas" (`?parecido=...&log=1&n=`; trava de 400 por hora). Os gatilhos rodam o código
+   salvo no editor; o App da Web roda a versão implantada.
