@@ -53,22 +53,20 @@ var SISTEMA = [
   '10. sacola=true só quando o cliente pedir para montar a compra, separar ou colocar na sacola; nesse caso escolha o tamanho (ml) de cada um. Você não coloca nada na sacola: o cliente confirma com um toque.',
   '11. Em "sugestoes", até 3 próximas perguntas curtas que façam sentido para esse cliente (máx. 45 caracteres cada), em primeira pessoa (ex.: "Qual dura mais no calor?").',
   '',
-  'Responda SEMPRE chamando a ferramenta responder.'
+  'Responda só com o JSON pedido.'
 ].join('\n');
 
-var FERRAMENTA = {
-  name: 'responder', description: 'A resposta do concierge para o cliente.',
-  input_schema: {
-    type: 'object', required: ['texto', 'produtos', 'sugestoes', 'sacola'],
-    properties: {
-      texto: { type: 'string', description: 'Resposta ao cliente, português do Brasil, até 110 palavras, sem preço exato, sem emojis.' },
-      produtos: {
-        type: 'array', description: 'Perfumes indicados, do mais para o menos indicado (0 a 4). Só ids do catálogo desta pergunta.',
-        items: { type: 'object', required: ['id'], properties: { id: { type: 'string' }, ml: { type: 'integer', description: 'Tamanho sugerido, em ml, um dos tamanhos do perfume.' } } }
-      },
-      sugestoes: { type: 'array', items: { type: 'string' }, description: 'Até 3 próximas perguntas curtas para o cliente tocar.' },
-      sacola: { type: 'boolean', description: 'true só se o cliente pediu para montar a compra ou colocar na sacola.' }
-    }
+// formato da resposta (saída estruturada da API do Claude: output_config.format); todo objeto com additionalProperties:false
+var ESQUEMA = {
+  type: 'object', additionalProperties: false, required: ['texto', 'produtos', 'sugestoes', 'sacola'],
+  properties: {
+    texto: { type: 'string', description: 'Resposta ao cliente, português do Brasil, até 110 palavras, sem preço exato, sem emojis.' },
+    produtos: {
+      type: 'array', description: 'Perfumes indicados, do mais para o menos indicado (0 a 4). Só ids do catálogo desta pergunta.',
+      items: { type: 'object', additionalProperties: false, required: ['id', 'ml'], properties: { id: { type: 'string' }, ml: { type: 'integer', description: 'Tamanho sugerido, em ml, um dos tamanhos do perfume.' } } }
+    },
+    sugestoes: { type: 'array', items: { type: 'string' }, description: 'Até 3 próximas perguntas curtas para o cliente tocar.' },
+    sacola: { type: 'boolean', description: 'true só se o cliente pediu para montar a compra ou colocar na sacola.' }
   }
 };
 
@@ -295,19 +293,35 @@ function historico(h) {
 function chamaClaude(modelo, hist, conteudo) {
   var msgs = hist.concat([{ role: 'user', content: conteudo }]);
   var corpo = {
-    model: modelo, max_tokens: 900,
+    model: modelo, max_tokens: 2000,
     system: [{ type: 'text', text: SISTEMA, cache_control: { type: 'ephemeral' } }],
-    tools: [FERRAMENTA], tool_choice: { type: 'tool', name: 'responder' }, messages: msgs
+    // Sonnet 5.5 pensa sempre; 'between_tools' + effort 'low' é o mínimo (resposta rápida e barata).
+    // Modelo que não aceitar esses campos: tenta de novo sem eles (só com o formato).
+    thinking: { type: 'between_tools' },
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: ESQUEMA } },
+    messages: msgs
   };
+  var r = chamaApi(corpo), d = r.d;
+  if (r.cod === 400 && /thinking|effort/i.test(r.msg)) {
+    delete corpo.thinking; delete corpo.output_config.effort;
+    r = chamaApi(corpo); d = r.d;
+  }
+  if (r.cod !== 200) throw new Error('Claude ' + r.cod + ': ' + r.msg.slice(0, 120));
+  if (d.stop_reason === 'max_tokens') throw new Error('Claude cortou a resposta (max_tokens)');
+  if (d.stop_reason === 'refusal') throw new Error('Claude recusou');
+  var txt = (d.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
+  if (!txt) throw new Error('Claude sem resposta');
+  var uso = d.usage || {};
+  return { saida: JSON.parse(txt), ti: (uso.input_tokens || 0) + (uso.cache_creation_input_tokens || 0) * 1.25 + (uso.cache_read_input_tokens || 0) * 0.1, to: uso.output_tokens || 0 };
+}
+
+function chamaApi(corpo) {
   var r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify(corpo),
     headers: { 'x-api-key': prop('CLAUDE_KEY'), 'anthropic-version': '2023-06-01' }
   });
-  var cod = r.getResponseCode(), d = JSON.parse(r.getContentText() || '{}');
-  if (cod !== 200) throw new Error('Claude ' + cod + ': ' + ((d.error && d.error.message) || '').slice(0, 120));
-  var uso = d.usage || {}, bloco = (d.content || []).filter(function (c) { return c.type === 'tool_use'; })[0];
-  if (!bloco) throw new Error('Claude sem resposta');
-  return { saida: bloco.input, ti: (uso.input_tokens || 0) + (uso.cache_creation_input_tokens || 0) * 1.25 + (uso.cache_read_input_tokens || 0) * 0.1, to: uso.output_tokens || 0 };
+  var d = {}; try { d = JSON.parse(r.getContentText() || '{}'); } catch (e) {}
+  return { cod: r.getResponseCode(), d: d, msg: String((d.error && d.error.message) || '') };
 }
 
 function chamaGemini(modelo, hist, conteudo) {
@@ -319,7 +333,7 @@ function chamaGemini(modelo, hist, conteudo) {
       produtos: { type: 'ARRAY', items: { type: 'OBJECT', required: ['id'], properties: { id: { type: 'STRING' }, ml: { type: 'INTEGER' } } } }
     }
   };
-  var corpo = { systemInstruction: { parts: [{ text: SISTEMA.replace('Responda SEMPRE chamando a ferramenta responder.', 'Responda só com o JSON pedido.') }] }, contents: contents,
+  var corpo = { systemInstruction: { parts: [{ text: SISTEMA }] }, contents: contents,
     generationConfig: { responseMimeType: 'application/json', responseSchema: esquema, maxOutputTokens: 900, temperature: 0.6 } };
   var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + modelo + ':generateContent', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify(corpo), headers: { 'x-goog-api-key': prop('GEMINI_KEY') }
