@@ -327,4 +327,10 @@ o porquê (notas, ocasião, borrifadas, tamanho). Não usa IA ao vivo nem servid
   `python3 ferramentas/concierge.py RAW_DIR` → `concierge/base.json` + `concierge/p/<id>.json` (só informação pública do site).
 - Palavras que ele nunca usa: réplica, contratipo, inspirado, clone (filtradas na montagem da base).
 - Publicar: `python3 v2/publicar.py "o que mudou"` (leva junto `concierge/`).
-- Pendente: robô diário da base (preços/estoque/perfumes novos) e a decisão sobre IA ao vivo para perguntas livres.
+- Estoque em dia, em duas camadas: (1) a tarefa agendada dos carrosséis roda também `python3 ferramentas/concierge.py atualizar`
+  (sem token: listagem + feed + página do perfume para os novos e releitura aos poucos) e publica com
+  `python3 v2/publicar.py --dados "..."`; (2) o site confere tamanhos e preço na página do perfume antes de mostrar cada
+  indicação ("Estoque e preço conferidos agora").
+- `concierge/saber.json` e `concierge/categorias.json` são do robô (o site não carrega). Família nova no painel: rodar o modo
+  `api` uma vez (`concierge_baixar.py RAW` + `concierge.py api RAW`).
+- Pendente: IA ao vivo para perguntas livres (2ª etapa).
