@@ -139,8 +139,58 @@ var FICHAS = {
 };
 
 /* ---------------- entrada ---------------- */
-function doGet() {
+function doGet(e) {
+  var par = e && e.parameter && e.parameter.parecido;
+  if (par) {
+    try { return saida(parecidosBusca(String(par).slice(0, 80))); } catch (err) { return saida({ ok: false, refs: [] }); }
+  }
   return saida({ ok: true, ia: ligado() && !!(prop('CLAUDE_KEY') || prop('GEMINI_KEY')), modelo: prop('MODELO', 'claude-sonnet-5-5') });
+}
+
+/* "Eu uso o X" na busca do site (06/12/2026): o cliente digita um perfume famoso e recebe os da loja que a comunidade acha
+   parecidos, frasco lacrado primeiro. Sem IA (rápido e sem custo); a base de parecidos fica só na planilha privada. */
+var GENERICAS = ' perfume perfumes eau parfum toilette extrait edp edt intense elixir men man homme pour femme woman for de da do the original decant decants frasco ml parecido parecidos similar tipo igual ';
+function parecidosBusca(q) {
+  var qn = palavras(q).filter(function (w) { return w.length >= 2 && STOP.indexOf(w) < 0 && !/^(perfume|perfumes|decant|decants|frasco|ml|\d+ml|parecido|parecidos|similar|tipo|igual|original)$/.test(w); });
+  var forte = qn.filter(function (w) { return w.length >= 4 && GENERICAS.indexOf(' ' + w + ' ') < 0; });
+  if (!forte.length || (qn.length === 1 && qn[0].length < 5)) return { ok: true, refs: [] };
+  var c = CacheService.getScriptCache(), ck = 'par_' + Utilities.base64EncodeWebSafe(qn.join(' ')).slice(0, 200), cv = c.get(ck);
+  if (cv) return JSON.parse(cv);
+  var b = catalogo(), kb = conhecimento(), ult = qn.length - 1;
+  var bate = function (w, k, ws) { return ws.some(function (x) { return x === w || (k === ult && w.length >= 3 && x.indexOf(w) === 0); }); };
+  // a loja tem o próprio perfume? então a busca normal já mostra; aqui não entra nada
+  var temNaLoja = b.itens.some(function (p) { var ws = palavras(p.n).concat(palavras(p.m)); return qn.every(function (w, k) { return bate(w, k, ws); }) && qn.some(function (w, k) { return bate(w, k, palavras(p.n)); }); });
+  // a loja tem o próprio perfume: os parecidos entram DEPOIS dos resultados normais (não roubam a venda do original)
+  var grupos = {};
+  Object.keys(kb.por).forEach(function (id) {
+    var p = b.por[id];
+    if (!p) return;
+    (kb.por[id].lembra || []).forEach(function (x) {
+      var nw = palavras(x[0]), bw = palavras(marcaLembra(x)), todas = nw.concat(bw);
+      if (!qn.every(function (w, k) { return bate(w, k, todas); })) return;
+      if (!qn.some(function (w, k) { return bate(w, k, nw); })) return;          // só a marca não basta ("dior")
+      if (forte.every(function (w) { return palavras(p.n).some(function (x) { return x === w || x.indexOf(w) === 0; }); })) return;   // é o próprio perfume (ou da mesma linha): a busca normal já mostra
+      var chave = nw.join(' ') + '|' + bw.join(' ');
+      var g = grupos[chave] = grupos[chave] || { nome: x[0], marca: marcaLembra(x), ids: {}, exato: nw.every(function (w) { return qn.indexOf(w) >= 0; }) };
+      g.ids[id] = Math.max(g.ids[id] || 0, +x[2] || 0.5);
+    });
+  });
+  var refs = Object.keys(grupos).map(function (k) {
+    var g = grupos[k], ids = Object.keys(g.ids);
+    var fr = ids.filter(function (i) { return b.por[i].s.some(function (s) { return !s[2]; }); });
+    var usa = (fr.length ? fr : ids).sort(function (x, y) { return g.ids[y] - g.ids[x]; }).slice(0, 4);
+    return { nome: g.nome, marca: g.marca, n: ids.length, exato: g.exato ? 1 : 0, itens: usa.map(function (i) {
+      var p = b.por[i], f = p.s.filter(function (s) { return !s[2]; }), pr = Math.min.apply(null, (f.length ? f : p.s).map(function (s) { return s[1]; }));
+      return { i: i, n: p.n, m: p.m, u: p.u, f: p.f, p: Math.round(pr * 100) / 100, fr: f.length ? 1 : 0, pct: Math.round(g.ids[i] * 100) };
+    }) };
+  }).sort(function (x, y) { return (y.exato - x.exato) || y.n - x.n || x.nome.length - y.nome.length; });
+  if (refs.length && refs[0].exato) refs = refs.filter(function (r) { return r.exato; });
+  else if (temNaLoja) refs = [];          // a loja tem o perfume e a busca não é por um famoso exato: nada a acrescentar
+  var vistos = {};
+  refs = refs.slice(0, 2).map(function (r) { r.itens = r.itens.filter(function (x) { if (vistos[x.i]) return false; vistos[x.i] = 1; return true; }); return r; }).filter(function (r) { return r.itens.length; });
+  var out = { ok: true, refs: refs, loja: temNaLoja ? 1 : 0 };
+  try { c.put(ck, JSON.stringify(out), 21600); } catch (err) {}
+  return out;
 }
 
 function doPost(e) {
