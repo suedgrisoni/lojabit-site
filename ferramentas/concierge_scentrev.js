@@ -85,18 +85,18 @@
 
   // ---- perfil da ScentRev -> campos da base (mesmo que campos_scentrev em ferramentas/concierge_conhecimento.py) ----
   const EST = { winter: 'inverno', fall: 'outono', autumn: 'outono', spring: 'primavera', summer: 'verão' };
-  const CAT = { excellent: 'excelente', good: 'bom', fair: 'razoável', poor: 'fraco', average: 'médio', moderate: 'moderada', long_lasting: 'longa', eternal: 'eterna', weak: 'fraca', very_weak: 'muito fraca', strong: 'forte', enormous: 'enorme', intimate: 'discreta', beloved: 'muito amado', liked: 'gostado', loved: 'amado', mixed: 'divide opiniões', disliked: 'pouco gostado', excellent_value: 'ótimo custo-benefício', good_value: 'bom custo-benefício', fair_value: 'custo-benefício razoável', poor_value: 'caro pelo que entrega', overpriced: 'caro pelo que entrega', feminine: 'feminino', masculine: 'masculino', unisex: 'compartilhável' };
+  const CAT = { excellent: 'excelente', good: 'bom', fair: 'razoável', poor: 'fraco', average: 'médio', moderate: 'moderada', long_lasting: 'longa', eternal: 'eterna', weak: 'fraca', very_weak: 'muito fraca', strong: 'forte', enormous: 'enorme', intimate: 'discreta', beloved: 'muito amado', liked: 'gostado', loved: 'amado', mixed: 'divide opiniões', disliked: 'pouco gostado', excellent_value: 'ótimo custo-benefício', good_value: 'bom custo-benefício', fair_value: 'custo-benefício razoável', poor_value: 'caro pelo que entrega', overpriced: 'caro pelo que entrega', feminine: 'feminino', masculine: 'masculino', unisex: 'compartilhável', below_average: 'abaixo da média', above_average: 'acima da média', positive: 'bem avaliado', negative: 'pouco gostado', very_long_lasting: 'muito longa', soft: 'suave', very_strong: 'muito forte' };
   const cat = v => CAT[String(v || '')] || String(v || '').replace(/_/g, ' ');
   LB.campos = pf => {
     const k = {}, lem = ((pf.reminds_of || {}).reminds_of) || [];
-    k.lembra = lem.filter(x => x.name).slice(0, 10).map(x => { const slug = x.fragrance_slug || '', suf = '-' + sa(x.name).replace(/ /g, '-'), i = slug.lastIndexOf(suf); return [x.name, (i > 0 ? slug.slice(0, i) : slug).replace(/-/g, ' '), Math.round((+x.like_ratio || 0) * 100) / 100]; });
+    k.lembra = lem.filter(x => x.name).slice(0, 10).map(x => { const slug = x.fragrance_slug || ''; let i = -1; for (const suf of ['-' + sa(x.name).replace(/ /g, '-'), '-' + x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')]) { const j = slug.lastIndexOf(suf); if (j > 0 && j + suf.length === slug.length) { i = j; break; } } return [x.name, (i > 0 ? slug.slice(0, i) : slug).replace(/-/g, ' '), Math.round((+x.like_ratio || 0) * 100) / 100]; });
     const pc = pf.pros_cons || {};
     k.pros = (pc.pros || []).map(x => x.text).filter(Boolean).slice(0, 7);
     k.contras = (pc.cons || []).map(x => x.text).filter(Boolean).slice(0, 6);
     const perf = pf.performance || {}, bs = ((perf.season || {}).by_season) || {};
     const es = Object.entries(bs).sort((a, b) => (b[1].score || 0) - (a[1].score || 0)).map(([s, v]) => (EST[s] || s) + ' ' + cat(v.category));
     if (es.length) k.estacoes = es.join(', ');
-    const dz = []; for (const [c, r] of [['longevity', 'fixação'], ['projection', 'projeção'], ['sillage', 'rastro']]) { const v = perf[c] || {}; if (v.category) dz.push(r + ' ' + cat(v.category)); }
+    const dz = []; for (const [c, r] of [['longevity', 'fixação'], ['projection', 'projeção'], ['sillage', 'rastro']]) { const v = perf[c] || {}; if (v.category) { let t = cat(v.category); if (r === 'rastro') t = t.replace(/moderada$/, 'moderado').replace(/fraca$/, 'fraco').replace(/discreta$/, 'discreto'); dz.push(r + ' ' + t); } }
     if (dz.length) k.desempenho = dz.join(', ');
     const ide = pf.identity || {}, av = [], rt = ide.rating || {};
     if (rt.score != null) av.push('nota ' + (rt.score * 5).toFixed(1) + '/5 (' + (rt.n_records || '?') + ' votos)');

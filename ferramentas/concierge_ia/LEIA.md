@@ -29,8 +29,12 @@ NÃO vão para o GitHub. Para atualizar: rodar o script e subir o CSV como plani
   ainda não está na planilha é buscado na Fragella (`FRAGELLA_KEY` nas Propriedades, colada pelo Nevander), o Claude Haiku confere
   se é MESMO aquele perfume (flanker, concentração, gênero) e a linha entra na planilha. Não achou: `{"sem_dados": data}` e tenta
   de novo em 30 dias. Relatório de cada rodada na aba "robô" da planilha. Até 20 perfumes por dia (`ROBO_POR_DIA`).
-- Tarefa semanal do Claude ("Concierge: parecidos da ScentRev"): no Chrome do Nevander (Playground da ScentRev logado), puxa os
-  "lembra" e o que quem usa diz dos perfumes que ainda não têm (`ferramentas/concierge_scentrev.py` + `concierge_scentrev.js`).
+  O robô também junta a aba **"entrada"** (o que a tarefa semanal gravou) e escreve a aba **"falta_scentrev"** (perfumes à venda
+  sem "lembra", não tentados nos últimos 60 dias, até 60), que é a fila da tarefa semanal.
+- Tarefa semanal do Claude ("Concierge: parecidos da ScentRev (semanal)", quintas 15h37): no Chrome do Nevander (Playground da
+  ScentRev logado), lê "falta_scentrev", cola `ferramentas/concierge_scentrev.js` na aba do Playground (que precisa ficar visível),
+  busca, casa pelas regras de flanker, puxa os perfis e grava as linhas na aba "entrada". Uma conta só, até 290 consultas por dia,
+  uma por vez com pausa; nunca faz login nem cria conta. Quem não foi achado ganha `sr_tentado` e volta em 60 dias.
 - Por que isso existe: os perfumes novos dependiam da tarefa "Dossiê diário dos perfumes novos", pausada em 24/11/2026 a pedido do
   Nevander (limite de uso do Claude). Em 06/12 havia 103 perfumes ativos sem dados.
 

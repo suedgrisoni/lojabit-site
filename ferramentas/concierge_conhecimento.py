@@ -28,7 +28,9 @@ CAT = {'excellent': 'excelente', 'good': 'bom', 'fair': 'razoável', 'poor': 'fr
        'strong': 'forte', 'enormous': 'enorme', 'intimate': 'discreta', 'beloved': 'muito amado', 'liked': 'gostado',
        'loved': 'amado', 'mixed': 'divide opiniões', 'disliked': 'pouco gostado', 'excellent_value': 'ótimo custo-benefício',
        'good_value': 'bom custo-benefício', 'fair_value': 'custo-benefício razoável', 'poor_value': 'caro pelo que entrega',
-       'overpriced': 'caro pelo que entrega', 'feminine': 'feminino', 'masculine': 'masculino', 'unisex': 'compartilhável'}
+       'overpriced': 'caro pelo que entrega', 'feminine': 'feminino', 'masculine': 'masculino', 'unisex': 'compartilhável',
+       'below_average': 'abaixo da média', 'above_average': 'acima da média', 'positive': 'bem avaliado', 'negative': 'pouco gostado',
+       'very_long_lasting': 'muito longa', 'soft': 'suave', 'very_strong': 'muito forte'}
 
 
 def sa(s):
@@ -49,8 +51,13 @@ def campos_scentrev(pf):
     """Campos do conhecimento a partir de um perfil da ScentRev (get_fragrance_profile). Usado também pela coleta semanal."""
     k = {}
     lem = ((pf.get('reminds_of') or {}).get('reminds_of') or [])
-    k['lembra'] = [[x.get('name', ''), (x.get('fragrance_slug') or '').rsplit('-' + sa(x.get('name', '')).replace(' ', '-'), 1)[0].replace('-', ' '),
-                    round(float(x.get('like_ratio') or 0), 2)] for x in lem if x.get('name')][:10]
+    def marca(x):
+        slug = x.get('fragrance_slug') or ''
+        for suf in ('-' + sa(x.get('name', '')).replace(' ', '-'), '-' + re.sub(r'[^a-z0-9]+', '-', str(x.get('name', '')).lower()).strip('-')):
+            if len(slug) > len(suf) and slug.endswith(suf):
+                return slug[:-len(suf)].replace('-', ' ')
+        return slug.replace('-', ' ')
+    k['lembra'] = [[x.get('name', ''), marca(x), round(float(x.get('like_ratio') or 0), 2)] for x in lem if x.get('name')][:10]
     pc = pf.get('pros_cons') or {}
     k['pros'] = [x['text'] for x in pc.get('pros', []) if x.get('text')][:7]
     k['contras'] = [x['text'] for x in pc.get('cons', []) if x.get('text')][:6]
@@ -62,7 +69,10 @@ def campos_scentrev(pf):
     for chave, rot in (('longevity', 'fixação'), ('projection', 'projeção'), ('sillage', 'rastro')):
         v = perf.get(chave) or {}
         if v.get('category'):
-            dz.append('%s %s' % (rot, cat(v['category'])))
+            t = cat(v['category'])
+            if rot == 'rastro':
+                t = re.sub(r'moderada$', 'moderado', re.sub(r'fraca$', 'fraco', re.sub(r'discreta$', 'discreto', t)))
+            dz.append('%s %s' % (rot, t))
     if dz:
         k['desempenho'] = ', '.join(dz)
     ide = pf.get('identity') or {}

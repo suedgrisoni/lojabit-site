@@ -558,6 +558,28 @@ function indice(b, kb) {
 
 function reais(v) { return (+v).toFixed(2).replace('.', ','); }
 
+/* termos das bases externas que ainda vêm em inglês (Fragella, ScentRev) -> português; "unknown" e "?" saem */
+var PT = [[/\bvery long lasting\b/i, 'muito longa'], [/\blong lasting\b/i, 'longa'], [/\bbelow[ _]average\b/i, 'abaixo da média'],
+  [/\babove[ _]average\b/i, 'acima da média'], [/\bvery high\b/i, 'muito alta'], [/^(popularidade )?not popular$/i, 'pouco conhecido'],
+  [/\bvery weak\b/i, 'muito fraca'], [/\bmoderate\b/i, 'moderada'], [/\bweak\b/i, 'fraca'], [/\benormous\b/i, 'enorme'],
+  [/\bstrong\b/i, 'forte'], [/\bsoft\b/i, 'suave'], [/\bintimate\b/i, 'discreta'], [/\bhigh\b/i, 'alta'], [/\bmedium\b/i, 'média'],
+  [/\blow\b/i, 'baixa'], [/^custo-benefício (good_value|good)$/i, 'bom custo-benefício'],
+  [/^custo-benefício (excellent_value|excellent)$/i, 'ótimo custo-benefício'], [/^custo-benefício (okay|fair|fair_value)$/i, 'custo-benefício razoável'],
+  [/^custo-benefício (overpriced|poor_value|poor)$/i, 'caro pelo que entrega'], [/^positive$/i, 'bem avaliado'],
+  [/^negative$/i, 'pouco gostado'], [/^mixed$/i, 'divide opiniões']];
+function pt(s) {
+  return String(s || '').split(/,\s*/).map(function (x) {
+    x = x.trim(); PT.forEach(function (r) { x = x.replace(r[0], r[1]); });
+    if (/^rastro /.test(x)) x = x.replace(/moderada$/, 'moderado').replace(/fraca$/, 'fraco').replace(/longa$/, 'longo').replace(/discreta$/, 'discreto');
+    return x;
+  }).filter(function (x) { return x && !/(unknown|\?)$/i.test(x); }).join(', ');
+}
+/* marca do "lembra": a ScentRev troca letra acentuada por "-" no endereço, e às vezes o nome ficava grudado na marca */
+function marcaLembra(x) {
+  var m = String(x[1] || ''), s = String(x[0] || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return (s && m.length > s.length + 1 && m.slice(-s.length - 1) === ' ' + s) ? m.slice(0, -s.length - 1) : m;
+}
+
 /* ficha completa de um perfume: o que a loja escreveu + catálogo + o que quem usa diz */
 function fichaTexto(b, kb, id) {
   var p = b.por[String(id)];
@@ -566,7 +588,7 @@ function fichaTexto(b, kb, id) {
   var nl = function (c) { return (c || []).map(function (i) { return b.nl[i]; }).join(', '); };
   var par = [].concat(d.par_ids || []).filter(function (x) { return b.por[x] && x !== p.i; }).slice(0, 6)
     .map(function (x) { var q = b.por[x]; return (q.m ? q.m + ' ' : '') + q.n + ' (id ' + x + ')'; });
-  var lem = (k.lembra || []).slice(0, 8).map(function (x) { return x[0] + (x[1] ? ' (' + x[1] + ')' : '') + (x[2] ? ' ' + Math.round(x[2] * 100) + '%' : ''); });
+  var lem = (k.lembra || []).slice(0, 8).map(function (x) { var mc = marcaLembra(x); return x[0] + (mc ? ' (' + mc + ')' : '') + (x[2] ? ' ' + Math.round(x[2] * 100) + '%' : ''); });
   var t = [
     'FICHA id ' + p.i + ': ' + (p.m ? p.m + ' ' : '') + p.n + (p.c ? ' (' + p.c + ')' : '') + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[p.t] + ', ' + ({ M: 'masculino', F: 'feminino' }[p.g] || 'compartilhável'),
     [f.marca ? 'Marca: ' + f.marca : '', (f.perf && !/não divulg/i.test(f.perf)) ? 'perfumista: ' + f.perf : (k.perfumistas ? 'perfumista: ' + k.perfumistas : ''), f.ano ? 'ano: ' + f.ano : '', f.fam ? 'família: ' + f.fam : '', f.quem ? 'para quem: ' + f.quem : ''].filter(String).join('; '),
@@ -582,7 +604,7 @@ function fichaTexto(b, kb, id) {
     k.fortes ? 'Pontos fortes: ' + k.fortes.join('; ') : '',
     k.piramide_fragella ? 'Pirâmide (base externa): ' + k.piramide_fragella + (k.acordes_fragella ? ' · acordes: ' + k.acordes_fragella : '') : '',
     (k.pros || k.contras) ? 'O QUE QUEM USA DIZ — prós: ' + (k.pros || []).join('; ') + ' | contras: ' + (k.contras || []).join('; ') : '',
-    [k.desempenho ? 'desempenho: ' + k.desempenho : '', k.estacoes ? 'estações: ' + k.estacoes : '', k.ocasioes ? 'ocasiões: ' + k.ocasioes : '', k.dia_noite ? 'dia ou noite: ' + k.dia_noite : '', k.avaliacao ? 'avaliação: ' + k.avaliacao : '', k.fragella || ''].filter(String).join(' · '),
+    [k.desempenho ? 'desempenho: ' + pt(k.desempenho) : '', k.estacoes ? 'estações: ' + pt(k.estacoes) : '', k.ocasioes ? 'ocasiões: ' + k.ocasioes : '', k.dia_noite ? 'dia ou noite: ' + k.dia_noite : '', k.avaliacao ? 'avaliação: ' + pt(k.avaliacao) : '', pt(k.fragella)].filter(String).join(' · '),
     lem.length ? 'Lembra (comparações da comunidade, % de quem concorda): ' + lem.join(', ') : '',
     d.par ? 'Parecidos: ' + d.par : '',
     par.length ? 'Parecidos que a loja tem: ' + par.join(', ') : '',
