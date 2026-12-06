@@ -9,6 +9,9 @@
   if (w.__lbCon) return;
   var BASE = w.__lbV2Base || '', FOTO = 'https://cdn.awsli.com.br/', ZAP = 'https://wa.me/message/IDYQCXOLYE4QO1';
   var D = null, POR = {}, pedido = null, EL = null, CONV = null, E = novo();
+  /* IA ao vivo: o intermediário (Google Apps Script do Nevander, ferramentas/concierge_ia/Code.gs) guarda a chave e conversa
+     com a IA. Vazio = IA desligada (o concierge segue só com as regras da casa, aqui no aparelho). */
+  var IA = w.__lbConIA != null ? w.__lbConIA : '', HIST = [], MLIA = {};
 
   function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0 }; }
 
@@ -239,9 +242,10 @@
     l.sort(function (a, b) { return b[0] - a[0] || a[1].min - b[1].min; });
     return l;
   }
-  function tamanhoIdeal(p) {      // o maior tamanho que cabe no limite; sem limite: o primeiro decant (para provar) ou o menor
+  function tamanhoIdeal(p, ia) {  // o maior tamanho que cabe no limite; sem limite: o primeiro decant (para provar) ou o menor
     var ok = p.s.filter(function (s) { return !E.teto || s[1] <= E.teto; });
     if (!p.s.length) return [0, 0, 0, ''];
+    if (ia && MLIA[p.i]) { var m = p.s.filter(function (s) { return s[0] === MLIA[p.i]; })[0]; if (m) return m; }
     if (!ok.length) return p.s[0];
     if (E.modo === 'presente') return ok[ok.length - 1];
     if (!E.teto || E.modo === 'provar') return ok[0];
@@ -288,18 +292,24 @@
     EL.innerHTML = '<div class="lbcn-p"><header class="lbcn-h"><span class="lbcn-m" aria-hidden="true">C</span><div class="lbcn-t"><b>Concierge</b><small>@LOJABIT</small></div>' +
       '<button type="button" class="lbcn-re">Recomeçar</button><button type="button" class="lbcn-x" aria-label="Fechar o concierge"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3L3 15"/></svg></button></header>' +
       '<div class="lbcn-c" aria-live="polite"></div>' +
+      '<p class="lbcn-pv" hidden>Não escreva dados pessoais. As perguntas ficam guardadas sem identificação, para melhorar o atendimento.</p>' +
       '<form class="lbcn-f"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Escreva o que procura" placeholder="Escreva: doce para a noite até R$ 100"><button type="submit" aria-label="Enviar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></form>' +
       '<div class="lbcn-d" hidden></div></div>';
     d.body.appendChild(EL);
     CONV = EL.querySelector('.lbcn-c');
     EL.querySelector('.lbcn-x').addEventListener('click', fecha);
-    EL.querySelector('.lbcn-re').addEventListener('click', function () { voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; inicio(); });
+    EL.querySelector('.lbcn-re').addEventListener('click', function () { voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; HIST = []; MLIA = {}; inicio(); });
     EL.addEventListener('click', function (ev) { if (ev.target === EL) fecha(); });
     EL.querySelector('.lbcn-f').addEventListener('submit', function (ev) {
       ev.preventDefault(); var i = EL.querySelector('.lbcn-f input'), t = i.value.trim(); if (!t) return; i.value = ''; i.blur(); eu(t); livre(t);
     });
     CONV.addEventListener('click', clique);
     EL.querySelector('.lbcn-d').addEventListener('click', clique);
+    EL.querySelector('.lbcn-d').addEventListener('submit', function (ev) {
+      var f = ev.target; if (!f.classList || !f.classList.contains('lbcn-pf')) return;
+      ev.preventDefault(); var i = f.querySelector('input'), t = i.value.trim(), id = f.getAttribute('data-id'); if (!t || !POR[id]) return;
+      i.value = ''; i.blur(); voltar(); eu(t); perguntaIA(t, id);
+    });
     d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && EL.classList.contains('ab')) { if (!EL.querySelector('.lbcn-d').hidden) voltar(); else fecha(); } });
   }
   function fecha() { EL.classList.remove('ab'); d.documentElement.classList.remove('lbcon-ab'); }
@@ -353,8 +363,8 @@
     return r.join(' · ');
   }
   var LISTA = [], VISTOS = 0;
-  function cartao(p) {
-    var t = tamanhoIdeal(p), mot = porques(p), b = borrifadas(p, E.quando), usos = Math.round(rende(t[0]) / 10);
+  function cartao(p, ia) {
+    var t = tamanhoIdeal(p, ia), mot = ia ? [] : porques(p), b = borrifadas(p, E.quando), usos = Math.round(rende(t[0]) / 10);
     return '<article class="lbcn-r" data-id="' + p.i + '"><a class="lbcn-ri" href="' + esc(p.u) + '"><img loading="lazy" src="' + esc(foto(p)) + '" alt="' + esc(nomeC(p)) + '"></a>' +
       '<div class="lbcn-rt"><span class="lbcn-rm">' + esc(p.m) + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[p.t] + '</span><h3>' + esc(p.n) + '</h3>' +
       '<p class="lbcn-rn">' + esc(lista(p.notas[0].slice(0, 2).concat(p.notas[2].slice(0, 2)).slice(0, 4))) + '</p></div>' +
@@ -384,9 +394,10 @@
     var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'ajuste'); CONV.appendChild(o);
     var rs = CONV.querySelectorAll('.lbcn-res'); rola(VISTOS <= 3 && rs.length ? rs[rs.length - 1] : b);
   }
-  function confere(p, caixa) {
+  function confere(p, caixa, ia) {
     aoVivo(p, function (r) {
       var art = caixa.querySelector('[data-id="' + p.i + '"]'); if (!art) return;
+      if (!r.ok && ia) { var av = d.createElement('p'); av.className = 'lbcn-mi lbcn-acab'; av.textContent = 'O ' + nomeC(p) + ' acabou de esgotar. Peça outra opção aqui embaixo.'; art.parentNode.replaceChild(av, art); return; }
       if (!r.ok) {                                   // acabou o estoque de todos os tamanhos: entra o próximo da lista
         var prox = null;
         while (VISTOS < LISTA.length && !prox) { var c = LISTA[VISTOS++][1]; if (c.s.length && !(VIVO[c.i] && !VIVO[c.i].ok)) prox = c; }
@@ -394,7 +405,7 @@
         else art.parentNode.removeChild(art);
         return;
       }
-      if (r.mudou) { var t2 = d.createElement('div'); t2.innerHTML = cartao(p); art.parentNode.replaceChild(t2.firstChild, art); }
+      if (r.mudou) { var t2 = d.createElement('div'); t2.innerHTML = cartao(p, ia); art.parentNode.replaceChild(t2.firstChild, art); }
       else if (r.conf) { var selo = art.querySelector('.lbcn-rv'); if (selo) selo.hidden = false; }
     });
   }
@@ -456,6 +467,8 @@
         .catch(function () { location.href = '/carrinho/produto/' + idv + '/adicionar'; });
     }
     else if (a === 'det') abreDet(t.closest('[data-id]').getAttribute('data-id'));
+    else if (a === 'iaq') { eu(v); perguntaIA(v); }
+    else if (a === 'addtodos') addTodos(t);
     else if (a === 'volta') voltar();
   }
 
@@ -482,6 +495,80 @@
     return l.filter(function (x) { return x[2] >= Math.max(1, Math.ceil(q.length * 0.6)); }).slice(0, 6).map(function (x) { return x[1]; });
   }
   function livre(t) {
+    if (!D) return;
+    if (!iaLigada() || (E.modo === 'presente' && E.passo === 3)) return livreLocal(t);
+    var ach = achaPerfume(t), st = sa(t);
+    // só o nome de um perfume: abre a explicação completa dele (é mais rico e não gasta IA)
+    if (ach.length === 1 && st.split(/\s+/).length <= 4 && !/[?]|\b(qual|quais|como|quanto|quando|porque|melhor|dura|combina|parecido|presente)\b/.test(st)) return abreDet(ach[0].i);
+    perguntaIA(t);
+  }
+
+  /* ---------------- IA ao vivo ---------------- */
+  function sessao() {
+    try { var x = sessionStorage.getItem('lbcon_s'); if (!x) { x = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('lbcon_s', x); } return x; } catch (e) { return ''; }
+  }
+  function iaLigada() {
+    if (!IA) return false;
+    try { return +(sessionStorage.getItem('lbcon_off') || 0) < Date.now(); } catch (e) { return true; }
+  }
+  function iaOff(motivo, min) { try { sessionStorage.setItem('lbcon_off', String(Date.now() + (min || 10) * 6e4)); } catch (e) {} }
+  function tira(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+  function fmt(t) { return '<p>' + esc(t).replace(/\*\*([^*]{1,90})\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>') + '</p>'; }
+  function perguntaIA(t, foco) {
+    var pensa = diz('<p class="lbcn-pensa"><i></i><i></i><i></i><span>Consultando os perfumes da loja…</span></p>');
+    var rls = CONV.querySelectorAll('.lbcn-rl'), ult = rls.length ? rls[rls.length - 1] : null;
+    var vis = ult ? [].map.call(ult.querySelectorAll('[data-id]'), function (a) { return a.getAttribute('data-id'); }) : [];
+    var c = achaPerfume(t).map(function (p) { return p.i; }).slice(0, 4).concat(LISTA.slice(0, 8).map(function (x) { return x[1].i; }));
+    var corpo = { q: t.slice(0, 400), h: HIST.slice(-6), e: { quem: E.quem, est: E.est, quando: E.quando, teto: E.teto, tipo: E.tipo, modo: E.modo }, c: c, v: vis.slice(0, 6), f: foco || '', s: sessao() };
+    var feito = false, tm = setTimeout(function () { if (feito) return; feito = true; tira(pensa); iaOff('lenta', 3); livreLocal(t); }, 28000);
+    fetch(IA, { method: 'POST', body: JSON.stringify(corpo), headers: { 'Content-Type': 'text/plain;charset=utf-8' } })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (feito) return; feito = true; clearTimeout(tm); tira(pensa);
+        if (!r || !r.ok) {
+          var er = (r && r.erro) || '';
+          if (er === 'sessao') diz('<p>Por hoje você já fez muitas perguntas por aqui. Sigo com as indicações por toque, e a loja responde no WhatsApp.</p>');
+          if (/sem_chave|limite|desligado|sessao/.test(er)) iaOff(er, 30);
+          return livreLocal(t);
+        }
+        mostraIA(foco && POR[foco] ? '(sobre o ' + nomeC(POR[foco]) + ') ' + t : t, r);
+      })
+      .catch(function () { if (feito) return; feito = true; clearTimeout(tm); tira(pensa); iaOff('rede', 3); livreLocal(t); });
+  }
+  function mostraIA(q, r) {
+    var itens = (r.itens || []).filter(function (x) { return POR[x.i] && POR[x.i].s.length; });
+    HIST.push({ r: 'u', t: q });
+    HIST.push({ r: 'a', t: r.texto + (itens.length ? ' [indiquei: ' + itens.map(function (x) { return nomeC(POR[x.i]); }).join(', ') + ']' : '') });
+    if (HIST.length > 12) HIST = HIST.slice(-12);
+    diz('<div class="lbcn-ia">' + fmt(r.texto || '') + '</div>');
+    if (itens.length) {
+      itens.forEach(function (x) { if (x.ml) MLIA[x.i] = x.ml; });
+      var b = d.createElement('div'); b.className = 'lbcn-rl';
+      b.innerHTML = itens.map(function (x) { return cartao(POR[x.i], 1); }).join('') +
+        (r.sacola && itens.length > 1 ? '<div class="lbcn-todos"><button type="button" class="lbcn-add" data-a="addtodos">Adicionar os ' + itens.length + ' à sacola</button><a class="lbcn-mais" href="/carrinho/index">Ver a sacola e finalizar a compra</a></div>' : '');
+      CONV.appendChild(b);
+      itens.forEach(function (x) { confere(POR[x.i], b, 1); });
+    }
+    var op = (r.sugestoes || []).slice(0, 3).map(function (x) { return [x, x]; });
+    if (op.length) { var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'iaq'); CONV.appendChild(o); }
+  }
+  function addTodos(bt) {
+    if (bt.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
+    var arts = [].slice.call(bt.closest('.lbcn-rl').querySelectorAll('article[data-id]')), feitos = 0, falhou = 0;
+    bt.disabled = true;
+    (function proximo(i) {
+      if (i >= arts.length) { bt.disabled = false; bt.classList.add('ok'); bt.textContent = falhou ? feitos + ' na sacola · ver sacola' : 'Na sacola · ver sacola e finalizar'; return; }
+      var sel = arts[i].querySelector('[data-a="tam"][aria-pressed="true"]'), un = arts[i].querySelector('.lbcn-add');
+      if (!sel) return proximo(i + 1);
+      bt.textContent = 'Colocando na sacola… (' + (i + 1) + ' de ' + arts.length + ')';
+      fetch('/carrinho/produto/' + sel.getAttribute('data-s') + '/adicionar', { credentials: 'same-origin', redirect: 'manual' })
+        .then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; feitos++; if (un) { un.classList.add('ok'); un.textContent = 'Na sacola · ver sacola'; } })
+        .catch(function () { falhou++; })
+        .then(function () { proximo(i + 1); });
+    })(0);
+  }
+
+  function livreLocal(t) {
     var s = sa(t), mudou = [], est = [];
     if (E.modo === 'entender' || /\b(explica|explique|me fala|fala do|fala sobre|como e o|o que e o|notas do|notas da|entender)\b/.test(s) || (E.modo === 'presente' && E.passo === 3)) {
       var ach = achaPerfume(t);
@@ -549,6 +636,7 @@
     var par = (k.par_ids || []).map(function (i) { return POR[i]; }).filter(Boolean).slice(0, 4);
     h += bloco('Com o que ele parece', (k.par ? '<p>' + esc(k.par) + '</p>' : '') + (par.length ? '<p class="lbcn-mi">Na mesma linha, à venda na loja:</p><div class="lbcn-o lbcn-pp">' + chips(par.map(function (q) { return [q.i, nomeC(q) + ' · ' + brl(q.min)]; }), 'pick') + '</div>' : ''));
     h += bloco('Perguntas frequentes', (k.faq || []).map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join(''));
+    if (iaLigada()) h += '<form class="lbcn-pf" data-id="' + p.i + '"><label for="lbcnpf' + p.i + '">Ficou alguma dúvida sobre o ' + esc(p.n) + '?</label><div><input id="lbcnpf' + p.i + '" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ex.: dá para usar no trabalho?"><button type="submit" aria-label="Perguntar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div></form>';
     h += '<p class="lbcn-fo"><a href="' + esc(p.u) + '">Abrir a página do ' + esc(p.n) + '</a></p></article>';
     return h;
   }
@@ -561,6 +649,7 @@
     carrega(function (b) {
       if (!b) { CONV.innerHTML = ''; diz('<p>Não consegui abrir o catálogo agora. Tente de novo em instantes ou fale com a loja.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>'); return; }
       EL.querySelector('.lbcn-t small').textContent = '@LOJABIT · ' + b.itens.length + ' perfumes à venda';
+      if (iaLigada()) { EL.querySelector('.lbcn-pv').hidden = false; EL.querySelector('.lbcn-f input').placeholder = 'Pergunte o que quiser sobre perfumes'; }
       var vazio = !CONV.querySelector('.lbcn-u') && !CONV.querySelector('.lbcn-rl');
       if (arg.id && POR[arg.id]) { if (vazio) { CONV.innerHTML = ''; inicio(); } abreDet(String(arg.id)); return; }
       if (arg.texto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; eu(arg.texto); livre(arg.texto); return; }
@@ -568,5 +657,5 @@
       if (vazio) { CONV.innerHTML = ''; E = novo(); inicio(); }
     });
   }
-  w.__lbCon = { abrir: abrir, fechar: function () { if (EL) fecha(); }, _E: function () { return E; }, _escolhe: function (e) { E = e; return escolhe(); }, _carrega: carrega };
+  w.__lbCon = { ia: function () { return iaLigada(); }, abrir: abrir, fechar: function () { if (EL) fecha(); }, _E: function () { return E; }, _escolhe: function (e) { E = e; return escolhe(); }, _carrega: carrega };
 })();
