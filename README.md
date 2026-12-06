@@ -301,24 +301,34 @@ Para bug de estado (hover, foco, menu aberto, página rolada) não chegar mais a
      de provas (PNG) para olhar de relance. Componente novo injetado no tema = uma linha nova em `COMPONENTES`.
 4. **Depois de colar o carregador**, conferir o site no ar: `python3 ferramentas/testa_estados.py --no-ar --rapido`.
 
-## Vitrine (v2) — nova versão do visual, em modo de teste (06/12/2026)
+## Concierge e melhorias (v2) — NO AR PARA TODOS desde 06/12/2026 (noite)
 
-Versão nova do visual (mais compacta, foto do produto sobre "pedra" clara, comprar junto do nome). **Só aparece no aparelho
-que abriu `www.lojabit.com/?lbv2=1`** (desliga com `?lbv2=0`); para os clientes nada muda.
+Começou como modo de teste (`?lbv2=1`) com a "Vitrine" (visual novo). O Nevander não quis a cara nova: a Vitrine ficou
+guardada em `v2/vitrine.src.css`, fora do ar, e o v2 hoje só **acrescenta** concierge, kits e melhorias no visual de sempre.
+Em 06/12 à noite ("colocar tudo online") o interruptor passou a ligar para **todos os clientes**. Um aparelho desliga com
+`www.lojabit.com/?lbv2=0` e religa com `?lbv2=1` (o `?lbv2=1` também deixa o aparelho "de teste": recarrega sozinho quando sai
+versão nova; o cliente comum pega a versão nova na página seguinte, sem recarregar).
+
+O que entra: concierge (bloco na home, "Me explica este perfume", sacola, "na mesma pegada" no esgotado, foto do frasco, voz),
+"parecidos" na busca, **vitrine de kits na home** (`#lbkh`, cartões por tema com os frascos em leque) e **"Este perfume está no
+kit X"** na página do perfume (`#lbkp`, logo depois do comprar). Links diretos: `#concierge` e `#kit/<tema>/<F|M|U|C>`
+(ex.: `www.lojabit.com/#kit/vendidos/U`, usado no e-mail semanal). Os kits saem de `concierge/kits.json` (robô, com estoque;
+`mini` = marca, nome e foto, sem preço: o preço é conferido na hora, ao abrir o kit).
 
 - Fonte: `v2/v2.src.css` e `v2/v2.src.js`. No CSS, `@@` vira `html.lbv2:not(#z)` e toda declaração ganha `!important`
   no build (`v2/build.py`), para vencer os estilos do site sem repetir seletor comprido.
-- `src/1799013.html` (grupo `cab`) é o interruptor: se o aparelho está em teste, põe a classe `lbv2` no `<html>` e carrega
-  `v2/v2.css` e `v2/v2.js` do jsDelivr no commit de `v2/v.json` (raw.githubusercontent, ~5 min de cache; o commit fica
-  guardado no aparelho em `lbv2c`).
+- `src/1799013.html` (grupo `cab`) é o interruptor: põe a classe `lbv2` no `<html>` e carrega `v2/v2.css` e depois `v2/v2.js`
+  do jsDelivr no commit de `v2/v.json` (raw.githubusercontent, ~5 min de cache). O commit fica guardado no aparelho
+  (`lbv2c` + hora em `lbv2t`): com menos de 6 h usa direto e confere o v.json depois; sem nada ou mais velho, lê o v.json
+  antes (até 3 s) e, se falhar, usa o guardado ou o `FIXO` do arquivo. Não esconde a página enquanto carrega.
 - Para publicar uma mudança da Vitrine: `python3 v2/publicar.py "o que mudou"` — monta, faz commit, aponta `v2/v.json`
   e dá push. **Não precisa mexer no painel.**
 - O `dist/cab.js` só muda se o interruptor mudar; aí vale o fluxo normal (build, `ferramentas/testa.py`, commit, push,
   `ferramentas/carregador.py`, colar `painel/cabecalho.html` no código 1720982).
 
-## Concierge de perfumes — modo de teste (06/12/2026)
+## Concierge de perfumes (06/12/2026; no ar para todos desde a noite de 06/12)
 
-Consultor dentro do site (junto com a Vitrine, só com `?lbv2=1`): indica perfumes entre todos os que estão à venda e explica
+Consultor dentro do site: indica perfumes entre todos os que estão à venda e explica
 o porquê (notas, ocasião, borrifadas, tamanho). Não usa IA ao vivo nem servidor; roda no aparelho do cliente.
 
 - `v2/concierge.src.js` → conversa, raciocínio e dicionários (gera `v2/concierge.js`, carregado só quando o cliente abre).

@@ -1,59 +1,83 @@
 <script>
-/* LOJABIT - VERSÃO "VITRINE" (v2): interruptor do MODO DE TESTE (06/12/2026; só no repositório, não existe no painel).
-   Só liga no aparelho que abriu www.lojabit.com/?lbv2=1 (desliga com ?lbv2=0). Para os clientes este código não faz nada.
-   Ligado: põe a classe lbv2 no <html> e carrega v2/v2.css e v2/v2.js do jsDelivr, presos a um commit.
-   O commit vem de v2/v.json (raw.githubusercontent, ~5 min de cache) e fica guardado no aparelho (lbv2c): a página já abre
-   com a Vitrine e, se v.json mudou, troca e recarrega uma vez. Assim, mexer na Vitrine não precisa mexer no painel.
-   Fonte da Vitrine: v2/v2.src.css e v2/v2.src.js (python3 v2/build.py). */
+/* LOJABIT - CONCIERGE E MELHORIAS (v2): interruptor. No ar para TODOS os clientes desde 06/12/2026 (noite), pedido do Nevander
+   ("colocar tudo online"). Antes (06/12 de manhã) só ligava no aparelho que abria ?lbv2=1.
+   - Um aparelho desliga com www.lojabit.com/?lbv2=0 e religa com ?lbv2=1 (o ?lbv2=1 também marca o aparelho como "de teste":
+     quando sai versão nova, ele recarrega na hora; o cliente comum só pega a versão nova na página seguinte, sem recarregar).
+   - Põe a classe lbv2 no <html> e carrega v2/v2.css e depois v2/v2.js do jsDelivr, presos a um commit. Não muda a cara do site
+     e não esconde a página enquanto carrega: os blocos do concierge e dos kits entram quando o arquivo chega.
+   - Qual commit: o de v2/v.json (raw.githubusercontent, ~5 min de cache), guardado no aparelho (lbv2c + hora em lbv2t).
+     Guardado há menos de 6 h: usa direto e confere o v.json depois (para a próxima página). Sem nada guardado ou mais velho:
+     lê o v.json antes (no máximo 3 s) e, se não vier, usa o guardado ou o FIXO abaixo. Assim mexer no concierge não precisa
+     mexer no painel. Fonte: v2/v2.src.css e v2/v2.src.js (python3 v2/build.py; publicar: python3 v2/publicar.py). */
 (function () {
-  var L = null, on = false;
+  var L = null, on = true, teste = false;
   try {
     L = window.localStorage;
     var q = location.search;
     if (/[?&]lbv2=1(&|$)/.test(q)) L.setItem('lbv2', '1');
-    if (/[?&]lbv2=0(&|$)/.test(q)) { L.removeItem('lbv2'); L.removeItem('lbv2c'); }
-    on = L.getItem('lbv2') === '1';
+    if (/[?&]lbv2=0(&|$)/.test(q)) { L.setItem('lbv2', '0'); L.removeItem('lbv2c'); L.removeItem('lbv2t'); }
+    on = L.getItem('lbv2') !== '0';
+    teste = L.getItem('lbv2') === '1';
   } catch (e) {}
   if (!on || window.__lbV2i) return;
   window.__lbV2i = 1;
   var d = document, r = d.documentElement, REPO = 'suedgrisoni/lojabit-site', OK = /^[0-9a-f]{40}$/;
-  var c = null;
-  try { c = L.getItem('lbv2c'); } catch (e) {}
-  if (!OK.test(c || '')) c = '2747b61373e9ad4a25cd4128578c63ff7b3647c9';
-  var h = d.head || r, cam = '/gh/' + REPO + '@' + c + '/v2/';
-  r.className += ' lbv2 lbv2-e';
-  /* enquanto o estilo chega (no máximo 1,5 s) a página fica em branco, para não piscar o visual atual */
-  var esp = d.createElement('style'); esp.textContent = 'html.lbv2-e body{opacity:0!important}'; h.appendChild(esp);
-  var solto = false;
-  function solta() { if (solto) return; solto = true; r.className = r.className.replace(/\s*\blbv2-e\b/g, ''); if (esp.parentNode) esp.parentNode.removeChild(esp); }
-  setTimeout(solta, 1500);
-  var l = d.createElement('link'); l.rel = 'stylesheet'; l.id = 'lbv2-css'; l.href = 'https://cdn.jsdelivr.net' + cam + 'v2.css';
-  l.onload = solta;
-  l.onerror = function () { l.onerror = solta; l.href = 'https://fastly.jsdelivr.net' + cam + 'v2.css'; };
-  h.appendChild(l);
-  var s = d.createElement('script'); s.src = 'https://cdn.jsdelivr.net' + cam + 'v2.js'; s.async = true;
-  s.onerror = function () { var t = d.createElement('script'); t.src = 'https://fastly.jsdelivr.net' + cam + 'v2.js'; t.async = true; h.appendChild(t); };
-  h.appendChild(s);
-  /* a classe precisa continuar no <html> mesmo se outro código reescrever as classes */
-  function guarda() { if (!/\blbv2\b/.test(r.className)) r.className += ' lbv2'; }
-  d.addEventListener('DOMContentLoaded', guarda);
-  function confere() {
-    guarda();
+  var FIXO = 'bbc3dea3a143765bfac8e910bcac61e5ccf9d7af';
+  var c = null, t = 0;
+  try { c = L.getItem('lbv2c'); t = +L.getItem('lbv2t') || 0; } catch (e) {}
+  if (!OK.test(c || '')) c = null;
+  r.className += ' lbv2';
+  function carrega(cm) {
+    if (carrega.ja || !OK.test(cm || '')) return;
+    carrega.ja = 1;
+    var h = d.head || r, cam = '/gh/' + REPO + '@' + cm + '/v2/', js = false;
+    function poeJs() {
+      if (js) return; js = true;
+      var s = d.createElement('script'); s.src = 'https://cdn.jsdelivr.net' + cam + 'v2.js'; s.async = true;
+      s.onerror = function () { var x = d.createElement('script'); x.src = 'https://fastly.jsdelivr.net' + cam + 'v2.js'; x.async = true; h.appendChild(x); };
+      h.appendChild(s);
+    }
+    var l = d.createElement('link'); l.rel = 'stylesheet'; l.id = 'lbv2-css'; l.href = 'https://cdn.jsdelivr.net' + cam + 'v2.css';
+    l.onload = poeJs;
+    l.onerror = function () { l.onerror = poeJs; l.href = 'https://fastly.jsdelivr.net' + cam + 'v2.css'; };
+    h.appendChild(l);
+    setTimeout(poeJs, 4000);                 // estilo demorou: o script segue assim mesmo
+  }
+  function versao(cb) {
+    var feito = false;
+    function fim(v) { if (feito) return; feito = true; cb(v); }
     try {
       var x = new XMLHttpRequest();
       x.open('GET', 'https://raw.githubusercontent.com/' + REPO + '/main/v2/v.json?t=' + Math.floor(Date.now() / 3e5), true);
-      x.timeout = 8000;
+      x.timeout = 3000;
       x.onload = function () {
         try {
           var v = JSON.parse(x.responseText);
-          if (x.status !== 200 || !v || !OK.test(v.c) || v.c === c) return;
-          L.setItem('lbv2c', v.c);
-          if (sessionStorage.getItem('lbv2r') !== v.c) { sessionStorage.setItem('lbv2r', v.c); location.reload(); }
-        } catch (e) {}
+          if (x.status !== 200 || !v || !OK.test(v.c)) { fim(null); return; }
+          try { L.setItem('lbv2c', v.c); L.setItem('lbv2t', String(Date.now())); } catch (e) {}
+          fim(v.c);
+        } catch (e) { fim(null); }
       };
+      x.onerror = x.ontimeout = function () { fim(null); };
       x.send();
-    } catch (e) {}
+    } catch (e) { fim(null); }
+    setTimeout(function () { fim(null); }, 3200);
   }
-  if (d.readyState === 'complete') setTimeout(confere, 700); else window.addEventListener('load', function () { setTimeout(confere, 700); });
+  if (c && Date.now() - t < 6 * 36e5) {
+    carrega(c);                              // versão guardada há pouco: abre com ela
+    var confere = function () {
+      versao(function (nv) {
+        if (!nv || nv === c || !teste) return;  // cliente comum: a versão nova entra na próxima página
+        try { if (sessionStorage.getItem('lbv2r') !== nv) { sessionStorage.setItem('lbv2r', nv); location.reload(); } } catch (e) {}
+      });
+    };
+    if (d.readyState === 'complete') setTimeout(confere, 700); else window.addEventListener('load', function () { setTimeout(confere, 700); });
+  } else {
+    versao(function (nv) { carrega(nv || c || FIXO); });
+  }
+  /* a classe precisa continuar no <html> mesmo se outro código reescrever as classes */
+  function guarda() { if (!/\blbv2\b/.test(r.className)) r.className += ' lbv2'; }
+  d.addEventListener('DOMContentLoaded', guarda);
+  window.addEventListener('load', guarda);
 })();
 </script>
