@@ -442,10 +442,16 @@
       return;
     }
     diz('<h2>O que você procura <em>hoje?</em></h2><p>Eu conheço os ' + (D ? D.itens.length : '') + ' perfumes à venda na loja. Respondo em poucos toques e explico o porquê de cada indicação.</p>',
-      chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume']], 'modo'));
+      chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção']], 'modo'));
   }
   function pergunta() {
     var m = E.modo;
+    if (m === 'colecao') {
+      var mc = memLe(); E.passo = 1;
+      diz('<p>Me conta quais perfumes você já tem, de qualquer marca, separados por vírgula. Eu vejo o que a sua coleção já cobre e qual frasco completa ela.</p>' + (mc && mc.col ? '<p class="lbcn-mi">Da última vez você me disse: ' + esc(mc.col.join(', ')) + '.</p>' : ''),
+        mc && mc.col ? chips([['usar', 'Usar esta lista']], 'colv') : '');
+      foca(); return;
+    }
     if (m === 'entender') { diz('<p>Qual perfume você quer entender? Escreva o nome aqui embaixo, pode ser só um pedaço.</p>'); foca(); return; }
     if (m === 'presente') {
       if (!E.quem) return diz('<p>Que legal. Para quem é o presente?</p>', chips([['M', 'Para ele'], ['F', 'Para ela']], 'quem'));
@@ -543,10 +549,11 @@
   function clique(ev) {
     var t = ev.target.closest ? ev.target.closest('[data-a]') : null; if (!t) return;
     var a = t.getAttribute('data-a'), v = t.getAttribute('data-v'), rot = t.textContent;
+    if (a === 'colv') { var ml = memLe(); eu(rot); if (ml && ml.col) colecao(ml.col.join(', ')); return; }
     if (a === 'mem') {
       var me = memLe() || {}; eu(rot);
       if (v === 'esquecer') { try { localStorage.removeItem(MEMK); sessionStorage.removeItem('lbcon_pf'); } catch (x) {} E = novo(); LISTA = []; diz('<p>Pronto, esqueci. Nada do que você escolheu fica guardado neste aparelho.</p>'); inicio(); return; }
-      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume']], 'modo')); return; }
+      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção']], 'modo')); return; }
       if (v === 'continua' && me.E) { E = novo(); for (var kk in me.E) E[kk] = me.E[kk]; E.passo = 9; resultado(); return; }
       if (v === 'parecidos') { var g0 = POR[(me.sac || []).concat(me.viu || []).filter(function (i) { return POR[i]; })[0]]; if (g0) { E = novo(); E.ref = g0.i; E.quem = g0.g !== 'U' ? g0.g : ''; E.est = []; var l = pegada(g0, 6, {}); LISTA = l.map(function (p, i) { return [100 - i, p]; }); VISTOS = 0; diz('<p>Na mesma pegada do <b>' + esc(g0.n) + '</b>, com frasco pronto para enviar:</p>'); mais(); } return; }
       if (v === 'novos' && me.E) { E = novo(); for (var k2 in me.E) E[k2] = me.E[k2]; var nv = {}; (NOVOS || []).forEach(function (p) { nv[p.i] = 1; }); LISTA = escolhe().filter(function (x) { return nv[x[1].i]; }); VISTOS = 0; if (!LISTA.length) { diz('<p>Dos que chegaram, nenhum bate com o seu estilo de antes. Veja os que mais combinam com você hoje:</p>'); resultado(); } else { diz('<p>Chegaram depois da sua última visita e combinam com o que você procura:</p>'); mais(); } return; }
@@ -655,6 +662,7 @@
   }
   function livre(t) {
     if (!D) return;
+    if (E.modo === 'colecao' && E.passo === 1) return colecao(t);
     if (!iaLigada() || (E.modo === 'presente' && E.passo === 3)) return livreLocal(t);
     var ach = achaPerfume(t), st = sa(t);
     // só o nome de um perfume: abre a explicação completa dele (é mais rico e não gasta IA)
@@ -702,7 +710,7 @@
   function perfil(v) {
     if (v != null) memMuda(function (m) { m.pf = String(v).slice(0, 300); });
     var m = memLe() || {}, g = (m.sac || []).concat(m.viu || []).map(function (i) { return POR[i] ? nomeC(POR[i]) : ''; }).filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 4);
-    return ((m.pf || '') + (g.length ? ' | já gostou de: ' + g.join(', ') : '')).slice(0, 400);
+    return ((g.length ? 'já gostou de: ' + g.join(', ') + (m.col ? '; ' : ' | ') : '') + (m.col ? 'já tem: ' + m.col.slice(0, 6).join(', ') + ' | ' : '') + (m.pf || '')).slice(0, 300);
   }
   function mostraIA(q, r) {
     var itens = (r.itens || []).filter(function (x) { return POR[x.i] && POR[x.i].s.length; });
@@ -816,6 +824,47 @@
     if (iaLigada()) h += '<form class="lbcn-pf" data-id="' + p.i + '"><label for="lbcnpf' + p.i + '">Ficou alguma dúvida sobre o ' + esc(p.n) + '?</label><div><input id="lbcnpf' + p.i + '" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ex.: dá para usar no trabalho?"><button type="submit" aria-label="Perguntar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div></form>';
     h += '<p class="lbcn-fo"><a href="' + esc(p.u) + '">Abrir a página do ' + esc(p.n) + '</a></p></article>';
     return h;
+  }
+
+  /* ---------------- MINHA COLEÇÃO (06/12/2026) ----------------
+     A pessoa diz os perfumes que já tem (de qualquer marca). Com a IA: ela lê a coleção, diz o que já cobre e o que falta e
+     indica os frascos que preenchem (modo "colecao" no intermediário). Sem a IA: os que a loja tem viram o perfil, e as
+     lacunas (dia, noite, calor, frio, algo fresco) ganham um frasco com o mesmo gosto. A lista fica na memória do aparelho. */
+  function colecao(t) {
+    var nomes = t.split(/[,;\n]|\s+e\s+/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 3; }).slice(0, 12);
+    if (!nomes.length) { diz('<p>Escreva os nomes separados por vírgula, por exemplo: Sauvage, Khamrah, Light Blue.</p>'); return; }
+    memMuda(function (m) { m.col = nomes; });
+    E.passo = 2;
+    if (iaLigada()) return perguntaIA('Minha coleção: ' + nomes.join(', ') + '. O que já está coberto, o que está faltando e qual deve ser o meu próximo frasco?');
+    colecaoLocal(nomes);
+  }
+  function colecaoLocal(nomes) {
+    var tem = [], fora = {};
+    nomes.forEach(function (n) { var a = achaPerfume(n)[0]; if (a && !fora[a.i]) { tem.push(a); fora[a.i] = 1; } });
+    if (!tem.length) { diz('<p>Esses eu não tenho na loja para ler o perfil. Me conta o estilo que você mais usa que eu completo a partir dele.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }), 'est', true)); E.modo = 'mim'; E.passo = 1; return; }
+    var f = { i: '', n: '', ac: {}, notas: [[], [], []], fams: tem[0].fams, g: '' }, gs = {}, cobre = [], falta = [];
+    tem.forEach(function (p) { var k; for (k in p.ac) f.ac[k] = Math.max(f.ac[k] || 0, p.ac[k]); p.notas.forEach(function (c, i) { c.forEach(function (x) { if (f.notas[i].indexOf(x) < 0) f.notas[i].push(x); }); }); gs[p.g] = 1; });
+    f.g = gs.F && !gs.M ? 'F' : gs.M && !gs.F ? 'M' : 'U';
+    var tem0 = function (i) { return tem.some(function (p) { return p.o.indexOf(i) >= 0; }); }, fresco = tem.some(function (p) { return eixo(p, EIXOS[1][1]) >= 55; });
+    [[0, 'o dia', 'Para o dia'], [2, 'a noite', 'Para a noite'], [4, 'o calor', 'Para o calor'], [5, 'o frio', 'Para o frio']].forEach(function (x) { (tem0(x[0]) ? cobre : falta).push(x); });
+    if (!fresco) falta.push([-1, 'algo fresco', 'Algo mais fresco']); else cobre.push([-1, 'algo fresco']);
+    if (!tem.some(function (p) { return eixo(p, EIXOS[0][1]) >= 55; })) falta.push([-2, 'algo doce', 'Algo mais doce']);
+    if (!tem.some(function (p) { return eixo(p, EIXOS[2][1]) >= 55; })) falta.push([-3, 'algo amadeirado', 'Algo amadeirado']);
+    var sug = [];
+    falta.slice(0, 3).forEach(function (x) {
+      var q = pegada(f, 1, fora, function (q) { return x[0] < 0 ? eixo(q, EIXOS[-x[0] === 1 ? 1 : -x[0] === 2 ? 0 : 2][1]) >= 55 : q.o.indexOf(x[0]) >= 0; })[0];
+      if (q) { fora[q.i] = 1; sug.push([q, x[2]]); }
+    });
+    var cheia = !sug.length;
+    if (cheia) pegada(f, 2, fora).forEach(function (q) { sug.push([q, 'Na pegada da sua coleção']); });
+    var txt = '<p>Li ' + (tem.length > 1 ? 'os ' + tem.length + ' perfumes da sua coleção que a loja conhece' : 'o ' + esc(tem[0].n) + ', que a loja conhece') + '. Ela já cobre ' + lista(cobre.map(function (x) { return x[1]; })) + '.' +
+      (!cheia ? ' Falta ' + lista(sug.map(function (x) { return x[1].toLowerCase(); })) + ': ' + (sug.length > 1 ? 'estes completam' : 'este completa') + ' a coleção com o mesmo gosto.' : ' Ela está bem completa. Para o próximo frasco, estes seguem o seu gosto e trazem uma assinatura nova:') + '</p>';
+    diz(txt);
+    if (!sug.length) return;
+    var b = d.createElement('div'); b.className = 'lbcn-rl';
+    b.innerHTML = sug.map(function (x) { return cartao(x[0]).replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-pp">' + esc(x[1]) + '</span>'); }).join('');
+    CONV.appendChild(b); sug.forEach(function (x) { confere(x[0], b); });
+    var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (sug.length > 1 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + chips([['zap', 'Falar com a loja']], 'ajuste'); CONV.appendChild(o);
   }
 
   /* ---------------- COMPARADOR LADO A LADO (06/12/2026) ----------------
