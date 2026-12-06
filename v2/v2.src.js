@@ -74,8 +74,71 @@
     box.appendChild(b);
     b.addEventListener('click', function () { concierge({ id: id }); });
   }
+  /* ---------- "EU USO O X" NA BUSCA (06/12/2026) ----------
+     O cliente digita um perfume famoso na busca do site e vê, junto das sugestões, os perfumes da loja que a comunidade acha
+     parecidos (frasco lacrado primeiro). Quem responde é o intermediário do concierge (Apps Script, ?parecido=): a base de
+     parecidos fica só na planilha privada. Se a loja tem o próprio perfume, os parecidos vão para o fim da lista. */
+  var IA = window.__lbConIA != null ? window.__lbConIA : 'https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec';
+  var PAR = {}, parQ = '', parT = 0, FOTO = 'https://cdn.awsli.com.br/';
+  function escH(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function brl(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function fotoP(x, t) { return FOTO + (t || '120x120') + (String(x.f).charAt(0) === '/' ? x.f : '/278/278816/produto/' + x.i + '/' + x.f); }
+  function normQ(q) { return String(q || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function quantos(pct) { return pct >= 85 ? '9 em cada 10 acham parecido' : pct >= 65 ? '7 em cada 10 acham parecido' : pct >= 50 ? 'metade acha parecido' : 'na mesma pegada'; }
+  function blocoPar(r, grande) {
+    if (!r || !r.refs || !r.refs.length) return '';
+    return r.refs.map(function (g) {
+      return '<div class="lbPar' + (grande ? ' lbParG' : '') + '"><div class="lbParH">Quem usa <b>' + escH(g.nome) + '</b> costuma gostar destes</div><div class="lbParL">' +
+        g.itens.map(function (x) {
+          return '<a class="lbParI" href="' + escH(x.u) + '"><img src="' + escH(fotoP(x, grande ? '300x300' : '120x120')) + '" alt="" loading="lazy"><span><span class="lbParN">' + escH(x.m + ' ' + x.n) + '</span><span class="lbParR">' + escH(quantos(x.pct)) + ' · ' + (x.fr ? 'frasco a partir de ' : 'a partir de ') + '<b>' + brl(x.p) + '</b></span></span></a>';
+        }).join('') + '</div></div>';
+    }).join('');
+  }
+  function pedePar(q, cb) {
+    var k = normQ(q);
+    if (k.length < 4) return cb(null);
+    if (PAR[k]) return cb(PAR[k]);
+    fetch(IA + '?parecido=' + encodeURIComponent(k)).then(function (r) { return r.json(); }).then(function (r) { PAR[k] = r || { refs: [] }; cb(PAR[k]); }).catch(function () { cb(null); });
+  }
+  function poePar() {
+    var cx = d.getElementById('lbSug'), r = PAR[normQ(parQ)];
+    if (!cx || cx.style.display !== 'block' || cx.querySelector('.lbPar')) return;
+    var h = blocoPar(r);
+    if (!h) return;
+    var tmp = d.createElement('div'); tmp.innerHTML = h;
+    var ref = r.loja ? cx.querySelector('.lbT') : cx.firstChild;
+    [].slice.call(tmp.children).forEach(function (n) { cx.insertBefore(n, ref); });
+  }
+  function ehBusca(t) { return t && t.tagName === 'INPUT' && t.name === 'q' && t.form && /\/buscar/.test(t.form.getAttribute('action') || ''); }
+  function buscaParecidos() {
+    if (buscaParecidos.ja) return; buscaParecidos.ja = 1;
+    d.addEventListener('input', function (e) {
+      if (!ehBusca(e.target)) return;
+      parQ = e.target.value; clearTimeout(parT);
+      parT = setTimeout(function () { var q = parQ; pedePar(q, function () { if (q === parQ) { var cx = d.getElementById('lbSug'); var o = cx && cx.querySelector('.lbPar'); while (o) { o.parentNode.removeChild(o); o = cx.querySelector('.lbPar'); } poePar(); } }); }, 650);
+    });
+    // a busca do site redesenha a lista a cada letra: o bloco volta logo depois
+    var olha = setInterval(function () {
+      var cx = d.getElementById('lbSug');
+      if (!cx || !window.MutationObserver) return;
+      clearInterval(olha);
+      new MutationObserver(function () { if (PAR[normQ(parQ)]) poePar(); }).observe(cx, { childList: true });
+    }, 800);
+    // página de resultados (/buscar?q=...): o bloco entra em cima (ou embaixo, se a loja tem o perfume)
+    if (/^\/buscar/.test(location.pathname)) {
+      var q = (location.search.match(/[?&]q=([^&]*)/) || [])[1];
+      if (q) pedePar(decodeURIComponent(q.replace(/\+/g, ' ')), function (r) {
+        var h = blocoPar(r, 1); if (!h) return;
+        var lista = d.querySelector('#corpo .listagem') || d.querySelector('#corpo .conteudo') || d.querySelector('#corpo');
+        if (!lista) return;
+        var e = d.createElement('section'); e.className = 'lbParPg'; e.innerHTML = h;
+        if (r.loja) lista.parentNode.insertBefore(e, lista.nextSibling); else lista.parentNode.insertBefore(e, lista);
+      });
+    }
+  }
+
   function conciergeHash() { if (/^#concierge/.test(location.hash) && !conciergeHash.ja) { conciergeHash.ja = 1; concierge({}); } }
 
-  function tudo() { try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
+  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
   pronto(function () { try { selo(); } catch (e) {} tudo(); setTimeout(tudo, 800); setTimeout(tudo, 2500); setTimeout(tudo, 6000); });
 })();

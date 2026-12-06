@@ -37,6 +37,21 @@
 @@ #lbv2-selo button { width: 24px; height: 24px; padding: 0; background: none; border: 0; border-radius: 50%; font: 400 17px/1 var(--v2-sans); color: #fff; cursor: pointer }
 @@ #lbv2-selo.lbv2-some { opacity: 0; transform: translateY(8px); pointer-events: none }
 
+/* ============================ "EU USO O X" NA BUSCA ============================ */
+@@ #lbSug .lbPar { margin: 0; padding: 10px 12px 8px; background: #F7F2E8; border-bottom: 1px solid #E9E3D8 }
+@@ #lbSug .lbParH, @@ .lbParPg .lbParH { font: 400 12.5px/1.35 Jost, Arial, sans-serif; color: #5A5349; margin: 0 0 6px }
+@@ #lbSug .lbParH b, @@ .lbParPg .lbParH b { font-weight: 600; color: #14120F }
+@@ #lbSug .lbParI { display: flex; align-items: center; gap: 10px; padding: 6px 0; text-decoration: none; color: #14120F }
+@@ #lbSug .lbParI img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #fff; mix-blend-mode: multiply }
+@@ #lbSug .lbParI > span, @@ .lbParPg .lbParI > span { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+@@ #lbSug .lbParN, @@ .lbParPg .lbParN { font: 500 13.5px/1.25 Jost, Arial, sans-serif }
+@@ #lbSug .lbParR, @@ .lbParPg .lbParR { font: 400 11.5px/1.3 Jost, Arial, sans-serif; color: #7A5E2A }
+@@ .lbParPg { margin: 12px 0 18px; padding: 14px; background: #F7F2E8; border: 1px solid #E2D9C8; border-radius: 16px }
+@@ .lbParPg .lbParL { display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px }
+@@ .lbParPg .lbParI { display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #fff; border: 1px solid #E9E3D8; border-radius: 12px; text-decoration: none; color: #14120F; scroll-snap-align: start }
+@@ .lbParPg .lbParI img { width: 100%; aspect-ratio: 1; object-fit: contain }
+@@ .lbParPg + .lbParPg, @@ .lbParPg .lbPar + .lbPar { margin-top: 12px }
+
 /* ============================ CONCIERGE ============================
    Entradas (página inicial e página do produto) e a conversa em tela cheia. O código está em v2/concierge.src.js. */
 
