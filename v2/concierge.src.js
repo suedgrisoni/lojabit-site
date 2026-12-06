@@ -1,0 +1,526 @@
+/* LOJABIT — CONCIERGE (modo de teste, junto com a Vitrine: ?lbv2=1).
+   Indica perfumes e explica o porquê de cada coisa, usando só o que a loja já escreveu em cada perfume
+   (concierge/base.json e concierge/p/<id>.json, montados por ferramentas/concierge.py) e as regras abaixo.
+   Não chama IA nem servidor: roda inteiro no aparelho do cliente. Carregado só quando o cliente abre o concierge.
+   window.__lbCon.abrir({modo:'mim'|'presente'|'provar'|'entender', texto:'...', id:'<produto>'}) */
+(function () {
+  'use strict';
+  var w = window, d = document;
+  if (w.__lbCon) return;
+  var BASE = w.__lbV2Base || '', FOTO = 'https://cdn.awsli.com.br/', ZAP = 'https://wa.me/message/IDYQCXOLYE4QO1';
+  var D = null, POR = {}, pedido = null, EL = null, CONV = null, E = novo();
+
+  function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0 }; }
+
+  /* ---------------- saber da casa ---------------- */
+  // estilo: [chave, rótulo, famílias do site, acordes medidos, o porquê]
+  var EST = [
+    ['doce', 'Doce', ['Doces'], ['doce', 'caramelo', 'gourmand', 'mel', 'chocolate', 'cacau'], 'Aconchegante e chamativo: é o estilo que mais rende elogio. Brilha à noite e no frio.'],
+    ['baunilha', 'Baunilha', ['Baunilha'], ['baunilha'], 'Cremoso e gostoso na pele, do tipo que faz as pessoas chegarem perto para sentir.'],
+    ['fresco', 'Fresco e cítrico', ['Frescos e Cítricos', 'Cítricos', 'Aquáticos e Marinhos'], ['cítrico', 'fresco', 'aquático', 'marinho', 'ozônico'], 'Sensação de banho tomado. É o mais seguro para o calor, o trabalho e o dia a dia.'],
+    ['amadeirado', 'Amadeirado', ['Amadeirados'], ['amadeirado'], 'Seco e elegante, com cara de perfume caro. Funciona em quase qualquer ocasião.'],
+    ['especiado', 'Especiado', ['Especiados'], ['especiado quente', 'especiado fresco', 'especiado suave', 'canela'], 'Pimenta, cardamomo, canela: quente e com personalidade. Passa presença e confiança.'],
+    ['floral', 'Floral', ['Florais'], ['floral', 'floral branco', 'floral amarelo', 'rosa', 'tuberosa', 'violeta', 'íris'], 'Flores, do leve e limpo ao intenso e sensual. É o clássico feminino, e cada vez mais homens usam.'],
+    ['frutado', 'Frutado', ['Frutados'], ['frutado', 'tropical', 'cereja'], 'Alegre e suculento. Deixa o perfume jovem e fácil de gostar já na primeira borrifada.'],
+    ['ambar', 'Âmbar, oriental', ['Ambarados'], ['âmbar', 'balsâmico'], 'Quente, resinoso e envolvente: é o coração da perfumaria árabe. Fixa muito e pede noite ou frio.'],
+    ['oud', 'Oud', ['Oud'], ['oud'], 'A madeira nobre do Oriente Médio: intensa, misteriosa e marcante. Para quem quer ser lembrado.'],
+    ['couro', 'Couro e tabaco', ['Couro', 'Tabaco'], ['couro', 'tabaco', 'esfumaçado'], 'Seco, adulto e com atitude: lembra jaqueta de couro, charuto fino e madeira defumada.'],
+    ['aromatico', 'Aromático, de barbearia', ['Aromáticos e de Lavanda'], ['aromático', 'lavanda', 'herbal'], 'Lavanda e ervas: limpo, masculino e clássico, com cheiro de barbearia boa.'],
+    ['atalcado', 'Atalcado, pele limpa', ['Atalcados', 'Almiscarados'], ['atalcado', 'almiscarado', 'sabonete'], 'Cheiro de pele limpa e talco fino. Discreto, elegante e muito confortável.']
+  ];
+  var ESTK = {}; EST.forEach(function (e) { ESTK[e[0]] = e; });
+  var ARTIGO = { doce: 'O doce', baunilha: 'A baunilha', fresco: 'O frescor', amadeirado: 'O amadeirado', especiado: 'O especiado', floral: 'O floral', frutado: 'O frutado', ambar: 'O âmbar', oud: 'O oud', couro: 'O couro e o tabaco', aromatico: 'O aromático', atalcado: 'O atalcado' };
+  // quando: [chave, rótulo, marcações da loja que contam (índices de base.oc), o porquê]
+  var QDO = [
+    ['dia', 'Dia a dia', [0, 1], 'Para o dia a dia eu priorizo os versáteis: não cansam e funcionam em qualquer lugar.'],
+    ['trabalho', 'Trabalho', [0, 1], 'No trabalho o ideal é projeção moderada: marcar presença sem invadir a sala.'],
+    ['noite', 'Noite e festa', [2, 3], 'À noite dá para ousar: os perfumes mais intensos aparecem melhor.'],
+    ['encontro', 'Encontro', [2], 'Para encontro eu procuro perfumes envolventes, que convidam a chegar perto.'],
+    ['calor', 'Calor', [4], 'No calor o perfume evapora rápido e os doces pesados enjoam; os frescos funcionam melhor.'],
+    ['frio', 'Frio', [5], 'No frio os perfumes quentes e doces ficam mais gostosos e duram mais.']
+  ];
+  var QDOK = {}; QDO.forEach(function (q) { QDOK[q[0]] = q; });
+  var TETOS = [[50, 'Até R$ 50'], [100, 'Até R$ 100'], [200, 'Até R$ 200'], [400, 'Até R$ 400'], [0, 'Sem limite']];
+  var BORR = { 5: 90, 10: 180, 30: 550 };           // o mesmo rendimento do guia do decant da loja
+  // notas: [raízes (sem acento), o que ela faz, estilos em que conta]
+  var NOTAS = [
+    [['bergamota'], 'cítrica e levemente floral; dá a largada limpa e elegante', ['fresco']],
+    [['limao', 'lima', 'cidra', 'yuzu', 'litsea', 'citricos'], 'cítrico bem vivo; traz energia e sensação de banho tomado', ['fresco']],
+    [['toranja', 'grapefruit', 'pomelo'], 'cítrico amarguinho; dá um frescor moderno, meio esportivo', ['fresco']],
+    [['laranja', 'tangerina', 'mandarina', 'clementina'], 'cítrico doce e suculento; deixa a abertura alegre e fácil de gostar', ['fresco', 'frutado']],
+    [['flor de laranjeira', 'neroli'], 'flor de laranjeira: fresca e luminosa, com cheiro de roupa clara e pele limpa', ['floral', 'fresco']],
+    [['petitgrain'], 'folha da laranjeira: verde e cítrica, dá um frescor seco e elegante', ['fresco', 'aromatico']],
+    [['abacaxi'], 'fruta suculenta e levemente ácida; dá o brilho frutado dos masculinos modernos', ['frutado']],
+    [['maca'], 'fruta crocante e fresca; deixa a abertura jovem e limpa', ['frutado']],
+    [['pera'], 'fruta doce e aguada; suaviza e deixa o perfume delicado', ['frutado']],
+    [['pessego', 'damasco', 'nectarina'], 'fruta aveludada; dá maciez e um doce de pele', ['frutado']],
+    [['groselha', 'cassis'], 'fruta escura e ácida, com um toque verde; dá profundidade ao frutado', ['frutado']],
+    [['framboesa', 'morango', 'frutas vermelhas', 'cereja', 'amora'], 'frutas vermelhas; doce alegre, de bala e geleia', ['frutado', 'doce']],
+    [['ameixa', 'frutas secas', 'tamara', 'passas'], 'fruta madura e escura; deixa o perfume denso e licoroso', ['frutado', 'doce']],
+    [['figo'], 'verde e leitoso ao mesmo tempo; dá um ar mediterrâneo e sofisticado', ['frutado']],
+    [['coco'], 'cremoso e solar; lembra praia e pele bronzeada', ['doce', 'frutado']],
+    [['manga', 'maracuja', 'lichia', 'melao', 'melancia', 'tropicais', 'pitaia', 'goiaba', 'banana'], 'fruta tropical; traz clima de verão e suco gelado', ['frutado']],
+    [['cardamomo'], 'especiaria fresca; dá um arrepio frio e sofisticado na abertura', ['especiado']],
+    [['pimenta-rosa', 'pimenta rosa'], 'especiaria leve e frutada; faz a abertura brilhar sem arder', ['especiado']],
+    [['pimenta'], 'especiaria seca e picante; dá energia e um toque de atitude', ['especiado']],
+    [['gengibre'], 'picante e fresco ao mesmo tempo; acorda o perfume', ['especiado', 'fresco']],
+    [['canela'], 'especiaria quente e doce; aquece e dá clima de inverno', ['especiado', 'doce']],
+    [['noz-moscada', 'noz moscada'], 'especiaria quente e seca; dá corpo e uma elegância clássica', ['especiado']],
+    [['acafrao'], 'especiaria nobre, com cheiro de couro e mel; assinatura dos árabes de luxo', ['especiado', 'couro']],
+    [['cravo'], 'quente e levemente medicinal; reforça o lado especiado', ['especiado']],
+    [['cominho', 'alcaravia', 'coentro', 'especiarias', 'notas especiadas'], 'especiarias secas; dão calor e um toque de pele', ['especiado']],
+    [['anis', 'alcacuz'], 'doce anisado, de bala escura; dá mistério', ['especiado', 'doce']],
+    [['lavanda', 'lavandim'], 'erva limpa e calmante; é a base do estilo barbearia', ['aromatico']],
+    [['salvia'], 'erva seca e levemente salgada; dá um frescor adulto', ['aromatico']],
+    [['hortela', 'menta'], 'frescor gelado; sensação de limpeza imediata', ['fresco', 'aromatico']],
+    [['alecrim', 'manjericao', 'tomilho', 'artemisia', 'estragao', 'zimbro', 'absinto', 'davana', 'notas aromaticas'], 'ervas aromáticas; deixam o perfume verde, seco e com cara de limpo', ['aromatico']],
+    [['geranio'], 'flor com cheiro de folha e de rosa; dá frescor e limpeza ao coração do perfume', ['floral', 'aromatico']],
+    [['notas verdes', 'folha de violeta', 'acorde verde', 'galbano', 'ruibarbo'], 'cheiro de folha amassada; dá naturalidade e frescor', ['fresco']],
+    [['cha', 'mate'], 'leve e seco; passa calma e elegância', ['fresco']],
+    [['jasmim'], 'flor branca intensa; dá sensualidade e volume ao coração do perfume', ['floral']],
+    [['rosa'], 'a flor mais clássica; dá romantismo e elegância, da fresca à densa', ['floral']],
+    [['lirio', 'muguet'], 'flor limpa, com cheiro de sabonete fino; deixa o perfume leve', ['floral']],
+    [['tuberosa'], 'flor branca cremosa e marcante; dá presença e glamour', ['floral']],
+    [['ylang'], 'flor tropical cremosa; adoça e amacia', ['floral']],
+    [['iris', 'orris'], 'atalcada e elegante; dá o efeito de maquiagem e talco fino', ['atalcado', 'floral']],
+    [['violeta'], 'flor atalcada e levemente doce; dá delicadeza', ['atalcado', 'floral']],
+    [['heliotropio'], 'flor com cheiro de amêndoa e talco; deixa o perfume fofo e aconchegante', ['atalcado', 'doce']],
+    [['peonia', 'fresia', 'magnolia', 'ciclamen', 'jacinto', 'lotus'], 'flor fresca e arejada; deixa o perfume leve', ['floral']],
+    [['gardenia', 'flores brancas', 'frangipani', 'madressilva', 'orquidea', 'mimosa', 'osmanthus', 'narciso', 'notas florais'], 'flores; dão feminilidade e maciez ao coração do perfume', ['floral']],
+    [['sandalo'], 'madeira cremosa e macia; dá conforto e deixa o fundo aveludado', ['amadeirado']],
+    [['cedro'], 'madeira seca, de lápis apontado; dá estrutura e um ar limpo', ['amadeirado']],
+    [['vetiver'], 'raiz terrosa e seca; elegante, dá cara de perfume caro', ['amadeirado']],
+    [['patchouli'], 'folha terrosa e úmida; dá profundidade e segura o doce para não enjoar', ['amadeirado']],
+    [['oud', 'agarwood'], 'madeira resinosa rara, intensa e um pouco animal; é a alma da perfumaria árabe', ['oud', 'amadeirado']],
+    [['guaiac'], 'madeira defumada e adocicada; dá um fundo quente', ['amadeirado', 'couro']],
+    [['cashmer', 'caxemira'], 'madeira macia, com toque de pele; sensação de cashmere', ['amadeirado', 'atalcado']],
+    [['betula'], 'madeira defumada, com cheiro de couro e fogueira', ['couro', 'amadeirado']],
+    [['cipreste', 'pinho', 'abeto', 'conifera', 'cipriol'], 'madeira de floresta; fresca e resinosa', ['amadeirado', 'aromatico']],
+    [['musgo'], 'úmido e terroso; dá aquele fundo clássico e elegante dos perfumes antigos', ['amadeirado']],
+    [['madeira', 'amadeirad', 'akigalawood', 'pau-rosa', 'mogno', 'carvalho', 'teca', 'palo santo'], 'madeiras; dão sustentação e deixam o perfume mais seco e duradouro', ['amadeirado']],
+    [['ambroxan', 'ambar-cinz', 'ambar cinz', 'ambar-gris', 'ambar gris', 'ambrofix', 'ambar mineral'], 'âmbar mineral e limpo; dá projeção e aquele rastro moderno que fica no ar', ['ambar', 'atalcado']],
+    [['ambar'], 'resina quente e adocicada; dá o calor e o abraço dos perfumes orientais', ['ambar']],
+    [['almiscar', 'musk', 'ambret'], 'cheiro de pele limpa; arredonda tudo e faz o perfume durar', ['atalcado']],
+    [['benjoim'], 'resina doce, entre baunilha e caramelo; deixa o fundo cremoso', ['ambar', 'doce']],
+    [['ladano', 'labdanum', 'laudano'], 'resina escura e quente; dá profundidade de âmbar e couro', ['ambar', 'couro']],
+    [['incenso', 'olibano'], 'resina defumada, de cerimônia; dá mistério e seriedade', ['ambar', 'couro']],
+    [['mirra', 'opopanax', 'opoponax', 'elemi', 'balsamo'], 'resina balsâmica; quente e levemente medicinal', ['ambar']],
+    [['couro', 'camurca', 'suede'], 'cheiro de couro; dá atitude e sofisticação', ['couro']],
+    [['tabaco'], 'folha de tabaco doce e seca; quente, lembra charuto fino e mel', ['couro']],
+    [['baunilha'], 'doce cremoso e aconchegante; é o que deixa o perfume gostoso na pele por horas', ['baunilha', 'doce']],
+    [['fava tonka', 'fava-tonka', 'tonka', 'cumarina'], 'doce amendoado, entre baunilha e canela; aquece e chama elogio', ['doce', 'baunilha']],
+    [['caramelo', 'toffee', 'acucar', 'algodao-doce', 'marshmallow', 'chantilly', 'gourmand'], 'doce de confeitaria; chamativo e viciante', ['doce']],
+    [['praline', 'amendoa', 'avela', 'pistache', 'castanha'], 'doce de castanhas; cremoso e quase comestível', ['doce']],
+    [['mel'], 'doce denso e quente; dá um brilho dourado', ['doce']],
+    [['cacau', 'chocolate'], 'amargo e doce ao mesmo tempo; escurece e encorpa o perfume', ['doce']],
+    [['cafe'], 'torrado e amargo; dá energia e faz contraste com o doce', ['doce', 'especiado']],
+    [['rum', 'conhaque', 'uisque', 'licor', 'champanhe', 'vinho'], 'nota de bebida; dá calor e um ar de festa', ['doce', 'especiado']],
+    [['leite'], 'cremoso e macio; arredonda o doce', ['doce']],
+    [['marinh', 'aquatic', 'oceanic', 'ozonic', 'sal'], 'brisa do mar; frescor limpo e levemente salgado', ['fresco']],
+    [['aldeido'], 'efeito de roupa limpa e champanhe; dá brilho e um ar clássico', ['fresco', 'atalcado']],
+    [['notas frutadas', 'frutas'], 'frutas; deixam o perfume suculento e alegre', ['frutado']]
+  ];
+  var CAMADA = [['Saída', 'os primeiros minutos'], ['Coração', 'a personalidade do perfume'], ['Fundo', 'o que fica na pele e na roupa']];
+
+  /* ---------------- utilidades ---------------- */
+  function sa(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function brl(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function lista(a) { return a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]; }
+  function nota(n) {
+    var s = sa(n).replace(/-/g, ' '), s2 = sa(n);
+    for (var i = 0; i < NOTAS.length; i++) for (var j = 0; j < NOTAS[i][0].length; j++) {
+      var r = NOTAS[i][0][j];
+      if (r.length <= 4 ? new RegExp('(^|[^a-z])' + r + '([^a-z]|$)').test(s2) || new RegExp('(^|[^a-z])' + r + '([^a-z]|$)').test(s) : s.indexOf(r.replace(/-/g, ' ')) >= 0 || s2.indexOf(r) >= 0) return NOTAS[i];
+    }
+    return null;
+  }
+  function foto(p, t) { return FOTO + (t || '300x300') + (p.f.charAt(0) === '/' ? p.f : '/278/278816/produto/' + p.i + '/' + p.f); }
+  function rende(ml) { return BORR[ml] || Math.round(ml * 18 / 10) * 10; }
+  function nomeC(p) { return (p.m ? p.m + ' ' : '') + p.n; }
+
+  /* ---------------- dados ---------------- */
+  function carrega(cb) {
+    if (D) { cb(D); return; }
+    if (pedido) { pedido.push(cb); return; }
+    pedido = [cb];
+    var urls = [BASE + 'concierge/base.json', BASE.replace('//cdn.', '//fastly.') + 'concierge/base.json'];
+    (function tenta() {
+      var u = urls.shift();
+      if (!u) { var f = pedido; pedido = null; f.forEach(function (c) { c(null); }); return; }
+      fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (b) {
+        b.itens.forEach(function (p) {
+          p.fams = p.fa.map(function (i) { return b.fam[i][0]; });
+          p.ac = {}; p.a.forEach(function (x) { p.ac[b.ac[x[0]]] = x[1]; });
+          p.notas = p.nt.map(function (c) { return c.map(function (i) { return b.nl[i]; }); });
+          p.min = Math.min.apply(null, p.s.map(function (s) { return s[1]; }));
+          p.busca = sa(p.m + ' ' + p.n);
+          POR[p.i] = p;
+        });
+        D = b; var f = pedido; pedido = null; f.forEach(function (c) { c(D); });
+      }).catch(tenta);
+    })();
+  }
+  function detalhe(id, cb) {
+    var urls = [BASE + 'concierge/p/' + id + '.json', BASE.replace('//cdn.', '//fastly.') + 'concierge/p/' + id + '.json'];
+    (function tenta() {
+      var u = urls.shift(); if (!u) { cb(null); return; }
+      fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(cb).catch(tenta);
+    })();
+  }
+
+  /* ---------------- o raciocínio ---------------- */
+  function forcaEstilo(p, k) {
+    var e = ESTK[k], pos = -1, forca = 0;
+    for (var i = 0; i < p.fams.length; i++) if (e[2].indexOf(p.fams[i]) >= 0) { pos = i; break; }
+    e[3].forEach(function (a) { if (p.ac[a] > forca) forca = p.ac[a]; });
+    return (pos >= 0 ? 40 + Math.max(0, 12 - pos * 4) : 0) + forca * 0.5;
+  }
+  function parecido(p, q) {
+    var a = 0, b = 0, k;
+    for (k in p.ac) { a += Math.min(p.ac[k], q.ac[k] || 0); b += Math.max(p.ac[k], q.ac[k] || 0); }
+    for (k in q.ac) if (!(k in p.ac)) b += q.ac[k];
+    return b ? a / b : 0;
+  }
+  function pontua(p) {
+    if (E.quem && p.g !== 'U' && p.g !== E.quem) return -1;
+    if (E.teto && p.min > E.teto) return -1;
+    if (E.tipo && p.t !== E.tipo) return -1;
+    if (E.modo === 'provar' && !p.s.some(function (s) { return s[2]; })) return -1;
+    if (E.ref && E.ref === p.i) return -1;
+    var s = 10, q = QDOK[E.quando];
+    E.est.forEach(function (k) { var f = forcaEstilo(p, k); s += f; if (f < 20) s -= 30; });
+    if (q) {
+      var bate = q[2].some(function (i) { return p.o.indexOf(i) >= 0; });
+      s += bate ? 34 : -22;
+      if (E.quando === 'trabalho') { if (p.j >= 4 || p.o.indexOf(3) >= 0) s -= 26; if (p.j === 3 || p.j === 2) s += 8; }
+      if (E.quando === 'encontro') s += Math.min(18, ((p.ac['doce'] || 0) + (p.ac['âmbar'] || 0) + (p.ac['baunilha'] || 0)) / 12);
+      if (E.quando === 'noite' && p.j >= 4) s += 8;
+      if (E.quando === 'calor' && p.o.indexOf(5) >= 0 && p.o.indexOf(4) < 0) s -= 14;
+    }
+    if (E.pres === 1) s += p.j && p.j <= 2 ? 16 : (p.j >= 4 ? -18 : 0);
+    if (E.pres === 3) s += p.j >= 4 || p.o.indexOf(3) >= 0 ? 16 : (p.j && p.j <= 2 ? -14 : 0);
+    if (E.longa) s += p.o.indexOf(6) >= 0 ? 14 : -6;
+    if (E.ref && POR[E.ref]) s += parecido(p, POR[E.ref]) * 90;
+    if (E.modo === 'presente') { s += p.o.indexOf(1) >= 0 ? 14 : 0; if (E.estiloP !== 'marcante' && p.o.indexOf(3) >= 0) s -= 8; }
+    if (E.quem && p.g === E.quem) s += 5;
+    s += (p.x || 3) * 1.5 + Math.min(p.s.length, 4);
+    return s;
+  }
+  function escolhe() {
+    var l = [];
+    D.itens.forEach(function (p) { var s = pontua(p); if (s >= 0) l.push([s, p]); });
+    l.sort(function (a, b) { return b[0] - a[0] || a[1].min - b[1].min; });
+    return l;
+  }
+  function tamanhoIdeal(p) {      // o maior tamanho que cabe no limite; sem limite: o primeiro decant (para provar) ou o menor
+    var ok = p.s.filter(function (s) { return !E.teto || s[1] <= E.teto; });
+    if (!ok.length) return p.s[0];
+    if (E.modo === 'presente') return ok[ok.length - 1];
+    if (!E.teto || E.modo === 'provar') return ok[0];
+    return ok[ok.length - 1];
+  }
+  function borrifadas(p, qdo) {
+    var T = { dia: ['8', '10', '12'], trabalho: ['6', '8', '10'], noite: ['10 a 12', '12 a 15', '15 a 18'], encontro: ['8 a 10', '10 a 12', '12 a 14'], calor: ['6', '8', '10'], frio: ['8 a 10', '10 a 12', '12 a 14'] }[qdo] || ['8', '10', '12'];
+    if (p.j >= 4) return { n: T[0], por: 'ele projeta forte, então não precisa de muito' };
+    if (p.j && p.j <= 2) return { n: T[2], por: 'ele é mais discreto, então dá para caprichar' };
+    return { n: T[1], por: '' };
+  }
+  function porques(p) {
+    var m = [], usadas = {};
+    E.est.slice(0, 2).forEach(function (k) {
+      var e = ESTK[k], cams = [[], [], []], tot = 0;
+      [2, 1, 0].forEach(function (ci) { p.notas[ci].forEach(function (n) { var x = nota(n); if (x && x[2].indexOf(k) >= 0 && !usadas[n] && tot < 3) { cams[ci].push(n); usadas[n] = 1; tot++; } }); });
+      var rot = ARTIGO[k].replace(/^(O|A) /, ''), art = ARTIGO[k].charAt(0);
+      if (tot) {
+        var partes = [];
+        if (cams[0].length) partes.push(lista(cams[0]) + ' na saída');
+        if (cams[1].length) partes.push(lista(cams[1]) + ' no coração');
+        if (cams[2].length) partes.push(lista(cams[2]) + ' no fundo, a parte que fica horas na pele');
+        m.push(art + ' <b>' + esc(rot) + '</b> que você pediu vem de ' + esc(partes.join('; ')) + '.');
+      } else if (forcaEstilo(p, k) >= 40) m.push(art + ' <b>' + esc(rot) + '</b> é um dos acordes principais dele.');
+    });
+    if (E.ref && POR[E.ref]) {
+      var comuns = []; for (var k in p.ac) if (POR[E.ref].ac[k] && p.ac[k] >= 50 && POR[E.ref].ac[k] >= 50) comuns.push(k);
+      if (comuns.length) m.push('Tem a mesma linha do ' + esc(POR[E.ref].n) + ': ' + esc(lista(comuns.slice(0, 3))) + '.');
+    }
+    var q = QDOK[E.quando];
+    if (q) {
+      if (E.quando === 'trabalho') m.push(p.j && p.j <= 3 ? 'Projeção ' + (p.j <= 2 ? 'suave' : 'moderada') + ': aparece sem invadir a sala.' : 'A loja classifica como perfume para o dia a dia.');
+      else if (q[2].some(function (i) { return p.o.indexOf(i) >= 0; })) m.push('A loja classifica como perfume para ' + { dia: 'o dia a dia', noite: 'a noite', encontro: 'a noite', calor: 'o calor', frio: 'o frio' }[E.quando] + '.');
+    }
+    if (E.modo === 'presente' && p.o.indexOf(1) >= 0) m.push('É versátil: funciona de dia e de noite, o que deixa o presente mais seguro.');
+    if (p.x >= 4) m.push('Fixação ' + (p.x >= 5 ? 'muito longa' : 'longa') + (p.j ? ' e projeção ' + ['', 'bem suave', 'suave', 'moderada', 'forte', 'muito forte'][p.j] : '') + '.');
+    return m.slice(0, 3);
+  }
+
+  /* ---------------- tela ---------------- */
+  function monta() {
+    if (EL) return;
+    EL = d.createElement('div'); EL.id = 'lbcon'; EL.setAttribute('role', 'dialog'); EL.setAttribute('aria-modal', 'true'); EL.setAttribute('aria-label', 'Concierge de perfumes');
+    EL.innerHTML = '<div class="lbcn-p"><header class="lbcn-h"><span class="lbcn-m" aria-hidden="true">C</span><div class="lbcn-t"><b>Concierge</b><small>@LOJABIT</small></div>' +
+      '<button type="button" class="lbcn-re">Recomeçar</button><button type="button" class="lbcn-x" aria-label="Fechar o concierge"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3L3 15"/></svg></button></header>' +
+      '<div class="lbcn-c" aria-live="polite"></div>' +
+      '<form class="lbcn-f"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Escreva o que procura" placeholder="Escreva: doce para a noite até R$ 100"><button type="submit" aria-label="Enviar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></form>' +
+      '<div class="lbcn-d" hidden></div></div>';
+    d.body.appendChild(EL);
+    CONV = EL.querySelector('.lbcn-c');
+    EL.querySelector('.lbcn-x').addEventListener('click', fecha);
+    EL.querySelector('.lbcn-re').addEventListener('click', function () { voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; inicio(); });
+    EL.addEventListener('click', function (ev) { if (ev.target === EL) fecha(); });
+    EL.querySelector('.lbcn-f').addEventListener('submit', function (ev) {
+      ev.preventDefault(); var i = EL.querySelector('.lbcn-f input'), t = i.value.trim(); if (!t) return; i.value = ''; i.blur(); eu(t); livre(t);
+    });
+    CONV.addEventListener('click', clique);
+    EL.querySelector('.lbcn-d').addEventListener('click', clique);
+    d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && EL.classList.contains('ab')) { if (!EL.querySelector('.lbcn-d').hidden) voltar(); else fecha(); } });
+  }
+  function fecha() { EL.classList.remove('ab'); d.documentElement.classList.remove('lbcon-ab'); }
+  function rola(el) { setTimeout(function () { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { CONV.scrollTop = CONV.scrollHeight; } }, 60); }
+  function diz(htmlTxt, opcoes) {
+    var b = d.createElement('div'); b.className = 'lbcn-b'; b.innerHTML = htmlTxt; CONV.appendChild(b);
+    if (opcoes) { var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = opcoes; CONV.appendChild(o); }
+    rola(b); return b;
+  }
+  function eu(t) {
+    var o = CONV.querySelectorAll('.lbcn-o'); for (var i = 0; i < o.length; i++) o[i].parentNode.removeChild(o[i]);
+    var u = d.createElement('div'); u.className = 'lbcn-u'; u.textContent = t; CONV.appendChild(u);
+  }
+  function chips(lst, ac, multi) {   // lst: [[valor, rótulo]]
+    return lst.map(function (x) { return '<button type="button" data-a="' + ac + '" data-v="' + esc(x[0]) + '"' + (multi ? ' aria-pressed="false"' : '') + '>' + esc(x[1]) + '</button>'; }).join('') +
+      (multi ? '<button type="button" class="lbcn-ok" data-a="' + ac + '-ok" disabled>Continuar</button>' : '');
+  }
+
+  /* ---------------- a conversa ---------------- */
+  function inicio() {
+    diz('<h2>O que você procura <em>hoje?</em></h2><p>Eu conheço os ' + (D ? D.itens.length : '') + ' perfumes à venda na loja. Respondo em poucos toques e explico o porquê de cada indicação.</p>',
+      chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume']], 'modo'));
+  }
+  function pergunta() {
+    var m = E.modo;
+    if (m === 'entender') { diz('<p>Qual perfume você quer entender? Escreva o nome aqui embaixo, pode ser só um pedaço.</p>'); foca(); return; }
+    if (m === 'presente') {
+      if (!E.quem) return diz('<p>Que legal. Para quem é o presente?</p>', chips([['M', 'Para ele'], ['F', 'Para ela']], 'quem'));
+      if (!E.estiloP) return diz('<p>Como é o estilo dessa pessoa?</p>', chips([['classico', 'Clássica e discreta'], ['marcante', 'Moderna e marcante'], ['doce', 'Doce e romântica'], ['fresco', 'Esportiva, gosta de frescor'], ['naosei', 'Não sei dizer']], 'estilop'));
+      if (E.passo < 3) { E.passo = 3; diz('<p>Você lembra de algum perfume que ' + (E.quem === 'F' ? 'ela' : 'ele') + ' já usa ou gosta? Se lembrar, escreva o nome aqui embaixo: eu procuro na loja os que seguem a mesma linha.</p>', chips([['', 'Não lembro']], 'ref')); return; }
+      if (E.passo < 4) return diz('<p>Até quanto você quer investir no presente?</p>', chips(TETOS, 'teto'));
+      return resultado();
+    }
+    if (E.passo < 1) return diz('<p>' + (m === 'provar' ? 'Boa escolha: com o decant você usa o perfume por vários dias antes de decidir pelo frasco. ' : '') + 'Para começar: você prefere perfumes…</p>', chips([['M', 'Masculinos'], ['F', 'Femininos'], ['', 'Tanto faz']], 'quem'));
+    if (E.passo < 2) return diz('<p>Como você quer cheirar? Escolha até dois estilos.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }).concat([['?', 'Não sei, me explica']]), 'est', true));
+    if (E.passo < 3) return diz('<p>Para quando é esse perfume?</p>', chips(QDO.map(function (q) { return [q[0], q[1]]; }), 'quando'));
+    if (E.passo < 4) return diz('<p>Até quanto você quer investir agora?</p>', chips(m === 'provar' ? [[50, 'Até R$ 50 por decant'], [100, 'Até R$ 100 por decant'], [0, 'Sem limite']] : TETOS, 'teto'));
+    resultado();
+  }
+  function resumo() {
+    var r = [];
+    if (E.modo === 'presente') r.push('presente ' + (E.quem === 'F' ? 'para ela' : E.quem === 'M' ? 'para ele' : ''));
+    else if (E.quem) r.push(E.quem === 'F' ? 'feminino' : 'masculino');
+    E.est.forEach(function (k) { r.push(ESTK[k][1].toLowerCase().replace(/,.*/, '')); });
+    if (E.ref && POR[E.ref]) r.push('na linha do ' + POR[E.ref].n);
+    if (E.quando) r.push(QDOK[E.quando][1].toLowerCase());
+    if (E.tipo) r.push({ A: 'árabe', N: 'de nicho', I: 'importado' }[E.tipo]);
+    if (E.pres) r.push(E.pres === 1 ? 'discreto' : 'marcante');
+    if (E.longa) r.push('longa duração');
+    if (E.teto) r.push('até ' + brl(E.teto).replace(',00', ''));
+    return r.join(' · ');
+  }
+  var LISTA = [], VISTOS = 0;
+  function cartao(p) {
+    var t = tamanhoIdeal(p), mot = porques(p), b = borrifadas(p, E.quando), usos = Math.round(rende(t[0]) / 10);
+    return '<article class="lbcn-r" data-id="' + p.i + '"><a class="lbcn-ri" href="' + esc(p.u) + '"><img loading="lazy" src="' + esc(foto(p)) + '" alt="' + esc(nomeC(p)) + '"></a>' +
+      '<div class="lbcn-rt"><span class="lbcn-rm">' + esc(p.m) + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[p.t] + '</span><h3>' + esc(p.n) + '</h3>' +
+      '<p class="lbcn-rn">' + esc(lista(p.notas[0].slice(0, 2).concat(p.notas[2].slice(0, 2)).slice(0, 4))) + '</p></div>' +
+      (mot.length ? '<ul class="lbcn-rq"><li class="lbcn-rk">Por que este</li>' + mot.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="lbcn-rb"><b>' + b.n + ' borrifadas</b>' + (E.quando ? ' para ' + QDOK[E.quando][1].toLowerCase() : ' no dia a dia') + (b.por ? ': ' + b.por : '') + '. O de ' + t[0] + ' ml rende cerca de ' + usos + ' usos.</p>' +
+      '<div class="lbcn-rs">' + p.s.map(function (s) { return '<button type="button" data-a="tam" data-s="' + s[3] + '"' + (s === t ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + s[0] + ' ml</b><span>' + brl(s[1]) + '</span></button>'; }).join('') + '</div>' +
+      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">Adicionar ' + t[0] + ' ml · ' + brl(t[1]) + '</button><button type="button" class="lbcn-mais" data-a="det">Me explica este perfume</button></div></article>';
+  }
+  function resultado() {
+    LISTA = escolhe(); VISTOS = 0;
+    if (!LISTA.length) {
+      diz('<p>Com tudo isso junto eu não achei nenhum perfume à venda. Posso tirar o limite de valor ou trocar o estilo.</p>', chips([['teto', 'Tirar o limite de valor'], ['est', 'Trocar o estilo'], ['zap', 'Falar com a loja']], 'ajuste'));
+      return;
+    }
+    var bons = LISTA.filter(function (x) { return x[0] >= LISTA[0][0] * 0.6; }).length;
+    diz('<p class="lbcn-res"><small>' + esc(resumo()) + '</small>Olhei os ' + D.itens.length + ' perfumes da loja e ' + (bons > 1 ? bons + ' combinam bem' : 'um combina bem') + ' com o que você pediu. ' + (bons > 3 ? 'Estes três são os que mais batem:' : 'Veja:') + '</p>');
+    mais();
+  }
+  function mais() {
+    var lote = LISTA.slice(VISTOS, VISTOS + 3); VISTOS += lote.length;
+    var b = d.createElement('div'); b.className = 'lbcn-rl'; b.innerHTML = lote.map(function (x) { return cartao(x[1]); }).join(''); CONV.appendChild(b);
+    var op = [];
+    if (VISTOS < LISTA.length && VISTOS < 12) op.push(['mais', 'Ver mais três']);
+    op.push(['est', 'Trocar o estilo'], ['quando', 'Trocar a ocasião'], ['teto', 'Mudar o valor'], ['zap', 'Falar com a loja']);
+    var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'ajuste'); CONV.appendChild(o);
+    var rs = CONV.querySelectorAll('.lbcn-res'); rola(VISTOS <= 3 && rs.length ? rs[rs.length - 1] : b);
+  }
+  function foca() { var i = EL.querySelector('.lbcn-f input'); try { i.focus({ preventScroll: true }); } catch (e) {} }
+
+  function clique(ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-a]') : null; if (!t) return;
+    var a = t.getAttribute('data-a'), v = t.getAttribute('data-v'), rot = t.textContent;
+    if (a === 'modo') { E = novo(); LISTA = []; E.modo = v; eu(rot); pergunta(); }
+    else if (a === 'quem') { E.quem = v; E.passo = Math.max(E.passo, 1); eu(rot); pergunta(); }
+    else if (a === 'est') {
+      if (v === '?') { eu(rot); diz('<p>Claro. Cada estilo passa uma sensação diferente:</p><dl class="lbcn-g">' + EST.map(function (e) { return '<dt>' + esc(e[1]) + '</dt><dd>' + esc(e[4]) + '</dd>'; }).join('') + '</dl><p>Qual deles combina mais com você? Escolha até dois.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }), 'est', true)); return; }
+      var on = t.getAttribute('aria-pressed') !== 'true', sel = t.parentNode.querySelectorAll('[data-a="est"][aria-pressed="true"]');
+      if (on && sel.length >= 2) return;
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      t.parentNode.querySelector('.lbcn-ok').disabled = !t.parentNode.querySelector('[data-a="est"][aria-pressed="true"]');
+    }
+    else if (a === 'est-ok') {
+      var s = t.parentNode.querySelectorAll('[data-a="est"][aria-pressed="true"]'); E.est = [].map.call(s, function (x) { return x.getAttribute('data-v'); });
+      eu([].map.call(s, function (x) { return x.textContent; }).join(' e ')); E.passo = Math.max(E.passo, 2);
+      diz('<p>' + E.est.map(function (k) { return '<b>' + esc(ESTK[k][1]) + '.</b> ' + esc(ESTK[k][4]); }).join('<br>') + '</p>');
+      if (E.passo >= 4 || E.quando) { E.passo = 4; resultado(); } else pergunta();
+    }
+    else if (a === 'quando') { E.quando = v; eu(rot); E.passo = Math.max(E.passo, 3); diz('<p>' + esc(QDOK[v][3]) + '</p>'); if (E.passo >= 4 || LISTA.length) { E.passo = 4; resultado(); } else pergunta(); }
+    else if (a === 'teto') {
+      E.teto = +v; eu(rot); E.passo = 4;
+      if (E.teto && E.teto <= 50) diz('<p>Com até R$ 50 você leva um decant de 5 ml: são cerca de 90 borrifadas, uns 9 usos. É o jeito certo de conhecer um perfume na pele antes do frasco.</p>');
+      else if (E.teto && E.teto <= 100) diz('<p>Nessa faixa cabem decants de 10 ml (cerca de 18 usos) da maioria dos perfumes.</p>');
+      resultado();
+    }
+    else if (a === 'estilop') {
+      E.estiloP = v; eu(rot);
+      E.est = { classico: E.quem === 'F' ? ['floral', 'atalcado'] : ['amadeirado', 'aromatico'], marcante: E.quem === 'F' ? ['doce', 'ambar'] : ['ambar', 'especiado'], doce: ['doce', 'baunilha'], fresco: ['fresco'], naosei: [] }[v] || [];
+      E.pres = v === 'classico' ? 1 : (v === 'marcante' ? 3 : 0);
+      diz('<p>' + { classico: 'Para quem é mais discreto eu vou de perfumes elegantes e de projeção suave, difíceis de errar.', marcante: 'Para quem gosta de ser notado eu vou de perfumes quentes e com presença.', doce: 'Para um perfil doce e romântico eu vou de baunilha e notas doces, que rendem elogio.', fresco: 'Para quem gosta de frescor eu vou de cítricos e aquáticos, limpos e leves.', naosei: 'Sem problema. Nesse caso eu escolho os versáteis, que funcionam de dia e de noite e agradam a maioria.' }[v] + '</p>');
+      pergunta();
+    }
+    else if (a === 'ref') { eu(rot); E.passo = 3.5; pergunta(); }
+    else if (a === 'pick') { eu(rot); if (E.modo === 'presente' && E.passo === 3) { E.ref = v; E.passo = 3.5; diz('<p>Ótimo: vou procurar na linha do ' + esc(POR[v].n) + '.</p>'); pergunta(); } else abreDet(v); }
+    else if (a === 'ajuste') {
+      eu(rot);
+      if (v === 'mais') mais();
+      else if (v === 'est') { E.est = []; E.passo = 1; diz('<p>Vamos trocar. Como você quer cheirar? Escolha até dois estilos.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }), 'est', true)); E.passo = 4; }
+      else if (v === 'quando') diz('<p>Para quando é esse perfume?</p>', chips(QDO.map(function (q) { return [q[0], q[1]]; }), 'quando'));
+      else if (v === 'teto') diz('<p>Até quanto você quer investir?</p>', chips(TETOS, 'teto'));
+      else if (v === 'zap') diz('<p>Nevander e Carla respondem pelo WhatsApp e indicam pelo seu gosto.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>');
+    }
+    else if (a === 'tam') {
+      var art = t.closest('[data-id]'), p = POR[art.getAttribute('data-id')], s = p.s.filter(function (x) { return x[3] === t.getAttribute('data-s'); })[0];
+      [].forEach.call(t.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+      var bt = art.querySelector('.lbcn-add'); bt.disabled = false; bt.classList.remove('ok'); bt.textContent = 'Adicionar ' + s[0] + ' ml · ' + brl(s[1]);
+    }
+    else if (a === 'add') {
+      var ar = t.closest('[data-id]'), sel2 = ar.querySelector('[data-a="tam"][aria-pressed="true"]');
+      if (t.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
+      if (!sel2) return;
+      var idv = sel2.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando na sacola…';
+      fetch('/carrinho/produto/' + idv + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola · ver sacola'; })
+        .catch(function () { location.href = '/carrinho/produto/' + idv + '/adicionar'; });
+    }
+    else if (a === 'det') abreDet(t.closest('[data-id]').getAttribute('data-id'));
+    else if (a === 'volta') voltar();
+  }
+
+  /* ---------------- texto livre ---------------- */
+  var PAL = [
+    [/\b(doce|adocicad|gourmand)/, 'est', 'doce'], [/baunilh/, 'est', 'baunilha'], [/\b(fresc|citric|leve|limpo|banho)/, 'est', 'fresco'], [/\b(amadeirad|madeira)/, 'est', 'amadeirado'],
+    [/\b(especiad|apimentad|picante)/, 'est', 'especiado'], [/\b(floral|flor(es)?)\b/, 'est', 'floral'], [/\b(frutad|fruta)/, 'est', 'frutado'], [/\b(ambar|oriental)/, 'est', 'ambar'], [/\boud\b/, 'est', 'oud'],
+    [/\b(couro|tabaco|defumad|fumaca)/, 'est', 'couro'], [/\b(lavanda|barbearia|aromatic)/, 'est', 'aromatico'], [/\b(talco|atalcad|almiscar|sabonete|pele limpa)/, 'est', 'atalcado'],
+    [/\b(trabalh|escritorio|reuniao)/, 'quando', 'trabalho'], [/\b(noite|festa|balada|casamento|evento)/, 'quando', 'noite'], [/\b(encontro|date|namor|conquist|sedu)/, 'quando', 'encontro'],
+    [/\b(calor|verao|praia)/, 'quando', 'calor'], [/\b(frio|inverno)/, 'quando', 'frio'], [/\b(dia a dia|diario|todo dia|academia|faculdade|escola)/, 'quando', 'dia'],
+    [/\b(masculin|homem|marido|namorado|pai|para ele|pra ele)\b/, 'quem', 'M'], [/\b(feminin|mulher|esposa|namorada|mae|para ela|pra ela)\b/, 'quem', 'F'],
+    [/\barabe/, 'tipo', 'A'], [/\bnicho/, 'tipo', 'N'], [/\b(importad|grife|designer)/, 'tipo', 'I'],
+    [/\b(marcante|forte|projet|rastro|chama atencao)/, 'pres', 3], [/\b(discret|suave|fraquinh)/, 'pres', 1], [/\b(dura|fixa|fixacao|longa duracao)/, 'longa', 1]
+  ];
+  function achaPerfume(t) {
+    var q = sa(t).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (x) { return x.length > 1 && !/^(o|a|os|as|de|do|da|me|um|uma|que|qual|quais|como|para|pra|por|perfume|perfumes|explica|explique|fala|sobre|notas|nota|eau|parfum|toilette|edp|edt|tem|quero|entender|e|com|no|na)$/.test(x); });
+    if (!q.length) return [];
+    var l = [];
+    D.itens.forEach(function (p) {
+      var n = 0, ex = 0; q.forEach(function (x) { if (p.busca.indexOf(x) >= 0) { n++; if ((' ' + p.busca + ' ').indexOf(' ' + x + ' ') >= 0) ex++; } });
+      if (n) l.push([n / q.length + ex * 0.2 + (sa(p.n) === q.join(' ') ? 2 : 0) - p.n.length / 400, p, n]);
+    });
+    l.sort(function (a, b) { return b[0] - a[0]; });
+    return l.filter(function (x) { return x[2] >= Math.max(1, Math.ceil(q.length * 0.6)); }).slice(0, 6).map(function (x) { return x[1]; });
+  }
+  function livre(t) {
+    var s = sa(t), mudou = [], est = [];
+    if (E.modo === 'entender' || /\b(explica|explique|me fala|fala do|fala sobre|como e o|o que e o|notas do|notas da|entender)\b/.test(s) || (E.modo === 'presente' && E.passo === 3)) {
+      var ach = achaPerfume(t);
+      if (ach.length === 1 && !(E.modo === 'presente' && E.passo === 3)) return abreDet(ach[0].i);
+      if (ach.length) return diz('<p>' + (ach.length > 1 ? 'Achei estes. Qual deles?' : 'Achei este:') + '</p>', chips(ach.map(function (p) { return [p.i, nomeC(p)]; }), 'pick'));
+      if (E.modo === 'presente' && E.passo === 3) { E.passo = 3.5; diz('<p>Esse eu não tenho na loja, mas sigo pelo estilo que você me contou.</p>'); return pergunta(); }
+      return diz('<p>Não achei esse perfume entre os que estão à venda. Confira o nome ou me diga o estilo que você procura.</p>');
+    }
+    PAL.forEach(function (r) { if (r[0].test(s) && r[1] === 'est' && est.indexOf(r[2]) < 0 && est.length < 2) est.push(r[2]); });
+    if (est.length) { var modoAntes = E.modo === 'presente' && !/\bpara mim\b/.test(s) ? 'presente' : '', quemAntes = E.quem; E = novo(); LISTA = []; E.modo = modoAntes; E.quem = quemAntes; if (modoAntes) E.estiloP = 'livre'; E.est = est; mudou.push('est'); }
+    PAL.forEach(function (r) { if (r[0].test(s) && r[1] !== 'est') { E[r[1]] = r[2]; mudou.push(r[1]); } });
+    var m = s.match(/(?:ate|menos de|no maximo|maximo de|por|uns|r\$)\s*(?:r\$\s*)?(\d{2,4})/) || s.match(/(\d{2,4})\s*(?:reais|conto|pila)/);
+    if (m) { E.teto = +m[1]; mudou.push('teto'); }
+    if (/\bpresente|presentear\b/.test(s)) { E.modo = 'presente'; mudou.push('modo'); if (!E.estiloP) E.estiloP = 'livre'; }
+    if (!mudou.length) {
+      var ac = achaPerfume(t);
+      if (ac.length) return diz('<p>Você quer entender ' + (ac.length > 1 ? 'um destes perfumes?' : 'este perfume?') + '</p>', chips(ac.map(function (p) { return [p.i, nomeC(p)]; }), 'pick'));
+      return diz('<p>Essa eu ainda não sei responder sozinho. Posso indicar por estilo, ocasião e valor, ou explicar um perfume pelo nome. Se preferir, a loja responde no WhatsApp.</p>', chips([['mim', 'Indicar um perfume para mim'], ['entender', 'Entender um perfume']], 'modo') + '<a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>');
+    }
+    if (!E.modo) E.modo = 'mim';
+    E.passo = 4;
+    var expl = est.map(function (k) { return '<b>' + esc(ESTK[k][1]) + '.</b> ' + esc(ESTK[k][4]); });
+    if (mudou.indexOf('quando') >= 0) expl.push(esc(QDOK[E.quando][3]));
+    if (expl.length) diz('<p>' + expl.join('<br>') + '</p>');
+    resultado();
+  }
+
+  /* ---------------- explicação de um perfume ---------------- */
+  function voltar() { var x = EL.querySelector('.lbcn-d'); x.hidden = true; x.innerHTML = ''; }
+  function abreDet(id) {
+    var p = POR[id], x = EL.querySelector('.lbcn-d'); if (!p) return;
+    x.hidden = false; x.scrollTop = 0;
+    x.innerHTML = '<button type="button" class="lbcn-v" data-a="volta"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Voltar à conversa</button><p class="lbcn-car">Buscando o que a loja escreveu sobre ele…</p>';
+    detalhe(id, function (k) { if (x.hidden) return; x.innerHTML = fichaHtml(p, k || {}); x.scrollTop = 0; });
+  }
+  function bloco(tit, corpo) { return corpo ? '<section><h4>' + tit + '</h4>' + corpo + '</section>' : ''; }
+  function fichaHtml(p, k) {
+    var b = borrifadas(p, E.quando), t = tamanhoIdeal(p), evo = k.evo || {}, pir = k.pir || {}, dura = k.dura || {}, fic = k.ficha || {};
+    var h = '<button type="button" class="lbcn-v" data-a="volta"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Voltar à conversa</button>' +
+      '<article class="lbcn-e" data-id="' + p.i + '"><div class="lbcn-ef"><img src="' + esc(foto(p, '600x700')) + '" alt="' + esc(nomeC(p)) + '"></div>' +
+      '<span class="lbcn-rm">' + esc(p.m) + ' · ' + { A: 'perfume árabe', N: 'perfume de nicho', I: 'perfume importado' }[p.t] + (p.c ? ' · ' + esc(p.c) : '') + '</span><h3>' + esc(p.n) + '</h3>' +
+      '<p class="lbcn-es">' + esc(p.fams.slice(0, 3).join(' · ').toLowerCase()) + '</p>' +
+      '<div class="lbcn-rs">' + p.s.map(function (s) { return '<button type="button" data-a="tam" data-s="' + s[3] + '"' + (s === t ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + s[0] + ' ml</b><span>' + brl(s[1]) + '</span></button>'; }).join('') + '</div>' +
+      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">Adicionar ' + t[0] + ' ml · ' + brl(t[1]) + '</button></div>';
+    h += bloco('Em poucas palavras', k.sen ? '<p>' + esc(k.sen) + '</p>' : '');
+    var cam = '';
+    [['t', 's', 0], ['c', 'c', 1], ['f', 'f', 2]].forEach(function (c) {
+      var ns = pir[c[0]] || [];
+      if (!ns.length && !evo[c[1]]) return;
+      cam += '<div class="lbcn-ca"><h5>' + CAMADA[c[2]][0] + ' <small>' + CAMADA[c[2]][1] + '</small></h5>' + (evo[c[1]] ? '<p>' + esc(evo[c[1]].charAt(0).toUpperCase() + evo[c[1]].slice(1)) + '</p>' : '') + '<dl>' +
+        ns.slice(0, 4).map(function (n) { var x = nota(n); return '<dt>' + esc(n.charAt(0).toUpperCase() + n.slice(1)) + '</dt><dd>' + esc(x ? x[1] : 'entra para dar nuance ao conjunto') + '.</dd>'; }).join('') + '</dl></div>';
+    });
+    h += bloco('As notas e o papel de cada uma', cam);
+    h += bloco('Quando usar', (k.qd ? '<p>' + esc(k.qd) + '</p>' : '') + (dura.est || dura.oc ? '<p class="lbcn-mi">' + (dura.est ? '<b>Melhores estações:</b> ' + esc(dura.est) + '. ' : '') + (dura.oc ? '<b>Ocasiões:</b> ' + esc(dura.oc) + '.' : '') + '</p>' : ''));
+    var fx = dura.fix || '', pj = dura.proj || '';
+    h += bloco('Quanto dura e o quanto aparece', (fx || pj ? '<p>' + (fx ? '<b>Fixação ' + esc(fx) + '</b>: ' + (p.x >= 4 ? 'aguenta o dia ou a noite inteira na maioria das peles' : p.x === 3 ? 'dura algumas boas horas; vale um retoque se o dia for longo' : 'é mais passageiro; leve o decant para retocar') + '. ' : '') +
+      (pj ? '<b>Projeção ' + esc(pj) + '</b>: ' + (p.j >= 4 ? 'as pessoas sentem a alguns passos de você' : p.j === 3 ? 'quem está por perto sente, sem exagero' : 'fica perto da pele, para quem chega junto') + '.' : '') + '</p><p class="lbcn-mi">Fixação e projeção variam com a pele, o clima e a quantidade aplicada.</p>' : ''));
+    h += bloco('Quantas borrifadas', '<p><b>' + b.n + ' borrifadas</b>' + (E.quando ? ' para ' + QDOK[E.quando][1].toLowerCase() : ' no dia a dia') + (b.por ? ', porque ' + b.por : '') + '. A medida da casa é 10 no dia a dia e até 20 para eventos e quando você quer ser notado; com 2 ou 3 o perfume não projeta e some rápido.</p><p class="lbcn-mi">Borrife a um palmo da pele: pescoço, nuca, atrás das orelhas, peito e pulsos. Não esfregue, isso atrapalha a evolução das notas.</p>');
+    h += bloco('Qual tamanho levar', '<ul class="lbcn-tm">' + p.s.map(function (s) { var u = Math.round(rende(s[0]) / 10); return '<li><b>' + s[0] + ' ml</b><span>cerca de ' + rende(s[0]) + ' borrifadas · ' + u + ' usos</span><span>' + brl(s[1]) + ' · ' + brl(s[1] / u) + ' por uso</span></li>'; }).join('') + '</ul>' +
+      '<p class="lbcn-mi">' + (p.s.some(function (s) { return s[2]; }) ? 'Ainda não conhece? Comece pelo menor decant e veja como ele fica na sua pele. Já conhece? O tamanho maior sai mais em conta por uso.' : 'Este perfume é vendido no frasco.') + '</p>');
+    h += bloco('Para quem é', (fic.quem ? '<p>' + esc(fic.quem.charAt(0).toUpperCase() + fic.quem.slice(1)) + '.</p>' : '') + (k.pq ? '<p>' + esc(k.pq) + '</p>' : '') + (k.imp ? '<p class="lbcn-ci"><b>Nossa impressão.</b> ' + esc(k.imp) + '</p>' : ''));
+    var par = (k.par_ids || []).map(function (i) { return POR[i]; }).filter(Boolean).slice(0, 4);
+    h += bloco('Com o que ele parece', (k.par ? '<p>' + esc(k.par) + '</p>' : '') + (par.length ? '<p class="lbcn-mi">Na mesma linha, à venda na loja:</p><div class="lbcn-o lbcn-pp">' + chips(par.map(function (q) { return [q.i, nomeC(q) + ' · ' + brl(q.min)]; }), 'pick') + '</div>' : ''));
+    h += bloco('Perguntas frequentes', (k.faq || []).map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join(''));
+    h += '<p class="lbcn-fo"><a href="' + esc(p.u) + '">Abrir a página do ' + esc(p.n) + '</a></p></article>';
+    return h;
+  }
+
+  /* ---------------- entrada ---------------- */
+  function abrir(arg) {
+    arg = arg || {}; monta();
+    EL.classList.add('ab'); d.documentElement.classList.add('lbcon-ab');
+    if (!D) { if (!CONV.children.length) diz('<p class="lbcn-car">Abrindo o catálogo da loja…</p>'); }
+    carrega(function (b) {
+      if (!b) { CONV.innerHTML = ''; diz('<p>Não consegui abrir o catálogo agora. Tente de novo em instantes ou fale com a loja.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>'); return; }
+      EL.querySelector('.lbcn-t small').textContent = '@LOJABIT · ' + b.itens.length + ' perfumes à venda';
+      var vazio = !CONV.querySelector('.lbcn-u') && !CONV.querySelector('.lbcn-rl');
+      if (arg.id && POR[arg.id]) { if (vazio) { CONV.innerHTML = ''; inicio(); } abreDet(String(arg.id)); return; }
+      if (arg.texto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; eu(arg.texto); livre(arg.texto); return; }
+      if (arg.modo) { voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; E.modo = arg.modo; diz('<h2>' + { mim: 'Vamos achar o seu perfume', presente: 'Vamos acertar no presente', provar: 'Provar antes do frasco', entender: 'Entender um perfume' }[arg.modo] + '</h2>'); pergunta(); return; }
+      if (vazio) { CONV.innerHTML = ''; E = novo(); inicio(); }
+    });
+  }
+  w.__lbCon = { abrir: abrir, fechar: function () { if (EL) fecha(); }, _E: function () { return E; }, _escolhe: function (e) { E = e; return escolhe(); }, _carrega: carrega };
+})();

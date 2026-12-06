@@ -68,6 +68,13 @@ def main():
     open(os.path.join(AQUI, 'v2.js'), 'w', encoding='utf-8').write(j)
     r = subprocess.run(['node', '--check', os.path.join(AQUI, 'v2.js')], capture_output=True, text=True)
     if r.returncode != 0: sys.exit('ERRO de sintaxe em v2.js: ' + r.stderr[:300])
+    # concierge: arquivo à parte, carregado só quando o cliente abre (v2.js chama)
+    k, mk = js(open(os.path.join(AQUI, 'concierge.src.js'), encoding='utf-8').read())
+    k = '/* LOJABIT - concierge (teste: ?lbv2=1). Fonte: v2/concierge.src.js */\n' + k.rstrip().rstrip(';') + ';\n'
+    open(os.path.join(AQUI, 'concierge.js'), 'w', encoding='utf-8').write(k)
+    r = subprocess.run(['node', '--check', os.path.join(AQUI, 'concierge.js')], capture_output=True, text=True)
+    if r.returncode != 0: sys.exit('ERRO de sintaxe em concierge.js: ' + r.stderr[:300])
+    print(f'concierge.js {len(k.encode())/1024:.1f} KB{" (minificado)" if mk else ""}')
     print(f'v2.css {len(c.encode())/1024:.1f} KB · v2.js {len(j.encode())/1024:.1f} KB{" (minificado)" if m else ""} · chaves abertas/fechadas {c.count("{")}/{c.count("}")}')
 
 

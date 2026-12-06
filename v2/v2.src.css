@@ -492,3 +492,163 @@
     margin: 16px 0 0; padding: 16px 0 0; background: none; border: 0; border-top: 1px solid var(--v2-line); border-radius: 0; box-shadow: none;
   }
 }
+
+/* ============================ CONCIERGE ============================
+   Entradas (página inicial e página do produto) e a conversa em tela cheia. O código está em v2/concierge.src.js. */
+
+/* ---------- entrada na página inicial ---------- */
+@@.lbcon-h #lbxTopo .lbx-hero, @@.lbcon-h body.pagina-inicial .lbq-abre { display: none }
+@@ #lbconHome { order: 1; margin: 0; padding: 22px 16px 20px; background: #F7F2E8; border-bottom: 1px solid var(--v2-line); font-family: var(--v2-sans); color: var(--v2-ink) }
+@@ #lbconHome * { box-sizing: border-box }
+@@ #lbconHome .lbch-in { display: flex; flex-direction: column; gap: 16px; max-width: 1180px; margin: 0 auto }
+@@ #lbconHome .lbch-k { display: block; font: 500 10.5px/1.3 var(--v2-sans); letter-spacing: .26em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbconHome h2 { margin: 8px 0 0; padding: 0; font: 500 42px/.98 var(--v2-serif); letter-spacing: -.01em; color: var(--v2-ink); text-transform: none; text-align: left; border: 0; background: none }
+@@ #lbconHome h2 em { font-style: italic; color: var(--v2-gold-d) }
+@@ #lbconHome p { margin: 10px 0 0; font: 400 14px/1.5 var(--v2-sans); color: #5A5349 }
+@@ #lbconHome .lbch-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+@@ #lbconHome .lbch-t {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 118px; margin: 0; padding: 14px; text-align: left; cursor: pointer;
+  background: #fff; border: 1px solid #E2D9C8; border-radius: 16px; box-shadow: none; color: var(--v2-ink); font-family: var(--v2-sans);
+}
+@@ #lbconHome .lbch-t svg { color: var(--v2-gold-d) }
+@@ #lbconHome .lbch-t span { display: flex; flex-direction: column; gap: 3px }
+@@ #lbconHome .lbch-t b { font: 600 22px/1 var(--v2-serif); color: inherit }
+@@ #lbconHome .lbch-t small { font: 400 12px/1.3 var(--v2-sans); color: #5A5349 }
+@@ #lbconHome .lbch-t1 { background: var(--v2-ink); border-color: var(--v2-ink); color: #F7F2E8 }
+@@ #lbconHome .lbch-t1 svg { color: var(--v2-gold-l) }
+@@ #lbconHome .lbch-t1 small { color: #D8D2C6 }
+@@ #lbconHome .lbch-f { position: relative; display: flex; margin: 14px 0 0; padding: 0 }
+@@ #lbconHome .lbch-f input {
+  flex: 1; width: 100%; height: 50px; margin: 0; padding: 0 56px 0 18px; background: #fff; border: 1px solid #D9CFBC; border-radius: 25px; box-shadow: none;
+  font: 400 14px/50px var(--v2-sans); color: var(--v2-ink);
+}
+@@ #lbconHome .lbch-f button { position: absolute; right: 4px; top: 4px; width: 42px; height: 42px; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--v2-ink); border: 0; border-radius: 50%; color: #fff; cursor: pointer }
+
+/* ---------- entrada na página do produto ---------- */
+@@ #lbconPP {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin: 12px 0 0; padding: 8px 14px; text-align: left; cursor: pointer;
+  background: #F7F2E8; border: 1px solid #E2D9C8; border-radius: 14px; box-shadow: none; color: var(--v2-ink); font-family: var(--v2-sans);
+}
+@@ #lbconPP svg { flex: 0 0 26px; color: var(--v2-gold-d) }
+@@ #lbconPP span { display: flex; flex-direction: column; gap: 2px }
+@@ #lbconPP b { font: 600 19px/1.05 var(--v2-serif) }
+@@ #lbconPP small { font: 400 12px/1.3 var(--v2-sans); color: #5A5349 }
+
+/* ---------- a conversa ---------- */
+@@.lbcon-ab, @@.lbcon-ab body { overflow: hidden }
+@@ #lbcon { position: fixed; inset: 0; z-index: 2147483600; display: none; align-items: stretch; justify-content: center; background: rgba(12, 11, 10, .55); font: 400 15px/1.5 var(--v2-sans); color: #14120F; text-align: left }
+@@ #lbcon.ab { display: flex }
+@@ #lbcon * {
+  box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-transform: none; letter-spacing: normal; text-shadow: none;
+  box-shadow: none; float: none; text-decoration: none; list-style: none; border-radius: 0; text-align: inherit; min-height: 0; min-width: 0;
+}
+@@ #lbcon [hidden] { display: none }
+@@ #lbcon b { font-weight: 600 }
+@@ #lbcon em { font-style: italic }
+@@ #lbcon button { cursor: pointer; font-family: var(--v2-sans) }
+@@ #lbcon img { display: block; max-width: 100% }
+@@ #lbcon .lbcn-p { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; background: #F7F2E8; overflow: hidden }
+@@ #lbcon .lbcn-h { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 8px 0 16px; background: #14120F; color: #F7F2E8 }
+@@ #lbcon .lbcn-m { flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--v2-gold-l); border-radius: 50%; font: italic 500 20px/1 var(--v2-serif); color: var(--v2-gold-l) }
+@@ #lbcon .lbcn-t { flex: 1; display: flex; flex-direction: column; line-height: 1.15 }
+@@ #lbcon .lbcn-t b { font: 600 20px/1.1 var(--v2-serif) }
+@@ #lbcon .lbcn-t small { font-size: 11px; color: #D8D2C6 }
+@@ #lbcon .lbcn-re { height: 44px; padding: 0 10px; font-size: 12px; color: var(--v2-gold-l); text-decoration: underline }
+@@ #lbcon .lbcn-x { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #F7F2E8 }
+@@ #lbcon .lbcn-c { flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; padding: 18px 16px 26px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain }
+@@ #lbcon .lbcn-c > * { flex: 0 0 auto; scroll-margin-top: 10px }
+@@ #lbcon .lbcn-b { display: flex; flex-direction: column; gap: 8px; max-width: 94% }
+@@ #lbcon .lbcn-b h2 { font: 500 34px/1.02 var(--v2-serif); letter-spacing: -.01em }
+@@ #lbcon .lbcn-b h2 em { color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-b p { font-size: 15px; line-height: 1.5; color: #2B2722 }
+@@ #lbcon .lbcn-b a { text-decoration: underline }
+@@ #lbcon .lbcn-car { color: #5A5349 }
+@@ #lbcon .lbcn-res small { display: block; margin: 0 0 6px; font: 500 10.5px/1.4 var(--v2-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-u { align-self: flex-end; max-width: 86%; padding: 10px 16px; background: #14120F; border-radius: 20px 20px 4px 20px; font-size: 14px; color: #fff }
+@@ #lbcon .lbcn-o { display: flex; flex-wrap: wrap; gap: 8px }
+@@ #lbcon .lbcn-o button { min-height: 44px; padding: 0 16px; background: #fff; border: 1px solid #D9CFBC; border-radius: 22px; font-size: 14px; color: #14120F }
+@@ #lbcon .lbcn-o button[aria-pressed="true"] { background: #14120F; border-color: #14120F; color: #fff }
+@@ #lbcon .lbcn-o .lbcn-ok { flex: 1 0 100%; background: #14120F; border-color: #14120F; font-weight: 500; letter-spacing: .08em; color: #fff }
+@@ #lbcon .lbcn-o .lbcn-ok:disabled { opacity: .35 }
+@@ #lbcon .lbcn-zap { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid #14120F; border-radius: 23px; font-size: 14px; font-weight: 500; text-decoration: none }
+@@ #lbcon .lbcn-g { display: grid; grid-template-columns: 1fr; gap: 2px 0; padding: 12px 14px; background: #fff; border: 1px solid #E2D9C8; border-radius: 14px }
+@@ #lbcon .lbcn-g dt { margin-top: 8px; font: 600 18px/1.1 var(--v2-serif) }
+@@ #lbcon .lbcn-g dt:first-child { margin-top: 0 }
+@@ #lbcon .lbcn-g dd { font-size: 13.5px; line-height: 1.45; color: #5A5349 }
+
+/* cartão de indicação */
+@@ #lbcon .lbcn-rl { display: flex; flex-direction: column; gap: 12px }
+@@ #lbcon .lbcn-r { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px 12px; padding: 12px; background: #fff; border: 1px solid #E2D9C8; border-radius: 16px }
+@@ #lbcon .lbcn-ri { display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; background: var(--v2-stone); border-radius: 10px; overflow: hidden }
+@@ #lbcon .lbcn-ri img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply }
+@@ #lbcon .lbcn-rt { display: flex; flex-direction: column; justify-content: center; gap: 4px }
+@@ #lbcon .lbcn-rm { font: 500 10px/1.3 var(--v2-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-r h3, @@ #lbcon .lbcn-e h3 { font: 600 23px/1.05 var(--v2-serif) }
+@@ #lbcon .lbcn-rn { font-size: 12.5px; line-height: 1.35; color: #5A5349 }
+@@ #lbcon .lbcn-rq, @@ #lbcon .lbcn-rb, @@ #lbcon .lbcn-rs, @@ #lbcon .lbcn-ra { grid-column: 1 / -1 }
+@@ #lbcon .lbcn-rq { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; background: #F7F2E8; border-radius: 10px }
+@@ #lbcon .lbcn-rq li { font-size: 13.5px; line-height: 1.4; color: #2B2722 }
+@@ #lbcon .lbcn-rq .lbcn-rk { font: 500 10px/1.3 var(--v2-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-rb { font-size: 13px; line-height: 1.45; color: #5A5349 }
+@@ #lbcon .lbcn-rb b { color: #14120F }
+@@ #lbcon .lbcn-rs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px }
+@@ #lbcon .lbcn-rs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 4px 2px; background: #fff; border: 1px solid #D9CFBC; border-radius: 10px; text-align: center }
+@@ #lbcon .lbcn-rs button b { font-size: 14px; line-height: 1 }
+@@ #lbcon .lbcn-rs button span { font-size: 11.5px; line-height: 1; color: #5A5349 }
+@@ #lbcon .lbcn-rs button[aria-pressed="true"] { background: #14120F; border-color: #14120F; color: #fff }
+@@ #lbcon .lbcn-rs button[aria-pressed="true"] span { color: var(--v2-gold-l) }
+@@ #lbcon .lbcn-ra { display: flex; flex-direction: column; gap: 6px }
+@@ #lbcon .lbcn-add { min-height: 50px; padding: 0 14px; background: #14120F; border-radius: 25px; font-size: 14.5px; font-weight: 600; text-align: center; color: #fff }
+@@ #lbcon .lbcn-add.ok { background: var(--v2-gold-d) }
+@@ #lbcon .lbcn-add:disabled { opacity: .6 }
+@@ #lbcon .lbcn-mais { min-height: 44px; font-size: 13.5px; text-align: center; text-decoration: underline; color: #14120F }
+
+/* campo de escrever */
+@@ #lbcon .lbcn-f { flex: 0 0 auto; position: relative; display: flex; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #F7F2E8; border-top: 1px solid #E2D9C8 }
+@@ #lbcon .lbcn-f input { flex: 1; width: 100%; height: 48px; padding: 0 56px 0 18px; background: #fff; border: 1px solid #D9CFBC; border-radius: 24px; font-size: 16px; line-height: 48px; color: #14120F }
+@@ #lbcon .lbcn-f button { position: absolute; right: 16px; top: 14px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: #14120F; border-radius: 50%; color: #fff }
+
+/* explicação de um perfume */
+@@ #lbcon .lbcn-d { position: absolute; left: 0; right: 0; top: 58px; bottom: 0; z-index: 2; padding: 0 16px 36px; background: #F7F2E8; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain }
+@@ #lbcon .lbcn-v { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 6px; width: 100%; min-height: 46px; background: #F7F2E8; font-size: 13.5px; font-weight: 500; color: #14120F }
+@@ #lbcon .lbcn-e { display: flex; flex-direction: column; gap: 8px }
+@@ #lbcon .lbcn-ef { display: flex; align-items: center; justify-content: center; height: 250px; background: var(--v2-stone); border-radius: 14px; overflow: hidden }
+@@ #lbcon .lbcn-ef img { width: auto; height: 100%; object-fit: contain; mix-blend-mode: multiply }
+@@ #lbcon .lbcn-e > .lbcn-rm { margin-top: 8px }
+@@ #lbcon .lbcn-e h3 { font-size: 32px }
+@@ #lbcon .lbcn-es { font-size: 13px; letter-spacing: .04em; color: #5A5349 }
+@@ #lbcon .lbcn-e section { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #E2D9C8 }
+@@ #lbcon .lbcn-e h4 { font: 500 10.5px/1.3 var(--v2-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-e p { font-size: 14.5px; line-height: 1.55; color: #2B2722 }
+@@ #lbcon .lbcn-e .lbcn-mi { font-size: 12.5px; line-height: 1.45; color: #5A5349 }
+@@ #lbcon .lbcn-e .lbcn-ci { padding: 12px 14px; background: #fff; border: 1px solid #E2D9C8; border-radius: 12px }
+@@ #lbcon .lbcn-ca { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: #fff; border: 1px solid #E2D9C8; border-radius: 12px }
+@@ #lbcon .lbcn-ca h5 { font: 600 21px/1.1 var(--v2-serif) }
+@@ #lbcon .lbcn-ca h5 small { margin-left: 6px; font: 400 12px/1 var(--v2-sans); color: #5A5349 }
+@@ #lbcon .lbcn-ca dl { display: grid; grid-template-columns: 1fr; gap: 1px; margin-top: 2px }
+@@ #lbcon .lbcn-ca dt { margin-top: 6px; font-size: 13.5px; font-weight: 600 }
+@@ #lbcon .lbcn-ca dd { font-size: 13px; line-height: 1.4; color: #5A5349 }
+@@ #lbcon .lbcn-tm { display: flex; flex-direction: column }
+@@ #lbcon .lbcn-tm li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 0 10px; padding: 9px 0; border-bottom: 1px solid #E9E1D2; font-size: 13px; color: #5A5349 }
+@@ #lbcon .lbcn-tm li b { grid-row: 1 / 3; align-self: center; font: 600 19px/1 var(--v2-serif); color: #14120F }
+@@ #lbcon .lbcn-e details { border-bottom: 1px solid #E9E1D2 }
+@@ #lbcon .lbcn-e summary { display: block; min-height: 44px; padding: 11px 0; font-size: 14px; font-weight: 500; cursor: pointer }
+@@ #lbcon .lbcn-e details p { padding: 0 0 12px; font-size: 13.5px; color: #5A5349 }
+@@ #lbcon .lbcn-fo { margin-top: 18px; text-align: center }
+@@ #lbcon .lbcn-fo a { font-size: 13.5px; text-decoration: underline }
+
+@media (min-width: 980px) {
+  @@ #lbconHome { padding: 40px 24px 38px }
+  @@ #lbconHome .lbch-in { flex-direction: row; align-items: center; gap: 56px }
+  @@ #lbconHome .lbch-tx { flex: 1 1 46%; min-width: 0 }
+  @@ #lbconHome h2 { font-size: 62px }
+  @@ #lbconHome p { font-size: 16px; max-width: 460px }
+  @@ #lbconHome .lbch-f { max-width: 460px; margin-top: 22px }
+  @@ #lbconHome .lbch-g { flex: 1 1 54%; gap: 12px }
+  @@ #lbconHome .lbch-t { min-height: 132px; padding: 18px; transition: border-color .2s, transform .2s }
+  @@ #lbconHome .lbch-t:hover { border-color: var(--v2-ink); transform: translateY(-2px) }
+  @@ #lbconHome .lbch-t b { font-size: 25px }
+  @@ #lbconPP { max-width: 440px }
+  @@ #lbcon { align-items: center }
+  @@ #lbcon .lbcn-p { width: 580px; height: min(880px, 94vh); border-radius: 10px }
+}

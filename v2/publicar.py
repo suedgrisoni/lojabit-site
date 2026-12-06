@@ -24,10 +24,10 @@ def main():
     msg = 'Vitrine (v2): ' + sys.argv[1]; extra = ('\n\n' + sys.argv[2]) if len(sys.argv) > 2 else ''
     r = subprocess.run([sys.executable, os.path.join(AQUI, 'build.py')], cwd=AQUI)
     if r.returncode: sys.exit('build da Vitrine falhou — nada foi publicado')
-    git('add', 'v2')
+    git('add', 'v2', 'concierge')
     if git('status', '--porcelain', '--', 'v2'):
         git('commit', '-q', '-m', msg + extra)
-    sha = git('log', '-1', '--format=%H', '--', 'v2/v2.css', 'v2/v2.js')
+    sha = git('log', '-1', '--format=%H', '--', 'v2/v2.css', 'v2/v2.js', 'v2/concierge.js', 'concierge')
     arq = os.path.join(AQUI, 'v.json')
     atual = json.load(open(arq)).get('c') if os.path.exists(arq) else None
     if atual != sha:
