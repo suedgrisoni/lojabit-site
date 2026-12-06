@@ -32,15 +32,16 @@
 
   /* ---------- CONCIERGE: carrega sob demanda (v2/concierge.js) ---------- */
   var fila = [], pedindo = 0;
-  function concierge(arg) {
-    if (window.__lbCon) { window.__lbCon.abrir(arg); return; }
-    fila.push(arg || {});
+  function carregaCon(cb) {               // baixa o concierge.js uma vez; cb roda quando ele estiver pronto
+    if (window.__lbCon) { cb(); return; }
+    fila.push(cb);
     if (pedindo) return; pedindo = 1;
     var s = d.createElement('script'); s.src = BASE + 'v2/concierge.js'; s.async = true;
-    s.onload = function () { var f = fila; fila = []; if (window.__lbCon) f.forEach(function (a) { window.__lbCon.abrir(a); }); };
+    s.onload = function () { var f = fila; fila = []; if (window.__lbCon) f.forEach(function (c) { c(); }); };
     s.onerror = function () { pedindo = 0; fila = []; };
     d.head.appendChild(s);
   }
+  function concierge(arg) { carregaCon(function () { window.__lbCon.abrir(arg || {}); }); }
   window.lbConcierge = concierge;
   var ICO = {
     mim: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 3h6v3H9zM10 6v2.5M14 6v2.5M7 10.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg>',
@@ -69,6 +70,7 @@
     var h = d.querySelector('#corpo .principal h1.nome-produto'), box = d.querySelector('#corpo .principal .info-principal-produto');
     var fav = d.querySelector('a[href*="/conta/favorito/"][href$="/adicionar"]'), id = fav && (fav.getAttribute('href').match(/favorito\/(\d+)\//) || [])[1];
     if (!h || !box || !id || !/^\s*Perfume/i.test(h.textContent || '')) return;
+    var mt = d.querySelector('meta[name="twitter:data2"]'); if (mt && /indispon/i.test(mt.getAttribute('content') || '')) return;   // esgotado: no lugar entra "na mesma pegada"
     var b = d.createElement('button'); b.type = 'button'; b.id = 'lbconPP';
     b.innerHTML = ICO.entender + '<span><b>Me explica este perfume</b><small>notas, quando usar e quantas borrifadas</small></span>';
     box.appendChild(b);
@@ -112,6 +114,8 @@
   function ehBusca(t) { return t && t.tagName === 'INPUT' && t.name === 'q' && t.form && /\/buscar/.test(t.form.getAttribute('action') || ''); }
   function buscaParecidos() {
     if (buscaParecidos.ja) return; buscaParecidos.ja = 1;
+    // o intermediário do Google demora alguns segundos para "acordar": ao tocar na busca, já acorda ele (uma vez por visita)
+    d.addEventListener('focusin', function (e) { if (!ehBusca(e.target) || buscaParecidos.acordou) return; buscaParecidos.acordou = 1; try { fetch(IA).catch(function () {}); } catch (x) {} });
     d.addEventListener('input', function (e) {
       if (!ehBusca(e.target)) return;
       parQ = e.target.value; clearTimeout(parT);
@@ -137,8 +141,32 @@
     }
   }
 
+  /* ---------- PERFUME ESGOTADO: "na mesma pegada, pronto para enviar" (06/12/2026) ----------
+     Pedido do Nevander: em vez de só "avise-me", indicar na hora outro com a mesma pegada para o cliente já fechar a compra.
+     O bloco entra logo acima do aviso de indisponível (o "avise-me" continua embaixo); quem escolhe os perfumes é o concierge (v2/concierge.js). */
+  function esgotado() {
+    var ex = d.getElementById('lbpg'), av0 = esgotado.av;   // se outro código da página mexer em volta, o bloco volta para logo acima do aviso
+    if (ex && av0 && av0.previousSibling !== ex && av0.parentNode) av0.parentNode.insertBefore(ex, av0);
+    if (esgotado.ja || !d.body || !d.body.classList.contains('pagina-produto')) return;
+    var h = d.querySelector('#corpo .principal h1.nome-produto'), meta = d.querySelector('meta[name="twitter:data2"]');
+    if (!h || !/^\s*Perfume/i.test(h.textContent || '') || !meta || !/indispon/i.test(meta.getAttribute('content') || '')) return;
+    var id = '', av = null;
+    [].forEach.call(d.querySelectorAll('#corpo .principal .acoes-produto[data-produto-id]'), function (b) { if (!id) id = b.getAttribute('data-produto-id'); if (!av && !b.classList.contains('hide') && b.querySelector('.avise-me')) av = b; });
+    if (!id) return;
+    esgotado.ja = 1;
+    var nome = (h.textContent || '').replace(/\s+/g, ' ').trim(), t = /^Perfume\s+[ÁA]rabe/i.test(nome) ? 'A' : /^Perfume\s+de\s+Nicho/i.test(nome) ? 'N' : 'I';
+    nome = nome.replace(/^Perfume\s+(?:[ÁA]rabe|de\s+Nicho|Importado)?\s*/i, '').replace(/\s+(Eau\s+de\s+(Parfum|Toilette|Cologne)|Extrait\s+de\s+Parfum|Parfum|Elixir)\s*$/i, '');
+    var box = d.createElement('section'); box.id = 'lbpg'; box.className = 'lbpg'; box.hidden = true;
+    box.innerHTML = '<p class="lbpg-k">Esgotou por enquanto</p><h2>Na mesma pegada, pronto para enviar</h2><p class="lbpg-s">Escolhidos pelos acordes e pelas notas deste perfume. Frasco lacrado, estoque conferido agora.</p><div class="lbpg-l"></div>' +
+      '<button type="button" class="lbpg-con">Quer outra sugestão? Pergunte ao concierge</button>';
+    var alvo = av || d.querySelector('#corpo .principal .info-principal-produto');
+    if (!alvo) return;
+    if (av) { esgotado.av = av; alvo.parentNode.insertBefore(box, alvo); } else alvo.appendChild(box);   // antes do "avise-me": quem chegou aqui já vê o que levar hoje
+    carregaCon(function () { if (window.__lbCon.pegadaPagina) window.__lbCon.pegadaPagina(box, { id: id, nome: nome, t: t }); });
+  }
+
   function conciergeHash() { if (/^#concierge/.test(location.hash) && !conciergeHash.ja) { conciergeHash.ja = 1; concierge({}); } }
 
-  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
+  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
   pronto(function () { try { selo(); } catch (e) {} tudo(); setTimeout(tudo, 800); setTimeout(tudo, 2500); setTimeout(tudo, 6000); });
 })();

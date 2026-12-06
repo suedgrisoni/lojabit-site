@@ -168,6 +168,7 @@
           p.ac = {}; p.a.forEach(function (x) { p.ac[b.ac[x[0]]] = x[1]; });
           p.notas = p.nt.map(function (c) { return c.map(function (i) { return b.nl[i]; }); });
           p.min = Math.min.apply(null, p.s.map(function (s) { return s[1]; }));
+          p.min0 = minFr(p) || p.min;                // valor de referência para a "mesma pegada", antes da conferência ao vivo
           p.busca = sa(p.m + ' ' + p.n);
           POR[p.i] = p;
         });
@@ -202,12 +203,12 @@
       });
       p.s.forEach(function (x) { if (tem[x[3]]) vistos++; });
       if (!vistos) { VIVO[p.i] = { ok: true, conf: false, fotos: fotos }; cb(VIVO[p.i]); return; }      // página fora do padrão: fica com a base
-      var antes = p.s.length;
+      var antes = p.s.length, frAntes = frascos(p).length;
       p.s = p.s.filter(function (x) { return !tem[x[3]] || tem[x[3]].ok; });
       p.s.forEach(function (x) { var t = tem[x[3]]; if (t && t.p > 0 && Math.abs(t.p - x[1]) > 0.004) { if (x[4] && x[4] <= t.p) x.length = 4; x[1] = t.p; mudou = true; } });
       if (p.s.length !== antes) mudou = true;
       if (p.s.length) p.min = Math.min.apply(null, p.s.map(function (x) { return x[1]; }));
-      VIVO[p.i] = { ok: p.s.length > 0, conf: true, mudou: mudou, fotos: fotos }; cb(VIVO[p.i]);
+      VIVO[p.i] = { ok: p.s.length > 0, conf: true, mudou: mudou, fotos: fotos, frEsg: frAntes > 0 && !frascos(p).length }; cb(VIVO[p.i]);
     }).catch(function () { cb({ ok: true, conf: false }); });
   }
 
@@ -256,6 +257,62 @@
     D.itens.forEach(function (p) { var s = pontua(p); if (s >= 0) l.push([s, p]); });
     l.sort(function (a, b) { return b[0] - a[0] || a[1].min - b[1].min; });
     return l;
+  }
+  /* ---------------- NA MESMA PEGADA (06/12/2026) ----------------
+     Pedido do Nevander: perfume que esgotou não vira "peça outra opção". Na hora entra outro à venda com a mesma pegada
+     (mesmos acordes e notas, mesmo público, frasco lacrado primeiro, valor parecido) para o cliente já fechar a compra.
+     Vale nos cartões do concierge (regras e IA) e na página do perfume esgotado (pegadaPagina, chamada pelo v2.js). */
+  function nn(x) { return sa(x).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function mesmaNota(a, b) { a = nn(a); b = nn(b); return a === b || (a.length > 4 && b.length > 4 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)); }
+  function emComum(f, q) {                         // notas do f que o q também tem: fundo e coração primeiro
+    var out = [];
+    [2, 1, 0].forEach(function (ci) { (f.notas[ci] || []).forEach(function (n) { if (out.length < 3 && q.notas.some(function (c) { return c.some(function (m) { return mesmaNota(n, m); }); }) && !out.some(function (o) { return mesmaNota(o, n); })) out.push(n); }); });
+    return out;
+  }
+  function pegaNotas(f, q) {                       // 0 a 1: quanto da pirâmide do f aparece no q (fundo pesa mais)
+    var W = [1, 1.5, 2], tot = 0, ok = 0;
+    f.notas.forEach(function (cam, ci) { cam.forEach(function (n) { var hit = 0; tot += W[ci]; q.notas.forEach(function (c2, cj) { c2.forEach(function (m) { if (mesmaNota(n, m)) hit = Math.max(hit, cj === ci ? 1 : 0.7); }); }); ok += W[ci] * hit; }); });
+    return tot ? ok / tot : 0;
+  }
+  function pegada(f, n, fora) {
+    var dec = modoDec(), ref = f.min0 || (f.s ? (minFr(f) || f.min) : 0), temAc = f.ac && Object.keys(f.ac).length, l = [];
+    D.itens.forEach(function (q) {
+      if (q.i === f.i || (fora && fora[q.i]) || !q.s.length || (VIVO[q.i] && !VIVO[q.i].ok)) return;
+      if (f.g && f.g !== 'U' && q.g !== 'U' && q.g !== f.g) return;
+      if (E.quem && q.g !== 'U' && q.g !== E.quem) return;
+      if (E.tipo && q.t !== E.tipo) return;
+      if (!dec && !frascos(q).length) return;          // frasco lacrado primeiro
+      var pq = dec ? q.min : minFr(q);
+      if (E.teto && pq > E.teto) return;
+      var s = temAc ? parecido(f, q) * 60 + pegaNotas(f, q) * 30 : pegaNotas(f, q) * 80;
+      if (f.fams && f.fams.length && q.fams.length) s += (f.fams[0] === q.fams[0] ? 8 : 0) + f.fams.slice(0, 3).filter(function (x) { return q.fams.indexOf(x) >= 0; }).length * 2;
+      if (f.t && q.t === f.t) s += 3;
+      if (f.g && q.g === f.g) s += 3;
+      if (ref && pq) { var r = pq / ref; s -= r > 1.8 ? 25 : r > 1.35 ? 8 : 0; }
+      s += (q.x || 3) * 0.5;
+      l.push([s, q]);
+    });
+    l.sort(function (a, b) { return b[0] - a[0]; });
+    return l.slice(0, n || 3).map(function (x) { return x[1]; });
+  }
+  function porquePegada(f, q) {
+    var c = emComum(f, q), ac = Object.keys(q.ac).filter(function (k) { return k && f.ac && f.ac[k] >= 40 && q.ac[k] >= 40; }).sort(function (a, b) { return q.ac[b] - q.ac[a]; }).slice(0, 2);
+    if (c.length >= 2) return 'Mesma pegada: ' + lista(c);
+    if (ac.length) return 'Mesmo clima ' + lista(ac) + (c.length ? ', com ' + c[0] : '');
+    return c.length ? 'Também tem ' + c[0] : 'Mesmo estilo';
+  }
+  function jaNaConversa() { var o = {}; if (CONV) [].forEach.call(CONV.querySelectorAll('[data-id]'), function (a) { o[a.getAttribute('data-id')] = 1; }); return o; }
+  // troca o cartão do perfume que esgotou pelo da mesma pegada (e confere o estoque dele também)
+  function trocaPegada(p, art, caixa, ia, soFrasco, vez) {
+    var q = (vez || 0) < 4 ? pegada(p, 1, jaNaConversa())[0] : null;
+    if (!q) {
+      if (ia) { var av = d.createElement('p'); av.className = 'lbcn-mi lbcn-acab'; av.textContent = 'O ' + nomeC(p) + ' acabou de esgotar. Peça outra opção aqui embaixo.'; art.parentNode.replaceChild(av, art); }
+      else art.parentNode.removeChild(art);
+      return;
+    }
+    var t = d.createElement('div'); t.innerHTML = cartao(q, ia, { de: p, fr: soFrasco }); var novo = t.firstChild;
+    art.parentNode.replaceChild(novo, art);
+    confere(q, caixa, ia, { de: p, fr: soFrasco, vez: (vez || 0) + 1 });
   }
   function tamanhoIdeal(p, ia) {  // frasco lacrado (o maior que cabe no valor); no modo decant, o menor decant que cabe
     if (!p.s.length) return [0, 0, 0, ''];
@@ -386,11 +443,13 @@
       (mostraDec && dc.length && !DECX ? '<p class="lbcn-dx">' + DECANT + ' ' + DECANT_PRA + '</p>' : '');
   }
   function rotAdd(s) { return 'Adicionar ' + (s[2] ? 'decant ' : 'frasco ') + s[0] + ' ml · ' + brl(s[1]); }
-  function cartao(p, ia) {
-    var t = tamanhoIdeal(p, ia), mot = ia ? [] : porques(p), b = borrifadas(p, E.quando), usos = Math.round(rende(t[0]) / 10);
+  function cartao(p, ia, pg) {
+    var t = tamanhoIdeal(p, ia), mot = ia || pg ? [] : porques(p), b = borrifadas(p, E.quando), usos = Math.round(rende(t[0]) / 10);
     var mostraDec = modoDec() || !!DECV[p.i] || !!t[2];
-    return '<article class="lbcn-r" data-id="' + p.i + '"' + (ia ? ' data-ia="1"' : '') + '><a class="lbcn-ri" href="' + esc(p.u) + '"><img loading="lazy" src="' + esc(fotoTam(p, t)) + '" alt="' + esc(nomeC(p)) + '"></a>' +
-      '<div class="lbcn-rt"><span class="lbcn-rm">' + esc(p.m) + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[p.t] + '</span><h3>' + esc(p.n) + '</h3>' +
+    return '<article class="lbcn-r' + (pg ? ' lbcn-rpg' : '') + '" data-id="' + p.i + '"' + (ia ? ' data-ia="1"' : '') + '>' +
+      (pg ? '<p class="lbcn-pgk"><b>Na mesma pegada do ' + esc(pg.de.n) + '</b>' + (pg.fr ? 'O frasco lacrado dele esgotou agora; este tem frasco pronto para enviar.' : 'Ele esgotou agora; este está à venda e pronto para enviar.') + '</p>' : '') +
+      '<a class="lbcn-ri" href="' + esc(p.u) + '"><img loading="lazy" src="' + esc(fotoTam(p, t)) + '" alt="' + esc(nomeC(p)) + '"></a>' +
+      '<div class="lbcn-rt">' + (pg ? '<span class="lbcn-pq">' + esc(porquePegada(pg.de, p)) + '</span>' : '') + '<span class="lbcn-rm">' + esc(p.m) + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[p.t] + '</span><h3>' + esc(p.n) + '</h3>' +
       '<p class="lbcn-rn">' + esc(lista(p.notas[0].slice(0, 2).concat(p.notas[2].slice(0, 2)).slice(0, 4))) + '</p></div>' +
       (mot.length ? '<ul class="lbcn-rq"><li class="lbcn-rk">Por que este</li>' + mot.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="lbcn-rb"><b>' + b.n + ' borrifadas</b>' + (E.quando ? ' para ' + QDOK[E.quando][1].toLowerCase() : ' no dia a dia') + (b.por ? ': ' + b.por : '') + '. O de ' + t[0] + ' ml rende cerca de ' + usos + ' usos.</p>' +
@@ -423,18 +482,13 @@
     var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'ajuste'); CONV.appendChild(o);
     var rs = CONV.querySelectorAll('.lbcn-res'); rola(VISTOS <= 3 && rs.length ? rs[rs.length - 1] : b);
   }
-  function confere(p, caixa, ia) {
+  function confere(p, caixa, ia, pg) {
     aoVivo(p, function (r) {
       var art = caixa.querySelector('[data-id="' + p.i + '"]'); if (!art) return;
-      if (!r.ok && ia) { var av = d.createElement('p'); av.className = 'lbcn-mi lbcn-acab'; av.textContent = 'O ' + nomeC(p) + ' acabou de esgotar. Peça outra opção aqui embaixo.'; art.parentNode.replaceChild(av, art); return; }
-      if (!r.ok) {                                   // acabou o estoque de todos os tamanhos: entra o próximo da lista
-        var prox = null;
-        while (VISTOS < LISTA.length && !prox) { var c = LISTA[VISTOS++][1]; if (c.s.length && !(VIVO[c.i] && !VIVO[c.i].ok)) prox = c; }
-        if (prox) { var t = d.createElement('div'); t.innerHTML = cartao(prox); art.parentNode.replaceChild(t.firstChild, art); confere(prox, caixa); }
-        else art.parentNode.removeChild(art);
-        return;
-      }
-      if (r.mudou) { var t2 = d.createElement('div'); t2.innerHTML = cartao(p, ia); art.parentNode.replaceChild(t2.firstChild, art); }
+      // esgotou (ou, fora do modo decant, esgotou o frasco lacrado): entra na hora um da mesma pegada
+      var querDec = modoDec() || DECV[p.i] || (ia && MLIA[p.i] && MLIA[p.i] <= 30);
+      if (!r.ok || (r.frEsg && !querDec)) { trocaPegada(pg ? pg.de : p, art, caixa, ia, r.ok, pg ? pg.vez : 0); return; }
+      if (r.mudou) { var t2 = d.createElement('div'); t2.innerHTML = cartao(p, ia, pg); art.parentNode.replaceChild(t2.firstChild, art); }
       else { if (r.conf) { var selo = art.querySelector('.lbcn-rv'); if (selo) selo.hidden = false; } trocaFoto(art, p); }
     });
   }
@@ -523,7 +577,7 @@
     [/\b(couro|tabaco|defumad|fumaca)/, 'est', 'couro'], [/\b(lavanda|barbearia|aromatic)/, 'est', 'aromatico'], [/\b(talco|atalcad|almiscar|sabonete|pele limpa)/, 'est', 'atalcado'],
     [/\b(trabalh|escritorio|reuniao)/, 'quando', 'trabalho'], [/\b(noite|festa|balada|casamento|evento)/, 'quando', 'noite'], [/\b(encontro|date|namor|conquist|sedu)/, 'quando', 'encontro'],
     [/\b(calor|verao|praia)/, 'quando', 'calor'], [/\b(frio|inverno)/, 'quando', 'frio'], [/\b(dia a dia|diario|todo dia|academia|faculdade|escola)/, 'quando', 'dia'],
-    [/\b(masculin|homem|marido|namorado|pai|para ele|pra ele)\b/, 'quem', 'M'], [/\b(feminin|mulher|esposa|namorada|mae|para ela|pra ela)\b/, 'quem', 'F'],
+    [/\b(masculin[oa]s?|homem|homens|marido|namorado|pai|para ele|pra ele)\b/, 'quem', 'M'], [/\b(feminin[oa]s?|mulher|mulheres|esposa|namorada|mae|para ela|pra ela)\b/, 'quem', 'F'],
     [/\barabe/, 'tipo', 'A'], [/\bnicho/, 'tipo', 'N'], [/\b(importad|grife|designer)/, 'tipo', 'I'],
     [/\b(marcante|forte|projet|rastro|chama atencao)/, 'pres', 3], [/\b(discret|suave|fraquinh)/, 'pres', 1], [/\b(dura|fixa|fixacao|longa duracao)/, 'longa', 1]
   ];
@@ -700,6 +754,63 @@
     return h;
   }
 
+  /* ---------------- página do perfume esgotado: "Na mesma pegada, pronto para enviar" ----------------
+     O v2.js chama quando a página diz "Indisponível". O perfil sai da própria página (pirâmide, acordes principais e
+     "Para quem" da ficha técnica) ou da base, se ele ainda estiver nela. Os indicados são conferidos ao vivo. */
+  function perfilPagina(doc) {
+    var ds = doc.getElementById('descricao') || doc, pf = { notas: [[], [], []], ac: {}, g: '' };
+    [].forEach.call(ds.querySelectorAll('li'), function (x) {
+      var st = x.querySelector('strong'); if (!st) return;
+      var k = sa(st.textContent), v = (x.textContent || '').replace(st.textContent, '').replace(/\.\s*$/, '').trim();
+      var it = v.split(/,\s*|\s+e\s+/).map(function (y) { return y.trim(); }).filter(function (y) { return y && y.length < 40; });
+      if (/notas de (topo|saida)/.test(k)) pf.notas[0] = it;
+      else if (/notas de coracao/.test(k)) pf.notas[1] = it;
+      else if (/notas de (fundo|base)/.test(k)) pf.notas[2] = it;
+      else if (/acordes principais/.test(k)) it.forEach(function (a, i) { a = a.toLowerCase(); if (sa(a) === 'defumado') a = 'esfumaçado'; pf.ac[a] = Math.max(40, 100 - i * 12); });
+      else if (/para quem/.test(k)) { var t = sa(v); pf.g = /^(compartilh|unissex)/.test(t) ? 'U' : /^masculin/.test(t) ? 'M' : /^feminin/.test(t) ? 'F' : ''; }
+    });
+    return pf;
+  }
+  function itemPg(f, q) {
+    var t = tamanhoIdeal(q);
+    return '<article class="lbpg-i" data-id="' + q.i + '"><a class="lbpg-f" href="' + esc(q.u) + '"><img loading="lazy" src="' + esc(foto(q, '200x200')) + '" alt="' + esc(nomeC(q)) + '"></a>' +
+      '<div class="lbpg-t"><span class="lbpg-m">' + esc(q.m) + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[q.t] + '</span><a class="lbpg-n" href="' + esc(q.u) + '">' + esc(q.n) + '</a>' +
+      '<span class="lbpg-q">' + esc(porquePegada(f, q)) + '</span><span class="lbpg-p">' + (t[2] ? 'Decant ' : 'Frasco lacrado ') + t[0] + ' ml · <b>' + brl(t[1]) + '</b></span></div>' +
+      '<button type="button" class="lbpg-add" data-s="' + t[3] + '">Adicionar à sacola</button></article>';
+  }
+  function pegadaPagina(box, info) {
+    carrega(function (b) {
+      var some = function () { if (box.parentNode) box.parentNode.removeChild(box); };
+      if (!b) return some();
+      var pf = perfilPagina(d), base = POR[info.id];
+      var f = base || { i: String(info.id), n: info.nome, t: info.t, g: pf.g, ac: pf.ac, notas: pf.notas, fams: [] };
+      if (!f.notas.some(function (c) { return c.length; }) && !Object.keys(f.ac || {}).length) return some();
+      var cand = pegada(f, 8), mostra = cand.slice(0, 3), resto = cand.slice(3);
+      if (!mostra.length) return some();
+      box.querySelector('.lbpg-l').innerHTML = mostra.map(function (q) { return itemPg(f, q); }).join('');
+      box.hidden = false;
+      mostra.forEach(function confPg(q) {
+        aoVivo(q, function (r) {
+          var a = box.querySelector('[data-id="' + q.i + '"]'); if (!a) return;
+          if (!r.ok || !frascos(q).length) { var n = resto.shift(); if (!n) { a.parentNode.removeChild(a); return; } var t = d.createElement('div'); t.innerHTML = itemPg(f, n); a.parentNode.replaceChild(t.firstChild, a); confPg(n); return; }
+          if (r.mudou) { var t2 = d.createElement('div'); t2.innerHTML = itemPg(f, q); a.parentNode.replaceChild(t2.firstChild, a); }
+          if (r.conf) box.classList.add('lbpg-ok');
+        });
+      });
+      box.addEventListener('click', function (ev) {
+        var bt = ev.target.closest ? ev.target.closest('.lbpg-add') : null;
+        if (bt) {
+          if (bt.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
+          var idv = bt.getAttribute('data-s'); bt.disabled = true; bt.textContent = 'Colocando na sacola…';
+          fetch('/carrinho/produto/' + idv + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; bt.disabled = false; bt.classList.add('ok'); bt.textContent = 'Na sacola · finalizar'; })
+            .catch(function () { location.href = '/carrinho/produto/' + idv + '/adicionar'; });
+          return;
+        }
+        if (ev.target.closest && ev.target.closest('.lbpg-con')) abrir({ texto: 'Quero um perfume parecido com o ' + f.n + (f.m ? ' (' + f.m + ')' : '') });
+      });
+    });
+  }
+
   /* ---------------- entrada ---------------- */
   function abrir(arg) {
     arg = arg || {}; monta();
@@ -716,5 +827,5 @@
       if (vazio) { CONV.innerHTML = ''; E = novo(); inicio(); }
     });
   }
-  w.__lbCon = { ia: function () { return iaLigada(); }, abrir: abrir, fechar: function () { if (EL) fecha(); }, _E: function () { return E; }, _escolhe: function (e) { E = e; return escolhe(); }, _carrega: carrega };
+  w.__lbCon = { ia: function () { return iaLigada(); }, abrir: abrir, pegadaPagina: pegadaPagina, fechar: function () { if (EL) fecha(); }, _E: function () { return E; }, _escolhe: function (e) { E = e; return escolhe(); }, _carrega: carrega };
 })();
