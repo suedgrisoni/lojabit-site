@@ -121,3 +121,13 @@ Pedidas pelo Nevander, todas pensadas para o celular e sem mudar a cara do site:
 5. **Custo certo**: leitura do cache do Sonnet/Opus 5.5 conta 5% (era 10%); a triagem avisa e conta 5x se o catálogo passar de
    100 mil tokens (preço do Haiku 5.5 acima disso).
 
+## 06/12/2026 (noite: versão 16)
+1. **Foto do frasco**: câmera no campo do concierge (home e janela) e na busca do celular. O site reduz a foto no aparelho
+   (até 1024 px) e manda para `leFoto` (doPost com `foto`); o Haiku 5.5 lê marca e nome (se não tiver certeza, o Sonnet 5.5
+   tenta uma vez). A foto não é guardada: na planilha fica só "[foto] marca nome". Volta: o lido, os perfumes da loja com
+   esse nome e os parecidos à venda. ~US$ 0,001 por foto (US$ 0,006 quando precisa do Sonnet). `MODELO_FOTO` troca o modelo.
+2. **Teste Sonnet x Haiku** (`testeModelos`, aba "teste modelos"): as mesmas 20 perguntas com a mesma triagem, lado a lado.
+3. **Kits**: 25 temas (65 kits) em `ferramentas/concierge_kits.py`: por estilo, por momento e para descobrir (mais vendidos
+   pela ordem "mais vendidos" da loja, mais exóticos, uma de cada família com 6 decants, árabes que lembram grifes com
+   "Lembra o X", nicho para começar, clássicos importados, chegaram agora, kit casal). Tudo refeito 5x ao dia pelo robô.
+

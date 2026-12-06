@@ -848,8 +848,9 @@ function chamaApi(corpo) {
     });
     var d = {}; try { d = JSON.parse(r.getContentText() || '{}'); } catch (e) {}
     var cod = r.getResponseCode(), msg = String((d.error && d.error.message) || '');
-    if (cod === 400 && /thinking|effort/i.test(msg) && (corpo.thinking || corpo.output_config.effort)) { delete corpo.thinking; delete corpo.output_config.effort; continue; }
-    var cc = corpo.system[corpo.system.length - 1].cache_control;
+    var oc = corpo.output_config || {};
+    if (cod === 400 && /thinking|effort/i.test(msg) && (corpo.thinking || oc.effort)) { delete corpo.thinking; delete oc.effort; continue; }
+    var cc = corpo.system && corpo.system.length ? corpo.system[corpo.system.length - 1].cache_control : null;   // a foto do frasco não tem "system"
     if (cod === 400 && /ttl|cache_control/i.test(msg) && cc && cc.ttl) { delete cc.ttl; continue; }
     if ((cod === 529 || cod === 503) && i < 2) { Utilities.sleep(800); continue; }
     return { cod: cod, d: d, msg: msg };
