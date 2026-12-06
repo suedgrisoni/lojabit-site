@@ -1,5 +1,6 @@
-/* LOJABIT — versão "Vitrine" (v2), modo de teste. Só roda quando o interruptor (src/1799013.html) pôs a classe lbv2 no <html>.
-   Quase tudo é CSS (v2.css). Aqui fica só o que o CSS não alcança. */
+/* LOJABIT — modo de teste do CONCIERGE (?lbv2=1). Só roda quando o interruptor (src/1799013.html) pôs a classe lbv2 no <html>.
+   Desde 06/12/2026 o teste NÃO muda a cara do site (pedido do Nevander): só acrescenta o concierge e as melhorias, no visual
+   de hoje. A cara nova (Vitrine) ficou guardada em v2/vitrine.src.css, fora do ar. */
 (function () {
   var d = document, r = d.documentElement;
   if (!r.classList.contains('lbv2') || window.__lbV2) return;
@@ -14,24 +15,13 @@
   window.__lbV2Base = BASE;
   function pronto(f) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', f); else f(); }
 
-  /* O bloco do Instagram da página inicial (celular) recebe order:1!important direto no elemento, por outro código;
-     na Vitrine ele vai depois das marcas. */
-  function ig() {
-    if (!cel() || !r.classList.contains('lbx-home')) return;
-    var e = d.querySelector('.conteiner-principal > .lbsi-igsec');
-    if (!e) return;
-    var poe = function () { if (e.style.getPropertyValue('order') !== '8') e.style.setProperty('order', '8', 'important'); };
-    poe();
-    if (!e.__v2o && window.MutationObserver) { e.__v2o = new MutationObserver(poe); e.__v2o.observe(e, { attributes: true, attributeFilter: ['style'] }); }
-  }
-
   /* Aviso discreto de que este aparelho está no modo de teste, com o atalho para voltar ao site atual. */
   function selo() {
     if (d.getElementById('lbv2-selo') || !d.body) return;
     try { if (sessionStorage.getItem('lbv2s') === '0') return; } catch (e) {}
     var e = d.createElement('div');
     e.id = 'lbv2-selo';
-    e.innerHTML = '<span>Vitrine · teste</span><a href="?lbv2=0">voltar ao site atual</a><button type="button" aria-label="Esconder este aviso">×</button>';
+    e.innerHTML = '<span>Concierge · teste</span><a href="?lbv2=0">voltar ao site atual</a><button type="button" aria-label="Esconder este aviso">×</button>';
     d.body.appendChild(e);
     e.querySelector('button').addEventListener('click', function () {
       e.parentNode && e.parentNode.removeChild(e);
@@ -62,13 +52,14 @@
     if (d.getElementById('lbconHome') || !d.body || !d.body.classList.contains('pagina-inicial')) return;
     var host = cel() ? d.getElementById('lbxTopo') : d.querySelector('.conteiner-principal > section.lbq');
     if (!host) return;
+    var depois = cel() ? host.querySelector('.lbx-hero') : null;      // no celular: logo abaixo do quadro preto do topo
     var e = d.createElement('section'); e.id = 'lbconHome'; e.setAttribute('aria-label', 'Concierge de perfumes');
     var t = [['mim', 'Para mim', 'achar meu próximo perfume'], ['presente', 'Para presente', 'acertar no gosto de alguém'], ['provar', 'Provar antes do frasco', 'decants de 5, 10 e 30 ml'], ['entender', 'Entender um perfume', 'notas, quando usar e borrifadas']];
     e.innerHTML = '<div class="lbch-in"><div class="lbch-tx"><span class="lbch-k">Concierge @LOJABIT</span><h2>O que você procura <em>hoje?</em></h2>' +
-      '<p>Responda em poucos toques e veja os perfumes certos para você, com o porquê de cada indicação.</p>' +
+      '<p>Eu te ajudo a escolher em poucos toques, com o porquê de cada indicação.</p>' +
       '<form class="lbch-f"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Escreva o que procura" placeholder="Ou escreva: doce para a noite até R$ 300"><button type="submit" aria-label="Perguntar ao concierge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></form></div>' +
       '<div class="lbch-g">' + t.map(function (x, i) { return '<button type="button" class="lbch-t' + (i === 0 ? ' lbch-t1' : '') + '" data-m="' + x[0] + '">' + ICO[x[0]] + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>'; }).join('') + '</div></div>';
-    host.insertBefore(e, host.firstChild);
+    if (depois && depois.parentNode === host) host.insertBefore(e, depois.nextSibling); else host.insertBefore(e, host.firstChild);
     r.classList.add('lbcon-h');
     e.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-m]') : null; if (b) concierge({ modo: b.getAttribute('data-m') }); });
     e.querySelector('form').addEventListener('submit', function (ev) { ev.preventDefault(); var i = e.querySelector('input'), v = i.value.trim(); i.value = ''; i.blur(); concierge(v ? { texto: v } : {}); });
@@ -85,6 +76,6 @@
   }
   function conciergeHash() { if (/^#concierge/.test(location.hash) && !conciergeHash.ja) { conciergeHash.ja = 1; concierge({}); } }
 
-  function tudo() { try { ig(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
+  function tudo() { try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
   pronto(function () { try { selo(); } catch (e) {} tudo(); setTimeout(tudo, 800); setTimeout(tudo, 2500); setTimeout(tudo, 6000); });
 })();
