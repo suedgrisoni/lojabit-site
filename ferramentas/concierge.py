@@ -497,6 +497,11 @@ def modo_atualizar():
     saida, cont = montar(no_ar, saber, cats, feed, acordes, carr, frescos, avisos)
     finaliza(saida, cont, saber, avisos, 'listagem %d produtos · páginas lidas %d (novos %d, releitura %d, falhas %d, texto alterado %d)' % (
         len(cards), lidos, len(novos), len(rever[:60]), falhou, mudou_txt))
+    try:                                               # cremes, body splash, skincare e relógios (concierge/outros.json)
+        import concierge_outros
+        concierge_outros.main()
+    except BaseException as e:                         # não derruba a rodada dos perfumes
+        print('aviso: concierge/outros.json não foi atualizado (%s)' % e)
 
 
 def main():

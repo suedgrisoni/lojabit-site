@@ -4,3 +4,5 @@ __pycache__/
 # concierge: arquivos de trabalho (o feed baixado e a contagem de notas)
 concierge/.feed.xml
 concierge/.notas_contagem.json
+concierge/.outros_cache.json
+concierge/outros.json.tmp
