@@ -303,8 +303,19 @@ def main():
         for fmt in ('dec', 'fr'):
             trocas += len(set(vv.get(fmt, [])) - set(kt.get(fmt, []))) if vv else 0
     usados = {i for kt in kits for f in ('dec', 'fr', 'alt_dec', 'alt_fr') for i in kt.get(f, [])}
-    out = {'v': 2, 'gerado': time.strftime('%Y-%m-%d %H:%M'), 'kits': kits, 'vendidos': rank,
-           'lembra': {i: r for i, r in lembra.items() if i in usados and r}}
+    # "mini": marca, nome e foto de quem está nos kits (sem preço: o preço o site confere na hora, ao abrir o kit).
+    # Serve para a vitrine de kits da página inicial e para o aviso "este perfume está no kit" da página do perfume,
+    # que não carregam a base inteira do concierge.
+    POR = {str(p['i']): p for p in b['itens']}
+    mini = {}
+    for kt in kits:
+        for f in ('dec', 'fr'):
+            for i in kt.get(f, []):
+                p = POR.get(i)
+                if p and i not in mini:
+                    mini[i] = [p.get('m', ''), p.get('n', ''), p.get('f', '')]
+    out = {'v': 2, 'gerado': time.strftime('%Y-%m-%d %H:%M'), 'ts': int(time.time()), 'kits': kits, 'vendidos': rank,
+           'lembra': {i: r for i, r in lembra.items() if i in usados and r}, 'mini': mini}
     tmp = os.path.join(SAIDA, 'kits.json.tmp')
     json.dump(out, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     os.replace(tmp, os.path.join(SAIDA, 'kits.json'))
