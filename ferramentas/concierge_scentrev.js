@@ -4,12 +4,17 @@
  * uma chamada por vez com 12,5 s entre elas. Nada de cookies ou tokens fora do navegador.
  *
  * Como usar (cole este arquivo inteiro no javascript da aba e depois):
- *   LB.conta()                         -> true se é a conta certa
- *   LB.buscar([[id, consulta], ...])   -> busca cada perfume (1 consulta cada); guarda em localStorage LB_busca
- *   LB.perfis([[id, slug], ...])       -> puxa o perfil completo dos escolhidos (1 consulta cada); guarda em LB_perfis
- *   LB.status()                        -> andamento;  LB.parar = true para interromper
- *   LB.exportar('LB_busca' | 'LB_perfis') -> texto JSON para levar de volta
+ *   await LB.conta()                   -> true se é a conta certa
  *   LB.limpar()                        -> apaga LB_busca e LB_perfis da aba (fazer no começo de cada coleta nova)
+ *   LB.buscar([[id, consulta1, consulta2], ...]) -> busca cada perfume (1 consulta; a 2ª só se a 1ª vier vazia); guarda em LB_busca
+ *   LB.status()                        -> andamento;  LB.parar = true para interromper
+ *   LB.casar(loja)                     -> loja = {id: [marca, nome, genero]}; escolhe sozinho quando marca e nome batem
+ *                                         exatamente (LB.escolhas); devolve as dúvidas {id: [slugs]} para decidir à mão
+ *   LB.escolher(id, slug|null)         -> grava a decisão de uma dúvida
+ *   LB.perfis()                        -> puxa o perfil completo dos escolhidos (1 consulta cada); guarda em LB_perfis
+ *   LB.mostrar()                       -> põe na página o resultado pronto para a planilha (linhas [id, json]); leia com
+ *                                         get_page_text e grave na aba "entrada" da planilha de conhecimento
+ *                                         (o robô diário do Apps Script junta na base). Quem não tem perfil sai com sr_tentado.
  */
 (() => {
   const LS = window.localStorage;
@@ -45,10 +50,70 @@
       return LB.msg || 'fim';
     } finally { LB.rodando = false; LB.parar = false; }
   };
-  LB.buscar = fila => { roda('LB_busca', fila, async ([id, q]) => { const r = await LB.inv('search_fragrances', { query: q, limit: 10, verbosity: 'standard' }); return { q, http: r.http, c: lista(r.res).map(c => [c.fragrance_slug || c.slug, c.name || c.fragrance_name, c.brand_slug, c.release_year, c.gender]) }; }); return 'iniciado: ' + fila.length; };
+  // fila: [[id, consulta1, consulta2?], ...]; a consulta 2 (formato slug: marca-nome) só é usada se a 1 não trouxer nada
+  LB.buscar = fila => { roda('LB_busca', fila, async ([id, q, q2]) => {
+    const conv = res => lista(res).map(c => [c.fragrance_slug || c.slug, c.name || c.fragrance_name, c.brand_slug, c.release_year, c.gender]);
+    let r = await LB.inv('search_fragrances', { query: q, limit: 10, verbosity: 'standard' }), c = conv(r.res), usada = q;
+    if (!c.length && q2) { r = await LB.inv('search_fragrances', { query: q2, limit: 10, verbosity: 'standard' }); c = conv(r.res); usada = q2; }
+    return { q: usada, http: r.http, c };
+  }); return 'iniciado: ' + fila.length; };
   LB.perfis = fila => { roda('LB_perfis', fila, async ([id, slug]) => { const r = await LB.inv('get_fragrance_profile', { fragrance_slug: slug, sections: LB.SECOES }); return { slug, http: r.http, perfil: r.res || null }; }); return 'iniciado: ' + fila.length; };
   LB.status = () => ({ busca: Object.keys(get('LB_busca', {})).length, perfis: Object.keys(get('LB_perfis', {})).length, rodando: LB.rodando || false, msg: LB.msg || '' });
   LB.exportar = chave => JSON.stringify(get(chave, {}));
-  LB.limpar = () => { LS.removeItem('LB_busca'); LS.removeItem('LB_perfis'); return 'limpo'; };
+  LB.limpar = () => { LS.removeItem('LB_busca'); LS.removeItem('LB_perfis'); LS.removeItem('LB_escolhas'); return 'limpo'; };
+
+  // ---- casamento (mesmas regras de ferramentas/concierge_scentrev.py) ----
+  const sa = s => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const norm = s => sa(s).replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const TIRA = /\b(eau de parfum|eau de toilette|eau de cologne|extrait de parfum|edp|edt|parfum|for women and men|for women|for men|pour homme|pour femme|for her|for him)\b/g;
+  const nucleo = (s, marca) => { let t = norm(s).replace(TIRA, ' '); for (const w of norm(marca).split(' ')) if (w.length > 2) t = t.replace(new RegExp('\\b' + w + '\\b', 'g'), ' '); return t.replace(/\s+/g, ' ').trim(); };
+  LB.casar = loja => {
+    const f = get('LB_busca', {}), esc = get('LB_escolhas', {}), duv = {};
+    for (const [id, x] of Object.entries(f)) {
+      if (!loja[id] || id in esc) continue;
+      if (!x.c || !x.c.length) { esc[id] = null; continue; }
+      const [m, n] = loja[id], alvo = nucleo(n, m), mt = norm(m).split(' ').filter(w => w.length > 2 && !['parfums', 'perfumes', 'paris', 'parfum'].includes(w));
+      const ok = x.c.filter(c => { const bs = norm((c[2] || '').replace(/-/g, ' ')); const marcaOk = !mt.length || mt.some(w => bs.split(' ').includes(w)) || (m === 'Paco Rabanne' && bs.includes('rabanne')) || (m.startsWith('Lattafa') && bs.includes('lattafa')); return marcaOk && nucleo(c[1], bs) === alvo; });
+      if (ok.length === 1) esc[id] = ok[0][0]; else duv[id] = x.c.slice(0, 6).map(c => c[0] + ' (' + (c[3] || '?') + ', ' + (c[4] || '?') + ')');
+    }
+    put('LB_escolhas', esc);
+    return { escolhidos: Object.values(esc).filter(Boolean).length, sem: Object.values(esc).filter(v => v === null).length, duvidas: duv };
+  };
+  LB.escolher = (id, slug) => { const e = get('LB_escolhas', {}); e[id] = slug || null; put('LB_escolhas', e); return id + ' -> ' + (slug || 'null'); };
+  const perfisOrig = LB.perfis;
+  LB.perfis = fila => perfisOrig(fila || Object.entries(get('LB_escolhas', {})).filter(([, v]) => v));
+
+  // ---- perfil da ScentRev -> campos da base (mesmo que campos_scentrev em ferramentas/concierge_conhecimento.py) ----
+  const EST = { winter: 'inverno', fall: 'outono', autumn: 'outono', spring: 'primavera', summer: 'verão' };
+  const CAT = { excellent: 'excelente', good: 'bom', fair: 'razoável', poor: 'fraco', average: 'médio', moderate: 'moderada', long_lasting: 'longa', eternal: 'eterna', weak: 'fraca', very_weak: 'muito fraca', strong: 'forte', enormous: 'enorme', intimate: 'discreta', beloved: 'muito amado', liked: 'gostado', loved: 'amado', mixed: 'divide opiniões', disliked: 'pouco gostado', excellent_value: 'ótimo custo-benefício', good_value: 'bom custo-benefício', fair_value: 'custo-benefício razoável', poor_value: 'caro pelo que entrega', overpriced: 'caro pelo que entrega', feminine: 'feminino', masculine: 'masculino', unisex: 'compartilhável' };
+  const cat = v => CAT[String(v || '')] || String(v || '').replace(/_/g, ' ');
+  LB.campos = pf => {
+    const k = {}, lem = ((pf.reminds_of || {}).reminds_of) || [];
+    k.lembra = lem.filter(x => x.name).slice(0, 10).map(x => { const slug = x.fragrance_slug || '', suf = '-' + sa(x.name).replace(/ /g, '-'), i = slug.lastIndexOf(suf); return [x.name, (i > 0 ? slug.slice(0, i) : slug).replace(/-/g, ' '), Math.round((+x.like_ratio || 0) * 100) / 100]; });
+    const pc = pf.pros_cons || {};
+    k.pros = (pc.pros || []).map(x => x.text).filter(Boolean).slice(0, 7);
+    k.contras = (pc.cons || []).map(x => x.text).filter(Boolean).slice(0, 6);
+    const perf = pf.performance || {}, bs = ((perf.season || {}).by_season) || {};
+    const es = Object.entries(bs).sort((a, b) => (b[1].score || 0) - (a[1].score || 0)).map(([s, v]) => (EST[s] || s) + ' ' + cat(v.category));
+    if (es.length) k.estacoes = es.join(', ');
+    const dz = []; for (const [c, r] of [['longevity', 'fixação'], ['projection', 'projeção'], ['sillage', 'rastro']]) { const v = perf[c] || {}; if (v.category) dz.push(r + ' ' + cat(v.category)); }
+    if (dz.length) k.desempenho = dz.join(', ');
+    const ide = pf.identity || {}, av = [], rt = ide.rating || {};
+    if (rt.score != null) av.push('nota ' + (rt.score * 5).toFixed(1) + '/5 (' + (rt.n_records || '?') + ' votos)');
+    const ap = ((pf.appreciation || {}).appreciation) || {}; if (ap.category) av.push(cat(ap.category));
+    const pv = pf.price_value || {}; if (pv.category) av.push(cat(pv.category));
+    if (av.length) k.avaliacao = av.join(', ');
+    return k;
+  };
+  LB.linhas = () => {
+    const esc = get('LB_escolhas', {}), pf = get('LB_perfis', {}), hoje = new Date().toISOString().slice(0, 10), out = [];
+    for (const [id, slug] of Object.entries(esc)) {
+      const p = slug && pf[id] && pf[id].perfil;
+      if (p && !p.error && p.reminds_of) { const k = LB.campos(p); k.fonte_scentrev = slug + ' · ' + hoje; out.push([id, JSON.stringify(k)]); }
+      else if (!slug || (pf[id] && pf[id].http)) out.push([id, JSON.stringify({ sr_tentado: hoje })]);
+    }
+    return out;
+  };
+  LB.mostrar = () => { const l = LB.linhas(); document.body.innerHTML = ''; const pre = document.createElement('pre'); pre.id = 'lb-saida'; pre.textContent = 'LB_LINHAS ' + l.length + '\n' + l.map(x => x[0] + '\t' + x[1]).join('\n'); document.body.appendChild(pre); return l.length + ' linhas na página'; };
   return 'coletor pronto';
 })()

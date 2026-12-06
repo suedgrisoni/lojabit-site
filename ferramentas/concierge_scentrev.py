@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Coleta da ScentRev para a base de conhecimento PRIVADA do concierge (planilha no Drive da conta suedgrisoni).
 
+DESDE 06/12/2026 A TAREFA SEMANAL NÃO PRECISA MAIS DESTE ARQUIVO: o robô do Apps Script publica a fila na aba
+"falta_scentrev" da planilha, o coletor (concierge_scentrev.js) casa, converte e mostra as linhas na página, e a tarefa só grava
+essas linhas na aba "entrada" (o robô junta na base na manhã seguinte). Este arquivo fica para coletas feitas no computador.
+
 A ScentRev traz o que o site não tem: os perfumes famosos que cada perfume "lembra" (com a % de quem concorda) e os prós e
 contras citados por quem usa. Ela só funciona no Chrome do Nevander (Playground logado), então a coleta é feita em 3 passos,
 com o coletor ferramentas/concierge_scentrev.js colado na aba do Playground:

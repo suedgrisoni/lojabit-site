@@ -368,7 +368,9 @@ function kbId() { return prop('CONHECIMENTO_ID', '1_bb22LG2W8CmZcGEA3L5q6VcSGIBU
 function atualizarConhecimento() {
   var key = prop('FRAGELLA_KEY'), t0 = Date.now(), rel = { novos: [], sem: [], erro: '' };
   if (!key) { Logger.log('Falta a FRAGELLA_KEY nas Propriedades do script.'); return; }
-  var sh = SpreadsheetApp.openById(kbId()).getSheets()[0], v = sh.getDataRange().getValues(), linha = {}, dia = hoje();
+  var ss0 = SpreadsheetApp.openById(kbId()), sh = ss0.getSheets()[0], dia = hoje();
+  var entrou = mesclarEntrada(ss0, sh);                       // o que a tarefa semanal da ScentRev deixou na aba "entrada"
+  var v = sh.getDataRange().getValues(), linha = {};
   for (var i = 1; i < v.length; i++) { var k0 = String(v[i][0]).replace(/\D/g, ''); if (k0) { var d0 = {}; try { d0 = JSON.parse(v[i][1] || '{}'); } catch (e) {} linha[k0] = { r: i + 1, d: d0 }; } }
   CacheService.getScriptCache().remove('cat_sha');
   var b = catalogo(), lim = +prop('ROBO_POR_DIA', 20);
@@ -389,10 +391,11 @@ function atualizarConhecimento() {
       (novo ? rel.novos : rel.sem).push((p.m ? p.m + ' ' : '') + p.n + (novo ? '' : ' (' + String(esc.motivo || '').slice(0, 60) + ')'));
     } catch (e) { rel.erro = String(e && e.message || e).slice(0, 120); }
   });
-  if (rel.novos.length || rel.sem.length) PropertiesService.getScriptProperties().setProperty('KB_VER', String(+prop('KB_VER', '1') + 1));   // o concierge relê a planilha
+  if (entrou || rel.novos.length || rel.sem.length) PropertiesService.getScriptProperties().setProperty('KB_VER', String(+prop('KB_VER', '1') + 1));   // o concierge relê a planilha
+  var falta = escreveFaltaScentrev(ss0, b, linha);
   var ss = SpreadsheetApp.openById(kbId()), aba = ss.getSheetByName('robô') || ss.insertSheet('robô');
-  if (aba.getLastRow() === 0) aba.appendRow(['Data e hora', 'Perfumes sem dados no site', 'Ganharam dados', 'Sem dados (tenta de novo em 30 dias)', 'Erro']);
-  aba.appendRow([Utilities.formatDate(new Date(), FUSO, 'dd/MM/yyyy HH:mm'), alvo.length, rel.novos.join(', '), rel.sem.join(', '), rel.erro]);
+  if (aba.getLastRow() === 0) aba.appendRow(['Data e hora', 'Perfumes sem dados no site', 'Ganharam dados', 'Sem dados (tenta de novo em 30 dias)', 'Erro', 'Vindos da ScentRev', 'Na fila da ScentRev']);
+  aba.appendRow([Utilities.formatDate(new Date(), FUSO, 'dd/MM/yyyy HH:mm'), alvo.length, rel.novos.join(', '), rel.sem.join(', '), rel.erro, entrou, falta]);
   Logger.log('alvo %s · com dados %s · sem dados %s %s', alvo.length, rel.novos.length, rel.sem.length, rel.erro);
 }
 
@@ -468,31 +471,70 @@ function deFragella(f, conf, dia) {
   return k;
 }
 
-/* junta na planilha de conhecimento uma planilha "de entrada" (ex.: coleta grande refeita pelo Claude).
+/* sobrepõe linhas [id, json com campos novos] na aba principal: campo novo substitui o antigo, nada é apagado, id novo entra no fim */
+function mesclar(sh, vin) {
+  var v = sh.getDataRange().getValues(), pos = {}, novas = [], muda = 0;
+  for (var i = 1; i < v.length; i++) pos[String(v[i][0]).replace(/\D/g, '')] = i;
+  vin.forEach(function (r) {
+    var id = String(r[0]).replace(/\D/g, ''), add = {};
+    if (!id) return;
+    try { add = JSON.parse(r[1] || '{}'); } catch (e) { return; }
+    if (pos[id] != null) {
+      var atual = {}; try { atual = JSON.parse(v[pos[id]][1] || '{}'); } catch (e) {}
+      if (add.sr_tentado && atual.lembra) delete add.sr_tentado;
+      for (var k in add) if (add[k] != null && add[k] !== '' && !(Array.isArray(add[k]) && !add[k].length)) atual[k] = add[k];
+      if (add.lembra || add.pros || add.estacoes) { delete atual.sem_dados; delete atual.sr_tentado; }
+      v[pos[id]][1] = JSON.stringify(atual); muda++;
+    } else { novas.push([id, JSON.stringify(add)]); pos[id] = v.length + novas.length - 1; }
+  });
+  if (muda) sh.getRange(1, 1, v.length, 2).setValues(v.map(function (r) { return [r[0], r[1]]; }));
+  if (novas.length) sh.getRange(v.length + 1, 1, novas.length, 2).setValues(novas);
+  return muda + novas.length;
+}
+
+/* aba "entrada": a tarefa semanal da ScentRev grava [id, json] aqui; o robô junta na base e limpa a aba */
+function mesclarEntrada(ss, sh) {
+  var ent = ss.getSheetByName('entrada');
+  if (!ent) { ent = ss.insertSheet('entrada'); ent.appendRow(['id', 'json (campos novos, a tarefa semanal grava aqui)']); return 0; }
+  var n = ent.getLastRow() - 1;
+  if (n < 1) return 0;
+  var vin = ent.getRange(2, 1, n, 2).getValues().filter(function (r) { return r[0] && r[1]; });
+  var feitos = mesclar(sh, vin);
+  ent.getRange(2, 1, n, Math.max(2, ent.getLastColumn())).clearContent();
+  return feitos;
+}
+
+/* aba "falta_scentrev": perfumes à venda sem "lembra" (e não tentados nos últimos 60 dias) para a tarefa semanal */
+function escreveFaltaScentrev(ss, b, linha) {
+  var aba = ss.getSheetByName('falta_scentrev') || ss.insertSheet('falta_scentrev');
+  var limpo = function (s) { return String(s || '').replace(/\b(Eau de Parfum|Eau de Toilette|Eau de Cologne|Extrait de Parfum|Parfum|EDP|EDT)\b/gi, '').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); };
+  var slug = function (s) { return String(s || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+  var rows = b.itens.filter(function (p) {
+    var d = (linha[p.i] || {}).d || {};
+    if (d.lembra) return false;
+    return !(d.sr_tentado && (Date.now() - new Date(d.sr_tentado + 'T12:00:00').getTime()) < 60 * 864e5);
+  }).slice(0, 60).map(function (p) {
+    var nome = limpo(p.n), q1 = sa(nome).replace(/n[ºo°]\s*/g, 'no ').trim();
+    if (q1.length < 7 || q1.indexOf(' ') < 0) q1 = sa(p.m) + ' ' + q1;
+    return [p.i, q1, slug(String(p.m).replace('Lattafa Pride', 'Lattafa Perfumes').replace(/^Lattafa$/, 'Lattafa Perfumes').replace('Paco Rabanne', 'Rabanne') + ' ' + nome), p.m, p.n, p.g];
+  });
+  aba.clearContents();
+  aba.getRange(1, 1, 1, 6).setValues([['id', 'consulta 1', 'consulta 2 (formato slug)', 'marca', 'nome', 'gênero']]);
+  if (rows.length) aba.getRange(2, 1, rows.length, 6).setValues(rows);
+  return rows.length;
+}
+
+/* junta na planilha de conhecimento uma planilha "de entrada\" (ex.: coleta grande refeita pelo Claude).
  * Propriedade IMPORTAR_ID = id da planilha de entrada (aba 1: id | JSON só com os campos novos). Escolha "importarConhecimento"
  * no editor e clique em Executar. Cada campo novo substitui o antigo; nada é apagado; linha nova entra no fim. */
 function importarConhecimento() {
   var origem = prop('IMPORTAR_ID');
   if (!origem) { Logger.log('Defina IMPORTAR_ID nas Propriedades do script.'); return; }
-  var vin = SpreadsheetApp.openById(origem).getSheets()[0].getDataRange().getValues();
-  var sh = SpreadsheetApp.openById(kbId()).getSheets()[0], v = sh.getDataRange().getValues(), pos = {}, novas = [], muda = 0;
-  for (var i = 1; i < v.length; i++) pos[String(v[i][0]).replace(/\D/g, '')] = i;
-  for (var j = 1; j < vin.length; j++) {
-    var id = String(vin[j][0]).replace(/\D/g, ''), add = {};
-    if (!id) continue;
-    try { add = JSON.parse(vin[j][1] || '{}'); } catch (e) { continue; }
-    if (pos[id] != null) {
-      var atual = {}; try { atual = JSON.parse(v[pos[id]][1] || '{}'); } catch (e) {}
-      for (var k in add) if (add[k] != null && add[k] !== '' && !(Array.isArray(add[k]) && !add[k].length)) atual[k] = add[k];
-      if (add.lembra || add.pros || add.estacoes) delete atual.sem_dados;
-      v[pos[id]][1] = JSON.stringify(atual); muda++;
-    } else novas.push([id, JSON.stringify(add)]);
-  }
-  sh.getRange(1, 1, v.length, 2).setValues(v.map(function (r) { return [r[0], r[1]]; }));
-  if (novas.length) sh.getRange(v.length + 1, 1, novas.length, 2).setValues(novas);
+  var vin = SpreadsheetApp.openById(origem).getSheets()[0].getDataRange().getValues().slice(1);
+  var feitos = mesclar(SpreadsheetApp.openById(kbId()).getSheets()[0], vin);
   var pp = PropertiesService.getScriptProperties();
   pp.setProperty('KB_VER', String(+prop('KB_VER', '1') + 1)); pp.deleteProperty('IMPORTAR_ID');
-  Logger.log('Importado: %s linhas atualizadas, %s novas.', muda, novas.length);
+  Logger.log('Importado: %s linhas.', feitos);
 }
 
 /* rode UMA vez pelo editor (escolha "instalarRobo" e clique em Executar): cria o gatilho diário das 6h */
