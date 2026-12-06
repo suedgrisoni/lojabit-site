@@ -415,7 +415,7 @@
 @@ #lbkh .lbkh-tx { padding: 0 16px }
 @@ #lbkh .lbkh-k { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 6px 12px; border-radius: 999px; font: 600 10.5px/1.2 var(--v2-sans); letter-spacing: .2em; text-transform: uppercase; color: #3A2A0E; background-color: #EAD9AE; background-image: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .85) 48%, rgba(255, 255, 255, 0) 66%); background-size: 260% 100%; background-repeat: no-repeat; animation: lbkhBrilho 3.6s ease-in-out infinite }
 @@ #lbkh .lbkh-k i { font-style: normal; font-size: 12px; color: #8A6420; animation: lbkhPisca 1.8s ease-in-out infinite }
-@@ #lbkh h2 { margin: 2px 0 6px; padding: 0; font: 600 31px/1.02 var(--v2-serif); letter-spacing: -.01em; color: var(--v2-ink); text-transform: none }
+@@ #lbkh h2 { margin: 2px 0 6px; padding: 0; font: 600 clamp(25px, 7.4vw, 31px)/1.02 var(--v2-serif); letter-spacing: -.01em; color: var(--v2-ink); text-transform: none }
 @@ #lbkh h2 em { font-style: italic; color: var(--v2-gold-d) }
 @@ #lbkh p { margin: 0; padding: 0; font: 400 13.5px/1.45 var(--v2-sans); color: #5A5349 }
 @@ #lbkh .lbkh-l { display: flex; gap: 12px; margin: 14px 0 0; padding: 4px 16px 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain }
