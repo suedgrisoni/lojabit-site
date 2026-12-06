@@ -11,7 +11,8 @@
   var D = null, POR = {}, pedido = null, EL = null, CONV = null, E = novo();
   /* IA ao vivo: o intermediário (Google Apps Script do Nevander, ferramentas/concierge_ia/Code.gs) guarda a chave e conversa
      com a IA. Vazio = IA desligada (o concierge segue só com as regras da casa, aqui no aparelho). */
-  var IA = w.__lbConIA != null ? w.__lbConIA : '', HIST = [], MLIA = {};
+  // intermediário no Apps Script (conta suedgrisoni@gmail.com, projeto "Concierge LOJABIT (IA)"); w.__lbConIA = '' desliga
+  var IA = w.__lbConIA != null ? w.__lbConIA : 'https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec', HIST = [], MLIA = {};
 
   function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0 }; }
 
