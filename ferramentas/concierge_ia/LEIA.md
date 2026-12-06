@@ -100,3 +100,24 @@ Pedidas pelo Nevander, todas pensadas para o celular e sem mudar a cara do site:
    indicados, buscas sem resultado, famosos procurados e um resumo com 3 ações (Claude Haiku, ~US$ 0,01). As buscas feitas na
    página de resultados entram na aba "buscas" (`?parecido=...&log=1&n=`; trava de 400 por hora). Os gatilhos rodam o código
    salvo no editor; o App da Web roda a versão implantada.
+
+## Melhorias de 06/12/2026 (tarde: versão 15; pedidos do Nevander das 16h09)
+1. **Direto para a sacola e a finalização** ("quanto menos msgs no meu WhatsApp melhor"): barra da sacola no concierge (itens, total
+   já com o desconto dos decants, quanto falta para a próxima faixa ou para o frete grátis e "Finalizar compra", que abre direto
+   `/checkout`; lê `/carrinho/minicart` com o cabeçalho X-Requested-With). Os botões "Adicionar" viram "Na sacola · finalizar
+   compra". O cartão de presente e o decant de 3 ml grátis saíram do WhatsApp: o cliente copia o texto e cola no campo
+   "Gostaria de enviar alguma observação?" da finalização (o código do site não roda na finalização da Loja Integrada).
+2. **Perguntar por voz** (grátis, reconhecimento de voz do próprio navegador; `window.__lbMic` em v2/v2.src.js): microfone no
+   campo da home e da janela do concierge; some onde o navegador não tem.
+3. **Kits prontos e kit de descoberta**: `ferramentas/concierge_kits.py` (chamado pelo `concierge.py atualizar`, 5x ao dia) grava
+   `concierge/kits.json`: 8 temas (doce, cítrico, amadeirado, um pouco de tudo, ela/ele de noite, ela/ele de dia; os 4 primeiros
+   para ela, para ele e "tanto faz") em decants (3, com os 5%) e em frascos (2 lacrados do mesmo mundo), com reservas. Fica
+   estável: só troca o que esgotou. O site confere o estoque na hora e troca pelo reserva. "Colocar o kit na sacola e finalizar"
+   põe tudo de uma vez. O kit de descoberta usa os 3 primeiros da indicação da pessoa, em decant.
+4. **Páginas "Perfumes parecidos com X" automáticas** (v15): `paginasParecidos()` roda toda segunda logo depois do relatório
+   (gatilho `relatorioEPaginas`, criado por `instalarRelatorio`) e monta a fila na aba "páginas parecidos" (famoso, vezes
+   procurado nas buscas e no concierge nas últimas 8 semanas, ids da loja; só os que ainda não têm página e têm 4 ou mais
+   perfumes à venda). A tarefa diária do dossiê escreve o texto e cria a página com `ferramentas/parecidos_paginas.py`.
+5. **Custo certo**: leitura do cache do Sonnet/Opus 5.5 conta 5% (era 10%); a triagem avisa e conta 5x se o catálogo passar de
+   100 mil tokens (preço do Haiku 5.5 acima disso).
+

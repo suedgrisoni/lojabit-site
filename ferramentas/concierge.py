@@ -502,6 +502,11 @@ def modo_atualizar():
         concierge_outros.main()
     except BaseException as e:                         # não derruba a rodada dos perfumes
         print('aviso: concierge/outros.json não foi atualizado (%s)' % e)
+    try:                                               # kits prontos de decants e frascos (concierge/kits.json)
+        import concierge_kits
+        concierge_kits.main()
+    except BaseException as e:
+        print('aviso: concierge/kits.json não foi atualizado (%s)' % e)
 
 
 def main():

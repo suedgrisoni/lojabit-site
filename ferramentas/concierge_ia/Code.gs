@@ -226,7 +226,7 @@ function doPost(e) {
       log.us += (sel.ti * prT[0] + sel.to * prT[1]) / 1e6;
     }
     // 2) o consultor responde com as fichas completas
-    log.etapas = 'preparo ' + ((tT - t0) / 1000).toFixed(1) + ' · triagem ' + ((Date.now() - tT) / 1000).toFixed(1);
+    log.etapas = 'preparo ' + ((tT - t0) / 1000).toFixed(1) + ' · triagem ' + ((Date.now() - tT) / 1000).toFixed(1) + (sel.longo ? ' (catálogo passou de 100 mil tokens: triagem 5x mais cara)' : '');
     var tC = Date.now();
     var conteudo = monta(b, kb, cand, sel, refs, q, pedido);
     log.etapas += ' · fichas ' + ((Date.now() - tC) / 1000).toFixed(1);
@@ -740,10 +740,12 @@ function seleciona(b, kb, q, ped, refs) {
   if (r.cod !== 200) throw new Error('triagem ' + r.cod + ': ' + r.msg.slice(0, 80));
   var txt = (d.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
   var o = JSON.parse(txt || '{}'), u = d.usage || {};
+  var longo = /haiku-5-5/.test(corpo.model) && (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0) > 100000;
   return {
     ids: [].concat(o.ids || []).map(function (x) { return String(x).replace(/\D/g, ''); }).filter(function (x) { return b.por[x]; }).slice(0, 12),
     entendimento: limpa(o.entendimento).slice(0, 400),
-    ti: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1, to: u.output_tokens || 0
+    // Haiku 5.5: pedido com mais de 100 mil tokens paga 5x (tabela oficial). O catálogo tem ~80 mil hoje; se passar, o custo sai certo e o log avisa
+    ti: ((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1) * (longo ? 5 : 1), to: (u.output_tokens || 0) * (longo ? 5 : 1), longo: longo
   };
 }
 
@@ -813,7 +815,7 @@ function chamaClaude(modelo, hist, conteudo, b, kb) {
     var r = chamaApi(corpo), d = r.d;
     if (r.cod !== 200) throw new Error('Claude ' + r.cod + ': ' + r.msg.slice(0, 140));
     var u = d.usage || {};
-    ti += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 2 + (u.cache_read_input_tokens || 0) * 0.1;
+    ti += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 2 + (u.cache_read_input_tokens || 0) * (/sonnet-5-5|opus-5-5/.test(modelo) ? 0.05 : 0.1);   // leitura do cache: 5% no Sonnet/Opus 5.5 (tabela oficial de 06/12/2026)
     to += u.output_tokens || 0;
     if (d.stop_reason === 'tool_use') {
       var pedidos = (d.content || []).filter(function (c) { return c.type === 'tool_use'; });
@@ -955,11 +957,67 @@ function relatorioSemanal() {
   aba.setColumnWidth(1, 900);
   Logger.log('Relatório semanal gravado: ' + pg.length + ' perguntas, ' + bu.length + ' buscas.');
 }
-/* rode UMA vez pelo editor: cria o gatilho de toda segunda, por volta das 7h */
+/* ---------------- PÁGINAS "PERFUMES PARECIDOS COM X" AUTOMÁTICAS (06/12/2026) ----------------
+   Item 7 aprovado pelo Nevander ("sim, vamos fazer"). Toda segunda, logo depois do relatório: junta as buscas do site e as
+   perguntas do concierge das últimas 8 semanas, vê quais perfumes famosos as pessoas procuraram e, dos que ainda não têm
+   página na loja, põe na aba "páginas parecidos" os que têm pelo menos 4 perfumes da loja à venda na mesma linha.
+   A tarefa diária do dossiê (Claude) pega a fila, escreve o texto com pesquisa e cria a página pela API da loja
+   (ferramentas/parecidos_paginas.py); depois marca a linha como criada. Aqui só sai a fila: o nome do famoso, quantas vezes
+   foi procurado e os ids dos perfumes da loja (a base de parecidos continua só na planilha privada). */
+var PAG_ABA = 'páginas parecidos';
+function paginasParecidos() {
+  var id = prop('PLANILHA_ID'); if (!id) return;
+  var ss = SpreadsheetApp.openById(id), ini = new Date(Date.now() - 56 * 864e5);
+  var noPer = function (r) { var d0 = dataLinha(r[0]); return d0 && d0 >= ini; };
+  var b = catalogo(), kb = conhecimento(), cont = {};
+  var chave = function (nome) { return palavras(nome).join(' '); };
+  var soma = function (nome, marca, origem) { var k = chave(nome); if (!k) return; var c = cont[k] = cont[k] || { nome: nome, marca: marca, busca: 0, conc: 0 }; c[origem]++; };
+  var bs = ss.getSheetByName('buscas');
+  (bs ? bs.getDataRange().getValues().slice(1).filter(noPer) : []).forEach(function (r) {
+    String(r[3] || '').split(/\s*,\s*/).forEach(function (x) { x = x.replace(/\s*\(\d+\)$/, '').trim(); if (x) soma(x, '', 'busca'); });
+  });
+  var pg = ss.getSheetByName('perguntas');
+  (pg ? pg.getDataRange().getValues().slice(1).filter(noPer) : []).forEach(function (r) {
+    if (/^(Minha coleção|Escreva a mensagem)/.test(String(r[1]))) return;     // coleção e cartão não são procura por parecido
+    lembraCitados(b, kb, String(r[1] || '')).forEach(function (g) { soma(g.nome, g.marca, 'conc'); });
+  });
+  // páginas que já existem (lista pública do repositório do site)
+  var ja = {};
+  try {
+    JSON.parse(UrlFetchApp.fetch('https://raw.githubusercontent.com/suedgrisoni/lojabit-site/main/carrossel/paginas.json', { muteHttpExceptions: true }).getContentText())
+      .forEach(function (p) { ja[chave(p.ref)] = 1; });
+  } catch (e) { Logger.log('não li as páginas que já existem: ' + e); return; }
+  // perfumes da loja à venda que lembram cada famoso (do mais parecido para o menos)
+  var lembram = function (k) {
+    var ids = {}, marca = '';
+    Object.keys(kb.por).forEach(function (pid) {
+      if (!b.por[pid]) return;
+      (kb.por[pid].lembra || []).forEach(function (x) { if (chave(x[0]) === k) { ids[pid] = Math.max(ids[pid] || 0, +x[2] || 0.5); marca = marca || marcaLembra(x); } });
+    });
+    return { marca: marca, ids: Object.keys(ids).sort(function (x, y) { return ids[y] - ids[x]; }) };
+  };
+  var aba = ss.getSheetByName(PAG_ABA);
+  if (!aba) { aba = ss.insertSheet(PAG_ABA); aba.appendRow(['Famoso', 'Marca', 'Vezes procurado (8 semanas)', 'Busca do site', 'Concierge', 'Perfumes da loja (ids, do mais parecido)', 'Situação', 'Atualizado em']); aba.setFrozenRows(1); }
+  var linhas = aba.getDataRange().getValues(), pos = {};
+  for (var i = 1; i < linhas.length; i++) pos[chave(linhas[i][0])] = i + 1;
+  var agora = Utilities.formatDate(new Date(), FUSO, 'dd/MM/yyyy HH:mm'), novas = 0;
+  Object.keys(cont).forEach(function (k) {
+    if (ja[k]) return;
+    var c = cont[k], l = lembram(k); if (l.ids.length < 4) return;
+    var linha = [c.nome, c.marca || l.marca, c.busca + c.conc, c.busca, c.conc, l.ids.slice(0, 12).join(','), '', agora];
+    if (pos[k]) {                                        // já estava na fila: atualiza a contagem e os ids, mantém a situação
+      var sit = aba.getRange(pos[k], 7).getValue(); linha[6] = sit;
+      aba.getRange(pos[k], 1, 1, 8).setValues([linha]);
+    } else { aba.appendRow(linha); novas++; }
+  });
+  Logger.log('Páginas parecidos: ' + novas + ' famosos novos na fila.');
+}
+function relatorioEPaginas() { relatorioSemanal(); try { paginasParecidos(); } catch (e) { Logger.log('fila das páginas falhou: ' + e); } }
+/* rode UMA vez pelo editor: cria o gatilho de toda segunda, por volta das 7h (relatório + fila das páginas de parecidos) */
 function instalarRelatorio() {
-  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'relatorioSemanal') ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('relatorioSemanal').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).inTimezone(FUSO).create();
-  Logger.log('Relatório semanal instalado: toda segunda por volta das 7h.');
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'relatorioSemanal' || t.getHandlerFunction() === 'relatorioEPaginas') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('relatorioEPaginas').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).inTimezone(FUSO).create();
+  Logger.log('Relatório semanal e fila das páginas de parecidos instalados: toda segunda por volta das 7h.');
 }
 
 /* ---------------- planilha (sem identificação) ---------------- */
