@@ -8,9 +8,28 @@ O concierge do site conversa com a IA por meio deste script, que fica no Google 
 - Planilha das perguntas: https://docs.google.com/spreadsheets/d/1KZVsC7kXj5tck0WWEvTat0RRwNcGJT4DhB74HScy91o
 A chave da IA fica só nas Propriedades do script; nunca no site nem neste repositório.
 
+## Como ele pensa (desde a versão 4, 06/12/2026)
+1. **Triagem** (Claude Haiku 5.5, rápido e barato): lê o CATÁLOGO INTEIRO (todos os perfumes ativos, com acordes, notas,
+   fixação, projeção, ocasiões, preço "a partir de" e os perfumes famosos que cada um lembra) e escolhe até 12 candidatos
+   pelo sentido do pedido. Também anota em 1 ou 2 frases o que o cliente quer de fato.
+2. **Consultor** (Claude Sonnet 5.5): recebe as FICHAS completas dos 6 melhores (o que a loja escreveu + pirâmide + como evolui +
+   tamanhos e preços + **o que quem usa diz**: prós, contras, "lembra" com % de quem concorda, estações, avaliação) e pode pedir
+   mais fichas sozinho (ferramenta `fichas`). Responde com texto, perfumes, rótulo de cada um ("Mais parecido", "Para o dia"...),
+   sugestões de próxima pergunta e um **perfil** do gosto do cliente, que o site devolve na pergunta seguinte.
+3. Perfume famoso citado que a loja não tem ("uso Bianco Latte", "Baccarat Rouge"): o código acha, na base de semelhança,
+   os perfumes da loja que a comunidade compara com ele e entrega as fichas deles ao consultor.
+
+**Base de conhecimento (privada):** planilha "Concierge LOJABIT - conhecimento dos perfumes (privado)" no Drive da conta
+suedgrisoni (id na propriedade `CONHECIMENTO_ID`; padrão no código). Feita com `ferramentas/concierge_conhecimento.py` a partir
+das bases que a loja já puxou (ScentRev, Fragella e base compilada, na pasta Projetos Claude do PC). Os dados de terceiros
+NÃO vão para o GitHub. Para atualizar: rodar o script e subir o CSV como planilha nova (ou substituir o conteúdo) e trocar o id.
+
+Custo médio: ~US$ 0,03 por pergunta (triagem ~US$ 0,005 + consultor ~US$ 0,025); tempo ~10 a 12 s. A planilha das perguntas
+mostra o custo e o tempo de cada etapa (coluna "Etapas").
+
 ## O que ele faz em cada pergunta
 1. Tira dados pessoais da pergunta (CPF, CNPJ, e-mail, telefone, cartão, CEP).
-2. Escolhe até 30 perfumes à venda que têm a ver com a pergunta (catálogo `concierge/base.json`, o mesmo do site).
+2. Triagem + fichas (acima), sempre só com perfumes à venda (catálogo `concierge/base.json`, o mesmo do site).
 3. Chama a IA (Claude; Gemini só se não houver chave do Claude) com regras fixas: só esses perfumes, explicar o porquê,
    borrifadas e tamanhos da casa, sem preço exato, sem "réplica/contratipo/inspirado", sem pedir dados pessoais.
 4. Confere a resposta: só ids da lista, tamanho válido, palavras proibidas trocadas, texto curto.
