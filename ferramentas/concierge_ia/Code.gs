@@ -333,7 +333,7 @@ function candidatos(b, q, ped) {
 
 /* ---------------- conhecimento (planilha PRIVADA no Drive da conta suedgrisoni: o que a comunidade diz de cada perfume) ---------------- */
 function conhecimento() {
-  var id = prop('CONHECIMENTO_ID', '1_bb22LG2W8CmZcGEA3L5q6VcSGIBUZdDYWmK8I51tMI'), c = CacheService.getScriptCache(), pre = 'kb1_' + id.slice(0, 8) + '_';
+  var id = kbId(), c = CacheService.getScriptCache(), pre = 'kb' + prop('KB_VER', '1') + '_' + id.slice(0, 8) + '_';
   var n = +(c.get(pre + 'n') || 0), txt = '';
   if (n) {
     var ks = []; for (var i = 0; i < n; i++) ks.push(pre + i);
@@ -354,6 +354,112 @@ function conhecimento() {
     } catch (e) { por = {}; }
   }
   return { por: por };
+}
+
+function kbId() { return prop('CONHECIMENTO_ID', '1_bb22LG2W8CmZcGEA3L5q6VcSGIBUZdDYWmK8I51tMI'); }
+
+/* ---------------- ROBÔ: perfume novo no site ganha dados sozinho (todo dia, sem ninguém pedir) ----------------
+ * Pedido do Nevander em 06/12/2026: a base dos perfumes tem de se atualizar sozinha quando ele cadastrar perfume novo.
+ * Todo dia (gatilho criado por instalarRobo): lê o catálogo do site, acha os perfumes à venda que ainda não estão na
+ * planilha de conhecimento, busca cada um na Fragella (FRAGELLA_KEY nas Propriedades), pede ao Claude Haiku para
+ * conferir se o candidato é MESMO aquele perfume (flanker, concentração e gênero contam) e grava a linha na planilha.
+ * Não achou com certeza: grava {"sem_dados": data} e tenta de novo depois de 30 dias. Custo: ~US$ 0,0003 por perfume.
+ * Os parecidos e o que quem usa diz (ScentRev) vêm da tarefa semanal do Claude no Chrome (só entra quem ainda não tem). */
+function atualizarConhecimento() {
+  var key = prop('FRAGELLA_KEY'), t0 = Date.now(), rel = { novos: [], sem: [], erro: '' };
+  if (!key) { Logger.log('Falta a FRAGELLA_KEY nas Propriedades do script.'); return; }
+  var sh = SpreadsheetApp.openById(kbId()).getSheets()[0], v = sh.getDataRange().getValues(), linha = {}, dia = hoje();
+  for (var i = 1; i < v.length; i++) { var k0 = String(v[i][0]).replace(/\D/g, ''); if (k0) { var d0 = {}; try { d0 = JSON.parse(v[i][1] || '{}'); } catch (e) {} linha[k0] = { r: i + 1, d: d0 }; } }
+  CacheService.getScriptCache().remove('cat_sha');
+  var b = catalogo(), lim = +prop('ROBO_POR_DIA', 20);
+  var alvo = b.itens.filter(function (p) {
+    var l = linha[p.i]; if (!l) return true;
+    var sd = l.d && l.d.sem_dados; return !!sd && (Date.now() - new Date(sd + 'T12:00:00').getTime()) > 30 * 864e5;
+  }).slice(0, lim);
+  alvo.forEach(function (p) {
+    if (Date.now() - t0 > 4.5 * 60000) return;            // folga para o limite de 6 min do Apps Script
+    try {
+      var cands = buscaFragella(key, p), esc = cands.length ? confereCandidato(b, p, cands) : { i: -1, motivo: 'nada na busca' };
+      var novo = esc.i >= 0 ? deFragella(cands[esc.i], esc.confianca, dia) : null;
+      var atual = linha[p.i] ? linha[p.i].d : {};
+      if (novo) { delete atual.sem_dados; for (var k in novo) if (!(k in atual) || k === 'fonte_fragella') atual[k] = novo[k]; }
+      else atual.sem_dados = dia;
+      if (linha[p.i]) sh.getRange(linha[p.i].r, 2).setValue(JSON.stringify(atual));
+      else { sh.appendRow([p.i, JSON.stringify(atual)]); linha[p.i] = { r: sh.getLastRow(), d: atual }; }
+      (novo ? rel.novos : rel.sem).push((p.m ? p.m + ' ' : '') + p.n + (novo ? '' : ' (' + String(esc.motivo || '').slice(0, 60) + ')'));
+    } catch (e) { rel.erro = String(e && e.message || e).slice(0, 120); }
+  });
+  if (rel.novos.length || rel.sem.length) PropertiesService.getScriptProperties().setProperty('KB_VER', String(+prop('KB_VER', '1') + 1));   // o concierge relê a planilha
+  var ss = SpreadsheetApp.openById(kbId()), aba = ss.getSheetByName('robô') || ss.insertSheet('robô');
+  if (aba.getLastRow() === 0) aba.appendRow(['Data e hora', 'Perfumes sem dados no site', 'Ganharam dados', 'Sem dados (tenta de novo em 30 dias)', 'Erro']);
+  aba.appendRow([Utilities.formatDate(new Date(), FUSO, 'dd/MM/yyyy HH:mm'), alvo.length, rel.novos.join(', '), rel.sem.join(', '), rel.erro]);
+  Logger.log('alvo %s · com dados %s · sem dados %s %s', alvo.length, rel.novos.length, rel.sem.length, rel.erro);
+}
+
+function buscaFragella(key, p) {
+  var limpo = function (s) { return String(s || '').replace(/\b(Eau de Parfum|Eau de Toilette|Eau de Cologne|Extrait de Parfum|Parfum|EDP|EDT)\b/gi, '').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); };
+  var nome = limpo(p.n), marca = String(p.m || '').replace('Lattafa Pride', 'Lattafa'), vistos = {}, out = [];
+  [[marca + ' ' + nome, 6], [nome, 8]].forEach(function (q) {
+    if (q[0].length < 4) return;
+    for (var t = 0; t < 3; t++) {
+      var r = UrlFetchApp.fetch('https://api.fragella.com/api/v1/fragrances?limit=' + q[1] + '&search=' + encodeURIComponent(q[0]), { headers: { 'x-api-key': key }, muteHttpExceptions: true });
+      var cod = r.getResponseCode();
+      if (cod === 429) { Utilities.sleep(8000 * (t + 1)); continue; }
+      if (cod === 401 || cod === 403) throw new Error('Fragella recusou a chave (' + cod + ')');
+      if (cod !== 200) break;
+      var lista = []; try { lista = JSON.parse(r.getContentText()); } catch (e) {}
+      (Array.isArray(lista) ? lista : []).forEach(function (c) { if (c && c._id && !vistos[c._id]) { vistos[c._id] = 1; out.push(c); } });
+      break;
+    }
+    Utilities.sleep(600);
+  });
+  return out.slice(0, 12);
+}
+
+/* o Claude Haiku confere se o candidato da Fragella é o MESMO perfume da loja (regra de ouro: na dúvida, nenhum) */
+function confereCandidato(b, p, cands) {
+  var notas = p.nt.map(function (c) { return c.map(function (i) { return b.nl[i]; }).join(', '); });
+  var t = 'PERFUME DA LOJA: marca ' + p.m + ' · nome ' + p.n + ' · concentração ' + (p.c || '?') + ' · ' + ({ M: 'masculino', F: 'feminino' }[p.g] || 'compartilhável') +
+    ' · notas da loja: saída ' + notas[0] + ' | coração ' + notas[1] + ' | fundo ' + notas[2] + '\n\nCANDIDATOS DA BASE:\n' +
+    cands.map(function (c, i) { var n = c.Notes || {}; return i + ') ' + c.Name + ' | marca ' + c.Brand + ' | ' + (c.OilType || '?') + ' | ' + (c.Year || '?') + ' | ' + (c.Gender || '?') + ' | notas: ' + [].concat(n.Top || [], n.Middle || [], n.Base || []).slice(0, 9).join(', '); }).join('\n');
+  var corpo = {
+    model: prop('MODELO_TRIAGEM', 'claude-haiku-5-5'), max_tokens: 600,
+    system: 'Você confere cadastros de perfumes. Diga qual candidato é EXATAMENTE o mesmo perfume da loja. Regras: a marca tem de ser a mesma (Lattafa Pride = Lattafa; Paco Rabanne = Rabanne); flankers são outros perfumes (Intense, Elixir, Extrait, Noir, Gold, Silver, Sport, Absolu, Rouge, Night, Edition, edições de ano, Pour Homme x Pour Femme); concentração diferente escrita no nome é outro perfume; gênero oposto pesa contra; as notas ajudam a confirmar. Na dúvida, responda -1. Responda só com o JSON.',
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: { type: 'object', additionalProperties: false, required: ['indice', 'confianca', 'motivo'], properties: { indice: { type: 'integer' }, confianca: { type: 'string', enum: ['alta', 'media', 'nenhuma'] }, motivo: { type: 'string' } } } } },
+    messages: [{ role: 'user', content: t }]
+  };
+  var r = chamaApi(corpo);
+  if (r.cod !== 200) throw new Error('conferência ' + r.cod + ': ' + r.msg.slice(0, 60));
+  var o = JSON.parse(((r.d.content || []).filter(function (c) { return c.type === 'text'; })[0] || {}).text || '{}');
+  var i = +o.indice;
+  if (!(i >= 0 && i < cands.length) || o.confianca === 'nenhuma') return { i: -1, motivo: o.motivo || 'nenhum é o mesmo' };
+  return { i: i, confianca: o.confianca, motivo: o.motivo };
+}
+
+/* mesmos campos que ferramentas/concierge_conhecimento.py monta a partir da Fragella */
+function deFragella(f, conf, dia) {
+  var EST = { winter: 'inverno', fall: 'outono', autumn: 'outono', spring: 'primavera', summer: 'verão' }, OCA = { 'night out': 'noite', professional: 'trabalho', casual: 'casual' };
+  var ord = function (l) { return [].concat(l || []).filter(function (x) { return x && x.name; }).sort(function (a, c) { return (c.score || 0) - (a.score || 0); }); };
+  var k = { fonte_fragella: (f.Name || '') + ' · ' + (conf || '') + ' · ' + dia };
+  var est = ord(f['Season Ranking']).filter(function (x) { return (x.score || 0) > 0.5; }).map(function (x) { return EST[x.name] || x.name; });
+  if (est.length) k.estacoes = est.join(', ');
+  var oc = ord(f['Occasion Ranking']).filter(function (x) { return (x.score || 0) > 0.6; }).map(function (x) { return OCA[x.name] || x.name; });
+  if (oc.length) k.ocasioes = oc.join(', ');
+  if (f.Longevity || f.Sillage) k.desempenho = 'fixação ' + (f.Longevity || '?') + ', rastro ' + (f.Sillage || '?');
+  var ex = [f.Popularity ? 'popularidade ' + f.Popularity : '', f['Price Value'] ? 'custo-benefício ' + f['Price Value'] : ''].filter(String);
+  if (ex.length) k.fragella = ex.join(', ');
+  if (f.perfumers) k.perfumistas = f.perfumers;
+  var n = f.Notes || {};
+  if (n.Top || n.Middle || n.Base) k.piramide_fragella = 'saída ' + (n.Top || []).join(', ') + ' | coração ' + (n.Middle || []).join(', ') + ' | fundo ' + (n.Base || []).join(', ');
+  if (f['Main Accords']) k.acordes_fragella = [].concat(f['Main Accords']).slice(0, 8).join(', ');
+  return k;
+}
+
+/* rode UMA vez pelo editor (escolha "instalarRobo" e clique em Executar): cria o gatilho diário das 6h */
+function instalarRobo() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'atualizarConhecimento') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('atualizarConhecimento').timeBased().everyDays(1).atHour(6).inTimezone(FUSO).create();
+  Logger.log('Robô instalado: atualizarConhecimento todo dia por volta das 6h.');
 }
 
 /* catálogo inteiro, compacto, para a triagem (igual em todas as perguntas: fica em cache na API) */
@@ -392,6 +498,7 @@ function fichaTexto(b, kb, id) {
     d.qd ? 'Quando usar: ' + d.qd : '',
     d.pq ? 'Por que escolher: ' + (typeof d.pq === 'string' ? d.pq : JSON.stringify(d.pq)) : '',
     k.fortes ? 'Pontos fortes: ' + k.fortes.join('; ') : '',
+    k.piramide_fragella ? 'Pirâmide (base externa): ' + k.piramide_fragella + (k.acordes_fragella ? ' · acordes: ' + k.acordes_fragella : '') : '',
     (k.pros || k.contras) ? 'O QUE QUEM USA DIZ — prós: ' + (k.pros || []).join('; ') + ' | contras: ' + (k.contras || []).join('; ') : '',
     [k.desempenho ? 'desempenho: ' + k.desempenho : '', k.estacoes ? 'estações: ' + k.estacoes : '', k.ocasioes ? 'ocasiões: ' + k.ocasioes : '', k.dia_noite ? 'dia ou noite: ' + k.dia_noite : '', k.avaliacao ? 'avaliação: ' + k.avaliacao : '', k.fragella || ''].filter(String).join(' · '),
     lem.length ? 'Lembra (comparações da comunidade, % de quem concorda): ' + lem.join(', ') : '',

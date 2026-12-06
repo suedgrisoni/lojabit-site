@@ -12,8 +12,11 @@ que vira uma planilha PRIVADA no Google Drive da conta suedgrisoni@gmail.com; o 
 lê essa planilha (mesma permissão de planilhas que ele já tem).
 
 Uso:
-  python3 ferramentas/concierge_conhecimento.py PASTA_DAS_BASES SAIDA.csv
+  python3 ferramentas/concierge_conhecimento.py PASTA_DAS_BASES SAIDA.csv [--dossie PASTA] [--fragella ARQ.json ...] [--scentrev ARQ.json ...]
   PASTA_DAS_BASES = a pasta "Projetos Claude" do PC (precisa de bases-perfumes/*.json e scentrev-coleta*.json)
+  --dossie   = pasta LOJABIT-dossie descompactada (usa dados/base-fragella-novos.json e dados/consolidado.json, mais novos que as bases)
+  --fragella = listas extras no formato da base Fragella ([{id_loja, casamento_confianca, fragella}]), ex.: coletas novas
+  --scentrev = coletas extras da ScentRev no formato {"registros": [{id, st, perfil}]} (o mesmo da scentrev-coleta.json)
 """
 import csv, json, os, re, sys, unicodedata
 
@@ -42,11 +45,47 @@ def carrega(caminho):
         return json.load(f)
 
 
-def registros_scentrev(pasta):
+def campos_scentrev(pf):
+    """Campos do conhecimento a partir de um perfil da ScentRev (get_fragrance_profile). Usado também pela coleta semanal."""
+    k = {}
+    lem = ((pf.get('reminds_of') or {}).get('reminds_of') or [])
+    k['lembra'] = [[x.get('name', ''), (x.get('fragrance_slug') or '').rsplit('-' + sa(x.get('name', '')).replace(' ', '-'), 1)[0].replace('-', ' '),
+                    round(float(x.get('like_ratio') or 0), 2)] for x in lem if x.get('name')][:10]
+    pc = pf.get('pros_cons') or {}
+    k['pros'] = [x['text'] for x in pc.get('pros', []) if x.get('text')][:7]
+    k['contras'] = [x['text'] for x in pc.get('cons', []) if x.get('text')][:6]
+    perf = pf.get('performance') or {}
+    bs = ((perf.get('season') or {}).get('by_season') or {})
+    if bs:
+        k['estacoes'] = ', '.join('%s %s' % (EST.get(s, s), cat(v.get('category'))) for s, v in sorted(bs.items(), key=lambda kv: -(kv[1].get('score') or 0)))
+    dz = []
+    for chave, rot in (('longevity', 'fixação'), ('projection', 'projeção'), ('sillage', 'rastro')):
+        v = perf.get(chave) or {}
+        if v.get('category'):
+            dz.append('%s %s' % (rot, cat(v['category'])))
+    if dz:
+        k['desempenho'] = ', '.join(dz)
+    ide = pf.get('identity') or {}
+    av = []
+    rt = ide.get('rating') or {}
+    if rt.get('score') is not None:
+        av.append('nota %.1f/5 (%s votos)' % (float(rt['score']) * 5, rt.get('n_records', '?')))
+    ap = (pf.get('appreciation') or {}).get('appreciation') or {}
+    if ap.get('category'):
+        av.append(cat(ap['category']))
+    pv = pf.get('price_value') or {}
+    if pv.get('category'):
+        av.append(cat(pv['category']))
+    if av:
+        k['avaliacao'] = ', '.join(av)
+    return k
+
+
+def registros_scentrev(pasta, extras=()):
     """Perfis completos da ScentRev, por id da loja (só os casamentos 'ok')."""
     out = {}
-    for nome in ('scentrev-coleta.json', 'scentrev-coleta-3.json'):
-        c = os.path.join(pasta, nome)
+    for nome in ['scentrev-coleta.json', 'scentrev-coleta-3.json'] + list(extras):
+        c = nome if os.path.isabs(nome) else os.path.join(pasta, nome)
         if not os.path.exists(c):
             continue
         r = carrega(c)['registros']
@@ -61,15 +100,32 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     pasta, saida = sys.argv[1], sys.argv[2]
+    op = {'--dossie': [], '--fragella': [], '--scentrev': []}; atual = None
+    for a in sys.argv[3:]:
+        if a in op:
+            atual = a
+        elif atual:
+            op[atual].append(os.path.abspath(a))
     base = carrega(os.path.join(RAIZ, 'concierge', 'base.json'))
     ativos = {p['i']: p for p in base['itens']}
 
-    perfis = registros_scentrev(pasta)
+    perfis = registros_scentrev(pasta, op['--scentrev'])
     sr_base = {str(x.get('id_loja')): x for x in carrega(os.path.join(pasta, 'bases-perfumes', 'base-scentrev-2026-10-20.json'))
                if str(x.get('status', '')).startswith('ok')}
-    fr = {str(x.get('id_loja')): x for x in carrega(os.path.join(pasta, 'bases-perfumes', 'base-fragella-2026-10-20.json'))
-          if x.get('casamento_confianca') in ('alta', 'media') and x.get('fragella')}
+    listas_fr = [os.path.join(pasta, 'bases-perfumes', 'base-fragella-2026-10-20.json')]
+    for d in op['--dossie']:
+        listas_fr.append(os.path.join(d, 'dados', 'base-fragella-novos.json'))
+    listas_fr += op['--fragella']
+    fr = {}
+    for arq in listas_fr:
+        for x in carrega(arq):
+            if x.get('casamento_confianca') in ('alta', 'media') and x.get('fragella'):
+                fr[str(x.get('id_loja'))] = x
     comp = {str(x.get('id')): x for x in carrega(os.path.join(pasta, 'bases-perfumes', 'base-perfumes-compilada-2026-10-23.json'))}
+    for d in op['--dossie']:   # o consolidado do dossiê (até 23/11) completa o que a compilada de outubro não tem
+        for k, x in carrega(os.path.join(d, 'dados', 'consolidado.json')).items():
+            if str(k) not in comp:
+                comp[str(k)] = x
 
     linhas, cont = [], {'scentrev': 0, 'fragella': 0, 'compilada': 0, 'lembra': 0}
     for pid in ativos:
@@ -79,36 +135,7 @@ def main():
         # ---- ScentRev (perfil completo da coleta; senão a base de 20/10) ----
         if pf:
             cont['scentrev'] += 1
-            lem = ((pf.get('reminds_of') or {}).get('reminds_of') or [])
-            k['lembra'] = [[x.get('name', ''), (x.get('fragrance_slug') or '').rsplit('-' + sa(x.get('name', '')).replace(' ', '-'), 1)[0].replace('-', ' '),
-                            round(float(x.get('like_ratio') or 0), 2)] for x in lem if x.get('name')][:10]
-            pc = pf.get('pros_cons') or {}
-            k['pros'] = [x['text'] for x in pc.get('pros', []) if x.get('text')][:7]
-            k['contras'] = [x['text'] for x in pc.get('cons', []) if x.get('text')][:6]
-            perf = pf.get('performance') or {}
-            bs = ((perf.get('season') or {}).get('by_season') or {})
-            if bs:
-                k['estacoes'] = ', '.join('%s %s' % (EST.get(s, s), cat(v.get('category'))) for s, v in sorted(bs.items(), key=lambda kv: -(kv[1].get('score') or 0)))
-            dz = []
-            for chave, rot in (('longevity', 'fixação'), ('projection', 'projeção'), ('sillage', 'rastro')):
-                v = perf.get(chave) or {}
-                if v.get('category'):
-                    dz.append('%s %s' % (rot, cat(v['category'])))
-            if dz:
-                k['desempenho'] = ', '.join(dz)
-            ide = pf.get('identity') or {}
-            av = []
-            rt = ide.get('rating') or {}
-            if rt.get('score') is not None:
-                av.append('nota %.1f/5 (%s votos)' % (float(rt['score']) * 5, rt.get('n_records', '?')))
-            ap = (pf.get('appreciation') or {}).get('appreciation') or {}
-            if ap.get('category'):
-                av.append(cat(ap['category']))
-            pv = pf.get('price_value') or {}
-            if pv.get('category'):
-                av.append(cat(pv['category']))
-            if av:
-                k['avaliacao'] = ', '.join(av)
+            k.update(campos_scentrev(pf))
         elif sb:
             cont['scentrev'] += 1
             k['lembra'] = [[x[0], (x[1] if len(x) > 1 else '').replace('-', ' '), None] for x in (sb.get('parecidos') or []) if x][:10]
@@ -145,6 +172,16 @@ def main():
             dn = c.get('dia_noite') or {}
             if dn.get('final'):
                 k['dia_noite'] = dn['final']
+            es = c.get('estacoes') or {}
+            if 'estacoes' not in k and es.get('melhores'):
+                k['estacoes'] = ', '.join(es['melhores'])
+            oc = c.get('ocasioes') or {}
+            if 'ocasioes' not in k and oc.get('final'):
+                k['ocasioes'] = '; '.join(oc['final'])
+            if not k.get('pros') and c.get('pros_en'):
+                k['pros'] = c['pros_en'][:7]
+            if not k.get('contras') and c.get('contras_en'):
+                k['contras'] = c['contras_en'][:6]
         if k.get('lembra'):
             cont['lembra'] += 1
         if k:
