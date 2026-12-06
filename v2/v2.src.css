@@ -220,7 +220,7 @@
   @@.lbx-home section.lbh-decants .lbh-h2 { margin: 6px 0 14px; font: 500 27px/1.08 var(--v2-serif) }
   @@.lbx-home section.lbh-decants .lbh-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 }
   @@.lbx-home section.lbh-decants .lbh-actions a { margin: 0; padding: 0 6px; height: 44px; line-height: 44px; font-size: 10px; letter-spacing: .16em; text-align: center; border-radius: 2px }
-  @@.lbx-home #lbxAval { padding: 26px 0 10px }
+  @@.lbx-home #lbxAval { padding-top: 26px; padding-bottom: 10px }
   /* os relógios já têm a vitrine em carrossel logo acima; o segundo bloco (cartões antigos) sai da página inicial do celular */
   @@.lbx-home .conteiner-principal > section.lbh-watches { display: none }
 
@@ -419,7 +419,7 @@
 
   /* ---------- categoria: produto mais perto do topo ---------- */
   @@ #corpo .breadcrumbs { margin: 0; padding: 12px 0 10px }
-  @@ #corpo .lbw-cab { margin: 0; padding: 14px 0 14px }
+  @@ #corpo .lbw-cab { margin: 0 0 16px; padding: 14px 0 14px }
   @@ #corpo .lbw-cab h1.titulo { font: 500 40px/1.05 var(--v2-serif); letter-spacing: -.01em }
   @@ #corpo section.lbor { padding: 10px 16px; background: var(--v2-stone2); border: 1px solid var(--v2-line); border-radius: 2px }
   @@ #corpo section.lbor > ul { display: none }
