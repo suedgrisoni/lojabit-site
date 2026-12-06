@@ -942,6 +942,8 @@ function relatorioSemanal() {
       messages: [{ role: 'user', content: txt.slice(0, 30000) }]
     });
     if (r.cod === 200) resumo = (r.d.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('').replace(/\*\*/g, '').trim();
+    else Logger.log('Resumo do Haiku falhou: ' + r.cod + ' ' + r.msg);
+    if (!resumo) Logger.log('Resumo vazio: ' + JSON.stringify(r.d).slice(0, 600));
   }
   if (resumo) resumo.split(/\n+/).forEach(function (l) { if (l.trim()) linhas.push([l.trim()]); });
   linhas.push(['']);
