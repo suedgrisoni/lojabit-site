@@ -403,7 +403,44 @@
   }
 
   /* ---------------- a conversa ---------------- */
+  /* ---------------- MEMÓRIA ENTRE VISITAS (06/12/2026) ----------------
+     Só neste aparelho (localStorage), sem nenhum dado pessoal: o último pedido (estilos, ocasião, valor), os perfumes que
+     a pessoa levou para a sacola ou pediu para entender, o perfil de gosto que a IA anotou e o maior id de produto que já
+     existia (para mostrar o que chegou depois). Some sozinha em 90 dias; "Esquecer" apaga na hora. */
+  var MEMK = 'lbcon_mem', NOVOS = null;
+  function memLe() { try { var m = JSON.parse(localStorage.getItem(MEMK) || 'null'); if (m && Date.now() - (m.t || 0) < 90 * 864e5) return m; } catch (e) {} return null; }
+  function memMuda(f) { try { var m = memLe() || { sac: [], viu: [] }; f(m); m.t = Date.now(); localStorage.setItem(MEMK, JSON.stringify(m)); } catch (e) {} }
+  function memPoe(lista, id) { memMuda(function (m) { var l = m[lista] || []; l = [String(id)].concat(l.filter(function (x) { return x !== String(id); })).slice(0, 6); m[lista] = l; }); }
+  function memPedido() { if (!E.est.length && !E.quando) return; memMuda(function (m) { m.E = { est: E.est, quando: E.quando, quem: E.quem, teto: E.teto, tipo: E.tipo, modo: E.modo === 'presente' ? 'presente' : 'mim', dec: E.dec ? 1 : 0, pres: E.pres, longa: E.longa }; }); }
+  function memNovos() {                            // perfumes que entraram depois da última visita (uma vez por página)
+    if (NOVOS) return NOVOS;
+    var m = memLe(), mx = 0; D.itens.forEach(function (p) { if (+p.i > mx) mx = +p.i; });
+    NOVOS = m && m.mx ? D.itens.filter(function (p) { return +p.i > m.mx && frascos(p).length; }) : [];
+    memMuda(function (mm) { mm.mx = mx; });
+    return NOVOS;
+  }
+  function memResumo(me) {
+    var r = [];
+    if (me.est && me.est.length) r.push(me.est.map(function (k) { return ESTK[k] ? ESTK[k][1].toLowerCase().replace(/,.*/, '') : k; }).join(' e '));
+    if (me.quando && QDOK[me.quando]) r.push('para ' + QDOK[me.quando][1].toLowerCase());
+    if (me.teto) r.push('até ' + brl(me.teto).replace(',00', ''));
+    return r.join(', ');
+  }
   function inicio() {
+    var m = memLe(), novos = D ? memNovos() : [];
+    if (m && (m.E || (m.sac || []).length || (m.viu || []).length)) {
+      var gostou = (m.sac || []).concat(m.viu || []).map(function (i) { return POR[i]; }).filter(Boolean).filter(function (p, i, a) { return a.indexOf(p) === i; }).slice(0, 2);
+      var txt = '<h2>Que bom ter você <em>de volta</em></h2><p>' + (m.E ? 'Da última vez você procurou <b>' + esc(memResumo(m.E)) + '</b>' : 'Da última vez você olhou') +
+        (gostou.length ? (m.E ? ' e gostou ' : ' ') + 'do <b>' + gostou.map(function (p) { return esc(p.n); }).join('</b> e do <b>') + '</b>' : '') + '.' +
+        (novos.length ? ' Desde então chegaram ' + (novos.length > 1 ? novos.length + ' perfumes novos' : 'um perfume novo') + ' na loja.' : '') + '</p>';
+      var op = [];
+      if (m.E) op.push(['continua', 'Continuar de onde parei']);
+      if (gostou.length) op.push(['parecidos', 'Mais na pegada do ' + gostou[0].n]);
+      if (novos.length && m.E) op.push(['novos', 'Ver o que chegou no meu estilo']);
+      op.push(['zero', 'Começar do zero']);
+      diz(txt, chips(op, 'mem') + '<button type="button" class="lbcn-esq" data-a="mem" data-v="esquecer">Esquecer minhas preferências</button>');
+      return;
+    }
     diz('<h2>O que você procura <em>hoje?</em></h2><p>Eu conheço os ' + (D ? D.itens.length : '') + ' perfumes à venda na loja. Respondo em poucos toques e explico o porquê de cada indicação.</p>',
       chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume']], 'modo'));
   }
@@ -459,7 +496,7 @@
       '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">' + rotAdd(t) + '</button><button type="button" class="lbcn-mais" data-a="det">Me explica este perfume</button></div></article>';
   }
   function resultado() {
-    LISTA = escolhe(); VISTOS = 0;
+    LISTA = escolhe(); VISTOS = 0; memPedido();
     if (!LISTA.length) {
       if (!modoDec() && E.teto) {                    // nenhum frasco cabe no valor: aí sim entra o decant
         var dd = E; E = JSON.parse(JSON.stringify(dd)); E.dec = 1; var temDec = escolhe().length; E = dd;
@@ -506,6 +543,15 @@
   function clique(ev) {
     var t = ev.target.closest ? ev.target.closest('[data-a]') : null; if (!t) return;
     var a = t.getAttribute('data-a'), v = t.getAttribute('data-v'), rot = t.textContent;
+    if (a === 'mem') {
+      var me = memLe() || {}; eu(rot);
+      if (v === 'esquecer') { try { localStorage.removeItem(MEMK); sessionStorage.removeItem('lbcon_pf'); } catch (x) {} E = novo(); LISTA = []; diz('<p>Pronto, esqueci. Nada do que você escolheu fica guardado neste aparelho.</p>'); inicio(); return; }
+      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['entender', 'Entender um perfume']], 'modo')); return; }
+      if (v === 'continua' && me.E) { E = novo(); for (var kk in me.E) E[kk] = me.E[kk]; E.passo = 9; resultado(); return; }
+      if (v === 'parecidos') { var g0 = POR[(me.sac || []).concat(me.viu || []).filter(function (i) { return POR[i]; })[0]]; if (g0) { E = novo(); E.ref = g0.i; E.quem = g0.g !== 'U' ? g0.g : ''; E.est = []; var l = pegada(g0, 6, {}); LISTA = l.map(function (p, i) { return [100 - i, p]; }); VISTOS = 0; diz('<p>Na mesma pegada do <b>' + esc(g0.n) + '</b>, com frasco pronto para enviar:</p>'); mais(); } return; }
+      if (v === 'novos' && me.E) { E = novo(); for (var k2 in me.E) E[k2] = me.E[k2]; var nv = {}; (NOVOS || []).forEach(function (p) { nv[p.i] = 1; }); LISTA = escolhe().filter(function (x) { return nv[x[1].i]; }); VISTOS = 0; if (!LISTA.length) { diz('<p>Dos que chegaram, nenhum bate com o seu estilo de antes. Veja os que mais combinam com você hoje:</p>'); resultado(); } else { diz('<p>Chegaram depois da sua última visita e combinam com o que você procura:</p>'); mais(); } return; }
+      return;
+    }
     if (a === 'modo') { E = novo(); LISTA = []; E.modo = v; eu(rot); pergunta(); }
     else if (a === 'quem') { E.quem = v; E.passo = Math.max(E.passo, 1); eu(rot); pergunta(); }
     else if (a === 'est') {
@@ -545,6 +591,7 @@
     }
     else if (a === 'addc') {
       if (t.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
+      var cb = t.closest('[data-id]'); if (cb) memPoe('sac', cb.getAttribute('data-id'));
       var idc = t.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando…';
       fetch('/carrinho/produto/' + idc + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola'; })
         .catch(function () { location.href = '/carrinho/produto/' + idc + '/adicionar'; });
@@ -574,7 +621,7 @@
       var ar = t.closest('[data-id]'), sel2 = ar.querySelector('[data-a="tam"][aria-pressed="true"]');
       if (t.classList.contains('ok')) { location.href = '/carrinho/index'; return; }
       if (!sel2) return;
-      var idv = sel2.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando na sacola…';
+      var idv = sel2.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando na sacola…'; memPoe('sac', ar.getAttribute('data-id'));
       fetch('/carrinho/produto/' + idv + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola · ver sacola'; })
         .catch(function () { location.href = '/carrinho/produto/' + idv + '/adicionar'; });
     }
@@ -653,7 +700,9 @@
   }
   // o que a IA já entendeu do gosto do cliente (sem dados pessoais); volta para ela na próxima pergunta
   function perfil(v) {
-    try { if (v != null) sessionStorage.setItem('lbcon_pf', String(v).slice(0, 300)); return sessionStorage.getItem('lbcon_pf') || ''; } catch (e) { return ''; }
+    if (v != null) memMuda(function (m) { m.pf = String(v).slice(0, 300); });
+    var m = memLe() || {}, g = (m.sac || []).concat(m.viu || []).map(function (i) { return POR[i] ? nomeC(POR[i]) : ''; }).filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 4);
+    return ((m.pf || '') + (g.length ? ' | já gostou de: ' + g.join(', ') : '')).slice(0, 400);
   }
   function mostraIA(q, r) {
     var itens = (r.itens || []).filter(function (x) { return POR[x.i] && POR[x.i].s.length; });
@@ -721,6 +770,7 @@
   function voltar() { var x = EL.querySelector('.lbcn-d'); x.hidden = true; x.innerHTML = ''; }
   function abreDet(id) {
     var p = POR[id], x = EL.querySelector('.lbcn-d'); if (!p) return;
+    memPoe('viu', id);
     x.hidden = false; x.scrollTop = 0;
     x.innerHTML = '<button type="button" class="lbcn-v" data-a="volta"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Voltar à conversa</button><p class="lbcn-car">Buscando o que a loja escreveu sobre ele…</p>';
     var feito = 0, kk = null, fim = function () { if (++feito < 2 || x.hidden) return; x.innerHTML = fichaHtml(p, kk || {}); x.scrollTop = 0; };
@@ -937,6 +987,7 @@
     carrega(function (b) {
       if (!b) { CONV.innerHTML = ''; diz('<p>Não consegui abrir o catálogo agora. Tente de novo em instantes ou fale com a loja.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>'); return; }
       EL.querySelector('.lbcn-t small').textContent = '@LOJABIT · ' + b.itens.length + ' perfumes à venda';
+      memNovos();                                    // anota o que existe hoje, para a próxima visita mostrar o que chegou
       if (iaLigada()) { EL.querySelector('.lbcn-pv').hidden = false; EL.querySelector('.lbcn-f input').placeholder = 'Pergunte o que quiser sobre perfumes'; }
       var vazio = !CONV.querySelector('.lbcn-u') && !CONV.querySelector('.lbcn-rl');
       if (arg.id && POR[arg.id]) { if (vazio) { CONV.innerHTML = ''; inicio(); } abreDet(String(arg.id)); return; }

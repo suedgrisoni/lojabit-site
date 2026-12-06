@@ -49,6 +49,8 @@
     provar: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 3h4v4h-4zM9 7h6l1 3v10H8V10z"/><path d="M8 14h8"/></svg>',
     entender: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v3.5M11 14v.3"/></svg>'
   };
+  // quem já usou o concierge neste aparelho (memória entre visitas, v2/concierge.js) ganha o atalho "Continuar de onde parei"
+  function voltou() { try { var m = JSON.parse(localStorage.getItem('lbcon_mem') || 'null'); return !!(m && Date.now() - (m.t || 0) < 90 * 864e5 && (m.E || (m.sac || []).length || (m.viu || []).length)); } catch (e) { return false; } }
   function conciergeInicio() {
     if (d.getElementById('lbconHome') || !d.body || !d.body.classList.contains('pagina-inicial')) return;
     var host = cel() ? d.getElementById('lbxTopo') : d.querySelector('.conteiner-principal > section.lbq');
@@ -58,11 +60,12 @@
     var t = [['mim', 'Para mim', 'achar meu próximo perfume'], ['presente', 'Para presente', 'acertar no gosto de alguém'], ['provar', 'Provar antes do frasco', 'decants de 5, 10 e 30 ml'], ['entender', 'Entender um perfume', 'notas, quando usar e borrifadas']];
     e.innerHTML = '<div class="lbch-in"><div class="lbch-tx"><span class="lbch-k">Concierge @LOJABIT</span><h2>O que você procura <em>hoje?</em></h2>' +
       '<p>Eu te ajudo a escolher em poucos toques, com o porquê de cada indicação.</p>' +
+      (voltou() ? '<button type="button" class="lbch-volta" data-m="">Continuar de onde parei</button>' : '') +
       '<form class="lbch-f"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Escreva o que procura" placeholder="Ou escreva: doce para a noite até R$ 300"><button type="submit" aria-label="Perguntar ao concierge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></form></div>' +
       '<div class="lbch-g">' + t.map(function (x, i) { return '<button type="button" class="lbch-t' + (i === 0 ? ' lbch-t1' : '') + '" data-m="' + x[0] + '">' + ICO[x[0]] + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>'; }).join('') + '</div></div>';
     if (depois && depois.parentNode === host) host.insertBefore(e, depois.nextSibling); else host.insertBefore(e, host.firstChild);
     r.classList.add('lbcon-h');
-    e.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-m]') : null; if (b) concierge({ modo: b.getAttribute('data-m') }); });
+    e.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-m]') : null; if (b) concierge(b.getAttribute('data-m') ? { modo: b.getAttribute('data-m') } : {}); });
     e.querySelector('form').addEventListener('submit', function (ev) { ev.preventDefault(); var i = e.querySelector('input'), v = i.value.trim(); i.value = ''; i.blur(); concierge(v ? { texto: v } : {}); });
   }
   function conciergeProduto() {
