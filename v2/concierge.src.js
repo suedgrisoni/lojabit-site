@@ -1368,6 +1368,7 @@
     });
   }
   function mostraKit(k, g) {
+    E.kit = k;
     carregaKits(function (o) {
       var acha = function (gg) { return o && o.kits.filter(function (x) { return x.k === k && x.g === gg && ((x.dec || []).length || (x.fr || []).length); })[0]; };
       var kt = acha(g) || acha('U') || acha('C') || acha('F') || acha('M'), tema = KTK[k];
@@ -1377,7 +1378,8 @@
       if (!h) { diz('<p>Esse kit está sendo remontado agora. Veja os outros:</p>', kitsChips(k)); return; }
       var b = d.createElement('div'); b.className = 'lbcn-rl lbkt-b'; b.innerHTML = h; CONV.appendChild(b); rola(b);
       [].forEach.call(b.querySelectorAll('.lbkt'), confereKit);
-      var oo = d.createElement('div'); oo.className = 'lbcn-o'; oo.innerHTML = '<p class="lbkt-g">Outros kits</p>' + kitsChips(k); CONV.appendChild(oo);
+      var gs = kitTemG(k) ? [['F', 'Versão para ela'], ['M', 'Versão para ele'], ['U', 'Versão unissex']].filter(function (x) { return x[0] !== kt.g && acha(x[0]); }) : [];
+      var oo = d.createElement('div'); oo.className = 'lbcn-o'; oo.innerHTML = (gs.length ? '<p class="lbkt-g">O mesmo kit</p>' + chips(gs, 'kitg') : '') + '<p class="lbkt-g">Outros kits</p>' + kitsChips(k); CONV.appendChild(oo);
     });
   }
   function kitDescoberta(ids, tit, sub) {           // 3 da indicação da pessoa, em decant, num cartão só
@@ -1564,7 +1566,13 @@
       if (arg.id && POR[arg.id]) { if (vazio) { CONV.innerHTML = ''; inicio(); } abreDet(String(arg.id)); return; }
       if (arg.texto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; eu(arg.texto); livre(arg.texto); return; }
       if (arg.foto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; fotoFrasco(arg.foto); return; }
-      if (arg.modo === 'kits') { voltar(); CONV.innerHTML = ''; diz('<h2>Kits <em>prontos</em></h2>'); kitsInicio(); return; }
+      if (arg.kit && KTK[arg.kit]) {                 // vitrine de kits da home, aviso da página do perfume e link do e-mail: abre o kit direto
+        voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; E.modo = 'kits'; E.kit = arg.kit;
+        var gk = /^[FMUC]$/.test(arg.g || '') ? arg.g : arg.kit === 'casal' ? 'C' : arg.kit.indexOf('_') > 0 ? (arg.kit.indexOf('ela') === 0 ? 'F' : 'M') : 'U';
+        E.quem = gk === 'F' || gk === 'M' ? gk : '';
+        diz('<h2>Kits <em>prontos</em></h2>'); mostraKit(arg.kit, gk); return;
+      }
+      if (arg.modo === 'kits' || arg.kit) { voltar(); CONV.innerHTML = ''; diz('<h2>Kits <em>prontos</em></h2>'); kitsInicio(); return; }
       if (arg.modo) { voltar(); CONV.innerHTML = ''; E = novo(); LISTA = []; E.modo = arg.modo === 'natal' ? 'presente' : arg.modo; E.natal = arg.modo === 'natal' || (arg.modo === 'presente' && NATAL) ? 1 : 0; diz('<h2>' + ({ mim: 'Vamos achar o seu perfume', presente: E.natal ? 'Vamos acertar no presente de Natal' : 'Vamos acertar no presente', natal: 'Vamos acertar no presente de Natal', provar: 'Provar antes do frasco', entender: 'Entender um perfume', colecao: 'Completar minha coleção' }[arg.modo] || '') + '</h2>'); pergunta(); return; }
       if (vazio) { CONV.innerHTML = ''; E = novo(); inicio(); }
     });

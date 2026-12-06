@@ -1,6 +1,7 @@
-/* LOJABIT — modo de teste do CONCIERGE (?lbv2=1). Só roda quando o interruptor (src/1799013.html) pôs a classe lbv2 no <html>.
-   Desde 06/12/2026 o teste NÃO muda a cara do site (pedido do Nevander): só acrescenta o concierge e as melhorias, no visual
-   de hoje. A cara nova (Vitrine) ficou guardada em v2/vitrine.src.css, fora do ar. */
+/* LOJABIT — CONCIERGE e melhorias do site (v2). Roda quando o interruptor (src/1799013.html) pôs a classe lbv2 no <html>.
+   Desde 06/12/2026 (noite) está no ar para TODOS os clientes (pedido do Nevander: "colocar tudo online"); um aparelho
+   pode desligar com www.lojabit.com/?lbv2=0 (e religar com ?lbv2=1). Não muda a cara do site: só acrescenta o concierge,
+   os kits e as melhorias, no visual de hoje. A cara nova (Vitrine) ficou guardada em v2/vitrine.src.css, fora do ar. */
 (function () {
   var d = document, r = d.documentElement;
   if (!r.classList.contains('lbv2') || window.__lbV2) return;
@@ -14,21 +15,6 @@
   })();
   window.__lbV2Base = BASE;
   function pronto(f) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', f); else f(); }
-
-  /* Aviso discreto de que este aparelho está no modo de teste, com o atalho para voltar ao site atual. */
-  function selo() {
-    if (d.getElementById('lbv2-selo') || !d.body) return;
-    try { if (sessionStorage.getItem('lbv2s') === '0') return; } catch (e) {}
-    var e = d.createElement('div');
-    e.id = 'lbv2-selo';
-    e.innerHTML = '<span>Concierge · teste</span><a href="?lbv2=0">voltar ao site atual</a><button type="button" aria-label="Esconder este aviso">×</button>';
-    d.body.appendChild(e);
-    e.querySelector('button').addEventListener('click', function () {
-      e.parentNode && e.parentNode.removeChild(e);
-      try { sessionStorage.setItem('lbv2s', '0'); } catch (x) {}
-    });
-    if (cel()) setTimeout(function () { e.className = 'lbv2-some'; }, 9000);
-  }
 
   /* ---------- CONCIERGE: carrega sob demanda (v2/concierge.js) ---------- */
   var fila = [], pedindo = 0;
@@ -241,8 +227,163 @@
     carregaCon(function () { if (window.__lbCon.sacola) window.__lbCon.sacola(box, vids); });
   }
 
-  function conciergeHash() { if (/^#concierge/.test(location.hash) && !conciergeHash.ja) { conciergeHash.ja = 1; concierge({}); } }
 
-  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { sacola(); } catch (e) {} try { conciergeHash(); } catch (e) {} try { camBusca(); } catch (e) {} }
-  pronto(function () { try { selo(); } catch (e) {} tudo(); setTimeout(tudo, 800); setTimeout(tudo, 2500); setTimeout(tudo, 6000); });
+  /* ---------------- KITS PRONTOS NA HOME E NA PÁGINA DO PERFUME (06/12/2026) ----------------
+     Pedido do Nevander: "colocar os kits direto na home de forma espetacular e chamando atenção" e, na página de cada
+     perfume, "este perfume está no kit X: leve os 6 com 10% off". Quem monta os kits é o robô (concierge/kits.json, com o
+     que está em estoque, refeito a cada rodada dos carrosséis); aqui só a vitrine. Ao tocar, o concierge abre o kit,
+     confere estoque e preço na hora e põe o kit inteiro na sacola. Sem preço aqui de propósito: o preço certo é o da hora. */
+  var KITS = null, kitsFila = null;
+  function kitsDados(cb) {
+    if (KITS) { cb(KITS); return; }
+    if (kitsFila) { kitsFila.push(cb); return; }
+    kitsFila = [cb];
+    var urls = [BASE + 'concierge/kits.json', BASE.replace('//cdn.', '//fastly.') + 'concierge/kits.json'];
+    (function tenta() {
+      var u = urls.shift();
+      if (!u || !BASE) { var f0 = kitsFila; kitsFila = null; f0.forEach(function (c) { c(null); }); return; }
+      fetch(u).then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (o) {
+        if (!o || !o.kits) throw 0;
+        KITS = o; var f = kitsFila; kitsFila = null; f.forEach(function (c) { c(o); });
+      }).catch(tenta);
+    })();
+  }
+  function kitAcha(o, k, g) { return o && o.kits.filter(function (x) { return x.k === k && x.g === g && ((x.dec || []).length || (x.fr || []).length); })[0]; }
+  function miniFoto(o, i, t) { var m = o && o.mini && o.mini[i]; return m && m[2] ? fotoP({ i: i, f: m[2] }, t || '200x200') : ''; }
+  // [tema, gênero, título, frase, fundo] — a ordem é a da vitrine; o 1º é o cartão de destaque
+  var KH = [['vendidos', 'U', 'Os mais vendidos', 'Os que mais saem da @LOJABIT', 'k1'], ['familias', 'U', 'Uma de cada família', 'Descubra do que você gosta', 'k2'],
+    ['casal', 'C', 'Kit casal', '3 para ela e 3 para ele', 'k3'], ['novos', 'U', 'Chegaram agora', 'Os que acabaram de chegar', 'k4'],
+    ['arabes_grifes', 'U', 'Árabes que lembram grifes', 'Na linha dos famosos', 'k5'], ['doce', 'U', 'Combo doce', 'Baunilha, caramelo e gourmand', 'k6'],
+    ['citrico', 'U', 'Combo cítrico', 'Limpos e frescos para o calor', 'k7'], ['amadeirado', 'U', 'Combo amadeirado', 'Madeiras, oud e couro', 'k8'],
+    ['ela_noite', 'F', 'Ela de noite', 'Sedutores e marcantes', 'k9'], ['ele_noite', 'M', 'Ele de noite', 'Quentes e intensos', 'k10'],
+    ['exoticos', 'U', 'Os mais exóticos', 'Tabaco, couro e defumados', 'k11'], ['nicho', 'U', 'Nicho para começar', 'A porta da alta perfumaria', 'k12']];
+  var KH6 = { vendidos: 1, familias: 1, casal: 1 };
+  function kitSelo(n) { return n >= 6 ? ['6 decants', '10% OFF'] : n >= 3 ? [n + ' decants', '5% OFF'] : ['2 frascos', 'lacrados']; }
+  function kitsHome() {
+    if (d.getElementById('lbkh') || !d.body || !d.body.classList.contains('pagina-inicial')) return;
+    var host = cel() ? d.getElementById('lbxTopo') : d.querySelector('.conteiner-principal > section.lbq');
+    if (!host) return;
+    var e = d.createElement('section'); e.id = 'lbkh'; e.setAttribute('aria-label', 'Kits prontos');
+    e.innerHTML = '<div class="lbkh-in"><div class="lbkh-tx"><span class="lbkh-k"><i aria-hidden="true">✦</i> Kits prontos · novidade</span>' +
+      '<h2>Prove 6 perfumes <em>com 10% off</em></h2><p>Montados pelo nosso concierge com o que está em estoque hoje. Abra, confira e leve o kit inteiro para a sacola.</p>' +
+      '<div class="lbkh-nav"><button type="button" data-d="-1" aria-label="Kits anteriores"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><button type="button" data-d="1" aria-label="Mais kits"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div></div>' +
+      '<div class="lbkh-l" role="list">' + KH.map(function (x, n) {
+        var sl = kitSelo(KH6[x[0]] ? 6 : 3);
+        return '<button type="button" role="listitem" class="lbkh-c lbkh-' + x[4] + (n === 0 ? ' lbkh-c1' : '') + '" data-k="' + x[0] + '" data-g="' + x[1] + '">' +
+          '<span class="lbkh-top"><span class="lbkh-n">' + sl[0] + '</span><span class="lbkh-o">' + sl[1] + '</span></span>' +
+          '<span class="lbkh-fx" aria-hidden="true"><span></span><span></span><span></span></span>' +
+          '<span class="lbkh-t">' + escH(x[2]) + '</span><span class="lbkh-s">' + escH(x[3]) + '</span><span class="lbkh-ns"></span><span class="lbkh-b">Ver o kit<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>';
+      }).join('') + '<button type="button" role="listitem" class="lbkh-c lbkh-todos" data-k=""><span class="lbkh-t">Ver todos os kits</span><span class="lbkh-s">25 temas: por estilo, por momento e para descobrir</span><span class="lbkh-b">Abrir<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button></div>' +
+      '<div class="lbkh-dots" aria-hidden="true"></div></div>';
+    var hero = cel() ? host.querySelector('.lbx-hero') : null, con = d.getElementById('lbconHome');
+    if (hero && hero.parentNode === host) host.insertBefore(e, hero.nextSibling);       // celular: logo abaixo do quadro preto do topo
+    else if (con && con.parentNode === host) host.insertBefore(e, con.nextSibling);      // computador: logo abaixo do concierge
+    else host.insertBefore(e, host.firstChild);
+    r.classList.add('lbkh-on');
+    e.addEventListener('click', function (ev) {
+      var nv = ev.target.closest ? ev.target.closest('.lbkh-nav button') : null;
+      if (nv) { var ll = e.querySelector('.lbkh-l'); ll.scrollBy({ left: (+nv.getAttribute('data-d') || 1) * Math.max(280, ll.clientWidth * 0.8), behavior: 'smooth' }); return; }
+      var b = ev.target.closest ? ev.target.closest('.lbkh-c') : null; if (!b) return;
+      var k = b.getAttribute('data-k');
+      concierge(k ? { kit: k, g: b.getAttribute('data-g') } : { modo: 'kits' });
+    });
+    kitsDados(function (o) {
+      if (!o) return;
+      [].forEach.call(e.querySelectorAll('.lbkh-c[data-k]'), function (b) {
+        var k = b.getAttribute('data-k'); if (!k) return;
+        var kt = kitAcha(o, k, b.getAttribute('data-g')) || kitAcha(o, k, 'U');
+        if (!kt) { b.parentNode.removeChild(b); return; }            // tema sem itens hoje: o cartão sai da vitrine
+        if (kt.g !== b.getAttribute('data-g')) b.setAttribute('data-g', kt.g);
+        var ids = (kt.dec || []).length ? kt.dec : kt.fr, sl = kitSelo((kt.dec || []).length);
+        b.querySelector('.lbkh-n').textContent = sl[0]; b.querySelector('.lbkh-o').textContent = sl[1];
+        var fx = b.querySelectorAll('.lbkh-fx > span'), pos = ids.length >= 3 ? [1, 0, 2] : [0, 1];
+        [].forEach.call(fx, function (sp, j) {
+          var i = ids[pos[j]], u = i ? miniFoto(o, i) : '';
+          if (u) sp.innerHTML = '<img src="' + escH(u) + '" alt="" loading="lazy" decoding="async">'; else sp.parentNode.removeChild(sp);
+        });
+        var nomes = ids.map(function (i) { var m = o.mini && o.mini[i]; return m ? m[1] : ''; }).filter(Boolean);
+        b.querySelector('.lbkh-ns').textContent = nomes.length > 3 ? nomes.slice(0, 3).join(' · ') + ' e mais ' + (nomes.length - 3) : nomes.join(' · ');
+        b.setAttribute('aria-label', b.querySelector('.lbkh-t').textContent + ': ' + sl[0] + ', ' + sl[1] + '. ' + nomes.join(', '));
+      });
+      e.classList.add('lbkh-ok');
+    });
+    // pontinhos do carrossel (celular): mostram que tem mais cartões para o lado
+    var l = e.querySelector('.lbkh-l'), dots = e.querySelector('.lbkh-dots'), tm = 0;
+    function pontos() {
+      var cs = l.querySelectorAll('.lbkh-c'), n = cs.length, w = l.scrollWidth - l.clientWidth;
+      if (w < 8) { dots.innerHTML = ''; return; }
+      var at = Math.round((l.scrollLeft / w) * (n - 1));
+      if (dots.children.length !== n) dots.innerHTML = new Array(n + 1).join('<i></i>');
+      [].forEach.call(dots.children, function (x, j) { x.className = j === at ? 'on' : ''; });
+    }
+    l.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(pontos, 60); }, { passive: true });
+    setTimeout(pontos, 300); window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(pontos, 120); });
+  }
+  // página do perfume: "Este perfume está no kit X"
+  var KPRI = ['vendidos', 'familias', 'casal', 'novos', 'arabes_grifes', 'doce', 'citrico', 'amadeirado', 'baunilha', 'oud', 'floral', 'banho', 'tudo',
+    'ela_noite', 'ele_noite', 'ela_dia', 'ele_dia', 'trabalho', 'encontros', 'verao', 'frio', 'exoticos', 'longa', 'nicho', 'classicos'];
+  var KNOME = { vendidos: 'Os mais vendidos', familias: 'Uma de cada família', casal: 'Kit casal', novos: 'Chegaram agora', arabes_grifes: 'Árabes que lembram grifes',
+    doce: 'Combo doce', citrico: 'Combo cítrico', amadeirado: 'Combo amadeirado', baunilha: 'Combo baunilha', oud: 'Combo oud', floral: 'Combo florais',
+    banho: 'Banho tomado', tudo: 'Um pouco de tudo', ela_noite: 'Ela de noite', ele_noite: 'Ele de noite', ela_dia: 'Ela de dia', ele_dia: 'Ele de dia',
+    trabalho: 'Para o trabalho', encontros: 'Para encontros', verao: 'Verão', frio: 'Noites de frio', exoticos: 'Os mais exóticos', longa: 'Duram o dia todo',
+    nicho: 'Nicho para começar', classicos: 'Clássicos importados' };
+  // lugar do aviso: logo depois da compra (botão + formas de pagamento), para não empurrar a escolha do tamanho para baixo
+  function kitLugar(e) {
+    var pr = d.querySelector('#corpo .principal'); if (!pr || !e) return;
+    var ac = [].filter.call(pr.querySelectorAll('.acoes-produto'), function (x) { return !x.classList.contains('hide') && x.offsetHeight > 0; })[0];
+    if (!ac || ac.parentNode.parentNode !== pr.parentNode && ac.parentNode !== pr) ac = null;
+    var ref = ac;
+    while (ref && ref.nextElementSibling && ref.nextElementSibling !== e && /(^|\s)(lbx-pg|lbx-pgd|lbp-bts|lbp-pag)(\s|$)/.test(ref.nextElementSibling.className || '')) ref = ref.nextElementSibling;
+    if (ref) { if (ref.nextElementSibling !== e) ref.parentNode.insertBefore(e, ref.nextSibling); return; }
+    var box = pr.querySelector('.info-principal-produto'), pp = d.getElementById('lbconPP');
+    if (e.parentNode) return;
+    if (pp && pp.parentNode === box) box.insertBefore(e, pp.nextSibling); else if (box) box.appendChild(e);
+  }
+  function kitProduto() {
+    if (kitProduto.ja) { kitLugar(d.getElementById('lbkp')); return; }
+    if (!d.body || !d.body.classList.contains('pagina-produto')) return;
+    var h = d.querySelector('#corpo .principal h1.nome-produto'), box = d.querySelector('#corpo .principal .info-principal-produto');
+    var fav = d.querySelector('a[href*="/conta/favorito/"][href$="/adicionar"]'), id = fav && (fav.getAttribute('href').match(/favorito\/(\d+)\//) || [])[1];
+    if (!h || !box || !id || !/^\s*Perfume/i.test(h.textContent || '')) return;
+    var mt = d.querySelector('meta[name="twitter:data2"]'); if (mt && /indispon/i.test(mt.getAttribute('content') || '')) return;   // esgotado: lá entra "na mesma pegada"
+    kitProduto.ja = 1;
+    kitsDados(function (o) {
+      if (!o || d.getElementById('lbkp')) return;
+      var ach = [];
+      o.kits.forEach(function (kt) {
+        var p = KPRI.indexOf(kt.k); if (p < 0 || !KNOME[kt.k]) return;
+        var fmt = (kt.dec || []).indexOf(id) >= 0 ? 'dec' : (kt.fr || []).indexOf(id) >= 0 ? 'fr' : '';
+        if (!fmt) return;
+        ach.push([(fmt === 'dec' ? 0 : 100) + p + (kt.g === 'U' || kt.g === 'C' ? 0 : 0.5), kt, fmt]);
+      });
+      if (!ach.length) return;
+      ach.sort(function (a, b) { return a[0] - b[0]; });
+      var kt = ach[0][1], fmt = ach[0][2], ids = kt[fmt], n = ids.length, outros = ach.length - 1;
+      var tit = KNOME[kt.k] + (kt.g === 'F' && kt.k.indexOf('_') < 0 ? ' para ela' : kt.g === 'M' && kt.k.indexOf('_') < 0 ? ' para ele' : '');
+      var frase = fmt === 'dec' ? 'Leve os ' + n + ' decants de 5 ml juntos com ' + (n >= 6 ? '10' : '5') + '% off. Abra o kit e coloque os ' + n + ' na sacola de uma vez.' :
+        'Os ' + n + ' frascos lacrados combinam entre si. Abra o kit e coloque os ' + n + ' na sacola de uma vez.';
+      var e = d.createElement('section'); e.id = 'lbkp'; e.className = 'lbkp';
+      e.innerHTML = '<span class="lbkp-k"><i aria-hidden="true">✦</i> Kit pronto' + (fmt === 'dec' ? ' · ' + (n >= 6 ? '10' : '5') + '% OFF' : '') + '</span>' +
+        '<p class="lbkp-t">Este perfume está no kit <b>' + escH(tit) + '</b></p><p class="lbkp-s">' + frase + '</p>' +
+        '<div class="lbkp-f" aria-hidden="true">' + ids.map(function (i) { var u = miniFoto(o, i, '120x120'); return u ? '<span' + (i === id ? ' class="eu"' : '') + '><img src="' + escH(u) + '" alt="" loading="lazy" decoding="async"></span>' : ''; }).join('') + '</div>' +
+        '<button type="button" class="lbkp-b">Ver o kit<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>' +
+        (outros > 0 ? '<button type="button" class="lbkp-m">Ele está em mais ' + outros + (outros > 1 ? ' kits' : ' kit') + ': ver todos</button>' : '');
+      kitLugar(e);
+      if (!e.parentNode) return;
+      e.querySelector('.lbkp-b').addEventListener('click', function () { concierge({ kit: kt.k, g: kt.g }); });
+      var m = e.querySelector('.lbkp-m'); if (m) m.addEventListener('click', function () { concierge({ modo: 'kits' }); });
+    });
+  }
+
+  // links diretos (e-mail, Instagram, WhatsApp): #concierge abre o concierge; #kit/<tema>/<F|M|U|C> abre o kit
+  function conciergeHash() {
+    if (conciergeHash.ja) return;
+    var mk = location.hash.match(/^#kit\/([a-z_]+)(?:\/([FMUC]))?/);
+    if (mk) { conciergeHash.ja = 1; concierge({ kit: mk[1], g: mk[2] || '' }); return; }
+    if (/^#concierge/.test(location.hash)) { conciergeHash.ja = 1; concierge({}); }
+  }
+  window.addEventListener('hashchange', function () { conciergeHash.ja = 0; conciergeHash(); });
+
+  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { kitsHome(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { kitProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { sacola(); } catch (e) {} try { conciergeHash(); } catch (e) {} try { camBusca(); } catch (e) {} }
+  pronto(function () { tudo(); setTimeout(tudo, 800); setTimeout(tudo, 2500); setTimeout(tudo, 6000); });
 })();

@@ -401,3 +401,105 @@
   @@ #lbcon { align-items: center }
   @@ #lbcon .lbcn-p { width: 580px; height: min(880px, 94vh); border-radius: 10px }
 }
+
+/* ---------- KITS PRONTOS: vitrine da página inicial (06/12/2026) ----------
+   Pedido do Nevander: "colocar os kits direto na home de forma espetacular e chamando atenção". Cartões coloridos por
+   tema, com os frascos do kit em leque, selo "10% OFF" brilhando e carrossel de arrastar no celular. Atenção: propriedade
+   animada não pode ser declarada na regra (o build põe !important e o !important ganha da animação). */
+@keyframes lbkhBrilho { 0% { background-position: 120% 0 } 60%, 100% { background-position: -20% 0 } }
+@keyframes lbkhFlutua { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+@keyframes lbkhPisca { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+@keyframes lbkhEsq { 0% { background-position: 100% 0 } 100% { background-position: 0 0 } }
+@@ #lbkh { display: block; margin: 18px -14px 4px; padding: 0; font-family: var(--v2-sans); color: var(--v2-ink); text-align: left }
+@@ #lbkh .lbkh-in { max-width: 1180px; margin: 0 auto }
+@@ #lbkh .lbkh-tx { padding: 0 16px }
+@@ #lbkh .lbkh-k { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 6px 12px; border-radius: 999px; font: 600 10.5px/1.2 var(--v2-sans); letter-spacing: .2em; text-transform: uppercase; color: #3A2A0E; background-color: #EAD9AE; background-image: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .85) 48%, rgba(255, 255, 255, 0) 66%); background-size: 260% 100%; background-repeat: no-repeat; animation: lbkhBrilho 3.6s ease-in-out infinite }
+@@ #lbkh .lbkh-k i { font-style: normal; font-size: 12px; color: #8A6420; animation: lbkhPisca 1.8s ease-in-out infinite }
+@@ #lbkh h2 { margin: 2px 0 6px; padding: 0; font: 600 31px/1.02 var(--v2-serif); letter-spacing: -.01em; color: var(--v2-ink); text-transform: none }
+@@ #lbkh h2 em { font-style: italic; color: var(--v2-gold-d) }
+@@ #lbkh p { margin: 0; padding: 0; font: 400 13.5px/1.45 var(--v2-sans); color: #5A5349 }
+@@ #lbkh .lbkh-l { display: flex; gap: 12px; margin: 14px 0 0; padding: 4px 16px 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain }
+@@ #lbkh .lbkh-l::-webkit-scrollbar { display: none }
+@@ #lbkh .lbkh-c {
+  position: relative; flex: 0 0 auto; width: 74%; min-width: 236px; max-width: 286px; min-height: 352px; margin: 0; padding: 14px 14px 16px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0; overflow: hidden; scroll-snap-align: start;
+  background-color: #14110C; background-image: radial-gradient(120% 70% at 50% 28%, var(--kc1, #3A2C16) 0%, var(--kc2, #14110C) 72%);
+  border: 0; border-radius: 22px; box-shadow: 0 14px 30px -14px rgba(12, 11, 10, .55); color: #FFF; font-family: var(--v2-sans); text-align: left; text-transform: none; letter-spacing: 0;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .18s ease, box-shadow .18s ease; outline: none
+}
+@@ #lbkh .lbkh-c:hover, @@ #lbkh .lbkh-c:focus, @@ #lbkh .lbkh-c:active { color: #FFF; background-color: #14110C; border: 0; text-decoration: none }
+@@ #lbkh .lbkh-c:active { transform: scale(.975) }
+@@ #lbkh .lbkh-c:focus-visible { box-shadow: 0 0 0 3px #FFF, 0 0 0 5px var(--v2-gold) }
+@@ #lbkh .lbkh-c::before, @@ #lbkh .lbkh-c::after { content: none }
+@@ #lbkh .lbkh-k1 { --kc1: #4A3818; --kc2: #0C0B0A }
+@@ #lbkh .lbkh-k2 { --kc1: #1F6150; --kc2: #0B241E }
+@@ #lbkh .lbkh-k3 { --kc1: #7A2440; --kc2: #260913 }
+@@ #lbkh .lbkh-k4 { --kc1: #4A3480; --kc2: #140E2A }
+@@ #lbkh .lbkh-k5 { --kc1: #22386A; --kc2: #0A1226 }
+@@ #lbkh .lbkh-k6 { --kc1: #9A5524; --kc2: #331908 }
+@@ #lbkh .lbkh-k7 { --kc1: #6A8A22; --kc2: #1B2708 }
+@@ #lbkh .lbkh-k8 { --kc1: #7A5432; --kc2: #21140A }
+@@ #lbkh .lbkh-k9 { --kc1: #8C2259; --kc2: #2A0819 }
+@@ #lbkh .lbkh-k10 { --kc1: #2C4157; --kc2: #090E14 }
+@@ #lbkh .lbkh-k11 { --kc1: #3D4C4A; --kc2: #0E1413 }
+@@ #lbkh .lbkh-k12 { --kc1: #4A4152; --kc2: #110E14 }
+@@ #lbkh .lbkh-c1 { box-shadow: 0 0 0 1px rgba(220, 193, 130, .7), 0 18px 36px -14px rgba(122, 94, 42, .75) }
+@@ #lbkh .lbkh-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 3 }
+@@ #lbkh .lbkh-n { padding: 5px 10px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: rgba(255, 255, 255, .1); font: 500 10.5px/1.2 var(--v2-sans); letter-spacing: .12em; text-transform: uppercase; color: #FFF }
+@@ #lbkh .lbkh-o { padding: 6px 11px; border-radius: 999px; font: 700 12.5px/1 var(--v2-sans); letter-spacing: .06em; color: #2A1D06; background-color: #E2C27A; background-image: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .9) 48%, rgba(255, 255, 255, 0) 66%); background-size: 260% 100%; background-repeat: no-repeat; animation: lbkhBrilho 3.2s ease-in-out infinite; box-shadow: 0 4px 14px -4px rgba(226, 194, 122, .8) }
+@@ #lbkh .lbkh-fx { position: relative; display: block; height: 158px; margin: 12px 0 10px; z-index: 2 }
+@@ #lbkh .lbkh-c1 .lbkh-fx { animation: lbkhFlutua 4.2s ease-in-out infinite }
+@@ #lbkh .lbkh-fx span { position: absolute; top: 30px; left: 50%; width: 92px; height: 92px; margin: 0 0 0 -46px; padding: 6px; display: block; background: #FFF; border-radius: 18px; box-shadow: 0 12px 24px -8px rgba(0, 0, 0, .55); overflow: hidden }
+@@ #lbkh .lbkh-fx span:nth-child(1) { top: 6px; width: 118px; height: 118px; margin-left: -59px; z-index: 2; border-radius: 22px }
+@@ #lbkh .lbkh-fx span:nth-child(2) { transform: translateX(-62px) rotate(-10deg); z-index: 1 }
+@@ #lbkh .lbkh-fx span:nth-child(3) { transform: translateX(62px) rotate(10deg); z-index: 1 }
+@@ #lbkh .lbkh-fx span:empty { background-color: rgba(255, 255, 255, .16); background-image: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .28) 48%, rgba(255, 255, 255, 0) 66%); background-size: 260% 100%; background-repeat: no-repeat; animation: lbkhBrilho 1.4s linear infinite; box-shadow: none }
+@@ #lbkh .lbkh-fx img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; padding: 0; object-fit: contain; border: 0; border-radius: 12px }
+@@ #lbkh .lbkh-t { display: block; position: relative; z-index: 3; font: 600 27px/1.02 var(--v2-serif); color: #FFF }
+@@ #lbkh .lbkh-s { display: block; position: relative; z-index: 3; margin: 5px 0 14px; font: 400 13px/1.35 var(--v2-sans); color: rgba(255, 255, 255, .78) }
+@@ #lbkh .lbkh-ns { display: -webkit-box; position: relative; z-index: 3; margin: -6px 0 14px; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font: 500 11.5px/1.45 var(--v2-sans); letter-spacing: .01em; color: rgba(255, 255, 255, .55) }
+@@ #lbkh .lbkh-ns:empty { display: none }
+@@ #lbkh .lbkh-b { position: relative; z-index: 3; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: auto; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #F7F2E8; color: #0C0B0A; font: 600 14px/1 var(--v2-sans); letter-spacing: .02em }
+@@ #lbkh .lbkh-c1 .lbkh-b { background-color: #E2C27A; background-image: linear-gradient(105deg, #C9A24E 0%, #F3E1A9 50%, #C9A24E 100%); background-size: 200% 100%; background-repeat: no-repeat; animation: lbkhEsq 2.8s ease-in-out infinite alternate; color: #1E1505 }
+@@ #lbkh .lbkh-todos { justify-content: flex-end; background-color: #F7F2E8; background-image: radial-gradient(90% 60% at 50% 22%, #FFF 0%, #F1E7D3 100%); box-shadow: inset 0 0 0 1px #E2D9C8; color: var(--v2-ink) }
+@@ #lbkh .lbkh-todos:hover, @@ #lbkh .lbkh-todos:focus, @@ #lbkh .lbkh-todos:active { background-color: #F7F2E8; color: var(--v2-ink) }
+@@ #lbkh .lbkh-todos .lbkh-t { color: var(--v2-ink) }
+@@ #lbkh .lbkh-todos .lbkh-s { color: #5A5349 }
+@@ #lbkh .lbkh-todos .lbkh-b { background: var(--v2-ink); color: #FFF }
+@@ #lbkh .lbkh-dots { display: flex; justify-content: center; gap: 6px; height: 6px; margin: 0 0 4px }
+@@ #lbkh .lbkh-dots i { display: block; width: 6px; height: 6px; border-radius: 999px; background: #D8CDB8; transition: width .25s, background-color .25s }
+@@ #lbkh .lbkh-dots i.on { width: 20px; background: var(--v2-ink) }
+@@ #lbkh .lbkh-nav { display: none }
+
+/* ---------- KIT PRONTO na página do perfume (06/12/2026): "Este perfume está no kit X" ---------- */
+@@ .lbkp { display: block; position: relative; margin: 14px 0 6px; padding: 16px 16px 14px; overflow: hidden; background-color: #14110C; background-image: radial-gradient(130% 90% at 100% 0%, #4A3818 0%, #14110C 62%); border: 0; border-radius: 20px; box-shadow: 0 0 0 1px rgba(220, 193, 130, .45); font-family: var(--v2-sans); color: #F7F2E8; text-align: left; clear: both }
+@@ .lbkp .lbkp-k { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font: 700 10.5px/1.2 var(--v2-sans); letter-spacing: .16em; text-transform: uppercase; color: #2A1D06; background-color: #E2C27A; background-image: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .9) 48%, rgba(255, 255, 255, 0) 66%); background-size: 260% 100%; background-repeat: no-repeat; animation: lbkhBrilho 3.2s ease-in-out infinite }
+@@ .lbkp .lbkp-k i { font-style: normal }
+@@ .lbkp .lbkp-t { margin: 10px 0 4px; padding: 0; font: 600 22px/1.1 var(--v2-serif); color: #FFF }
+@@ .lbkp .lbkp-t b { font-weight: 700; font-style: italic; color: #EAD3A0 }
+@@ .lbkp .lbkp-s { margin: 0 0 12px; padding: 0; font: 400 13px/1.45 var(--v2-sans); color: rgba(255, 255, 255, .8) }
+@@ .lbkp .lbkp-f { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px }
+@@ .lbkp .lbkp-f span { display: block; width: 46px; height: 46px; padding: 3px; background: #FFF; border-radius: 12px; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .6) }
+@@ .lbkp .lbkp-f span.eu { box-shadow: 0 0 0 2px #E2C27A, 0 6px 14px -6px rgba(0, 0, 0, .6) }
+@@ .lbkp .lbkp-f img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: contain; border: 0; border-radius: 9px }
+@@ .lbkp .lbkp-b { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 0; padding: 0 18px; border: 0; border-radius: 999px; background-color: #E2C27A; background-image: linear-gradient(105deg, #C9A24E 0%, #F3E1A9 50%, #C9A24E 100%); background-size: 200% 100%; background-repeat: no-repeat; animation: lbkhEsq 2.8s ease-in-out infinite alternate; color: #1E1505; font: 600 15px/1 var(--v2-sans); letter-spacing: .02em; text-transform: none; cursor: pointer; box-shadow: none }
+@@ .lbkp .lbkp-b:hover, @@ .lbkp .lbkp-b:focus { color: #1E1505; border: 0 }
+@@ .lbkp .lbkp-m { display: block; width: 100%; margin: 10px 0 0; padding: 4px 0; background: none; border: 0; box-shadow: none; font: 400 12.5px/1.3 var(--v2-sans); color: #EAD3A0; text-decoration: underline; text-transform: none; cursor: pointer; text-align: center }
+
+@media (prefers-reduced-motion: reduce) {
+  @@ #lbkh *, @@ .lbkp * { animation: none }
+}
+@media (min-width: 980px) {
+  @@ #lbkh { max-width: 1180px; margin: 30px auto 10px }
+  @@ #lbkh .lbkh-tx { position: relative; padding: 0 116px 0 4px }
+  @@ #lbkh h2 { font-size: 44px }
+  @@ #lbkh p { font-size: 15.5px; max-width: 640px }
+  @@ #lbkh .lbkh-l { gap: 16px; padding: 6px 4px 18px; scroll-padding: 0 4px }
+  @@ #lbkh .lbkh-c { width: 262px; max-width: 262px; transition: transform .2s ease, box-shadow .2s ease }
+  @@ #lbkh .lbkh-c:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -16px rgba(12, 11, 10, .6) }
+  @@ #lbkh .lbkh-dots { display: none }
+  @@ #lbkh .lbkh-nav { display: flex; gap: 8px; position: absolute; right: 4px; bottom: 0 }
+  @@ #lbkh .lbkh-nav button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid #D9CFBD; border-radius: 50%; background: #FFF; color: var(--v2-ink); cursor: pointer; box-shadow: none }
+  @@ #lbkh .lbkh-nav button:hover { border-color: var(--v2-ink); background: #FFF; color: var(--v2-ink) }
+  @@ .lbkp { max-width: 440px }
+}
