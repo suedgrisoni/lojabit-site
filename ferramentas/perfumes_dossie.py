@@ -20,6 +20,8 @@ Uso:
   python3 ferramentas/perfumes_dossie.py --fila N              os próximos N perfumes à venda sem dossiê (novos primeiro) + casas e
                                                                perfumistas que faltam
   python3 ferramentas/perfumes_dossie.py --conferir            confere os 3 arquivos (campos, tamanhos, palavras proibidas)
+  python3 ferramentas/perfumes_dossie.py --fila-outros N       cremes, body splash e skincare sem dossiê (seções da marca e
+                                                               "Você sabia?"; o item entra em perfumes_dossie_perfumes.json só com vs)
 Rodar de novo é seguro: as seções antigas são trocadas pelas novas (nada se repete).
 """
 import html, json, os, re, sys, time
@@ -40,6 +42,8 @@ CASAS = carrega('perfumes_dossie_casas.json', {})
 PERFUMISTAS = carrega('perfumes_dossie_perfumistas.json', {})
 PERFUMES = carrega('perfumes_dossie_perfumes.json', {'produtos': {}})
 BASE = {p['i']: p for p in carrega(os.path.join('..', 'concierge', 'base.json'), {'itens': []})['itens']}
+# cremes, body splash e skincare (concierge/outros.json): mesmo dossiê da marca e "Você sabia?" do item (06/12/2026)
+OUTROS = {x['i']: x for x in carrega(os.path.join('..', 'concierge', 'outros.json'), {'itens': []})['itens'] if x.get('t') in ('creme', 'body', 'pele')}
 
 
 def _lista(itens):
@@ -60,9 +64,9 @@ def dados(pid):
     """Tudo o que o dossiê tem para o perfume: {curto, art, hist, perf: [(nome, dados)], casa: (nome, dados), vs}."""
     pid = str(pid)
     d = PERFUMES['produtos'].get(pid)
-    if not d or not d.get('hist'):
+    if not d or not (d.get('hist') or (pid in OUTROS and d.get('vs'))):
         return None
-    p = BASE.get(pid, {})
+    p = BASE.get(pid) or OUTROS.get(pid) or {}
     casa = d.get('casa') or p.get('m') or ''
     perf = [(n, PERFUMISTAS[n]) for n in d.get('perf', []) if n in PERFUMISTAS]
     chave = int(re.sub(r'\D', '', pid) or 0)
@@ -153,8 +157,9 @@ def grava(req, pid, bk='/tmp/perfumes_dossie_antigas'):
     if c != 200:
         return 'erro leitura %s' % c
     p = json.loads(t); d = p.get('descricao_completa') or ''
-    if 'Pirâmide olfativa' not in d or '<h3>Perguntas frequentes</h3>' not in d:
-        return 'descrição fora do padrão (sem Pirâmide olfativa ou Perguntas frequentes): não mexi'
+    padrao = 'Pirâmide olfativa' in d or (pid in OUTROS and re.search(r'<h3>(Notas da fragr[âa]ncia|Ingredientes principais|Ficha t[ée]cnica)', d))
+    if not padrao or '<h3>Perguntas frequentes</h3>' not in d:
+        return 'descrição fora do padrão (sem Pirâmide olfativa/Ficha técnica ou Perguntas frequentes): não mexi'
     nd = aplica(d, S)
     if nd == d:
         return 'já estava igual'
@@ -182,12 +187,12 @@ def conferir():
     for pid, d in PERFUMES['produtos'].items():
         if d.get('pular') and not d.get('hist'):
             continue
-        if not d.get('hist') or not d.get('vs') or not d.get('fontes'):
+        if not (d.get('hist') or pid in OUTROS) or not d.get('vs') or not d.get('fontes'):
             erros.append('perfume %s sem hist/vs/fontes' % pid)
         for nm in d.get('perf', []):
             if nm not in PERFUMISTAS:
                 erros.append('perfume %s: perfumista %s sem ficha' % (pid, nm))
-        casa = d.get('casa') or BASE.get(pid, {}).get('m')
+        casa = d.get('casa') or (BASE.get(pid) or OUTROS.get(pid) or {}).get('m')
         if casa not in CASAS:
             erros.append('perfume %s: casa %s sem ficha' % (pid, casa))
         txt = json.dumps(d, ensure_ascii=False)
@@ -243,11 +248,20 @@ def main():
         casas = sorted({p['m'] for p in F} - set(CASAS))
         if casas:
             print('casas que faltam:', ', '.join(casas))
+    elif a[0] == '--fila-outros':                        # cremes, body splash e skincare sem dossiê (marca e "Você sabia?")
+        falta = [x for i, x in OUTROS.items() if not (PERFUMES['produtos'].get(i) or {}).get('vs') and not (PERFUMES['produtos'].get(i) or {}).get('pular')]
+        falta.sort(key=lambda x: -int(x['i']))
+        print('cremes, body splash e skincare sem dossiê: %d (de %d)' % (len(falta), len(OUTROS)))
+        for x in falta[:int(a[1]) if len(a) > 1 else 20]:
+            print('%s\t%s\t%s\t%s' % (x['i'], x.get('m', ''), x['n'], x['t']))
+        casas = sorted({x.get('m', '') for x in falta} - set(CASAS) - {''})
+        if casas:
+            print('marcas que faltam:', ', '.join(casas))
     elif a[0] == '--gravar':
         sys.path.insert(0, '/home/claude/compilado')
         from api_li import req
         for pid in [x for x in a[1:] if x.isdigit()]:
-            print(pid, grava(req, pid), (BASE.get(pid) or {}).get('n', ''), flush=True)
+            print(pid, grava(req, pid), (BASE.get(pid) or OUTROS.get(pid) or {}).get('n', ''), flush=True)
     else:
         sys.exit(__doc__)
 

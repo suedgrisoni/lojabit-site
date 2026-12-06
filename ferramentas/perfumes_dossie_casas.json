@@ -213,5 +213,144 @@
   "fontes": [
    "https://www.granado.eu/en/story"
   ]
+ },
+ "Medicube": {
+  "intro": "Marca sul-coreana de dermocosméticos lançada em 2016 pela APR, empresa de Seul fundada em 2014 por Kim Byung-hoon. Ficou famosa no mundo todo pelo skincare com ativos de clínica e pelos aparelhos de beleza para usar em casa.",
+  "linha": [
+   [
+    "2014",
+    "Kim Byung-hoon funda a APR, em Seul."
+   ],
+   [
+    "2016",
+    "Nasce a Medicube, com a primeira linha de skincare."
+   ],
+   [
+    "2021",
+    "Chegam os aparelhos de beleza da Medicube para usar em casa, que aceleram o crescimento da marca."
+   ],
+   [
+    "2024",
+    "A APR abre o capital na bolsa."
+   ],
+   [
+    "2025",
+    "A revista WWD aponta a APR como a grande empresa de beleza que mais cresce no mundo."
+   ],
+   [
+    "2026",
+    "A APR entra na lista TIME100 das empresas mais influentes, a primeira marca de beleza coreana a aparecer nela."
+   ]
+  ],
+  "vs": [
+   [
+    "Começou com aplicativos",
+    "Kim Byung-hoon, nascido em Seul em 1988, criava aplicativos de celular antes de fundar a APR."
+   ],
+   [
+    "A mais valiosa da Ásia",
+    "Em 2026 a APR passou gigantes como Amorepacific e Shiseido e virou a empresa de beleza mais valiosa da Ásia na bolsa."
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Kim_Byung-hoon_(entrepreneur)"
+  ]
+ },
+ "Victoria's Secret": {
+  "intro": "Nasceu em 1977 na Califórnia, criada por Roy e Gaye Raymond, e virou uma das marcas de lingerie e beleza mais conhecidas do mundo. Tem fragrâncias próprias desde 1991, e os body splash e cremes perfumados estão entre os seus produtos mais desejados.",
+  "linha": [
+   [
+    "1977",
+    "Roy e Gaye Raymond abrem a primeira loja, no Stanford Shopping Center, em Palo Alto (Califórnia)."
+   ],
+   [
+    "1982",
+    "A marca muda de dono e começa a crescer pelos Estados Unidos."
+   ],
+   [
+    "1991",
+    "Lança a própria linha de fragrâncias."
+   ],
+   [
+    "1995",
+    "Acontece o primeiro Victoria's Secret Fashion Show, em Nova York."
+   ],
+   [
+    "1998",
+    "Entra no mundo da maquiagem e cria uma divisão só para banho, fragrância e beleza."
+   ],
+   [
+    "2021",
+    "Vira uma empresa independente, com ações na Bolsa de Nova York."
+   ]
+  ],
+  "vs": [
+   [
+    "Nasceu num shopping",
+    "A primeira loja abriu em 12 de junho de 1977, num shopping de Palo Alto, na Califórnia."
+   ],
+   [
+    "Mais de 30 anos de fragrância",
+    "As fragrâncias próprias da marca existem desde 1991."
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Victoria%27s_Secret"
+  ]
+ },
+ "Mugler": {
+  "intro": "Casa francesa criada nos anos 1970 pelo estilista Thierry Mugler, conhecido pela moda teatral e futurista. Em 1992 lançou o Angel, que virou um dos perfumes mais vendidos do século 20 e um ícone do estilo gourmand.",
+  "linha": [
+   [
+    "anos 1970",
+    "Thierry Mugler lança a própria maison de moda."
+   ],
+   [
+    "1978",
+    "Abre a primeira boutique, em Paris."
+   ],
+   [
+    "1990",
+    "O grupo Clarins passa a ser sócio da maison."
+   ],
+   [
+    "1992",
+    "Nasce o Angel, no frasco em forma de estrela facetada."
+   ],
+   [
+    "2005",
+    "Chega o Alien, a segunda grande fragrância da casa."
+   ]
+  ],
+  "vs": [
+   [
+    "Estrela facetada",
+    "O frasco do Angel tem a forma de uma estrela facetada, marca registrada da fragrância."
+   ],
+   [
+    "Clássico do século 20",
+    "O Angel virou um dos perfumes mais vendidos do século 20."
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mugler"
+  ]
+ },
+ "Armaf": {
+  "intro": "Marca de perfumes dos Emirados Árabes Unidos, da família Fakhruddin, que também criou a fábrica Sterling Perfumes Industry. A produção começou com cerca de 250 peças por dia e hoje chega a 250 mil, com presença em 92 países; o Club de Nuit é o seu nome mais famoso.",
+  "linha": [],
+  "vs": [
+   [
+    "De 250 a 250 mil",
+    "A produção da Armaf passou de cerca de 250 para cerca de 250 mil peças por dia."
+   ],
+   [
+    "Em 92 países",
+    "Os perfumes da Armaf estão presentes em 92 países."
+   ]
+  ],
+  "fontes": [
+   "https://armaf.com/pages/about-us"
+  ]
  }
 }

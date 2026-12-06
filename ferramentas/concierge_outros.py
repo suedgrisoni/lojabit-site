@@ -156,6 +156,19 @@ def main():
     for u in list(cache):
         if u not in urls:
             del cache[u]
+    try:                                       # dossiê da marca e "Você sabia?" do item (ferramentas/perfumes_dossie_*.json)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import perfumes_dossie as PD
+        PD.OUTROS.update({x['i']: x for x in itens_})
+        for x in itens_:
+            t = PD.textos(x['i'])
+            if t.get('vs'):
+                x['vs'] = t['vs'][:2]
+            CA = PD.CASAS.get(x.get('m', ''))
+            if CA and CA.get('intro'):
+                x['casa'] = re.split(r'(?<=[.!?])\s', CA['intro'])[0]
+    except Exception as e:
+        print('aviso: sem dossiê nos outros (%s)' % e)
     rel = relogios()
     json.dump(cache, open(cache_arq, 'w', encoding='utf-8'), ensure_ascii=False)
     out = {'v': 1, 'gerado': time.strftime('%Y-%m-%d %H:%M'), 'itens': itens_ + rel}
