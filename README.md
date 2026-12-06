@@ -300,3 +300,18 @@ Para bug de estado (hover, foco, menu aberto, página rolada) não chegar mais a
      mudou, componente coberto, menu que estoura a tela, componente que sumiu e erro de JavaScript, e grava uma folha
      de provas (PNG) para olhar de relance. Componente novo injetado no tema = uma linha nova em `COMPONENTES`.
 4. **Depois de colar o carregador**, conferir o site no ar: `python3 ferramentas/testa_estados.py --no-ar --rapido`.
+
+## Vitrine (v2) — nova versão do visual, em modo de teste (06/12/2026)
+
+Versão nova do visual (mais compacta, foto do produto sobre "pedra" clara, comprar junto do nome). **Só aparece no aparelho
+que abriu `www.lojabit.com/?lbv2=1`** (desliga com `?lbv2=0`); para os clientes nada muda.
+
+- Fonte: `v2/v2.src.css` e `v2/v2.src.js`. No CSS, `@@` vira `html.lbv2:not(#z)` e toda declaração ganha `!important`
+  no build (`v2/build.py`), para vencer os estilos do site sem repetir seletor comprido.
+- `src/1799013.html` (grupo `cab`) é o interruptor: se o aparelho está em teste, põe a classe `lbv2` no `<html>` e carrega
+  `v2/v2.css` e `v2/v2.js` do jsDelivr no commit de `v2/v.json` (raw.githubusercontent, ~5 min de cache; o commit fica
+  guardado no aparelho em `lbv2c`).
+- Para publicar uma mudança da Vitrine: `python3 v2/publicar.py "o que mudou"` — monta, faz commit, aponta `v2/v.json`
+  e dá push. **Não precisa mexer no painel.**
+- O `dist/cab.js` só muda se o interruptor mudar; aí vale o fluxo normal (build, `ferramentas/testa.py`, commit, push,
+  `ferramentas/carregador.py`, colar `painel/cabecalho.html` no código 1720982).
