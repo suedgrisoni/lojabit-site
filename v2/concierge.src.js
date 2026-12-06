@@ -274,7 +274,7 @@
     f.notas.forEach(function (cam, ci) { cam.forEach(function (n) { var hit = 0; tot += W[ci]; q.notas.forEach(function (c2, cj) { c2.forEach(function (m) { if (mesmaNota(n, m)) hit = Math.max(hit, cj === ci ? 1 : 0.7); }); }); ok += W[ci] * hit; }); });
     return tot ? ok / tot : 0;
   }
-  function pegada(f, n, fora) {
+  function pegada(f, n, fora, filtro) {
     var dec = modoDec(), ref = f.min0 || (f.s ? (minFr(f) || f.min) : 0), temAc = f.ac && Object.keys(f.ac).length, l = [];
     D.itens.forEach(function (q) {
       if (q.i === f.i || (fora && fora[q.i]) || !q.s.length || (VIVO[q.i] && !VIVO[q.i].ok)) return;
@@ -284,6 +284,7 @@
       if (!dec && !frascos(q).length) return;          // frasco lacrado primeiro
       var pq = dec ? q.min : minFr(q);
       if (E.teto && pq > E.teto) return;
+      if (filtro && !filtro(q)) return;
       var s = temAc ? parecido(f, q) * 60 + pegaNotas(f, q) * 30 : pegaNotas(f, q) * 80;
       if (f.fams && f.fams.length && q.fams.length) s += (f.fams[0] === q.fams[0] ? 8 : 0) + f.fams.slice(0, 3).filter(function (x) { return q.fams.indexOf(x) >= 0; }).length * 2;
       if (f.t && q.t === f.t) s += 3;
@@ -871,6 +872,63 @@
     });
   }
 
+  /* ---------------- CONCIERGE NA SACOLA (06/12/2026) ----------------
+     Na página da sacola (o v2.js chama com os ids das variações que estão nela):
+     1) frasco lacrado na sacola: lembra o presente da casa (decant de 3 ml grátis do mesmo perfume, pedido pelo WhatsApp);
+     2) decants na sacola sem fechar a faixa de desconto: indica os que faltam, na mesma pegada do que já está lá;
+        só frascos: indica um para a outra hora do dia (dia ou noite), com o mesmo gosto;
+     3) atalho para tirar dúvida com o concierge. O frete grátis e a faixa dos decants o site já mostra. */
+  var ZAPN = 'https://wa.me/5524981226521?text=';
+  function sacola(box, vids) {
+    carrega(function (b) {
+      var some = function () { if (box.parentNode) box.parentNode.removeChild(box); };
+      if (!b) return some();
+      var tem = [], fora = {};
+      vids.forEach(function (v) { D.itens.forEach(function (p) { p.s.forEach(function (x) { if (x[3] === v[0]) { tem.push([p, x, v[1] || 1]); fora[p.i] = 1; } }); }); });
+      if (!tem.length) return some();
+      var frs = tem.filter(function (x) { return !x[1][2]; }), dcs = tem.filter(function (x) { return x[1][2]; });
+      var nDec = dcs.reduce(function (a, x) { return a + x[2]; }, 0), h = '';
+      // perfil da sacola: soma dos acordes, notas de todos, público em comum
+      var f = { i: '', n: '', ac: {}, notas: [[], [], []], fams: tem[0][0].fams, g: '' }, gs = {};
+      tem.forEach(function (x) {
+        var p = x[0], k; for (k in p.ac) f.ac[k] = Math.max(f.ac[k] || 0, p.ac[k]);
+        p.notas.forEach(function (c, i) { c.forEach(function (n) { if (f.notas[i].indexOf(n) < 0) f.notas[i].push(n); }); });
+        gs[p.g] = 1;
+      });
+      f.g = gs.F && !gs.M ? 'F' : gs.M && !gs.F ? 'M' : 'U';
+      if (frs.length) {
+        var nm = frs.map(function (x) { return x[0].n; }).filter(function (n, i, a) { return a.indexOf(n) === i; });
+        h += '<div class="lbsc-pr"><span class="lbsc-k">Presente da casa</span><p>Com o frasco lacrado ' + (nm.length > 1 ? 'de cada perfume' : 'do <b>' + esc(nm[0]) + '</b>') + ', você pode pedir um <b>decant de 3 ml grátis</b> do mesmo perfume para testar antes de abrir o lacre.</p>' +
+          '<a class="lbsc-zap" target="_blank" rel="noopener" href="' + ZAPN + encodeURIComponent('Olá! Estou comprando o frasco lacrado do ' + lista(nm) + ' e quero o decant de 3 ml grátis para testar antes de abrir.') + '">Pedir meu decant de 3 ml no WhatsApp</a></div>';
+      }
+      var sug = [], tit = '', antes = { dec: E.dec };
+      if (nDec && nDec < 9 && nDec % 3) {
+        var falta = 3 - nDec % 3, pct = { 3: 5, 6: 10, 9: 15 }[nDec + falta];
+        E.dec = 1; sug = pegada(f, falta, fora, function (q) { return decs(q).length; });
+        tit = 'Faltam ' + falta + ' decant' + (falta > 1 ? 's' : '') + ' para ' + pct + '% off. ' + (falta > 1 ? 'Estes combinam' : 'Este combina') + ' com a sua sacola:';
+      } else if (frs.length) {
+        var noite = frs.filter(function (x) { return x[0].o.indexOf(2) >= 0 && x[0].o.indexOf(0) < 0; }).length, dia = frs.filter(function (x) { return x[0].o.indexOf(0) >= 0 && x[0].o.indexOf(2) < 0; }).length;
+        var quer = noite > dia ? 0 : dia > noite ? 2 : -1;
+        sug = pegada(f, 2, fora, function (q) { return quer < 0 || q.o.indexOf(quer) >= 0; });
+        tit = quer === 0 ? 'Para completar: um para o dia, com o mesmo gosto' : quer === 2 ? 'Para completar: um para a noite, com o mesmo gosto' : 'Na mesma pegada do que você escolheu';
+      }
+      if (sug.length) h += '<div class="lbsc-sg"><span class="lbsc-k">O concierge sugere</span><p class="lbsc-t">' + esc(tit) + '</p><div class="lbpg-l">' + sug.map(function (q) { return itemPg(f, q); }).join('') + '</div></div>';
+      E.dec = antes.dec;
+      h += '<button type="button" class="lbsc-con">Dúvida antes de fechar? Pergunte ao concierge</button>';
+      box.innerHTML = h; box.hidden = false;
+      box.addEventListener('click', function (ev) {
+        var bt = ev.target.closest ? ev.target.closest('.lbpg-add') : null;
+        if (bt) {
+          var idv = bt.getAttribute('data-s'); bt.disabled = true; bt.textContent = 'Colocando na sacola…';
+          fetch('/carrinho/produto/' + idv + '/adicionar', { credentials: 'same-origin', redirect: 'manual' }).then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; location.reload(); })
+            .catch(function () { location.href = '/carrinho/produto/' + idv + '/adicionar'; });
+          return;
+        }
+        if (ev.target.closest && ev.target.closest('.lbsc-con')) abrir({});
+      });
+    });
+  }
+
   /* ---------------- entrada ---------------- */
   function abrir(arg) {
     arg = arg || {}; monta();
@@ -887,5 +945,5 @@
       if (vazio) { CONV.innerHTML = ''; E = novo(); inicio(); }
     });
   }
-  w.__lbCon = { ia: function () { return iaLigada(); }, abrir: abrir, pegadaPagina: pegadaPagina, fechar: function () { if (EL) fecha(); }, _E: function () { return E; }, _escolhe: function (e) { E = e; return escolhe(); }, _carrega: carrega };
+  w.__lbCon = { ia: function () { return iaLigada(); }, abrir: abrir, pegadaPagina: pegadaPagina, sacola: sacola, fechar: function () { if (EL) fecha(); }, _E: function () { return E; }, _escolhe: function (e) { E = e; return escolhe(); }, _carrega: carrega };
 })();

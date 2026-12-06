@@ -165,8 +165,23 @@
     carregaCon(function () { if (window.__lbCon.pegadaPagina) window.__lbCon.pegadaPagina(box, { id: id, nome: nome, t: t }); });
   }
 
+  /* ---------- CONCIERGE NA SACOLA (06/12/2026): presente da casa, o que combina e dúvida antes de fechar ---------- */
+  function sacola() {
+    if (sacola.ja || !/^\/carrinho/.test(location.pathname)) return;
+    var linhas = d.querySelectorAll('tr[data-produto-id]');
+    if (!linhas.length) return;
+    sacola.ja = 1;
+    var vids = [].map.call(linhas, function (tr) { return [tr.getAttribute('data-produto-id'), parseInt(tr.getAttribute('data-produto-quantidade'), 10) || 1]; });
+    var box = d.createElement('section'); box.id = 'lbconSac'; box.className = 'lbsc'; box.hidden = true;
+    var it = d.querySelector('#lbxSacola .lbx-sc-itens'), tab = d.querySelector('.tabela-carrinho');
+    if (it) it.parentNode.insertBefore(box, it.nextSibling);
+    else if (tab) tab.parentNode.insertBefore(box, tab.nextSibling);
+    else return;
+    carregaCon(function () { if (window.__lbCon.sacola) window.__lbCon.sacola(box, vids); });
+  }
+
   function conciergeHash() { if (/^#concierge/.test(location.hash) && !conciergeHash.ja) { conciergeHash.ja = 1; concierge({}); } }
 
-  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
+  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { sacola(); } catch (e) {} try { conciergeHash(); } catch (e) {} }
   pronto(function () { try { selo(); } catch (e) {} tudo(); setTimeout(tudo, 800); setTimeout(tudo, 2500); setTimeout(tudo, 6000); });
 })();
