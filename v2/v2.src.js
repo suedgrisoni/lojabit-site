@@ -47,8 +47,37 @@
     mim: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 3h6v3H9zM10 6v2.5M14 6v2.5M7 10.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg>',
     presente: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/></svg>',
     provar: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 3h4v4h-4zM9 7h6l1 3v10H8V10z"/><path d="M8 14h8"/></svg>',
+    kits: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 9h16v11H4zM9 9V6.5a3 3 0 0 1 6 0V9"/><path d="M8.5 13v4M12 13v4M15.5 13v4"/></svg>',
     entender: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v3.5M11 14v.3"/></svg>'
   };
+  /* ---------------- PERGUNTAR POR VOZ (06/12/2026) ----------------
+     Pedido do Nevander ("matou a pau"): microfone no campo do concierge (home e janela). Usa o reconhecimento de voz do
+     próprio navegador (Chrome no Android, Safari no iPhone): grátis, sem API e sem gravar nada. Onde o navegador não tem,
+     o botão nem aparece. A pessoa fala, o texto vai aparecendo no campo e, quando ela para, a pergunta é enviada. */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, OUVINDO = null;
+  var MIC = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2.5" width="6" height="10.5" rx="3"/><path d="M4 9.8a6 6 0 0 0 12 0M10 15.8V18.3"/></svg>';
+  function mic(form, envia) {
+    if (!SR || !form || form.querySelector('.lbmic')) return;
+    var inp = form.querySelector('input'), ph = inp.placeholder, bt = d.createElement('button');
+    bt.type = 'button'; bt.className = 'lbmic'; bt.setAttribute('aria-label', 'Falar em vez de escrever'); bt.setAttribute('aria-pressed', 'false'); bt.innerHTML = MIC;
+    form.appendChild(bt); form.classList.add('lbmic-on');
+    if (ph.length > 30) inp.placeholder = ph = 'Escreva ou fale o que procura';   // o microfone ocupa espaço: frase curta
+    bt.addEventListener('click', function () {
+      if (OUVINDO) { try { OUVINDO.stop(); } catch (e) {} return; }
+      var rec, fim = '', antes = inp.placeholder;
+      try { rec = new SR(); } catch (e) { bt.hidden = true; return; }
+      rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+      rec.onresult = function (ev) { var t = ''; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; inp.value = t; if (ev.results[ev.results.length - 1].isFinal) fim = t; };
+      rec.onerror = function (ev) { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') antes = 'Microfone bloqueado. Escreva aqui'; else if (ev.error === 'no-speech') antes = 'Não ouvi. Toque no microfone e fale de novo'; };
+      rec.onend = function () {
+        OUVINDO = null; bt.classList.remove('on'); bt.setAttribute('aria-pressed', 'false'); inp.placeholder = antes || ph;
+        var t = (fim || inp.value).trim(); if (t) { inp.value = ''; envia(t); }
+      };
+      OUVINDO = rec; bt.classList.add('on'); bt.setAttribute('aria-pressed', 'true'); inp.value = ''; inp.placeholder = 'Pode falar, estou ouvindo…';
+      try { rec.start(); } catch (e) { OUVINDO = null; bt.classList.remove('on'); inp.placeholder = ph; }
+    });
+  }
+  window.__lbMic = mic;
   // quem já usou o concierge neste aparelho (memória entre visitas, v2/concierge.js) ganha o atalho "Continuar de onde parei"
   function voltou() { try { var m = JSON.parse(localStorage.getItem('lbcon_mem') || 'null'); return !!(m && Date.now() - (m.t || 0) < 90 * 864e5 && (m.E || (m.sac || []).length || (m.viu || []).length)); } catch (e) { return false; } }
   function conciergeInicio() {
@@ -58,16 +87,17 @@
     var depois = cel() ? host.querySelector('.lbx-hero') : null;      // no celular: logo abaixo do quadro preto do topo
     var e = d.createElement('section'); e.id = 'lbconHome'; e.setAttribute('aria-label', 'Concierge de perfumes');
     var a0 = new Date(Date.now() - 108e5), natal = (a0.getUTCMonth() === 10 && a0.getUTCDate() >= 15) || (a0.getUTCMonth() === 11 && a0.getUTCDate() <= 24);
-    var t = [['mim', 'Para mim', 'achar meu próximo perfume'], natal ? ['natal', 'Presente de Natal', 'indico, vejo o prazo e escrevo o cartão'] : ['presente', 'Para presente', 'acertar no gosto de alguém'], ['provar', 'Provar antes do frasco', 'decants de 5, 10 e 30 ml'], ['entender', 'Entender um perfume', 'notas, quando usar e borrifadas']];
+    var t = [['mim', 'Para mim', 'achar meu próximo perfume'], natal ? ['natal', 'Presente de Natal', 'indico, vejo o prazo e escrevo o cartão'] : ['presente', 'Para presente', 'acertar no gosto de alguém'], ['provar', 'Provar antes do frasco', 'decants de 5, 10 e 30 ml'], ['entender', 'Entender um perfume', 'notas, quando usar e borrifadas'], ['kits', 'Kits prontos', 'combos de decants e de frascos: doce, cítrico, ela de noite…']];
     e.innerHTML = '<div class="lbch-in"><div class="lbch-tx"><span class="lbch-k">Concierge @LOJABIT</span><h2>O que você procura <em>hoje?</em></h2>' +
       '<p>Eu te ajudo a escolher em poucos toques, com o porquê de cada indicação.</p>' +
       (voltou() ? '<button type="button" class="lbch-volta" data-m="">Continuar de onde parei</button>' : '') +
       '<form class="lbch-f"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Escreva o que procura" placeholder="Ou escreva: doce para a noite até R$ 300"><button type="submit" aria-label="Perguntar ao concierge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></form></div>' +
-      '<div class="lbch-g">' + t.map(function (x, i) { return '<button type="button" class="lbch-t' + (i === 0 ? ' lbch-t1' : '') + '" data-m="' + x[0] + '">' + (ICO[x[0]] || ICO.presente) + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>'; }).join('') + '</div></div>';
+      '<div class="lbch-g">' + t.map(function (x, i) { return '<button type="button" class="lbch-t' + (i === 0 ? ' lbch-t1' : '') + (i === 4 ? ' lbch-t5' : '') + '" data-m="' + x[0] + '">' + (ICO[x[0]] || ICO.presente) + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>'; }).join('') + '</div></div>';
     if (depois && depois.parentNode === host) host.insertBefore(e, depois.nextSibling); else host.insertBefore(e, host.firstChild);
     r.classList.add('lbcon-h');
     e.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-m]') : null; if (b) concierge(b.getAttribute('data-m') ? { modo: b.getAttribute('data-m') } : {}); });
     e.querySelector('form').addEventListener('submit', function (ev) { ev.preventDefault(); var i = e.querySelector('input'), v = i.value.trim(); i.value = ''; i.blur(); concierge(v ? { texto: v } : {}); });
+    mic(e.querySelector('form'), function (v) { concierge({ texto: v }); });
   }
   function conciergeProduto() {
     if (d.getElementById('lbconPP') || !d.body || !d.body.classList.contains('pagina-produto')) return;
