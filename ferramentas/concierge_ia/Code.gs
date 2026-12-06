@@ -143,7 +143,10 @@ var FICHAS = {
 function doGet(e) {
   var par = e && e.parameter && e.parameter.parecido;
   if (par) {
-    try { return saida(parecidosBusca(String(par).slice(0, 80))); } catch (err) { return saida({ ok: false, refs: [] }); }
+    var rp;
+    try { rp = parecidosBusca(String(par).slice(0, 80)); } catch (err) { rp = { ok: false, refs: [] }; }
+    if (e.parameter.log === '1') { try { registraBusca(String(par), e.parameter.n, rp); } catch (err) {} }
+    return saida(rp);
   }
   return saida({ ok: true, ia: ligado() && !!(prop('CLAUDE_KEY') || prop('GEMINI_KEY')), modelo: prop('MODELO', 'claude-sonnet-5-5') });
 }
@@ -889,6 +892,71 @@ function confere(b, s) {
   var sug = [].concat(s.sugestoes || []).map(function (x) { return String(x || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 60); }).filter(function (x) { return x; }).slice(0, 3);
   var perfil = limpa(String(s.perfil || '')).replace(PROIBIDAS, 'parecido').trim().slice(0, 300);
   return { texto: texto, itens: itens, sugestoes: sug, sacola: !!s.sacola && itens.length > 0, perfil: perfil };
+}
+
+/* ---------------- RELATÓRIO SEMANAL (06/12/2026) ----------------
+   O que os clientes pedem: toda segunda, por volta das 7h, lê as perguntas da semana (aba "perguntas", sem identificação)
+   e as buscas feitas no site (aba "buscas": o que foi digitado na busca, quantos produtos a loja mostrou e se o
+   "eu uso o X" achou parecidos), e grava no topo da aba "relatório semanal" (a mais nova em cima): números, perfumes
+   mais indicados, buscas sem resultado, famosos procurados e um resumo com ideias feito pelo Claude Haiku (~US$ 0,01).
+   Para ligar: rode "instalarRelatorio" uma vez pelo editor. */
+function registraBusca(q, n, r) {
+  var id = prop('PLANILHA_ID'); if (!id) return;
+  var c = CacheService.getScriptCache(), k = 'buscas_' + Utilities.formatDate(new Date(), FUSO, 'yyyyMMddHH'), qt = +(c.get(k) || 0);
+  if (qt > 400) return;                                   // trava contra excesso (por hora)
+  c.put(k, String(qt + 1), 3700);
+  var ss = SpreadsheetApp.openById(id), sh = ss.getSheetByName('buscas');
+  if (!sh) { sh = ss.insertSheet('buscas'); sh.appendRow(['Data e hora', 'Busca (dados pessoais removidos)', 'Produtos que a loja mostrou', 'Famoso que lembra (parecidos da loja)']); sh.setFrozenRows(1); }
+  var refs = (r && r.refs || []).map(function (g) { return g.nome + ' (' + (g.itens || []).length + ')'; }).join(', ');
+  sh.appendRow([Utilities.formatDate(new Date(), FUSO, 'dd/MM/yyyy HH:mm'), limpa(q).slice(0, 80), n === undefined || n === '' ? '' : +n, refs]);
+}
+function dataLinha(v) {
+  if (v instanceof Date) return v;
+  var m = String(v || '').match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+  return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)) : null;
+}
+function conta(lista) { var c = {}; lista.forEach(function (x) { x = String(x || '').trim(); if (x) c[x] = (c[x] || 0) + 1; }); return Object.keys(c).map(function (k) { return [k, c[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
+function relatorioSemanal() {
+  var id = prop('PLANILHA_ID'); if (!id) return;
+  var ss = SpreadsheetApp.openById(id), fim = new Date(), ini = new Date(fim.getTime() - 7 * 864e5);
+  var noPeriodo = function (r) { var d0 = dataLinha(r[0]); return d0 && d0 >= ini && d0 <= fim; };
+  var pg = (ss.getSheetByName('perguntas').getDataRange().getValues().slice(1)).filter(noPeriodo);
+  var bs = ss.getSheetByName('buscas'), bu = bs ? bs.getDataRange().getValues().slice(1).filter(noPeriodo) : [];
+  var ok = pg.filter(function (r) { return !r[8]; }), custo = pg.reduce(function (a, r) { return a + (+String(r[6]).replace(',', '.') || 0); }, 0);
+  var ind = conta([].concat.apply([], ok.map(function (r) { return String(r[2] || '').split(/\s*,\s*/); }))).slice(0, 10);
+  var sem = conta(bu.filter(function (r) { return r[2] === 0 || r[2] === '0'; }).map(function (r) { return String(r[1]).toLowerCase(); })).slice(0, 15);
+  var fam = conta([].concat.apply([], bu.map(function (r) { return String(r[3] || '').split(/\s*,\s*/).map(function (x) { return x.replace(/\s*\(\d+\)$/, ''); }); }))).slice(0, 10);
+  var fmt = function (d0) { return Utilities.formatDate(d0, FUSO, 'dd/MM'); };
+  var linhas = [['Semana de ' + fmt(ini) + ' a ' + fmt(fim) + ' (gerado em ' + Utilities.formatDate(fim, FUSO, 'dd/MM/yyyy HH:mm') + ')'],
+    ['Perguntas ao concierge: ' + pg.length + ' (' + ok.length + ' respondidas pela IA) · custo da IA: US$ ' + (Math.round(custo * 100) / 100) + ' · buscas no site registradas: ' + bu.length],
+    ['Perfumes mais indicados: ' + (ind.length ? ind.map(function (x) { return x[0] + ' (' + x[1] + ')'; }).join(', ') : 'nenhum ainda')],
+    ['Buscas sem nenhum resultado: ' + (sem.length ? sem.map(function (x) { return x[0] + ' (' + x[1] + ')'; }).join(', ') : 'nenhuma')],
+    ['Famosos procurados na busca (a loja mostrou parecidos): ' + (fam.length ? fam.map(function (x) { return x[0] + ' (' + x[1] + ')'; }).join(', ') : 'nenhum')]];
+  var resumo = '';
+  if (pg.length + bu.length && prop('CLAUDE_KEY')) {
+    var txt = 'PERGUNTAS DA SEMANA (uma por linha):\n' + pg.slice(-250).map(function (r) { return '- ' + String(r[1]).slice(0, 220); }).join('\n') +
+      '\n\nBUSCAS SEM RESULTADO: ' + sem.map(function (x) { return x[0] + ' (' + x[1] + 'x)'; }).join(', ') + '\nFAMOSOS PROCURADOS: ' + fam.map(function (x) { return x[0] + ' (' + x[1] + 'x)'; }).join(', ');
+    var r = chamaApi({
+      model: prop('MODELO_TRIAGEM', 'claude-haiku-5-5'), max_tokens: 1400, output_config: { effort: 'low' },
+      system: [{ type: 'text', text: 'Você analisa o que os clientes pediram ao concierge de perfumes da @LOJABIT (perfumaria de Volta Redonda: perfumes árabes, de nicho e importados, frasco lacrado e decants) e o que buscaram no site nesta semana. Não há dados pessoais. Escreva para o dono da loja, em português do Brasil, frases curtas, sem inventar números, sem emojis, em texto simples (sem markdown, sem asteriscos), com estes títulos em linhas próprias: "O que mais pediram" (estilos, ocasiões, para quem, faixa de valor), "Perfumes citados" (os famosos e as marcas que aparecem), "Dúvidas que se repetem" (o que vale virar texto no site), "Oportunidades" (perfumes ou estilos procurados que a loja pode ter ou destacar), "3 ações para a semana". Até 1.800 caracteres.' }],
+      messages: [{ role: 'user', content: txt.slice(0, 30000) }]
+    });
+    if (r.cod === 200) resumo = (r.d.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('').replace(/\*\*/g, '').trim();
+  }
+  if (resumo) resumo.split(/\n+/).forEach(function (l) { if (l.trim()) linhas.push([l.trim()]); });
+  linhas.push(['']);
+  var aba = ss.getSheetByName('relatório semanal') || ss.insertSheet('relatório semanal', 0);
+  aba.insertRowsBefore(1, linhas.length);
+  aba.getRange(1, 1, linhas.length, 1).setValues(linhas).setWrap(true);
+  aba.getRange(1, 1).setFontWeight('bold').setFontSize(12);
+  aba.setColumnWidth(1, 900);
+  Logger.log('Relatório semanal gravado: ' + pg.length + ' perguntas, ' + bu.length + ' buscas.');
+}
+/* rode UMA vez pelo editor: cria o gatilho de toda segunda, por volta das 7h */
+function instalarRelatorio() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'relatorioSemanal') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('relatorioSemanal').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).inTimezone(FUSO).create();
+  Logger.log('Relatório semanal instalado: toda segunda por volta das 7h.');
 }
 
 /* ---------------- planilha (sem identificação) ---------------- */
