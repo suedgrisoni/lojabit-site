@@ -520,8 +520,12 @@
     var rls = CONV.querySelectorAll('.lbcn-rl'), ult = rls.length ? rls[rls.length - 1] : null;
     var vis = ult ? [].map.call(ult.querySelectorAll('[data-id]'), function (a) { return a.getAttribute('data-id'); }) : [];
     var c = achaPerfume(t).map(function (p) { return p.i; }).slice(0, 4).concat(LISTA.slice(0, 8).map(function (x) { return x[1].i; }));
-    var corpo = { q: t.slice(0, 400), h: HIST.slice(-6), e: { quem: E.quem, est: E.est, quando: E.quando, teto: E.teto, tipo: E.tipo, modo: E.modo }, c: c, v: vis.slice(0, 6), f: foco || '', s: sessao() };
-    var feito = false, tm = setTimeout(function () { if (feito) return; feito = true; tira(pensa); iaOff('lenta', 3); livreLocal(t); }, 28000);
+    var corpo = { q: t.slice(0, 400), h: HIST.slice(-6), e: { quem: E.quem, est: E.est, quando: E.quando, teto: E.teto, tipo: E.tipo, modo: E.modo }, c: c, v: vis.slice(0, 6), f: foco || '', p: perfil(), s: sessao() };
+    var feito = false, tm = setTimeout(function () { if (feito) return; feito = true; tira(pensa); iaOff('lenta', 3); livreLocal(t); }, 45000);
+    // o consultor lê o catálogo inteiro e as fichas: mostra em que etapa está
+    [[4000, 'Lendo as fichas e o que quem usa diz…'], [11000, 'Montando a melhor resposta para você…']].forEach(function (x) {
+      setTimeout(function () { var sp = !feito && pensa && pensa.querySelector ? pensa.querySelector('span') : null; if (sp) sp.textContent = x[1]; }, x[0]);
+    });
     fetch(IA, { method: 'POST', body: JSON.stringify(corpo), headers: { 'Content-Type': 'text/plain;charset=utf-8' } })
       .then(function (r) { return r.json(); })
       .then(function (r) {
@@ -536,8 +540,13 @@
       })
       .catch(function () { if (feito) return; feito = true; clearTimeout(tm); tira(pensa); iaOff('rede', 3); livreLocal(t); });
   }
+  // o que a IA já entendeu do gosto do cliente (sem dados pessoais); volta para ela na próxima pergunta
+  function perfil(v) {
+    try { if (v != null) sessionStorage.setItem('lbcon_pf', String(v).slice(0, 300)); return sessionStorage.getItem('lbcon_pf') || ''; } catch (e) { return ''; }
+  }
   function mostraIA(q, r) {
     var itens = (r.itens || []).filter(function (x) { return POR[x.i] && POR[x.i].s.length; });
+    if (r.perfil) perfil(r.perfil);
     HIST.push({ r: 'u', t: q });
     HIST.push({ r: 'a', t: r.texto + (itens.length ? ' [indiquei: ' + itens.map(function (x) { return nomeC(POR[x.i]); }).join(', ') + ']' : '') });
     if (HIST.length > 12) HIST = HIST.slice(-12);
@@ -545,7 +554,7 @@
     if (itens.length) {
       itens.forEach(function (x) { if (x.ml) MLIA[x.i] = x.ml; });
       var b = d.createElement('div'); b.className = 'lbcn-rl';
-      b.innerHTML = itens.map(function (x) { return cartao(POR[x.i], 1); }).join('') +
+      b.innerHTML = itens.map(function (x) { var h = cartao(POR[x.i], 1); return x.p ? h.replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-pp">' + esc(x.p) + '</span>') : h; }).join('') +
         (r.sacola && itens.length > 1 ? '<div class="lbcn-todos"><button type="button" class="lbcn-add" data-a="addtodos">Adicionar os ' + itens.length + ' à sacola</button><a class="lbcn-mais" href="/carrinho/index">Ver a sacola e finalizar a compra</a></div>' : '');
       CONV.appendChild(b);
       itens.forEach(function (x) { confere(POR[x.i], b, 1); });

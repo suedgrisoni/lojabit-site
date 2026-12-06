@@ -584,6 +584,7 @@
 @@ #lbcon .lbcn-ri img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply }
 @@ #lbcon .lbcn-rt { display: flex; flex-direction: column; justify-content: center; gap: 4px }
 @@ #lbcon .lbcn-rm { font: 500 10px/1.3 var(--v2-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-pp { display: inline-block; align-self: flex-start; margin: 0 0 4px; padding: 3px 8px; border-radius: 999px; background: rgba(169, 132, 69, .13); color: var(--v2-gold-d); font: 600 10px/1.2 var(--v2-sans); letter-spacing: .06em; text-transform: uppercase }
 @@ #lbcon .lbcn-r h3, @@ #lbcon .lbcn-e h3 { font: 600 23px/1.05 var(--v2-serif) }
 @@ #lbcon .lbcn-rn { font-size: 12.5px; line-height: 1.35; color: #5A5349 }
 @@ #lbcon .lbcn-rq, @@ #lbcon .lbcn-rb, @@ #lbcon .lbcn-rs, @@ #lbcon .lbcn-ra { grid-column: 1 / -1 }
