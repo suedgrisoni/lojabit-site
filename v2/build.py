@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta v2/v2.css e v2/v2.js (versão "Vitrine" do site, em modo de teste) a partir de v2.src.css e v2.src.js.
+"""Monta v2/v2.css e v2/v2.js (concierge, kits e melhorias do site; no ar para todos desde 06/12/2026) a partir de v2.src.css e v2.src.js.
 
 Fonte limpa, saída blindada:
 - "@@" no começo de um seletor vira  html.lbv2:not(#z)  — a classe lbv2 só existe no aparelho que ligou o teste

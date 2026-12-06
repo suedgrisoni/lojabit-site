@@ -61,7 +61,7 @@ def main():
             open(arq, 'w').write(json.dumps({'c': sha}) + '\n')
             git('add', 'v2/v.json'); git('commit', '-q', '-m', 'Vitrine (v2): versão' + extra)
         if git('push', '-q', 'origin', 'HEAD:main', ok=False).returncode == 0:
-            print('Publicado no modo de teste. Commit dos arquivos:', sha)
+            print('Publicado (no ar para todos os clientes desde 06/12/2026). Commit dos arquivos:', sha)
             return
     sys.exit('o push foi recusado 3 vezes — nada garantido; confira o repositório')
 
