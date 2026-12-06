@@ -203,7 +203,7 @@
     if (E.longa) s += p.o.indexOf(6) >= 0 ? 14 : -6;
     if (E.ref && POR[E.ref]) s += parecido(p, POR[E.ref]) * 90;
     if (E.modo === 'presente') { s += p.o.indexOf(1) >= 0 ? 14 : 0; if (E.estiloP !== 'marcante' && p.o.indexOf(3) >= 0) s -= 8; }
-    if (E.quem && p.g === E.quem) s += 5;
+    if (E.quem && p.g === E.quem) s += 12;
     s += (p.x || 3) * 1.5 + Math.min(p.s.length, 4);
     return s;
   }

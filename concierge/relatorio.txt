@@ -2,6 +2,6 @@ Concierge — base de conhecimento
 perfumes à venda na base: 649 (árabes 293, nicho 133, importados 223)
 com pirâmide: 649 · com acordes medidos: 649 · com fixação: 585 · com projeção: 586 · com gênero: 649 · com ocasião/clima: 649
 notas diferentes citadas nas pirâmides: 657
-tamanho do índice: 302 KB
+tamanho do índice: 301 KB
 
 avisos (0):
