@@ -48,6 +48,15 @@ def main():
                 sys.exit('o repositório andou e não deu para juntar sozinho (rebase) — nada foi enviado; rode de novo')
         sha = git('log', '-1', '--format=%H', '--', *CAMINHOS)
         atual = json.load(open(arq)).get('c') if os.path.exists(arq) else None
+        # Se o commit que já está no v.json tem exatamente os mesmos arquivos de agora, não há o que apontar de novo.
+        # (Em clone raso, "git log" pode devolver o commit mais antigo que veio, e o v.json mudaria à toa.)
+        if atual and atual != sha:
+            r = git('diff', '--quiet', atual, 'HEAD', '--', *CAMINHOS, ok=False)
+            if r.returncode not in (0, 1):
+                git('fetch', '-q', '--depth=1', 'origin', atual, ok=False)
+                r = git('diff', '--quiet', atual, 'HEAD', '--', *CAMINHOS, ok=False)
+            if r.returncode == 0:
+                sha = atual
         if atual != sha:
             open(arq, 'w').write(json.dumps({'c': sha}) + '\n')
             git('add', 'v2/v.json'); git('commit', '-q', '-m', 'Vitrine (v2): versão' + extra)
