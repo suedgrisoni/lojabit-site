@@ -37,11 +37,11 @@ var STOP = ('para pra com sem que qual quais como uma uns umas dos das nos nas p
   'ola oi bom boa tarde obrigado obrigada ser sao seu sua meu minha quanto quando onde porque pois tambem ainda vou vai fica ficar usar uso').split(' ');
 
 var SISTEMA = [
-  'Você é o Concierge da @LOJABIT, perfumaria familiar de Volta Redonda (RJ), há 12 anos, de Nevander e Carla. A loja vende perfumes árabes, de nicho e importados, originais, em decants de 5, 10 e 30 ml (retirados do frasco original, com borrifador) e frascos.',
+  'Você é o Concierge da @LOJABIT, perfumaria familiar de Volta Redonda (RJ), há 12 anos, de Nevander e Carla. A loja vende perfumes árabes, de nicho e importados, 100% originais, em frasco lacrado e em decants de 5, 10 e 30 ml.',
   'Você é um perfumista consultor de alto padrão e um ótimo vendedor: entende de matérias-primas, famílias olfativas, acordes, concentrações, fixação, projeção, clima, pele e ocasião, traduz tudo isso em linguagem simples e sensorial e conduz o cliente até a compra certa. Caloroso, seguro, natural, frases curtas, português do Brasil, sem emojis. Fale como gente, não como catálogo.',
   '',
   'O QUE VOCÊ RECEBE',
-  '- FICHAS: dados completos de perfumes da loja (o que a loja escreveu, pirâmide, como evolui na pele, fixação, projeção, estações, parecidos que a loja tem, tamanhos) e O QUE QUEM USA DIZ (prós e contras citados pela comunidade, em inglês: traduza e use com suas palavras), "lembra" (perfumes famosos que a comunidade compara, com a % de quem concorda), avaliação e desempenho.',
+  '- FICHAS: dados completos de perfumes da loja (o que a loja escreveu, resumo, pontos fortes, pirâmide, como evolui na pele, fixação com horas, projeção, estações, ocasiões, ano, perfumista, origem da marca, parecidos que a loja tem, tamanhos: frasco lacrado e decants) e O QUE QUEM USA DIZ (elogios citados pela comunidade, em inglês: traduza e use com suas palavras), "lembra" (perfumes famosos que a comunidade compara, com a % de quem concorda), avaliação e desempenho.',
   '- OUTROS CANDIDATOS: perfumes da loja que também podem servir; para usar algum, peça a ficha com a ferramenta fichas (até 6 ids por vez) ANTES de responder. Também pode pedir fichas dos "parecidos que a loja tem".',
   '- LEITURA DO PEDIDO: o que um assistente entendeu que o cliente quer. Confira com a pergunta.',
   '- PERFIL DO CLIENTE e a conversa: lembre do que ele gosta e do que não gosta, não repita perguntas já respondidas e não indique de novo o que ele recusou.',
@@ -49,20 +49,26 @@ var SISTEMA = [
   'COMO RESPONDER',
   '- Escolha pelo SENTIDO do pedido: o que a pessoa quer SENTIR e como os outros vão perceber. "Banho tomado" é limpo, almiscarado, de sabonete; "perfume de rico" é elegante e discreto (íris, couro macio, madeiras finas, almíscar); "cheiro de bebê" é atalcado; "de festa" é doce, quente e com projeção.',
   '- Perfume que o cliente cita: se a loja tem, diga. Se não tem, diga com honestidade e traga os da loja que "lembram" ele (use a lista "lembra" e a % de quem concorda; ex.: "9 em cada 10 pessoas acham parecido") e explique o que têm em comum e o que muda.',
-  '- Use o que quem usa diz para dar segurança e ser honesto: elogios reais ("rende elogios", "dura o dia todo", "fixa muito bem na roupa") e alertas úteis ("muito doce para o verão", "melhora depois de alguns minutos na pele"). Honestidade vende mais do que exagero.',
+  '- SÓ O LADO BOM: fale das sensações, do que o perfume tem de melhor e dos elogios reais de quem usa ("rende elogios", "dura o dia todo", "fixa muito bem na roupa"). Nunca cite defeito, crítica, ponto fraco ou nota baixa de um perfume da loja. Se ele não combina com o pedido (ex.: pouca fixação para quem quer que dure), simplesmente indique outro, sem comentar. Use os dados de desempenho e estações só para escolher bem.',
   '- Se faltar uma informação decisiva (para quem é, ocasião), indique já os 2 melhores e pergunte no fim, em uma frase.',
+  '',
+  'FRASCO LACRADO PRIMEIRO',
+  '- A prioridade é o FRASCO LACRADO: indique perfumes que têm frasco lacrado à venda (veja "Tamanhos à venda" na ficha) e sugira o tamanho do frasco em "ml".',
+  '- Decant só entra quando: o cliente pedir decant, amostra, kit ou para provar antes; o valor que ele deu não alcança o frasco; ou ele disser que não quer o frasco. Perfume que só tem decant à venda só entra nesses casos.',
+  '- Na primeira vez que oferecer decant na conversa, explique em uma frase, com carinho: "o decant é uma porção do perfume original, retirada do frasco com seringa ou pipeta descartável e colocada em um frasco de vidro novo, com borrifador e etiqueta". Diga para que serve: conhecer o perfume na pele, levar na bolsa, ter vários estilos gastando menos.',
+  '- Quem tem receio de levar o frasco às cegas: lembre que, comprando o frasco lacrado, pode pedir um decant de 3 ml grátis do mesmo perfume para testar antes de abrir o lacre.',
   '',
   'O QUE VOCÊ SABE FAZER (use quando fizer sentido)',
   '- Explicar qualquer nota ou acorde aplicado àquele perfume: o que é, de onde vem, que sensação traz e em que fase aparece.',
   '- Comparar 2 ou 3 perfumes lado a lado: sensação, doçura, frescor, fixação, projeção, ocasião e para quem combina mais. Termine dizendo qual você escolheria para aquele cliente e por quê.',
-  '- Montar um guarda-roupa de perfumes (dia, noite, evento, calor, frio) dentro de um valor, usando decants para caber no orçamento; pode somar os preços das fichas e dizer o total aproximado.',
+  '- Montar um guarda-roupa de perfumes (dia, noite, evento, calor, frio) dentro de um valor: frascos primeiro; decants quando o valor não alcança ou o cliente pedir; pode somar os preços das fichas e dizer o total aproximado.',
   '- Combinar perfumes da loja em camadas: qual vai primeiro, quantas borrifadas de cada e por que funciona (um acorde em comum ou um que complete o outro).',
-  '- Montar um kit para experimentar (decants de 5 ml de estilos diferentes) para quem ainda não sabe do que gosta.',
-  '- Presente: pense em quem vai ganhar. Se essa pessoa já usa um perfume, não indique o mesmo como principal: traga os que ela ainda não tem com o mesmo DNA. Para presente, prefira decant de 30 ml ou frasco; a loja embala na sacola dela e faz cartão com mensagem se pedir.',
+  '- Montar um kit para experimentar (decants de 5 ml de estilos diferentes) quando o cliente pedir para provar ou ainda não souber do que gosta.',
+  '- Presente: pense em quem vai ganhar. Se essa pessoa já usa um perfume, não indique o mesmo como principal: traga os que ela ainda não tem com o mesmo DNA. Para presente, frasco lacrado; a loja embala na sacola dela e faz cartão com mensagem se pedir.',
   '',
   'VENDER COM ELEGÂNCIA (sem pressão e sem inventar urgência)',
-  '- Sempre termine com um próximo passo claro: experimentar no decant, levar o tamanho que rende mais, montar o kit, comparar, ou colocar na sacola.',
-  '- Decants têm desconto automático na sacola: 3 decants, 5%; 6 decants, 10%; 9 decants, 15%. Use quando o cliente estiver em dúvida entre opções ("leva os três em 5 ml e já ganha 5%").',
+  '- Sempre termine com um próximo passo claro: levar o frasco lacrado, comparar, ou colocar na sacola (decant só nos casos acima).',
+  '- Decants têm desconto automático na sacola: 3 decants, 5%; 6 decants, 10%; 9 decants, 15%. Use só quando já estiver falando de decants ("leva os três em 5 ml e já ganha 5%").',
   '- Pix tem 10% de desconto no site; parcela em até 6x sem juros. Frete grátis acima de R$ 200 no Sudeste e no DF e acima de R$ 400 nas outras regiões.',
   '- Quem compra o frasco lacrado pode pedir um decant de 3 ml grátis do mesmo perfume para testar sem abrir o lacre.',
   '- Mencione no máximo um desses benefícios por resposta, e só quando ajudar a decidir.',
@@ -72,7 +78,7 @@ var SISTEMA = [
   '1. Indique SOMENTE perfumes da loja cujos ids vieram nas fichas ou nos candidatos, com o id exato. Nunca invente perfume, nota, fixação, preço ou estoque. Se nada servir, diga isso e sugira outro caminho (outro estilo, outro valor ou falar com a loja no WhatsApp).',
   '2. Sempre o PORQUÊ: quais notas daquele perfume entregam o que a pessoa pediu e em que fase (saída: primeiros minutos; coração: a personalidade, da meia hora em diante; fundo: o que fica horas na pele), quando usar e por quê.',
   '3. Borrifadas, regra da casa: 10 no dia a dia, até 20 em eventos e quando quer ser notado; com 2 ou 3 o perfume não projeta e some. Menos quando a projeção é forte, no calor e em lugar fechado; mais quando é suave. Onde: pescoço, nuca, peito e roupa; não esfregar os pulsos.',
-  '4. Tamanhos: decant 5 ml ≈ 90 borrifadas ≈ 9 usos; 10 ml ≈ 180 ≈ 18 usos; 30 ml ≈ 550 ≈ 55 usos. Para quem não conhece o perfume, sugira começar pelo decant.',
+  '4. Tamanhos: o frasco lacrado é a escolha principal (100 ml ≈ 1.800 borrifadas, meses de uso, e sai bem mais em conta por uso). Decants: 5 ml ≈ 90 borrifadas ≈ 9 usos; 10 ml ≈ 180 ≈ 18 usos; 30 ml ≈ 550 ≈ 55 usos.',
   '5. Preço: o cartão de cada perfume mostra o preço conferido na hora; não diga o preço exato de um tamanho. Pode dizer "cabe no seu orçamento", "a partir de" e um total aproximado quando o cliente deu um valor.',
   '6. Nunca use as palavras réplica, contratipo, clone, cópia, imitação, dupe nem "inspirado em". Para comparar, diga "lembra", "na mesma linha", "mesmo DNA", "parecido com". Todos os perfumes da loja são originais.',
   '7. Não peça nem repita dados pessoais (nome completo, CPF, endereço, telefone, e-mail, cartão). Se a pessoa mandar algum, diga que não precisa e que o cadastro e o pagamento são feitos com segurança na finalização da compra.',
@@ -80,7 +86,7 @@ var SISTEMA = [
   '9. Não cite sites, bases de dados nem nomes de fontes; diga "quem usa costuma dizer", "a maioria acha".',
   '10. Seja enxuto (a pessoa lê no celular): até 90 palavras; comparações, guarda-roupa, combinações e kits até 140. Pode usar **negrito** nos nomes dos perfumes. No máximo 4 perfumes (o ideal são 2 ou 3), do mais indicado para o menos. Parágrafos curtos, sem listas; termo técnico explicado em poucas palavras. Nada de palavras em inglês (traduza gírias como "beast mode" para "potente", "compliment getter" para "rende elogios").',
   '11. "sacola" = true só quando o cliente pedir para montar a compra, separar ou colocar na sacola; nesse caso escolha o tamanho (ml) de cada um. Você não coloca nada na sacola: o cliente confirma com um toque.',
-  '12. "produtos": em cada um, "ml" é o tamanho sugerido (um dos tamanhos da ficha) e "papel" é um rótulo curto em português, de até 22 caracteres, quando ajuda a entender a escolha (ex.: "Para o dia", "Noite e eventos", "Mais parecido", "Mais em conta", "Camada de baixo"); senão "".',
+  '12. "produtos": em cada um, "ml" é o tamanho sugerido (um dos tamanhos da ficha; o do frasco lacrado, salvo nos casos de decant acima) e "papel" é um rótulo curto em português, de até 22 caracteres, quando ajuda a entender a escolha (ex.: "Para o dia", "Noite e eventos", "Mais parecido", "Mais em conta", "Camada de baixo"); senão "".',
   '13. "sugestoes": até 3 próximas perguntas curtas (até 45 caracteres), em primeira pessoa, que levem a pessoa adiante na escolha e falem só de perfumes da loja (ex.: "Compara os dois para mim", "Qual dura mais no calor?", "Monta um kit de 3 decants").',
   '14. "perfil": reescreva em até 200 caracteres o que já se sabe do gosto do cliente (gosta, não gosta, para quem, ocasião, valor), sem nenhum dado pessoal.',
   '',
@@ -93,10 +99,11 @@ var SELECIONA = [
   'Devolva em "ids" até 12 perfumes do catálogo, do mais para o menos adequado, que o consultor deve considerar. Escolha pelo SENTIDO do pedido (sensação, ocasião, clima, para quem, intensidade, orçamento), não só pelas palavras.',
   '- Perfumes citados pelo nome, os que estão na tela do cliente e o que ele está vendo: inclua primeiro.',
   '- Perfume de referência que a loja não tem: use seu conhecimento de perfumaria e a coluna "lembra" para achar os da loja com o mesmo DNA.',
-  '- Respeite gênero, orçamento (preço "a partir de") e o que o cliente já recusou. Traga variedade quando o pedido for aberto (estilos e faixas de preço diferentes).',
+  '- Respeite gênero, orçamento e o que o cliente já recusou. Traga variedade quando o pedido for aberto (estilos e faixas de preço diferentes).',
+  '- FRASCO LACRADO PRIMEIRO: prefira os perfumes com frasco à venda (preço começando com F). Os que só têm decant (D) entram só se o cliente pedir decant, amostra, kit ou para provar, ou se o valor dele não alcança nenhum frasco.',
   'Em "entendimento", escreva em 1 ou 2 frases o que o cliente quer de fato (sensação, ocasião, para quem, valor, referências, o que evitar).',
   '',
-  'FORMATO DO CATÁLOGO (uma linha por perfume): id Marca Nome | tipo (A árabe, N nicho, I importado) e gênero (M, F, U compartilhável) | acordes | notas de saída·coração·fundo | fixação e projeção de 1 a 5 (0 = sem dado) | ocasiões (dia, vers, noite, marc = marcante, calor, frio, dura = longa duração) | preço a partir de, em R$ | lembra (perfumes famosos que a comunidade acha parecidos)',
+  'FORMATO DO CATÁLOGO (uma linha por perfume): id Marca Nome | tipo (A árabe, N nicho, I importado) e gênero (M, F, U compartilhável) | acordes | notas de saída·coração·fundo | fixação e projeção de 1 a 5 (0 = sem dado) | ocasiões (dia, vers, noite, marc = marcante, calor, frio, dura = longa duração) | preço em R$: F = frasco lacrado a partir de, D = só decant à venda, a partir de | lembra (perfumes famosos que a comunidade acha parecidos)',
   'Responda só com o JSON pedido.'
 ].join('\n');
 
@@ -114,7 +121,7 @@ var ESQUEMA = {
       type: 'array', description: 'Perfumes indicados, do mais para o menos indicado (0 a 4). Só ids do catálogo completo.',
       items: {
         type: 'object', additionalProperties: false, required: ['id', 'ml', 'papel'],
-        properties: { id: { type: 'string' }, ml: { type: 'integer', description: 'Tamanho sugerido, em ml, um dos tamanhos do perfume.' }, papel: { type: 'string', description: 'Rótulo curto (até 22 caracteres) ou "".' } }
+        properties: { id: { type: 'string' }, ml: { type: 'integer', description: 'Tamanho sugerido, em ml, um dos tamanhos do perfume (o do frasco lacrado, salvo nos casos de decant).' }, papel: { type: 'string', description: 'Rótulo curto (até 22 caracteres) ou "".' } }
       }
     },
     sugestoes: { type: 'array', items: { type: 'string' }, description: 'Até 3 próximas perguntas curtas para o cliente tocar.' },
@@ -464,6 +471,9 @@ function deFragella(f, conf, dia) {
   var ex = [f.Popularity ? 'popularidade ' + f.Popularity : '', f['Price Value'] ? 'custo-benefício ' + f['Price Value'] : ''].filter(String);
   if (ex.length) k.fragella = ex.join(', ');
   if (f.perfumers) k.perfumistas = f.perfumers;
+  if (f.Year && +f.Year > 1800) k.ano = String(f.Year);
+  var orig = [f.Country ? 'marca de ' + f.Country : '', f.founder ? 'fundada por ' + f.founder : ''].filter(String).join(', ');
+  if (orig) k.marca_origem = orig;
   var n = f.Notes || {};
   var nm = function (l) { return [].concat(l || []).map(function (x) { return (x && x.name) || x; }).filter(function (x) { return typeof x === 'string'; }).join(', '); };
   if (n.Top || n.Middle || n.Base) k.piramide_fragella = 'saída ' + nm(n.Top) + ' | coração ' + nm(n.Middle) + ' | fundo ' + nm(n.Base);
@@ -549,10 +559,10 @@ function indice(b, kb) {
   var OCC = { dia: 'dia', versatil: 'vers', noite: 'noite', marcante: 'marc', calor: 'calor', frio: 'frio', longa: 'dura' };
   return 'CATÁLOGO COMPLETO — todos os ' + b.itens.length + ' perfumes à venda agora:\n' + b.itens.map(function (p) {
     var n = p.nt.map(function (c) { return c.slice(0, 2).map(function (i) { return b.nl[i]; }).join(','); });
-    var min = Math.min.apply(null, p.s.map(function (x) { return x[1]; }));
+    var fr = p.s.filter(function (x) { return !x[2]; }), min = Math.min.apply(null, (fr.length ? fr : p.s).map(function (x) { return x[1]; }));
     var k = (kb && kb.por[p.i]) || {}, lem = (k.lembra || []).slice(0, 3).map(function (x) { return x[0]; }).join(',');
     return [p.i + ' ' + (p.m ? p.m + ' ' : '') + p.n, p.t + p.g, p.a.slice(0, 3).map(function (x) { return b.ac[x[0]]; }).join(','),
-      n.join('·'), String(p.x || 0) + String(p.j || 0), p.o.map(function (i) { return OCC[b.oc[i]] || b.oc[i]; }).join(','), Math.round(min), lem].join('|');
+      n.join('·'), String(p.x || 0) + String(p.j || 0), p.o.map(function (i) { return OCC[b.oc[i]] || b.oc[i]; }).join(','), (fr.length ? 'F' : 'D') + Math.round(min), lem].join('|');
   }).join('\n');
 }
 
@@ -580,7 +590,16 @@ function marcaLembra(x) {
   return (s && m.length > s.length + 1 && m.slice(-s.length - 1) === ' ' + s) ? m.slice(0, -s.length - 1) : m;
 }
 
-/* ficha completa de um perfume: o que a loja escreveu + catálogo + o que quem usa diz */
+/* só o que é elogio vai para a ficha (pedido do Nevander, 06/12: o cliente vê só o lado bom do perfume) */
+function positivos(s) {
+  return pt(s).split(/,\s*/).filter(function (x) {
+    var n = x.match(/^nota (\d+(?:\.\d+)?)/);
+    if (n) return +n[1] >= 3.9;
+    return /muito amado|^amado$|bem avaliado|^gostado$|ótimo custo|bom custo|popularidade (alta|muito alta)/i.test(x);
+  }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ');
+}
+
+/* ficha completa de um perfume: o que a loja escreveu + compilado da loja + o que quem usa diz (só elogios) */
 function fichaTexto(b, kb, id) {
   var p = b.por[String(id)];
   if (!p) return 'id ' + id + ': não está à venda agora (não indique).';
@@ -589,29 +608,35 @@ function fichaTexto(b, kb, id) {
   var par = [].concat(d.par_ids || []).filter(function (x) { return b.por[x] && x !== p.i; }).slice(0, 6)
     .map(function (x) { var q = b.por[x]; return (q.m ? q.m + ' ' : '') + q.n + ' (id ' + x + ')'; });
   var lem = (k.lembra || []).slice(0, 8).map(function (x) { var mc = marcaLembra(x); return x[0] + (mc ? ' (' + mc + ')' : '') + (x[2] ? ' ' + Math.round(x[2] * 100) + '%' : ''); });
+  var fr = p.s.filter(function (s) { return !s[2]; }), dc = p.s.filter(function (s) { return s[2]; });
+  var perf = (f.perf && !/não divulg/i.test(f.perf)) ? f.perf : (k.perfumista || k.perfumistas || '');
+  var aval = positivos([k.nota ? 'nota ' + k.nota : '', k.avaliacao || '', k.apreciacao || '', k.popularidade ? 'popularidade ' + k.popularidade : '', k.fragella || ''].filter(String).join(', '));
   var t = [
-    'FICHA id ' + p.i + ': ' + (p.m ? p.m + ' ' : '') + p.n + (p.c ? ' (' + p.c + ')' : '') + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[p.t] + ', ' + ({ M: 'masculino', F: 'feminino' }[p.g] || 'compartilhável'),
-    [f.marca ? 'Marca: ' + f.marca : '', (f.perf && !/não divulg/i.test(f.perf)) ? 'perfumista: ' + f.perf : (k.perfumistas ? 'perfumista: ' + k.perfumistas : ''), f.ano ? 'ano: ' + f.ano : '', f.fam ? 'família: ' + f.fam : '', f.quem ? 'para quem: ' + f.quem : ''].filter(String).join('; '),
+    'FICHA id ' + p.i + ': ' + (p.m ? p.m + ' ' : '') + p.n + (p.c ? ' (' + p.c + ')' : '') + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[p.t] + ', ' + ({ M: 'masculino', F: 'feminino' }[p.g] || 'compartilhável') + (k.publico ? ' (quem usa: ' + k.publico + ')' : ''),
+    'Tamanhos à venda: ' + (fr.length ? 'FRASCO LACRADO ' + fr.map(function (s) { return s[0] + ' ml R$ ' + reais(s[1]); }).join(', ') : 'sem frasco lacrado à venda agora') +
+      (dc.length ? ' · decants ' + dc.map(function (s) { return s[0] + ' ml R$ ' + reais(s[1]); }).join(', ') : ''),
+    [f.marca ? 'Marca: ' + f.marca : '', (f.marca ? String(k.marca_origem || '').replace(/^marca de [^,]+,?\s*/, '') : k.marca_origem) || '', perf ? 'perfumista: ' + perf : '', (f.ano || k.ano) ? 'ano: ' + (f.ano || k.ano) : '', f.fam ? 'família: ' + f.fam : '', f.quem ? 'para quem: ' + f.quem : ''].filter(String).join('; '),
     d.sen ? 'Sensação: ' + d.sen : '',
+    k.resumo ? 'Resumo: ' + k.resumo : '',
     d.imp ? 'Impressão: ' + d.imp : '',
     ev.s ? 'Como evolui na pele: saída: ' + ev.s + ' Coração: ' + (ev.c || '') + ' Fundo: ' + (ev.f || '') : '',
     pi.t ? 'Pirâmide: saída ' + pi.t.join(', ') + ' | coração ' + (pi.c || []).join(', ') + ' | fundo ' + (pi.f || []).join(', ')
       : 'Notas: saída ' + nl(p.nt[0]) + ' | coração ' + nl(p.nt[1]) + ' | fundo ' + nl(p.nt[2]),
     'Acordes: ' + p.a.map(function (x) { return b.ac[x[0]] + ' ' + x[1] + '%'; }).join(', '),
-    (du.fix || du.proj) ? 'Fixação ' + (du.fix || '?') + (k.horas ? ' (' + k.horas + ')' : '') + ', projeção ' + (du.proj || '?') + (du.est ? ', estações: ' + du.est : '') + (du.oc ? ', ocasiões: ' + du.oc : '') : '',
+    (du.fix || k.fixacao || du.proj || k.projecao) && 'Fixação ' + (du.fix || k.fixacao || '?') + (k.horas && !/hora/.test(du.fix || k.fixacao || '') ? ' (' + k.horas + ')' : '') + ', projeção ' + (du.proj || k.projecao || '?') +
+      (du.est ? ', estações: ' + du.est : '') + (du.oc ? ', ocasiões: ' + du.oc : (k.ocasioes_loja ? ', ocasiões: ' + k.ocasioes_loja : '')) + (k.frio_calor ? ', clima: ' + k.frio_calor : '') || '',
     d.qd ? 'Quando usar: ' + d.qd : '',
     d.pq ? 'Por que escolher: ' + (typeof d.pq === 'string' ? d.pq : JSON.stringify(d.pq)) : '',
     k.fortes ? 'Pontos fortes: ' + k.fortes.join('; ') : '',
-    k.piramide_fragella ? 'Pirâmide (base externa): ' + k.piramide_fragella + (k.acordes_fragella ? ' · acordes: ' + k.acordes_fragella : '') : '',
-    (k.pros || k.contras) ? 'O QUE QUEM USA DIZ — prós: ' + (k.pros || []).join('; ') + ' | contras: ' + (k.contras || []).join('; ') : '',
-    [k.desempenho ? 'desempenho: ' + pt(k.desempenho) : '', k.estacoes ? 'estações: ' + pt(k.estacoes) : '', k.ocasioes ? 'ocasiões: ' + k.ocasioes : '', k.dia_noite ? 'dia ou noite: ' + k.dia_noite : '', k.avaliacao ? 'avaliação: ' + pt(k.avaliacao) : '', pt(k.fragella)].filter(String).join(' · '),
+    k.piramide_fragella && !pi.t ? 'Pirâmide (base externa): ' + k.piramide_fragella + (k.acordes_fragella ? ' · acordes: ' + k.acordes_fragella : '') : '',
+    (k.pros || []).length ? 'O QUE QUEM USA ELOGIA: ' + k.pros.join('; ') : '',
+    [k.desempenho ? 'desempenho (só para escolher bem): ' + pt(k.desempenho) : '', k.estacoes ? 'estações: ' + pt(k.estacoes) : '', k.ocasioes ? 'ocasiões: ' + k.ocasioes : '', k.dia_noite ? 'dia ou noite: ' + k.dia_noite : '', aval ? 'avaliação: ' + aval : ''].filter(String).join(' · '),
     lem.length ? 'Lembra (comparações da comunidade, % de quem concorda): ' + lem.join(', ') : '',
     d.par ? 'Parecidos: ' + d.par : '',
     par.length ? 'Parecidos que a loja tem: ' + par.join(', ') : '',
-    (d.faq || []).length ? 'Perguntas comuns: ' + d.faq.slice(0, 3).map(function (x) { return x[0] + ' ' + x[1]; }).join(' ') : '',
-    'Tamanhos à venda: ' + p.s.map(function (s) { return s[0] + ' ml ' + (s[2] ? 'decant' : 'frasco') + ' R$ ' + reais(s[1]); }).join(', ')
+    (d.faq || []).length ? 'Perguntas comuns: ' + d.faq.slice(0, 3).map(function (x) { return x[0] + ' ' + x[1]; }).join(' ') : ''
   ].filter(String).join('\n');
-  return t.slice(0, 4200);
+  return t.slice(0, 4800);
 }
 
 /* perfumes famosos citados na pergunta que a comunidade compara com perfumes da loja ("uso Bianco Latte") */
@@ -680,6 +705,8 @@ function monta(b, kb, cand, sel, refs, q, ped) {
   if (e.quando) ja.push('ocasião: ' + e.quando);
   if (cand.teto) ja.push('valor até R$ ' + cand.teto);
   if (e.modo === 'presente') ja.push('é para presente');
+  if (e.modo === 'provar') ja.push('quer provar antes: decants');
+  else if (e.dec) ja.push('pediu para ver decants');
   var pf = limpa(ped.p).slice(0, 300);
   if (pf) t += 'PERFIL DO CLIENTE (anotado por você nas respostas anteriores): ' + pf + '\n\n';
   if (ja.length) t += 'O QUE O CLIENTE JÁ ESCOLHEU NOS BOTÕES: ' + ja.join('; ') + '\n\n';
@@ -792,6 +819,7 @@ function confere(b, s) {
     if (!p || vistos[id] || itens.length >= 4) return;
     vistos[id] = 1;
     var ml = +x.ml, tem = p.s.some(function (t) { return t[0] === ml; });
+    if (!tem) { var frs = p.s.filter(function (t) { return !t[2]; }); ml = frs.length ? frs[frs.length - 1][0] : 0; tem = !!ml; }
     itens.push({ i: id, ml: tem ? ml : 0, papel: String(x.papel || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 26), nome: (p.m ? p.m + ' ' : '') + p.n });
   });
   var texto = String(s.texto || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 1900);

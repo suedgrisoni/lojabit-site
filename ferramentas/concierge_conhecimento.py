@@ -17,6 +17,7 @@ Uso:
   --dossie   = pasta LOJABIT-dossie descompactada (usa dados/base-fragella-novos.json e dados/consolidado.json, mais novos que as bases)
   --fragella = listas extras no formato da base Fragella ([{id_loja, casamento_confianca, fragella}]), ex.: coletas novas
   --scentrev = coletas extras da ScentRev no formato {"registros": [{id, st, perfil}]} (o mesmo da scentrev-coleta.json)
+  --campos   = só estes campos na saída (ex.: resumo,ano,perfumista), para juntar na planilha pela aba "entrada" sem mexer no resto
 """
 import csv, json, os, re, sys, unicodedata
 
@@ -91,6 +92,65 @@ def campos_scentrev(pf):
     return k
 
 
+def campos_compilada(velha, nova):
+    """Campos da base compilada (a mesma que gerou as descrições do site): resumo, ano, perfumista, origem da marca,
+    para quem, fixação com horas, projeção, frio ou calor, popularidade e nota. 'nova' = consolidado do dossiê (23/11),
+    'velha' = compilada de 23/10 (a única com os textos); vale o valor mais novo."""
+    k = {}
+    def pega(*cam):
+        for x in (nova, velha):
+            v = x or {}
+            for c in cam:
+                v = v.get(c) if isinstance(v, dict) else None
+            if v not in (None, '', [], {}):
+                return v
+        return None
+    tx = (velha or {}).get('textos') or {}
+    if tx.get('resumo'):
+        k['resumo'] = tx['resumo']
+    if tx.get('pontos_fortes'):
+        k['fortes'] = tx['pontos_fortes'][:5]
+    ano = pega('lancamento', 'final')
+    if ano:
+        k['ano'] = str(ano)
+    pf = pega('perfumista', 'final')
+    if pf and not re.search(r'n[ãa]o divulg|desconhec', str(pf), re.I):
+        k['perfumista'] = pf
+    pais, fund = pega('pais_marca'), pega('fundador_marca')
+    if pais or fund:
+        k['marca_origem'] = ', '.join(x for x in (('marca de ' + pais) if pais else '', ('fundada por ' + fund) if fund else '') if x)
+    g = pega('genero', 'final')
+    if g:
+        k['publico'] = g
+    fx, hs = pega('fixacao', 'final'), pega('fixacao', 'horas')
+    if fx:
+        k['fixacao'] = fx + (' (' + hs + ')' if hs else '')
+    if hs:
+        k['horas'] = hs
+    pj = pega('projecao', 'final')
+    if pj:
+        k['projecao'] = pj
+    dn = pega('dia_noite', 'final')
+    if dn:
+        k['dia_noite'] = dn
+    fc = pega('estacoes', 'frio_ou_calor')
+    if fc:
+        k['frio_calor'] = fc
+    po = pega('avaliacao', 'popularidade')
+    if po:
+        k['popularidade'] = po
+    ap = pega('avaliacao', 'apreciacao')
+    if ap:
+        k['apreciacao'] = ap
+    nt, vt = pega('avaliacao', 'media_fontes'), pega('avaliacao', 'scentrev_votos')
+    if nt:
+        k['nota'] = ('%.1f/5' % float(nt)) + (' (%s votos)' % vt if vt else '')
+    oc = pega('ocasioes', 'final')
+    if oc:
+        k['ocasioes_loja'] = '; '.join(oc)
+    return k
+
+
 def registros_scentrev(pasta, extras=()):
     """Perfis completos da ScentRev, por id da loja (só os casamentos 'ok')."""
     out = {}
@@ -110,12 +170,12 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     pasta, saida = sys.argv[1], sys.argv[2]
-    op = {'--dossie': [], '--fragella': [], '--scentrev': []}; atual = None
+    op = {'--dossie': [], '--fragella': [], '--scentrev': [], '--campos': []}; atual = None
     for a in sys.argv[3:]:
         if a in op:
             atual = a
         elif atual:
-            op[atual].append(os.path.abspath(a))
+            op[atual].append(a if atual == '--campos' else os.path.abspath(a))
     base = carrega(os.path.join(RAIZ, 'concierge', 'base.json'))
     ativos = {p['i']: p for p in base['itens']}
 
@@ -132,10 +192,14 @@ def main():
             if x.get('casamento_confianca') in ('alta', 'media') and x.get('fragella'):
                 fr[str(x.get('id_loja'))] = x
     comp = {str(x.get('id')): x for x in carrega(os.path.join(pasta, 'bases-perfumes', 'base-perfumes-compilada-2026-10-23.json'))}
+    velha = dict(comp)
+    cons = {}
     for d in op['--dossie']:   # o consolidado do dossiê (até 23/11) completa o que a compilada de outubro não tem
         for k, x in carrega(os.path.join(d, 'dados', 'consolidado.json')).items():
+            cons[str(k)] = x
             if str(k) not in comp:
                 comp[str(k)] = x
+    so = set(','.join(op['--campos']).split(',')) - {''} if op['--campos'] else None
 
     linhas, cont = [], {'scentrev': 0, 'fragella': 0, 'compilada': 0, 'lembra': 0}
     for pid in ativos:
@@ -192,8 +256,14 @@ def main():
                 k['pros'] = c['pros_en'][:7]
             if not k.get('contras') and c.get('contras_en'):
                 k['contras'] = c['contras_en'][:6]
+        # ---- compilado do concierge (resumo, ano, perfumista, origem da marca, fixação com horas...) ----
+        for ck, cv in campos_compilada(velha.get(pid), cons.get(pid)).items():
+            if ck not in k or ck in ('fixacao', 'projecao', 'resumo'):
+                k[ck] = cv
         if k.get('lembra'):
             cont['lembra'] += 1
+        if so is not None:
+            k = {ck: cv for ck, cv in k.items() if ck in so}
         if k:
             linhas.append([pid, json.dumps(k, ensure_ascii=False, separators=(',', ':'))])
 
