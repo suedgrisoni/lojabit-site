@@ -315,3 +315,16 @@ que abriu `www.lojabit.com/?lbv2=1`** (desliga com `?lbv2=0`); para os clientes 
   e dá push. **Não precisa mexer no painel.**
 - O `dist/cab.js` só muda se o interruptor mudar; aí vale o fluxo normal (build, `ferramentas/testa.py`, commit, push,
   `ferramentas/carregador.py`, colar `painel/cabecalho.html` no código 1720982).
+
+## Concierge de perfumes — modo de teste (06/12/2026)
+
+Consultor dentro do site (junto com a Vitrine, só com `?lbv2=1`): indica perfumes entre todos os que estão à venda e explica
+o porquê (notas, ocasião, borrifadas, tamanho). Não usa IA ao vivo nem servidor; roda no aparelho do cliente.
+
+- `v2/concierge.src.js` → conversa, raciocínio e dicionários (gera `v2/concierge.js`, carregado só quando o cliente abre).
+- Entradas em `v2/v2.src.js`: bloco na página inicial, botão "Me explica este perfume" no produto e `#concierge`.
+- Base: `python3 ferramentas/concierge_baixar.py RAW_DIR` (API, token lido de arquivo) e depois
+  `python3 ferramentas/concierge.py RAW_DIR` → `concierge/base.json` + `concierge/p/<id>.json` (só informação pública do site).
+- Palavras que ele nunca usa: réplica, contratipo, inspirado, clone (filtradas na montagem da base).
+- Publicar: `python3 v2/publicar.py "o que mudou"` (leva junto `concierge/`).
+- Pendente: robô diário da base (preços/estoque/perfumes novos) e a decisão sobre IA ao vivo para perguntas livres.
