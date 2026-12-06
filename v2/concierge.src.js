@@ -14,7 +14,7 @@
   // intermediário no Apps Script (conta suedgrisoni@gmail.com, projeto "Concierge LOJABIT (IA)"); w.__lbConIA = '' desliga
   var IA = w.__lbConIA != null ? w.__lbConIA : 'https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec', HIST = [], MLIA = {};
 
-  function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0 }; }
+  function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0, dec: 0 }; }
 
   /* ---------------- saber da casa ---------------- */
   // estilo: [chave, rótulo, famílias do site, acordes medidos, o porquê]
@@ -44,7 +44,11 @@
     ['frio', 'Frio', [5], 'No frio os perfumes quentes e doces ficam mais gostosos e duram mais.']
   ];
   var QDOK = {}; QDO.forEach(function (q) { QDOK[q[0]] = q; });
-  var TETOS = [[50, 'Até R$ 50'], [100, 'Até R$ 100'], [200, 'Até R$ 200'], [400, 'Até R$ 400'], [0, 'Sem limite']];
+  // frasco lacrado primeiro (pedido do Nevander, 06/12/2026): as faixas de valor são de frasco; decant só quando o cliente quer provar
+  var TETOS = [[300, 'Até R$ 300'], [500, 'Até R$ 500'], [1000, 'Até R$ 1.000'], [0, 'Sem limite']];
+  var TETOS_DEC = [[50, 'Até R$ 50 por decant'], [100, 'Até R$ 100 por decant'], [0, 'Sem limite']];
+  var DECANT = 'O decant é uma porção do perfume original, retirada do frasco com seringa ou pipeta descartável e colocada em um frasco de vidro novo, com borrifador e etiqueta.';
+  var DECANT_PRA = 'É o jeito de conhecer o perfume na sua pele por vários dias, levar na bolsa ou ter vários estilos gastando menos.';
   var BORR = { 5: 90, 10: 180, 30: 550 };           // o mesmo rendimento do guia do decant da loja
   // notas: [raízes (sem acento), o que ela faz, estilos em que conta]
   var NOTAS = [
@@ -141,6 +145,12 @@
   }
   function foto(p, t) { return FOTO + (t || '300x300') + (p.f.charAt(0) === '/' ? p.f : '/278/278816/produto/' + p.i + '/' + p.f); }
   function rende(ml) { return BORR[ml] || Math.round(ml * 18 / 10) * 10; }
+  function frascos(p) { return p.s.filter(function (s) { return !s[2]; }); }
+  function decs(p) { return p.s.filter(function (s) { return s[2]; }); }
+  function modoDec() { return E.modo === 'provar' || !!E.dec; }
+  function minFr(p) { var f = frascos(p); return f.length ? Math.min.apply(null, f.map(function (s) { return s[1]; })) : 0; }
+  // foto do tamanho: decant com a foto do próprio anúncio (lida na página do perfume); frasco com a foto principal
+  function fotoTam(p, s, t) { var v = VIVO[p.i], f = s && s[2] && v && v.fotos && v.fotos[s[3]]; return f ? FOTO + (t || '300x300') + f : foto(p, t); }
   function nomeC(p) { return (p.m ? p.m + ' ' : '') + p.n; }
 
   /* ---------------- dados ---------------- */
@@ -181,20 +191,23 @@
   function aoVivo(p, cb) {
     if (VIVO[p.i]) { cb(VIVO[p.i]); return; }
     fetch(p.u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
-      var doc = new DOMParser().parseFromString(h, 'text/html'), bl = doc.querySelectorAll('.acoes-produto[data-produto-id]'), tem = {}, vistos = 0, mudou = false;
+      var doc = new DOMParser().parseFromString(h, 'text/html'), bl = doc.querySelectorAll('.acoes-produto[data-produto-id]'), tem = {}, vistos = 0, mudou = false, fotos = {}, gi = {};
+      try { var mg = h.match(/produto_grades_imagens\s*=\s*(\{[^}]*\})/); if (mg) gi = JSON.parse(mg[1].replace(/(\d+)\s*:/g, '"$1":')); } catch (e) { gi = {}; }
       [].forEach.call(bl, function (b) {
         var id = b.getAttribute('data-produto-id'), v = b.getAttribute('data-variacao-id'), pr = b.querySelector('[data-sell-price]');
         if (!v && bl.length > 1) return;
         tem[id] = { ok: v ? b.classList.contains('disponivel') : !b.classList.contains('indisponivel'), p: pr ? parseFloat(pr.getAttribute('data-sell-price')) : 0 };
+        var im = v && gi[v] && gi[v][0] && doc.querySelector('[data-imagem-id="' + gi[v][0] + '"]'), u = im && (im.getAttribute('data-imagem-grande') || '').match(/cdn\.awsli\.com\.br\/[^/]+(\/.+)$/);
+        if (u) fotos[id] = u[1];
       });
       p.s.forEach(function (x) { if (tem[x[3]]) vistos++; });
-      if (!vistos) { VIVO[p.i] = { ok: true, conf: false }; cb(VIVO[p.i]); return; }      // página fora do padrão: fica com a base
+      if (!vistos) { VIVO[p.i] = { ok: true, conf: false, fotos: fotos }; cb(VIVO[p.i]); return; }      // página fora do padrão: fica com a base
       var antes = p.s.length;
       p.s = p.s.filter(function (x) { return !tem[x[3]] || tem[x[3]].ok; });
       p.s.forEach(function (x) { var t = tem[x[3]]; if (t && t.p > 0 && Math.abs(t.p - x[1]) > 0.004) { if (x[4] && x[4] <= t.p) x.length = 4; x[1] = t.p; mudou = true; } });
       if (p.s.length !== antes) mudou = true;
       if (p.s.length) p.min = Math.min.apply(null, p.s.map(function (x) { return x[1]; }));
-      VIVO[p.i] = { ok: p.s.length > 0, conf: true, mudou: mudou }; cb(VIVO[p.i]);
+      VIVO[p.i] = { ok: p.s.length > 0, conf: true, mudou: mudou, fotos: fotos }; cb(VIVO[p.i]);
     }).catch(function () { cb({ ok: true, conf: false }); });
   }
 
@@ -214,9 +227,10 @@
   function pontua(p) {
     if (!p.s.length || (VIVO[p.i] && !VIVO[p.i].ok)) return -1;
     if (E.quem && p.g !== 'U' && p.g !== E.quem) return -1;
-    if (E.teto && p.min > E.teto) return -1;
+    if (!modoDec() && !frascos(p).length) return -1;                       // frasco lacrado primeiro
+    if (E.teto && (modoDec() ? p.min : minFr(p)) > E.teto) return -1;
     if (E.tipo && p.t !== E.tipo) return -1;
-    if (E.modo === 'provar' && !p.s.some(function (s) { return s[2]; })) return -1;
+    if (modoDec() && !decs(p).length) return -1;
     if (E.ref && E.ref === p.i) return -1;
     var s = 10, q = QDOK[E.quando];
     E.est.forEach(function (k) { var f = forcaEstilo(p, k); s += f; if (f < 20) s -= 30; });
@@ -243,13 +257,14 @@
     l.sort(function (a, b) { return b[0] - a[0] || a[1].min - b[1].min; });
     return l;
   }
-  function tamanhoIdeal(p, ia) {  // o maior tamanho que cabe no limite; sem limite: o primeiro decant (para provar) ou o menor
-    var ok = p.s.filter(function (s) { return !E.teto || s[1] <= E.teto; });
+  function tamanhoIdeal(p, ia) {  // frasco lacrado (o maior que cabe no valor); no modo decant, o menor decant que cabe
     if (!p.s.length) return [0, 0, 0, ''];
     if (ia && MLIA[p.i]) { var m = p.s.filter(function (s) { return s[0] === MLIA[p.i]; })[0]; if (m) return m; }
-    if (!ok.length) return p.s[0];
-    if (E.modo === 'presente') return ok[ok.length - 1];
-    if (!E.teto || E.modo === 'provar') return ok[0];
+    var dec = modoDec() || DECV[p.i], lst = dec ? decs(p) : frascos(p);
+    if (!lst.length) lst = p.s;
+    var ok = lst.filter(function (s) { return !E.teto || s[1] <= E.teto; });
+    if (!ok.length) return dec ? lst[0] : lst[lst.length - 1];
+    if (dec && E.modo !== 'presente') return ok[0];
     return ok[ok.length - 1];
   }
   function borrifadas(p, qdo) {
@@ -294,7 +309,7 @@
       '<button type="button" class="lbcn-re">Recomeçar</button><button type="button" class="lbcn-x" aria-label="Fechar o concierge"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3L3 15"/></svg></button></header>' +
       '<div class="lbcn-c" aria-live="polite"></div>' +
       '<p class="lbcn-pv" hidden>Não escreva dados pessoais. As perguntas ficam guardadas sem identificação, para melhorar o atendimento.</p>' +
-      '<form class="lbcn-f"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Escreva o que procura" placeholder="Escreva: doce para a noite até R$ 100"><button type="submit" aria-label="Enviar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></form>' +
+      '<form class="lbcn-f"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Escreva o que procura" placeholder="Escreva: doce para a noite até R$ 300"><button type="submit" aria-label="Enviar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></form>' +
       '<div class="lbcn-d" hidden></div></div>';
     d.body.appendChild(EL);
     CONV = EL.querySelector('.lbcn-c');
@@ -344,10 +359,10 @@
       if (E.passo < 4) return diz('<p>Até quanto você quer investir no presente?</p>', chips(TETOS, 'teto'));
       return resultado();
     }
-    if (E.passo < 1) return diz('<p>' + (m === 'provar' ? 'Boa escolha: com o decant você usa o perfume por vários dias antes de decidir pelo frasco. ' : '') + 'Para começar: você prefere perfumes…</p>', chips([['M', 'Masculinos'], ['F', 'Femininos'], ['', 'Tanto faz']], 'quem'));
+    if (E.passo < 1) return diz('<p>' + (m === 'provar' ? 'Boa escolha. ' + DECANT + ' Com ele você usa o perfume por vários dias antes de decidir pelo frasco. ' : '') + 'Para começar: você prefere perfumes…</p>', chips([['M', 'Masculinos'], ['F', 'Femininos'], ['', 'Tanto faz']], 'quem'));
     if (E.passo < 2) return diz('<p>Como você quer cheirar? Escolha até dois estilos.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }).concat([['?', 'Não sei, me explica']]), 'est', true));
     if (E.passo < 3) return diz('<p>Para quando é esse perfume?</p>', chips(QDO.map(function (q) { return [q[0], q[1]]; }), 'quando'));
-    if (E.passo < 4) return diz('<p>Até quanto você quer investir agora?</p>', chips(m === 'provar' ? [[50, 'Até R$ 50 por decant'], [100, 'Até R$ 100 por decant'], [0, 'Sem limite']] : TETOS, 'teto'));
+    if (E.passo < 4) return diz('<p>' + (m === 'provar' ? 'Até quanto por decant?' : 'Até quanto você quer investir no frasco?') + '</p>', chips(m === 'provar' ? TETOS_DEC : TETOS, 'teto'));
     resultado();
   }
   function resumo() {
@@ -363,21 +378,33 @@
     if (E.teto) r.push('até ' + brl(E.teto).replace(',00', ''));
     return r.join(' · ');
   }
-  var LISTA = [], VISTOS = 0;
+  var LISTA = [], VISTOS = 0, DECV = {}, DECX = 0;
+  function botoesTam(p, t, mostraDec) {
+    var fr = frascos(p), dc = decs(p), lst = (mostraDec || !fr.length) ? fr.concat(dc) : fr;
+    return '<div class="lbcn-rs">' + lst.map(function (s) { return '<button type="button" data-a="tam" data-s="' + s[3] + '"' + (s === t ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + s[0] + ' ml</b><span>' + brl(s[1]) + '</span><small>' + (s[2] ? 'decant' : 'lacrado') + '</small></button>'; }).join('') + '</div>' +
+      (!mostraDec && fr.length && dc.length ? '<button type="button" class="lbcn-vd" data-a="vdec">Prefere provar antes? Ver decants</button>' : '') +
+      (mostraDec && dc.length && !DECX ? '<p class="lbcn-dx">' + DECANT + ' ' + DECANT_PRA + '</p>' : '');
+  }
+  function rotAdd(s) { return 'Adicionar ' + (s[2] ? 'decant ' : 'frasco ') + s[0] + ' ml · ' + brl(s[1]); }
   function cartao(p, ia) {
     var t = tamanhoIdeal(p, ia), mot = ia ? [] : porques(p), b = borrifadas(p, E.quando), usos = Math.round(rende(t[0]) / 10);
-    return '<article class="lbcn-r" data-id="' + p.i + '"><a class="lbcn-ri" href="' + esc(p.u) + '"><img loading="lazy" src="' + esc(foto(p)) + '" alt="' + esc(nomeC(p)) + '"></a>' +
+    var mostraDec = modoDec() || !!DECV[p.i] || !!t[2];
+    return '<article class="lbcn-r" data-id="' + p.i + '"' + (ia ? ' data-ia="1"' : '') + '><a class="lbcn-ri" href="' + esc(p.u) + '"><img loading="lazy" src="' + esc(fotoTam(p, t)) + '" alt="' + esc(nomeC(p)) + '"></a>' +
       '<div class="lbcn-rt"><span class="lbcn-rm">' + esc(p.m) + ' · ' + { A: 'árabe', N: 'nicho', I: 'importado' }[p.t] + '</span><h3>' + esc(p.n) + '</h3>' +
       '<p class="lbcn-rn">' + esc(lista(p.notas[0].slice(0, 2).concat(p.notas[2].slice(0, 2)).slice(0, 4))) + '</p></div>' +
       (mot.length ? '<ul class="lbcn-rq"><li class="lbcn-rk">Por que este</li>' + mot.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="lbcn-rb"><b>' + b.n + ' borrifadas</b>' + (E.quando ? ' para ' + QDOK[E.quando][1].toLowerCase() : ' no dia a dia') + (b.por ? ': ' + b.por : '') + '. O de ' + t[0] + ' ml rende cerca de ' + usos + ' usos.</p>' +
-      '<div class="lbcn-rs">' + p.s.map(function (s) { return '<button type="button" data-a="tam" data-s="' + s[3] + '"' + (s === t ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + s[0] + ' ml</b><span>' + brl(s[1]) + '</span></button>'; }).join('') + '</div>' +
+      botoesTam(p, t, mostraDec) +
       '<p class="lbcn-rv"' + (VIVO[p.i] && VIVO[p.i].conf ? '' : ' hidden') + '><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7.5l3 3 6-7"/></svg>Estoque e preço conferidos agora</p>' +
-      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">Adicionar ' + t[0] + ' ml · ' + brl(t[1]) + '</button><button type="button" class="lbcn-mais" data-a="det">Me explica este perfume</button></div></article>';
+      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">' + rotAdd(t) + '</button><button type="button" class="lbcn-mais" data-a="det">Me explica este perfume</button></div></article>';
   }
   function resultado() {
     LISTA = escolhe(); VISTOS = 0;
     if (!LISTA.length) {
+      if (!modoDec() && E.teto) {                    // nenhum frasco cabe no valor: aí sim entra o decant
+        var dd = E; E = JSON.parse(JSON.stringify(dd)); E.dec = 1; var temDec = escolhe().length; E = dd;
+        if (temDec) { diz('<p>Com até ' + brl(E.teto).replace(',00', '') + ' o frasco lacrado desses perfumes ainda não cabe. Posso te mostrar em decant: ' + DECANT + ' ' + DECANT_PRA + '</p>', chips([['dec', 'Ver em decant'], ['teto', 'Mudar o valor'], ['zap', 'Falar com a loja']], 'ajuste')); return; }
+      }
       diz('<p>Com tudo isso junto eu não achei nenhum perfume à venda. Posso tirar o limite de valor ou trocar o estilo.</p>', chips([['teto', 'Tirar o limite de valor'], ['est', 'Trocar o estilo'], ['zap', 'Falar com a loja']], 'ajuste'));
       return;
     }
@@ -391,6 +418,7 @@
     lote.forEach(function (x) { confere(x[1], b); });
     var op = [];
     if (VISTOS < LISTA.length && VISTOS < 12) op.push(['mais', 'Ver mais três']);
+    if (!modoDec()) op.push(['dec', 'Prefiro provar antes (decant)']);
     op.push(['est', 'Trocar o estilo'], ['quando', 'Trocar a ocasião'], ['teto', 'Mudar o valor'], ['zap', 'Falar com a loja']);
     var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = chips(op, 'ajuste'); CONV.appendChild(o);
     var rs = CONV.querySelectorAll('.lbcn-res'); rola(VISTOS <= 3 && rs.length ? rs[rs.length - 1] : b);
@@ -407,10 +435,17 @@
         return;
       }
       if (r.mudou) { var t2 = d.createElement('div'); t2.innerHTML = cartao(p, ia); art.parentNode.replaceChild(t2.firstChild, art); }
-      else if (r.conf) { var selo = art.querySelector('.lbcn-rv'); if (selo) selo.hidden = false; }
+      else { if (r.conf) { var selo = art.querySelector('.lbcn-rv'); if (selo) selo.hidden = false; } trocaFoto(art, p); }
     });
   }
   function foca() { var i = EL.querySelector('.lbcn-f input'); try { i.focus({ preventScroll: true }); } catch (e) {} }
+  // a foto acompanha o tamanho escolhido: decant mostra a foto do decant do anúncio
+  function trocaFoto(art, p) {
+    var b = art.querySelector('[data-a="tam"][aria-pressed="true"]'), s = b && p.s.filter(function (x) { return x[3] === b.getAttribute('data-s'); })[0], im = art.querySelector('.lbcn-ri img, .lbcn-ef img');
+    if (!im || !s) return;
+    var nova = fotoTam(p, s, art.classList.contains('lbcn-e') ? '600x700' : '300x300');
+    if (im.getAttribute('src') !== nova) im.setAttribute('src', nova);
+  }
 
   function clique(ev) {
     var t = ev.target.closest ? ev.target.closest('[data-a]') : null; if (!t) return;
@@ -433,8 +468,8 @@
     else if (a === 'quando') { E.quando = v; eu(rot); E.passo = Math.max(E.passo, 3); diz('<p>' + esc(QDOK[v][3]) + '</p>'); if (E.passo >= 4 || LISTA.length) { E.passo = 4; resultado(); } else pergunta(); }
     else if (a === 'teto') {
       E.teto = +v; eu(rot); E.passo = 4;
-      if (E.teto && E.teto <= 50) diz('<p>Com até R$ 50 você leva um decant de 5 ml: são cerca de 90 borrifadas, uns 9 usos. É o jeito certo de conhecer um perfume na pele antes do frasco.</p>');
-      else if (E.teto && E.teto <= 100) diz('<p>Nessa faixa cabem decants de 10 ml (cerca de 18 usos) da maioria dos perfumes.</p>');
+      if (modoDec() && E.teto && E.teto <= 50) diz('<p>Com até R$ 50 você leva um decant de 5 ml: são cerca de 90 borrifadas, uns 9 usos. É o jeito certo de conhecer um perfume na pele antes do frasco.</p>');
+      else if (modoDec() && E.teto && E.teto <= 100) diz('<p>Nessa faixa cabem decants de 10 ml (cerca de 18 usos) da maioria dos perfumes.</p>');
       resultado();
     }
     else if (a === 'estilop') {
@@ -451,13 +486,21 @@
       if (v === 'mais') mais();
       else if (v === 'est') { E.est = []; E.passo = 1; diz('<p>Vamos trocar. Como você quer cheirar? Escolha até dois estilos.</p>', chips(EST.map(function (e) { return [e[0], e[1]]; }), 'est', true)); E.passo = 4; }
       else if (v === 'quando') diz('<p>Para quando é esse perfume?</p>', chips(QDO.map(function (q) { return [q[0], q[1]]; }), 'quando'));
-      else if (v === 'teto') diz('<p>Até quanto você quer investir?</p>', chips(TETOS, 'teto'));
+      else if (v === 'teto') diz('<p>Até quanto você quer investir?</p>', chips(modoDec() ? TETOS_DEC : TETOS, 'teto'));
       else if (v === 'zap') diz('<p>Nevander e Carla respondem pelo WhatsApp e indicam pelo seu gosto.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>');
+      else if (v === 'dec') { E.dec = 1; if (E.teto && E.teto > 150) E.teto = 0; DECX = 1; diz('<p>' + DECANT + ' ' + DECANT_PRA + ' Comprando 3 decants você ganha 5% de desconto; 6, 10%; 9, 15%.</p>'); resultado(); }
+    }
+    else if (a === 'vdec') {
+      var av = t.closest('[data-id]'), pv = POR[av.getAttribute('data-id')]; DECV[pv.i] = 1;
+      var nv = d.createElement('div'); nv.innerHTML = av.classList.contains('lbcn-e') ? '' : cartao(pv, av.getAttribute('data-ia') === '1');
+      if (nv.firstChild) { av.parentNode.replaceChild(nv.firstChild, av); DECX = 1; }
+      else { t.insertAdjacentHTML('afterend', '<p class="lbcn-dx">' + DECANT + ' ' + DECANT_PRA + '</p>'); var rs = av.querySelector('.lbcn-rs'); rs.outerHTML = botoesTam(pv, tamanhoIdeal(pv), true).replace(/<button type="button" class="lbcn-vd"[^>]*>[^<]*<\/button>|<p class="lbcn-dx">[^<]*<\/p>/g, ''); t.parentNode.removeChild(t); }
     }
     else if (a === 'tam') {
       var art = t.closest('[data-id]'), p = POR[art.getAttribute('data-id')], s = p.s.filter(function (x) { return x[3] === t.getAttribute('data-s'); })[0];
       [].forEach.call(t.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
-      var bt = art.querySelector('.lbcn-add'); bt.disabled = false; bt.classList.remove('ok'); bt.textContent = 'Adicionar ' + s[0] + ' ml · ' + brl(s[1]);
+      var bt = art.querySelector('.lbcn-add'); bt.disabled = false; bt.classList.remove('ok'); bt.textContent = rotAdd(s);
+      trocaFoto(art, p);
     }
     else if (a === 'add') {
       var ar = t.closest('[data-id]'), sel2 = ar.querySelector('[data-a="tam"][aria-pressed="true"]');
@@ -520,7 +563,7 @@
     var rls = CONV.querySelectorAll('.lbcn-rl'), ult = rls.length ? rls[rls.length - 1] : null;
     var vis = ult ? [].map.call(ult.querySelectorAll('[data-id]'), function (a) { return a.getAttribute('data-id'); }) : [];
     var c = achaPerfume(t).map(function (p) { return p.i; }).slice(0, 4).concat(LISTA.slice(0, 8).map(function (x) { return x[1].i; }));
-    var corpo = { q: t.slice(0, 400), h: HIST.slice(-6), e: { quem: E.quem, est: E.est, quando: E.quando, teto: E.teto, tipo: E.tipo, modo: E.modo }, c: c, v: vis.slice(0, 6), f: foco || '', p: perfil(), s: sessao() };
+    var corpo = { q: t.slice(0, 400), h: HIST.slice(-6), e: { quem: E.quem, est: E.est, quando: E.quando, teto: E.teto, tipo: E.tipo, modo: E.modo, dec: E.dec ? 1 : 0 }, c: c, v: vis.slice(0, 6), f: foco || '', p: perfil(), s: sessao() };
     var feito = false, tm = setTimeout(function () { if (feito) return; feito = true; tira(pensa); iaOff('lenta', 3); livreLocal(t); }, 45000);
     // o consultor lê o catálogo inteiro e as fichas: mostra em que etapa está
     [[4000, 'Lendo as fichas e o que quem usa diz…'], [11000, 'Montando a melhor resposta para você…']].forEach(function (x) {
@@ -620,11 +663,11 @@
   function fichaHtml(p, k) {
     var b = borrifadas(p, E.quando), t = tamanhoIdeal(p), evo = k.evo || {}, pir = k.pir || {}, dura = k.dura || {}, fic = k.ficha || {};
     var h = '<button type="button" class="lbcn-v" data-a="volta"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Voltar à conversa</button>' +
-      '<article class="lbcn-e" data-id="' + p.i + '"><div class="lbcn-ef"><img src="' + esc(foto(p, '600x700')) + '" alt="' + esc(nomeC(p)) + '"></div>' +
+      '<article class="lbcn-e" data-id="' + p.i + '"><div class="lbcn-ef"><img src="' + esc(fotoTam(p, t, '600x700')) + '" alt="' + esc(nomeC(p)) + '"></div>' +
       '<span class="lbcn-rm">' + esc(p.m) + ' · ' + { A: 'perfume árabe', N: 'perfume de nicho', I: 'perfume importado' }[p.t] + (p.c ? ' · ' + esc(p.c) : '') + '</span><h3>' + esc(p.n) + '</h3>' +
       '<p class="lbcn-es">' + esc(p.fams.slice(0, 3).join(' · ').toLowerCase()) + '</p>' +
-      '<div class="lbcn-rs">' + p.s.map(function (s) { return '<button type="button" data-a="tam" data-s="' + s[3] + '"' + (s === t ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + s[0] + ' ml</b><span>' + brl(s[1]) + '</span></button>'; }).join('') + '</div>' +
-      (p.s.length ? '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">Adicionar ' + t[0] + ' ml · ' + brl(t[1]) + '</button></div>' : '<p class="lbcn-mi">Este perfume ficou sem estoque agora há pouco. Veja os da mesma linha logo abaixo.</p>') +
+      botoesTam(p, t, modoDec() || !!DECV[p.i] || !!t[2]) +
+      (p.s.length ? '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="add">' + rotAdd(t) + '</button></div>' : '<p class="lbcn-mi">Este perfume ficou sem estoque agora há pouco. Veja os da mesma linha logo abaixo.</p>') +
       (VIVO[p.i] && VIVO[p.i].conf && p.s.length ? '<p class="lbcn-rv"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7.5l3 3 6-7"/></svg>Estoque e preço conferidos agora</p>' : '');
     h += bloco('Em poucas palavras', k.sen ? '<p>' + esc(k.sen) + '</p>' : '');
     var cam = '';
@@ -637,11 +680,12 @@
     h += bloco('As notas e o papel de cada uma', cam);
     h += bloco('Quando usar', (k.qd ? '<p>' + esc(k.qd) + '</p>' : '') + (dura.est || dura.oc ? '<p class="lbcn-mi">' + (dura.est ? '<b>Melhores estações:</b> ' + esc(dura.est) + '. ' : '') + (dura.oc ? '<b>Ocasiões:</b> ' + esc(dura.oc) + '.' : '') + '</p>' : ''));
     var fx = dura.fix || '', pj = dura.proj || '';
-    h += bloco('Quanto dura e o quanto aparece', (fx || pj ? '<p>' + (fx ? '<b>Fixação ' + esc(fx) + '</b>: ' + (p.x >= 4 ? 'aguenta o dia ou a noite inteira na maioria das peles' : p.x === 3 ? 'dura algumas boas horas; vale um retoque se o dia for longo' : 'é mais passageiro; leve o decant para retocar') + '. ' : '') +
+    h += bloco('Quanto dura e o quanto aparece', (fx || pj ? '<p>' + (fx ? '<b>Fixação ' + esc(fx) + '</b>: ' + (p.x >= 4 ? 'aguenta o dia ou a noite inteira na maioria das peles' : p.x === 3 ? 'dura algumas boas horas; num dia longo, um retoque deixa tudo perfeito' : 'é leve e confortável na pele; num dia longo, um retoque deixa tudo perfeito') + '. ' : '') +
       (pj ? '<b>Projeção ' + esc(pj) + '</b>: ' + (p.j >= 4 ? 'as pessoas sentem a alguns passos de você' : p.j === 3 ? 'quem está por perto sente, sem exagero' : 'fica perto da pele, para quem chega junto') + '.' : '') + '</p><p class="lbcn-mi">Fixação e projeção variam com a pele, o clima e a quantidade aplicada.</p>' : ''));
     h += bloco('Quantas borrifadas', '<p><b>' + b.n + ' borrifadas</b>' + (E.quando ? ' para ' + QDOK[E.quando][1].toLowerCase() : ' no dia a dia') + (b.por ? ', porque ' + b.por : '') + '. A medida da casa é 10 no dia a dia e até 20 para eventos e quando você quer ser notado; com 2 ou 3 o perfume não projeta e some rápido.</p><p class="lbcn-mi">Borrife a um palmo da pele: pescoço, nuca, atrás das orelhas, peito e pulsos. Não esfregue, isso atrapalha a evolução das notas.</p>');
-    h += bloco('Qual tamanho levar', '<ul class="lbcn-tm">' + p.s.map(function (s) { var u = Math.round(rende(s[0]) / 10); return '<li><b>' + s[0] + ' ml</b><span>cerca de ' + rende(s[0]) + ' borrifadas · ' + u + ' usos</span><span>' + brl(s[1]) + ' · ' + brl(s[1] / u) + ' por uso</span></li>'; }).join('') + '</ul>' +
-      '<p class="lbcn-mi">' + (p.s.some(function (s) { return s[2]; }) ? 'Ainda não conhece? Comece pelo menor decant e veja como ele fica na sua pele. Já conhece? O tamanho maior sai mais em conta por uso.' : 'Este perfume é vendido no frasco.') + '</p>');
+    h += bloco('Qual tamanho levar', '<ul class="lbcn-tm">' + frascos(p).concat(decs(p)).map(function (s) { var u = Math.round(rende(s[0]) / 10); return '<li><b>' + (s[2] ? 'Decant ' : 'Frasco lacrado ') + s[0] + ' ml</b><span>cerca de ' + rende(s[0]) + ' borrifadas · ' + u + ' usos</span><span>' + brl(s[1]) + ' · ' + brl(s[1] / u) + ' por uso</span></li>'; }).join('') + '</ul>' +
+      (frascos(p).length ? '<p class="lbcn-mi">O frasco lacrado sai bem mais em conta por uso. E quem leva o frasco pode pedir um decant de 3 ml grátis do mesmo perfume para testar antes de abrir o lacre.</p>' : '') +
+      (decs(p).length ? '<p class="lbcn-mi"><b>Decant:</b> ' + DECANT + ' ' + DECANT_PRA + '</p>' : ''));
     h += bloco('Para quem é', (fic.quem ? '<p>' + esc(fic.quem.charAt(0).toUpperCase() + fic.quem.slice(1)) + '.</p>' : '') + (k.pq ? '<p>' + esc(k.pq) + '</p>' : '') + (k.imp ? '<p class="lbcn-ci"><b>Nossa impressão.</b> ' + esc(k.imp) + '</p>' : ''));
     var par = (k.par_ids || []).map(function (i) { return POR[i]; }).filter(Boolean).slice(0, 4);
     h += bloco('Com o que ele parece', (k.par ? '<p>' + esc(k.par) + '</p>' : '') + (par.length ? '<p class="lbcn-mi">Na mesma linha, à venda na loja:</p><div class="lbcn-o lbcn-pp">' + chips(par.map(function (q) { return [q.i, nomeC(q) + ' · ' + brl(q.min)]; }), 'pick') + '</div>' : ''));
