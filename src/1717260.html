@@ -174,59 +174,85 @@ return best;
    (a base do robô vem na ordem de relevância da loja; produto com "a partir de" = tem decants) */
 function soDecant(q) { var t=termos(q); return t.length > 0 && t.some(function (w) { return /^decants?$/.test(w); }) && t.every(function (w) { return opcional(w) || /^(5|10|30|3)$/.test(w); }); }
 function decantsTop() { return itens ? itens.filter(function (it) { return !it.sec && /^Perfume/.test(it.x[0]) && it.x[4]; }).slice(0, MAX) : []; }
-/* 07/12/2026 (pedido do Nevander; relatório de buscas: "59 90"): BUSCA POR PREÇO.
-   Quem digita um preço ("59,90", "59 90", "R$ 80", "100 reais", "até 100", "de 50 a 100", "entre 100 e 200", "acima de 500")
-   vê TODOS os perfumes que têm algum tamanho nessa faixa, do maior para o menor preço, com os tamanhos que cabem
-   (tocar no tamanho põe na sacola, como nas outras sugestões). Palavras junto filtram: "lattafa até 150", "feminino até 100",
-   "doce até 80", "noite até 150", "decant até 50", "10ml até 60", "frasco até 300", "creme até 80", "relógio até 2000".
-   Número sem sinal de preço continua sendo nome de produto (212, 540, 1 Million, Polo 67, L.12.12, 5 ml, 39,5mm).
+/* 07/12/2026 (pedidos do Nevander; relatório de buscas: "59 90"): BUSCA POR PREÇO E TAMANHO.
+   Preço: "59,90", "59 90", "R$ 80", "100 reais", "até 100", "de 50 a 100", "entre 100 e 200", "acima de 500".
+   Tamanho: "200ml", "100 ml", "até 30ml", "acima de 100ml", "de 50 a 100ml"; junto com preço: "200ml 300 reais", "100ml até 400", "200ml 300".
+   Ordem: do maior para o menor preço (pedido do Nevander); "barato", "mais em conta" = do menor para o maior;
+   "custo-benefício", "preço por ml" = do menor para o maior preço por ml (mostra o R$ por ml).
+   Mostra TODOS os perfumes que têm algum tamanho no filtro, só com os tamanhos que cabem (tocar no tamanho põe na sacola).
+   Palavras junto filtram: marca ("lattafa até 150"), para quem ("feminino"), família ("doce"), dia/noite, frio/calor,
+   "decant"/"frasco", "creme", "relógio". Sem nada no filtro, mostra o mais perto: "200ml até 300" (a loja não tem) mostra
+   os 200 ml mais em conta; "250ml" (a loja não tem esse tamanho) mostra o tamanho mais próximo (200 ml).
+   Número sem sinal continua sendo nome de produto (212, 540, 1 Million, Polo 67, L.12.12, 39,5mm).
    Não baixa nada novo: usa o índice da busca e a base de tamanhos/preços que o site já guarda (lbFil1, a mesma dos filtros);
-   sem a base, usa o "a partir de" do índice e pede a base ao motor dos filtros. A lista aparece de 30 em 30 ao rolar. */
+   sem a base, pede a base ao motor dos filtros. A lista aparece de 30 em 30 ao rolar. */
 var CENTAVOS=' 90 99 00 50 95 ';
-var PRECO_FORA=' r rs reais real conto contos preco precos valor valores barato baratos barata baratas bom boa bons boas cheiroso cheirosos cheirosa cheirosas mais menos ate abaixo acima entre maximo max no por faixa custa custando quero um uma uns umas algum alguma algo opcao opcoes ou partir maior menor que melhor melhores vendido vendidos top lancamento lancamentos novo novos novidade novidades promocao promocoes oferta ofertas desconto presente presentes bonito bonitos gostoso gostosos cheiro ';
+var PRECO_FORA=' r rs reais real conto contos preco precos valor valores barato baratos barata baratas baratinho baratinhos baratinha baratinhas caro caros cara caras conta custo beneficio economico economicos economica economicas rende bom boa bons boas cheiroso cheirosos cheirosa cheirosas mais menos ate abaixo acima entre maximo max no por faixa custa custando quero um uma uns umas algum alguma algo opcao opcoes ou partir maior menor maiores menores que melhor melhores vendido vendidos top lancamento lancamentos novo novos novidade novidades promocao promocoes oferta ofertas desconto presente presentes bonito bonitos gostoso gostosos cheiro tamanho tamanhos em na nas nos num numa pro ';
 /* palavras que filtram pela base dos filtros: [palavra, campo da base (12 para quem, 11 família, 13 dia/noite, 14 estação), códigos aceitos] */
 var ATR=[[/^(masculin[oa]s?|homem|homens)$/, 12, 'mc'], [/^(feminin[oa]s?|mulher|mulheres)$/, 12, 'fc'], [/^(unissex|unisex|compartilhave(l|is))$/, 12, 'c'],
   [/^doces?$/, 11, 'd'], [/^(baunilha|vanil+a|vanille)$/, 11, 'b'], [/^amadeirad[oa]s?$/, 11, 'w'], [/^(oriental|orientais|ambar|ambarad[oa]s?)$/, 11, 'o'],
   [/^(floral|florais|flores|florid[oa]s?)$/, 11, 'f'], [/^(frutad[oa]s?|frutal|frutais|frutas?)$/, 11, 'r'], [/^(fresc[oa]s?|citric[oa]s?|citrus)$/, 11, 'c'],
   [/^aquatic[oa]s?$/, 11, 'q'], [/^aromatic[oa]s?$/, 11, 'a'], [/^especiad[oa]s?$/, 11, 'e'], [/^(couro|tabaco)$/, 11, 'l'], [/^(atalcad[oa]s?|limpo)$/, 11, 't'],
   [/^(noite|noturn[oa]s?|balada)$/, 13, 'nv'], [/^(dia|diurn[oa]s?)$/, 13, 'dv'], [/^(frio|inverno)$/, 14, 'f'], [/^(calor|verao)$/, 14, 'c']];
-/* devolve {lo, hi, mls, resto} ou null quando não há preço na busca */
+var CMP_MENOR=/(\bate|\babaixo de|\bmenos de|\bno maximo|\bmaximo|\bmax|\bmenor que|<=?|\bpor) ?(r ?\$|rs)? ?$/;
+var CMP_MAIOR=/(\bacima de|\bmais de|\ba partir de|\bmaior que|\bacima|>=?) ?(r ?\$|rs)? ?$/;
+var LIGA=/^ ?(a|ao|ate|e|-) ?(r ?\$|rs)? ?$/;
+/* devolve {lo, hi, tam: {ex, lo, hi, tem}, ord, resto} ou null quando a busca não tem preço, tamanho nem pedido de ordem */
 function faixa(q) {
-var s=' ' + String(q).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ') + ' ';
-if (!/\d/.test(s)) return null;
-var re=/(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2})(?!\d)|\.(\d{2})(?![\d.]))?/g, m, ns = [], mls = [], tira = [];
+var s=' ' + String(q).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ') + ' ';
+var ord=/\bcusto ?-?beneficio|\bpor ml\b|\brende mais\b/.test(s) ? 2 : /\bbaratinh|\bbarat[oa]s?\b|\bem conta\b|\bmenor(es)? preco|\beconomic[oa]s?\b/.test(s) ? 1 : 0;
+var caro=/\bmais car[oa]s?\b|\bmaior(es)? preco/.test(s);
+if (!ord && !caro && !/\d/.test(s)) return null;
+var re=/(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2})(?!\d)|\.(\d{2})(?![\d.]))?/g, m, ns = [], tira = [], i;
+var tam={ ex: [], lo: 0, hi: Infinity, tem: false }, ult = null;
 while ((m = re.exec(s))) {
 var a=m.index, b = a + m[0].length, c = m[2] != null ? m[2] : m[3], antes = s.slice(0, a), dep = s.slice(b);
 var v=+m[1].replace(/\./g, '') + (c ? +c / Math.pow(10, c.length) : 0);
-if (/^ ?ml\b/.test(dep)) { mls.push(v); tira.push([a, b + dep.indexOf('ml') + 2]); continue; }
+var ml=dep.match(/^ ?(ml|mls|mililitros?)\b/);
+if (ml) {
+/* tamanho: "200ml", "até 30ml", "acima de 100ml", "de 50 a 100ml", "50ml a 100ml" */
+var fim=b + ml[0].length, pn = ns[ns.length - 1];
+tira.push([a, fim]);
+if (v > 0 && v <= 1000) {
+tam.tem = true;
+if (ult && /^ ?(a|ao|ate|e|-) ?$/.test(s.slice(ult.b, a))) { tam.ex.splice(tam.ex.indexOf(ult.v), 1); tam.lo = Math.min(ult.v, v); tam.hi = Math.max(ult.v, v); }
+else if (pn && !pn.s && /^ ?(a|ao|ate|e|-) ?$/.test(s.slice(pn.b, a))) { ns.pop(); tira.push([pn.a, pn.b]); tam.lo = Math.min(pn.v, v); tam.hi = Math.max(pn.v, v); }
+else if (CMP_MENOR.test(antes) && !/\bpor ?$/.test(antes)) tam.hi = v;
+else if (CMP_MAIOR.test(antes)) tam.lo = v;
+else tam.ex.push(v);
+ult = { v: v, b: fim };
+}
+continue;
+}
 var din=/(r ?\$|\brs) ?$/.test(antes) || /^ ?(reais|real\b|rs\b|r ?\$|contos?\b|pila)/.test(dep);
-var menor=/(\bate|\babaixo de|\bmenos de|\bno maximo|\bmaximo|\bmax|\bmenor que|<=?|\bpor) ?(r ?\$|rs)? ?$/.test(antes);
-var maior=/(\bacima de|\bmais de|\ba partir de|\bmaior que|\bacima|>=?) ?(r ?\$|rs)? ?$/.test(antes);
+var menor=CMP_MENOR.test(antes), maior = CMP_MAIOR.test(antes);
 /* colado em letra ou ponto (T137.427, L.12.12, 212vip, 39mm, 9pm, 5x7): é nome/código, não preço */
 if (!din && !menor && !maior && (/[a-z.]$/.test(antes) || /^[a-z]/.test(dep))) continue;
-var cent=false, c2 = !c && dep.match(/^ (\d{2})(?![\d,.]| ?ml\b)/);
+var cent=false, c2 = !c && dep.match(/^ (\d{2})(?![\d,.]| ?(ml|mls|mililitros?)\b)/);
 /* "59 90" = R$ 59,90 (só com os finais de preço de verdade: 90, 99, 00, 50, 95) */
 if (c2 && CENTAVOS.indexOf(' ' + c2[1] + ' ') > -1) { v += +c2[1] / 100; b += 3; re.lastIndex = b; cent = true; }
 var sinal=din || menor || maior || cent || (m[2] != null && (m[2].length === 2 || !dep.trim())) || (m[3] != null && CENTAVOS.indexOf(' ' + m[3] + ' ') > -1);
-ns.push({ v: v, a: a, b: b, s: sinal, maior: maior, antes: antes });
+ns.push({ v: v, a: a, b: b, s: sinal, maior: maior, antes: antes, cru: c || cent ? '' : m[1].replace(/\./g, '') });
 }
-var lo=0, hi = 0, usa = [], i;
+var lo=0, hi = Infinity, usa = [];
 for (i = 0; i + 1 < ns.length && !usa.length; i++) {
 var n1=ns[i], n2 = ns[i + 1];
-if (!/^ ?(e|a|ao|ate|-) ?(r ?\$|rs)? ?$/.test(s.slice(n1.b, n2.a))) continue;
+if (!LIGA.test(s.slice(n1.b, n2.a))) continue;
 if (/(\bentre|\bde) ?(r ?\$|rs)? ?$/.test(n1.antes) || n1.s || n2.s) { lo = Math.min(n1.v, n2.v); hi = Math.max(n1.v, n2.v); usa = [n1, n2]; }
 }
 if (!usa.length) {
 for (i = 0; i < ns.length && !usa.length; i++) if (ns[i].s) usa = [ns[i]];
-if (!usa.length) return null;
-if (usa[0].maior) { lo = usa[0].v; hi = Infinity; } else hi = usa[0].v;
+/* com tamanho, número solto que não é nome de produto vira preço: "200ml 300" = 200 ml até R$ 300 ("212 vip 100ml" continua 212) */
+if (!usa.length && tam.tem) for (i = 0; i < ns.length && !usa.length; i++) if (ns[i].cru && ns[i].v >= 20 && !voc[ns[i].cru]) usa = [ns[i]];
+if (usa.length) { if (usa[0].maior) lo = usa[0].v; else hi = usa[0].v; }
 }
-if (hi < 10) return null; /* "até 1" enquanto a pessoa ainda digita "até 100" */
+if (usa.length && hi < 10) { usa = []; lo = 0; hi = Infinity; } /* "até 1" enquanto a pessoa ainda digita "até 100" */
+if (!usa.length && !tam.tem && !ord && !caro) return null;
 usa.forEach(function (n) { tira.push([n.a, n.b]); });
 tira.sort(function (x, y) { return y[0] - x[0]; });
 var r=s;
 tira.forEach(function (t) { r = r.slice(0, t[0]) + ' ' + r.slice(t[1]); });
-return { lo: lo, hi: hi, mls: mls, resto: r };
+return { lo: lo, hi: hi, tam: tam, ord: ord, resto: r };
 }
 var BASE=null, BASEt = null, pediuBase = 0;
 function baseFiltros() {
@@ -238,45 +264,67 @@ try { (JSON.parse(j).p || []).forEach(function (r) { mp[r[1]] = r; }); BASE = mp
 return BASE;
 }
 function pedirBase() {
-if (pediuBase || !window.__lbfM || !window.__lbfM.dados) return;
+if (pediuBase) return;
 pediuBase = 1;
+function volta() { if (atual && faixa(atual)) mostrar(atual); }
+if (!window.__lbfM || !window.__lbfM.dados) { pediuBase = 2; return; }
 try {
 window.__lbfM.dados().then(function (d) {
 if (!BASE && d && d.p) { var mp={}; d.p.forEach(function (r) { mp[r[1]] = r; }); BASE = mp; BASEt = lsGet('lbFil1t'); }
-if (atual && faixa(atual)) mostrar(atual);
-}, function () {});
-} catch (e) {}
+if (!BASE) pediuBase = 2;
+volta();
+}, function () { pediuBase = 2; volta(); });
+} catch (e) { pediuBase = 2; }
 }
 function reais(t) { return t ? +String(t).replace(/\./g, '').replace(',', '.') || 0 : 0; }
-function porPreco(fx) {
-var B=baseFiltros(), out = [], info = [], ws = [], atr = [], fora = [], dec = 0, fr = 0;
-if (!B) pedirBase();
+function copia(o, mud) { var n={}, k; for (k in o) n[k] = o[k]; for (k in mud) n[k] = mud[k]; return n; }
+function fmtMl(v) { return String(v).replace('.', ',') + ' ml'; }
+/* "de 200 ml", "de 50 a 100 ml", "com até 30 ml", "com 100 ml ou mais" */
+function rotTam(t) {
+if (!t.tem) return '';
+if (t.ex.length) return 'de ' + t.ex.map(fmtMl).join(' ou ').replace(/ ml ou /g, ' ou ');
+if (t.lo && t.hi < Infinity) return 'de ' + String(t.lo).replace('.', ',') + ' a ' + fmtMl(t.hi);
+return t.hi < Infinity ? 'com até ' + fmtMl(t.hi) : 'com ' + fmtMl(t.lo) + ' ou mais';
+}
+function rotPreco(fx) {
+if (fx.lo > 0 && fx.hi < Infinity) return 'de ' + brl(fx.lo, 1) + ' a ' + brl(fx.hi, 1);
+return fx.hi < Infinity ? 'até ' + brl(fx.hi, 1) : fx.lo > 0 ? 'a partir de ' + brl(fx.lo, 1) : '';
+}
+/* separa as palavras da busca: nome/marca (ws), atributos da base (atr), decant/frasco e as que nenhum produto tem (fora) */
+function palavras(fx) {
+var P={ ws: [], req: [], atr: [], fora: [], dec: 0, fr: 0 };
 termos(fx.resto).forEach(function (w) {
-if (/^(decants?|amostras?)$/.test(w)) { dec = 1; return; }
-if (/^(frascos?|lacrad[oa]s?|fechad[oa]s?|inteir[oa]s?)$/.test(w)) { fr = 1; return; }
+if (/^(decants?|amostras?)$/.test(w)) { P.dec = 1; return; }
+if (/^(frascos?|lacrad[oa]s?|fechad[oa]s?|inteir[oa]s?)$/.test(w)) { P.fr = 1; return; }
 if (opcional(w) || PRECO_FORA.indexOf(' ' + w + ' ') > -1 || w.length < 2) return;
-for (var k=0; k < ATR.length; k++) if (ATR[k][0].test(w)) { atr.push([w, ATR[k]]); return; }
-ws.push(w);
+for (var k=0; k < ATR.length; k++) if (ATR[k][0].test(w)) { P.atr.push([w, ATR[k]]); return; }
+P.ws.push(w);
 });
-/* palavra que nenhum produto tem (ex.: marca que a loja não vende): sai do filtro e aparece no aviso "Não achamos" */
-/* palavra com acerto de verdade em algum produto (igual, mesmo som, começo): erro de letra não vale ("creed" não puxa "red") */
-var req=[];
-ws = ws.filter(function (w) {
+/* palavra com acerto de verdade em algum produto (igual, mesmo som, começo): erro de letra não vale ("creed" não puxa "red");
+   palavra que nenhum produto tem (ex.: marca que a loja não vende) sai do filtro e aparece no aviso "Não achamos" */
+P.ws = P.ws.filter(function (w) {
 var s2=sk(w), best = 0;
 itens.forEach(function (it) { if (best < 10) best = Math.max(best, nota(w, s2, it, 0)); });
-if (best >= 5) { req.push(best >= 7 ? 7 : 5); return true; }
-if (w.length > 2) fora.push(w);
+if (best >= 5) { P.req.push(best >= 7 ? 7 : 5); return true; }
+if (w.length > 2) P.fora.push(w);
 return false;
 });
-var lo=fx.lo - 0.005, hi = fx.hi + 0.005, res = [];
+/* só perfumes (sem kits, cremes, body splash, relógios), a não ser que a busca peça outra coisa ("creme", "kit", "relógio")
+   ou que nenhum perfume tenha as palavras (ex.: "medicube até 200") */
+P.soPerf = !P.ws.some(function (w) { return /^(cremes?|hidrat|body|splash|kits?$|relogios?$|mascara|tonico|facia|skin|serum|locao|sabonete|desodorante|ambiente|home)/.test(w); }) &&
+(!P.ws.length || itens.some(function (it) { return /^Perfume /.test(it.x[0]) && P.ws.every(function (w, k) { return nota(w, sk(w), it, 0) >= P.req[k]; }); }));
+return P;
+}
+function listar(fx, P, B) {
+var lo=fx.lo - 0.005, hi = fx.hi + 0.005, t = fx.tam, res = [];
 itens.forEach(function (it, i) {
 var x=it.x, ix = reais(x[3]), k;
 if (!ix) return;
-if (!ws.length && !/^Perfume /.test(x[0])) return;
-for (k = 0; k < ws.length; k++) if (nota(ws[k], sk(ws[k]), it, 0) < req[k]) return;
+if (P.soPerf && !/^Perfume /.test(x[0])) return;
+for (k = 0; k < P.ws.length; k++) if (nota(P.ws[k], sk(P.ws[k]), it, 0) < P.req[k]) return;
 var r=B && B['/' + x[1]];
-for (k = 0; k < atr.length; k++) {
-var A=atr[k][1], f = String(r && r[A[1]] || ''), ok = !B || nota(atr[k][0], sk(atr[k][0]), it, 0) >= 5;
+for (k = 0; k < P.atr.length; k++) {
+var A=P.atr[k][1], f = String(r && r[A[1]] || ''), ok = !B || nota(P.atr[k][0], sk(P.atr[k][0]), it, 0) >= 5;
 for (var j=0; !ok && j < A[2].length; j++) ok = f.indexOf(A[2][j]) > -1;
 if (!ok) return;
 }
@@ -287,28 +335,88 @@ var cab=null, p;
 if (vs.length) {
 cab = vs.filter(function (v) {
 if (v[1] < lo || v[1] > hi) return false;
-if (fx.mls.length) return v[4] && fx.mls.indexOf(v[0]) > -1;
+if (t.tem && !(v[0] > 0 && (t.ex.length ? t.ex.indexOf(v[0]) > -1 : v[0] >= t.lo - 1e-9 && v[0] <= t.hi + 1e-9))) return false;
 var d=v[4] && v[0] > 0 && v[0] <= 30;
-return dec && !fr ? d : fr && !dec ? !d : true;
+return P.dec && !P.fr ? d : P.fr && !P.dec ? !d : true;
 });
 if (!cab.length) return;
-p = Math.max.apply(null, cab.map(function (v) { return v[1]; }));
+var ps=cab.map(function (v) { return v[1]; });
+p = fx.ord ? Math.min.apply(null, ps) : Math.max.apply(null, ps);
 } else {
+/* sem os tamanhos deste produto na base, só dá para conferir o preço do índice ("a partir de") */
+if (B && (t.tem || P.dec || P.fr)) return;
 if (ix < lo || ix > hi) return;
 p = ix;
 }
-res.push({ it: it, p: p, c: cab, i: i });
+var pml=Infinity, mlb = 0;
+(cab || []).forEach(function (v) { if (v[0] > 0 && v[1] / v[0] < pml) { pml = v[1] / v[0]; mlb = v[0]; } });
+res.push({ it: it, p: p, k: fx.ord === 2 ? pml : p, c: cab, i: i, pml: pml, mlb: mlb });
 });
-res.sort(function (a, b) { return b.p - a.p || a.i - b.i; });
+res.sort(function (a, b) { return (fx.ord ? a.k - b.k : b.k - a.k) || a.i - b.i; });
+return res;
+}
+/* tamanho que a loja tem mais perto do pedido (no máximo 60% acima ou abaixo): "250ml" -> 200 ml */
+function tamPerto(fx, P, B) {
+var alvo=fx.tam.ex[0], best = 0, bd = Infinity;
+listar(copia(fx, { lo: 0, hi: Infinity, tam: { ex: [], lo: 0, hi: Infinity, tem: false } }), P, B).forEach(function (r) {
+(r.c || []).forEach(function (v) { var d=v[0] > 0 ? Math.abs(Math.log(v[0] / alvo)) : Infinity; if (d < bd) { bd = d; best = v[0]; } });
+});
+return bd <= Math.log(1.6) ? best : 0;
+}
+function porPreco(fx) {
+var B=baseFiltros(), out = [], info = [];
+if (!B) pedirBase();
+var P=palavras(fx), fx2 = fx, aviso = '', res;
+var precisa=fx.tam.tem || P.dec || P.fr;
+if (!B && precisa && pediuBase !== 2) res = []; /* espera a base (os tamanhos) chegar */
+else res = listar(fx, P, B);
+/* com nome e nada nos perfumes com esse tamanho/preço: tenta os outros produtos com as mesmas palavras (kits "5x20ml", "yara tous 250ml") */
+if (!res.length && P.soPerf && P.ws.length && !(!B && precisa && pediuBase !== 2)) { P.soPerf = false; res = listar(fx, P, B); if (!res.length) P.soPerf = true; }
+if (!res.length && B && fx.tam.tem) {
+var temPreco=fx.lo > 0 || fx.hi < Infinity, rt = rotTam(fx.tam), quem = P.ws.length ? '“' + P.ws.join(' ') + '”' : 'perfume';
+if (temPreco) {
+fx2 = copia(fx, { lo: 0, hi: Infinity, ord: 1 });
+res = listar(fx2, P, B);
+if (res.length) aviso = 'Nenhum ' + quem + ' ' + rt + ' ' + rotPreco(fx) + '. Os ' + rt + ' mais em conta:';
+}
+var nt='Não temos ' + quem + ' ' + rt + (temPreco ? ' ' + rotPreco(fx) : '') + '. ';
+if (!res.length && P.ws.length) {
+/* com nome ("212 vip 100ml"): mostra os tamanhos que a loja tem desse perfume (no preço pedido; senão, os mais em conta) */
+var semTam={ ex: [], lo: 0, hi: Infinity, tem: false };
+fx2 = copia(fx, { tam: semTam });
+res = listar(fx2, P, B);
+if (res.length) aviso = nt + 'Veja os tamanhos que temos:';
+else if (temPreco) {
+fx2 = copia(fx, { tam: semTam, lo: 0, hi: Infinity, ord: 1 });
+res = listar(fx2, P, B);
+if (res.length) aviso = nt + 'Veja os tamanhos que temos, do mais em conta:';
+}
+}
+if (!res.length && fx.tam.ex.length) {
+var perto=tamPerto(fx, P, B);
+if (perto) {
+fx2 = copia(fx, { tam: { ex: [perto], lo: 0, hi: Infinity, tem: true } });
+res = listar(fx2, P, B);
+if (res.length) aviso = nt + 'O tamanho mais perto é ' + fmtMl(perto) + ':';
+else if (temPreco) {
+fx2 = copia(fx2, { lo: 0, hi: Infinity, ord: 1 });
+res = listar(fx2, P, B);
+if (res.length) aviso = nt + 'Os de ' + fmtMl(perto) + ' mais em conta:';
+}
+}
+}
+}
 res.forEach(function (r) { out.push(r.it); info.push(r); });
-out.faixa = fx; out.info = info; out.amplo = ws.length > 0;
-if (fora.length) out.parcial = fora;
+out.faixa = fx2; out.pedido = fx; out.info = info; out.amplo = P.ws.length > 0; out.dec = P.dec; out.fr = P.fr;
+out.carregando = !B && precisa && pediuBase !== 2;
+if (aviso) { out.aviso = aviso; out.semExato = 1; }
+if (P.fora.length) out.parcial = P.fora;
 return out;
 }
 function buscar(q) {
+if (soDecant(q)) return decantsTop();
 var fx=itens && faixa(q);
 if (fx) return porPreco(fx);
-if (soDecant(q)) return decantsTop();
 var ts=termos(q), obrig = ts.filter(function (w) { return !opcional(w); });
 if (!obrig.length) obrig = ts;
 if (!obrig.length || !itens) return [];
@@ -390,7 +498,7 @@ try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, 1); } cat
 try { fetch(ROBO.replace('produtos', 'registro') + '&t=' + t + '&q=' + encodeURIComponent(n), { mode: 'no-cors', keepalive: true }); } catch (e) {}
 }
 /* busca parcial também é anotada: o relatório semanal continua vendo o que a loja não tem (ex.: "milestone") */
-function semNada(q) { if (!itens) return false; var r=buscar(q); return !!r.parcial || (!r.length && (!!r.faixa || !buscarCats(q).length)); }
+function semNada(q) { if (!itens) return false; var r=buscar(q); return !!r.parcial || !!r.semExato || (!r.length && !r.carregando && (!!r.faixa || !buscarCats(q).length)); }
 var cats=null;
 function categorias() {
 if (cats) return cats;
@@ -472,7 +580,7 @@ ativo = -1; atual = ''; lst = null;
 }
 var LOTE=30, lst = null, lstN = 0;
 function brl(n, curto) { return 'R$ ' + (curto && n % 1 === 0 ? String(n) : n.toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
-function linhaPreco(r) {
+function linhaPreco(r, fx) {
 var it=r.it, x = it.x, add = /\blbdep\b/.test(document.documentElement.className);
 var ch=(r.c || []).filter(function (v) { return v[4] && v[0] > 0 && v[5]; }).sort(function (a, b) { return a[0] - b[0]; });
 var tags=ch.map(function (v) {
@@ -480,8 +588,12 @@ var t=String(v[0]).replace('.', ',') + ' ml';
 return (add ? '<i data-lbadd="' + esc(v[5]) + '" data-lbtam="' + t + '" role="button" tabindex="0" title="Adicionar ' + t + ' à sacola">' : '<i>') +
 t + ' <b>' + brl(v[1]) + '</b>' + (add ? '<s aria-hidden="true">+</s>' : '') + '</i>';
 }).join('');
-var preco=ch.length ? '' : (!r.c && x[4] ? 'a partir de ' : '') + '<b>' + brl(r.p) + '</b>';
-var rot=esc(it.rot) + (it.rot && preco ? ' · ' : '') + preco;
+var um=r.c && r.c.length === 1 ? r.c[0] : null;
+/* frasco sem tamanhos (produto único) mostra os ml junto do preço quando a busca é por tamanho */
+var preco=ch.length ? '' : (!r.c && x[4] ? 'a partir de ' : '') + (fx && fx.tam.tem && um && um[0] > 0 && /^Perfume /.test(x[0]) ? fmtMl(um[0]) + ' ' : '') + '<b>' + brl(r.p) + '</b>';
+/* custo-benefício: R$ por ml (no tamanho que rende mais); busca por tamanho: R$ por ml do tamanho pedido */
+var pml=fx && r.pml < Infinity && (fx.ord === 2 || (fx.tam.tem && um)) ? brl(r.pml) + '/ml' + (fx.ord === 2 && r.c.length > 1 ? ' no ' + fmtMl(r.mlb) : '') : '';
+var rot=[esc(it.rot), preco, pml].filter(Boolean).join(' · ');
 /* data-lbp: as sugestões já vêm com os tamanhos (o Visual novo 18 não abre a página de cada produto);
    data-lbesg: o Filtros 4 não acrescenta os tamanhos esgotados (fora da faixa de preço, só poluiriam a lista);
    data-lbfx: o Visual novo 18 não troca os tamanhos da faixa por todos os tamanhos quando termina de conferir a página do produto */
@@ -493,22 +605,28 @@ if (!lst || !caixa) return;
 var ls=caixa.querySelector('.lbLs'), inf = lst.info;
 if (!ls || lstN >= inf.length) return;
 var fim=Math.min(inf.length, lstN + LOTE), h = '';
-for (var i=lstN; i < fim; i++) h += linhaPreco(inf[i]);
+for (var i=lstN; i < fim; i++) h += linhaPreco(inf[i], lst.faixa);
 lstN = fim;
 ls.insertAdjacentHTML('beforeend', h);
 links = [].slice.call(caixa.querySelectorAll('a'));
 }
 function mostrarPreco(q, ps) {
-var fx=ps.faixa, n = ps.length, add = /\blbdep\b/.test(document.documentElement.className);
-var de=fx.hi === Infinity ? 'A partir de ' + brl(fx.lo, 1) : fx.lo > 0 ? 'De ' + brl(fx.lo, 1) + ' a ' + brl(fx.hi, 1) : 'Até ' + brl(fx.hi, 1);
+var fx=ps.faixa, n = ps.length, add = /\blbdep\b/.test(document.documentElement.className), t = fx.tam;
+/* rótulo: "200 ml · até R$ 300", "De 50 a 100 ml", "Decants · até R$ 50", "Até R$ 59,90", "Mais em conta" */
+var rt=!t.tem ? (ps.dec && !ps.fr ? 'Decants' : ps.fr && !ps.dec ? 'Frascos' : '') : t.ex.length ? rotTam(t).slice(3) : rotTam(t).replace(/^com /, '').replace(/^(.+) ou mais$/, 'a partir de $1');
+var de=[rt || (ps.aviso && ps.pedido.tam.tem ? 'Todos os tamanhos' : ''), rotPreco(fx)].filter(Boolean).join(' · ') || ['Mais caros primeiro', 'Mais em conta', 'Custo-benefício'][fx.ord];
+de = de.charAt(0).toUpperCase() + de.slice(1);
+var ordem=['do maior para o menor preço', 'do menor para o maior preço', 'do menor para o maior preço por ml'][fx.ord];
 var tipo=ps.amplo && ps.some(function (it) { return !/^Perfume /.test(it.x[0]); }) ? (n === 1 ? 'produto' : 'produtos') : (n === 1 ? 'perfume' : 'perfumes');
 var temAdd=add && ps.info.some(function (r) { return r.c && r.c.some(function (v) { return v[4] && v[0] > 0 && v[5]; }); });
 var h='<div class="lbHd lbPrc" style="position:sticky;top:0;z-index:2;background:#fff;padding:10px 14px 9px;border-bottom:1px solid rgba(64,58,52,.1);font:400 12.5px/1.4 Jost,Arial,sans-serif;color:#8a8178">' +
 (ps.parcial ? 'Não achamos “' + esc(ps.parcial.join(' ')) + '”. ' : '') +
-'<b style="font-weight:600;color:#141414">' + de + '</b>' + (n ? ' · ' + n + ' ' + tipo + (n > 1 ? ', do maior para o menor preço' : '') : '') +
+(ps.aviso ? '<span style="display:block;margin-bottom:3px;color:#8F6E2E">' + esc(ps.aviso) + '</span>' : '') +
+'<b style="font-weight:600;color:#141414">' + de + '</b>' + (n ? ' · ' + n + ' ' + tipo + (n > 1 ? ', ' + ordem : '') : '') +
 (temAdd ? '<br>Toque no tamanho para pôr direto na sacola' : '') + '</div>';
-if (!n) h += '<div class="lbV">Nenhum ' + (ps.amplo ? 'produto' : 'perfume') + ' nessa faixa de preço.</div>';
-if (!n || ps.parcial) h += '<a class="lbT" href="https://wa.me/5524981226521?text=' +
+if (ps.carregando) h += '<div class="lbV">Carregando os tamanhos…</div>';
+else if (!n) h += '<div class="lbV">Nenhum ' + (ps.amplo ? 'produto' : 'perfume') + ' com esse preço e tamanho.</div>';
+if ((!n && !ps.carregando) || ps.parcial) h += '<a class="lbT" href="https://wa.me/5524981226521?text=' +
 encodeURIComponent('Olá! Procurei "' + q.trim() + '" no site da @LOJABIT e não achei. Vocês têm ou conseguem encomendar?') +
 '" target="_blank" rel="noopener" style="color:#1f7a4d;border-top:0;border-bottom:1px solid rgba(64,58,52,.1)">Não achou? Pergunte no WhatsApp</a>';
 h += '<div class="lbLs"></div>';
@@ -529,7 +647,7 @@ if (!itens) { carregar(); return; }
 var ps=buscar(q);
 clearTimeout(nota2s);
 if (ps.faixa) {
-if (!ps.length || ps.parcial) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
+if ((!ps.length && !ps.carregando) || ps.parcial || ps.semExato) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
 return mostrarPreco(q, ps);
 }
 lst = null;
