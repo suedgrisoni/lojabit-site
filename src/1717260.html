@@ -1,5 +1,5 @@
 <script type="text/javascript" charset="utf-8">
-      /*LB busca v1.5*/
+      /*LB busca v1.6*/
 (function () {
 var PUBLICADO=true;
 var ROBO='https://script.google.com/macros/s/AKfycbz38mCpIBq9a1tlmwBAZG3LdmhTaKQRKDDAAbz5DCAU3Jw-7HpZZJkssxODPcK8zUBi/exec?arquivo=produtos';
@@ -174,7 +174,140 @@ return best;
    (a base do robô vem na ordem de relevância da loja; produto com "a partir de" = tem decants) */
 function soDecant(q) { var t=termos(q); return t.length > 0 && t.some(function (w) { return /^decants?$/.test(w); }) && t.every(function (w) { return opcional(w) || /^(5|10|30|3)$/.test(w); }); }
 function decantsTop() { return itens ? itens.filter(function (it) { return !it.sec && /^Perfume/.test(it.x[0]) && it.x[4]; }).slice(0, MAX) : []; }
+/* 07/12/2026 (pedido do Nevander; relatório de buscas: "59 90"): BUSCA POR PREÇO.
+   Quem digita um preço ("59,90", "59 90", "R$ 80", "100 reais", "até 100", "de 50 a 100", "entre 100 e 200", "acima de 500")
+   vê TODOS os perfumes que têm algum tamanho nessa faixa, do maior para o menor preço, com os tamanhos que cabem
+   (tocar no tamanho põe na sacola, como nas outras sugestões). Palavras junto filtram: "lattafa até 150", "feminino até 100",
+   "doce até 80", "noite até 150", "decant até 50", "10ml até 60", "frasco até 300", "creme até 80", "relógio até 2000".
+   Número sem sinal de preço continua sendo nome de produto (212, 540, 1 Million, Polo 67, L.12.12, 5 ml, 39,5mm).
+   Não baixa nada novo: usa o índice da busca e a base de tamanhos/preços que o site já guarda (lbFil1, a mesma dos filtros);
+   sem a base, usa o "a partir de" do índice e pede a base ao motor dos filtros. A lista aparece de 30 em 30 ao rolar. */
+var CENTAVOS=' 90 99 00 50 95 ';
+var PRECO_FORA=' r rs reais real conto contos preco precos valor valores barato baratos barata baratas bom boa bons boas cheiroso cheirosos cheirosa cheirosas mais menos ate abaixo acima entre maximo max no por faixa custa custando quero um uma uns umas algum alguma algo opcao opcoes ou partir maior menor que melhor melhores vendido vendidos top lancamento lancamentos novo novos novidade novidades promocao promocoes oferta ofertas desconto presente presentes bonito bonitos gostoso gostosos cheiro ';
+/* palavras que filtram pela base dos filtros: [palavra, campo da base (12 para quem, 11 família, 13 dia/noite, 14 estação), códigos aceitos] */
+var ATR=[[/^(masculin[oa]s?|homem|homens)$/, 12, 'mc'], [/^(feminin[oa]s?|mulher|mulheres)$/, 12, 'fc'], [/^(unissex|unisex|compartilhave(l|is))$/, 12, 'c'],
+  [/^doces?$/, 11, 'd'], [/^(baunilha|vanil+a|vanille)$/, 11, 'b'], [/^amadeirad[oa]s?$/, 11, 'w'], [/^(oriental|orientais|ambar|ambarad[oa]s?)$/, 11, 'o'],
+  [/^(floral|florais|flores|florid[oa]s?)$/, 11, 'f'], [/^(frutad[oa]s?|frutal|frutais|frutas?)$/, 11, 'r'], [/^(fresc[oa]s?|citric[oa]s?|citrus)$/, 11, 'c'],
+  [/^aquatic[oa]s?$/, 11, 'q'], [/^aromatic[oa]s?$/, 11, 'a'], [/^especiad[oa]s?$/, 11, 'e'], [/^(couro|tabaco)$/, 11, 'l'], [/^(atalcad[oa]s?|limpo)$/, 11, 't'],
+  [/^(noite|noturn[oa]s?|balada)$/, 13, 'nv'], [/^(dia|diurn[oa]s?)$/, 13, 'dv'], [/^(frio|inverno)$/, 14, 'f'], [/^(calor|verao)$/, 14, 'c']];
+/* devolve {lo, hi, mls, resto} ou null quando não há preço na busca */
+function faixa(q) {
+var s=' ' + String(q).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ') + ' ';
+if (!/\d/.test(s)) return null;
+var re=/(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2})(?!\d)|\.(\d{2})(?![\d.]))?/g, m, ns = [], mls = [], tira = [];
+while ((m = re.exec(s))) {
+var a=m.index, b = a + m[0].length, c = m[2] != null ? m[2] : m[3], antes = s.slice(0, a), dep = s.slice(b);
+var v=+m[1].replace(/\./g, '') + (c ? +c / Math.pow(10, c.length) : 0);
+if (/^ ?ml\b/.test(dep)) { mls.push(v); tira.push([a, b + dep.indexOf('ml') + 2]); continue; }
+var din=/(r ?\$|\brs) ?$/.test(antes) || /^ ?(reais|real\b|rs\b|r ?\$|contos?\b|pila)/.test(dep);
+var menor=/(\bate|\babaixo de|\bmenos de|\bno maximo|\bmaximo|\bmax|\bmenor que|<=?|\bpor) ?(r ?\$|rs)? ?$/.test(antes);
+var maior=/(\bacima de|\bmais de|\ba partir de|\bmaior que|\bacima|>=?) ?(r ?\$|rs)? ?$/.test(antes);
+/* colado em letra ou ponto (T137.427, L.12.12, 212vip, 39mm, 9pm, 5x7): é nome/código, não preço */
+if (!din && !menor && !maior && (/[a-z.]$/.test(antes) || /^[a-z]/.test(dep))) continue;
+var cent=false, c2 = !c && dep.match(/^ (\d{2})(?![\d,.]| ?ml\b)/);
+/* "59 90" = R$ 59,90 (só com os finais de preço de verdade: 90, 99, 00, 50, 95) */
+if (c2 && CENTAVOS.indexOf(' ' + c2[1] + ' ') > -1) { v += +c2[1] / 100; b += 3; re.lastIndex = b; cent = true; }
+var sinal=din || menor || maior || cent || (m[2] != null && (m[2].length === 2 || !dep.trim())) || (m[3] != null && CENTAVOS.indexOf(' ' + m[3] + ' ') > -1);
+ns.push({ v: v, a: a, b: b, s: sinal, maior: maior, antes: antes });
+}
+var lo=0, hi = 0, usa = [], i;
+for (i = 0; i + 1 < ns.length && !usa.length; i++) {
+var n1=ns[i], n2 = ns[i + 1];
+if (!/^ ?(e|a|ao|ate|-) ?(r ?\$|rs)? ?$/.test(s.slice(n1.b, n2.a))) continue;
+if (/(\bentre|\bde) ?(r ?\$|rs)? ?$/.test(n1.antes) || n1.s || n2.s) { lo = Math.min(n1.v, n2.v); hi = Math.max(n1.v, n2.v); usa = [n1, n2]; }
+}
+if (!usa.length) {
+for (i = 0; i < ns.length && !usa.length; i++) if (ns[i].s) usa = [ns[i]];
+if (!usa.length) return null;
+if (usa[0].maior) { lo = usa[0].v; hi = Infinity; } else hi = usa[0].v;
+}
+if (hi < 10) return null; /* "até 1" enquanto a pessoa ainda digita "até 100" */
+usa.forEach(function (n) { tira.push([n.a, n.b]); });
+tira.sort(function (x, y) { return y[0] - x[0]; });
+var r=s;
+tira.forEach(function (t) { r = r.slice(0, t[0]) + ' ' + r.slice(t[1]); });
+return { lo: lo, hi: hi, mls: mls, resto: r };
+}
+var BASE=null, BASEt = null, pediuBase = 0;
+function baseFiltros() {
+var t=lsGet('lbFil1t');
+if (BASE && BASEt === t) return BASE;
+var j=lsGet('lbFil1'), mp = {};
+if (!j) return BASE;
+try { (JSON.parse(j).p || []).forEach(function (r) { mp[r[1]] = r; }); BASE = mp; BASEt = t; } catch (e) {}
+return BASE;
+}
+function pedirBase() {
+if (pediuBase || !window.__lbfM || !window.__lbfM.dados) return;
+pediuBase = 1;
+try {
+window.__lbfM.dados().then(function (d) {
+if (!BASE && d && d.p) { var mp={}; d.p.forEach(function (r) { mp[r[1]] = r; }); BASE = mp; BASEt = lsGet('lbFil1t'); }
+if (atual && faixa(atual)) mostrar(atual);
+}, function () {});
+} catch (e) {}
+}
+function reais(t) { return t ? +String(t).replace(/\./g, '').replace(',', '.') || 0 : 0; }
+function porPreco(fx) {
+var B=baseFiltros(), out = [], info = [], ws = [], atr = [], fora = [], dec = 0, fr = 0;
+if (!B) pedirBase();
+termos(fx.resto).forEach(function (w) {
+if (/^(decants?|amostras?)$/.test(w)) { dec = 1; return; }
+if (/^(frascos?|lacrad[oa]s?|fechad[oa]s?|inteir[oa]s?)$/.test(w)) { fr = 1; return; }
+if (opcional(w) || PRECO_FORA.indexOf(' ' + w + ' ') > -1 || w.length < 2) return;
+for (var k=0; k < ATR.length; k++) if (ATR[k][0].test(w)) { atr.push([w, ATR[k]]); return; }
+ws.push(w);
+});
+/* palavra que nenhum produto tem (ex.: marca que a loja não vende): sai do filtro e aparece no aviso "Não achamos" */
+/* palavra com acerto de verdade em algum produto (igual, mesmo som, começo): erro de letra não vale ("creed" não puxa "red") */
+var req=[];
+ws = ws.filter(function (w) {
+var s2=sk(w), best = 0;
+itens.forEach(function (it) { if (best < 10) best = Math.max(best, nota(w, s2, it, 0)); });
+if (best >= 5) { req.push(best >= 7 ? 7 : 5); return true; }
+if (w.length > 2) fora.push(w);
+return false;
+});
+var lo=fx.lo - 0.005, hi = fx.hi + 0.005, res = [];
+itens.forEach(function (it, i) {
+var x=it.x, ix = reais(x[3]), k;
+if (!ix) return;
+if (!ws.length && !/^Perfume /.test(x[0])) return;
+for (k = 0; k < ws.length; k++) if (nota(ws[k], sk(ws[k]), it, 0) < req[k]) return;
+var r=B && B['/' + x[1]];
+for (k = 0; k < atr.length; k++) {
+var A=atr[k][1], f = String(r && r[A[1]] || ''), ok = !B || nota(atr[k][0], sk(atr[k][0]), it, 0) >= 5;
+for (var j=0; !ok && j < A[2].length; j++) ok = f.indexOf(A[2][j]) > -1;
+if (!ok) return;
+}
+var vs=r ? (r[7] || []).filter(function (v) { return v[3] && v[1] > 0 && !v[6]; }) : [];
+/* confere com o índice: o menor preço disponível da base tem de ser o preço que a busca mostra (senão usa só o índice) */
+if (vs.length && Math.abs(Math.min.apply(null, vs.map(function (v) { return v[1]; })) - ix) > 0.005) vs = [];
+var cab=null, p;
+if (vs.length) {
+cab = vs.filter(function (v) {
+if (v[1] < lo || v[1] > hi) return false;
+if (fx.mls.length) return v[4] && fx.mls.indexOf(v[0]) > -1;
+var d=v[4] && v[0] > 0 && v[0] <= 30;
+return dec && !fr ? d : fr && !dec ? !d : true;
+});
+if (!cab.length) return;
+p = Math.max.apply(null, cab.map(function (v) { return v[1]; }));
+} else {
+if (ix < lo || ix > hi) return;
+p = ix;
+}
+res.push({ it: it, p: p, c: cab, i: i });
+});
+res.sort(function (a, b) { return b.p - a.p || a.i - b.i; });
+res.forEach(function (r) { out.push(r.it); info.push(r); });
+out.faixa = fx; out.info = info; out.amplo = ws.length > 0;
+if (fora.length) out.parcial = fora;
+return out;
+}
 function buscar(q) {
+var fx=itens && faixa(q);
+if (fx) return porPreco(fx);
 if (soDecant(q)) return decantsTop();
 var ts=termos(q), obrig = ts.filter(function (w) { return !opcional(w); });
 if (!obrig.length) obrig = ts;
@@ -257,7 +390,7 @@ try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, 1); } cat
 try { fetch(ROBO.replace('produtos', 'registro') + '&t=' + t + '&q=' + encodeURIComponent(n), { mode: 'no-cors', keepalive: true }); } catch (e) {}
 }
 /* busca parcial também é anotada: o relatório semanal continua vendo o que a loja não tem (ex.: "milestone") */
-function semNada(q) { if (!itens) return false; var r=buscar(q); return !!r.parcial || (!r.length && !buscarCats(q).length); }
+function semNada(q) { if (!itens) return false; var r=buscar(q); return !!r.parcial || (!r.length && (!!r.faixa || !buscarCats(q).length)); }
 var cats=null;
 function categorias() {
 if (cats) return cats;
@@ -301,6 +434,8 @@ caixa = document.createElement('div');
 caixa.id = 'lbSug';
 caixa.setAttribute('role', 'listbox');
 caixa.addEventListener('mousedown', function (e) { e.preventDefault(); });
+/* busca por preço: perto do fim da lista, mostra mais 30 */
+caixa.addEventListener('scroll', function () { if (lst && caixa.scrollTop + caixa.clientHeight > caixa.scrollHeight - 600) maisLinhas(); }, { passive: true });
 document.body.appendChild(caixa);
 return caixa;
 }
@@ -321,18 +456,84 @@ caixa.style.position = f ? 'fixed' : 'absolute';
 caixa.style.width = w + 'px';
 caixa.style.left = (l + (f ? 0 : window.pageXOffset)) + 'px';
 caixa.style.top = (r.bottom + (f ? 0 : window.pageYOffset) + 6) + 'px';
+/* lista por preço no computador: rola dentro da caixa (no celular o código da busca do celular já cuida da altura) */
+if (!/\blbmob\b/.test(document.documentElement.className)) {
+if (lst) {
+var vv=window.visualViewport, alt = (vv ? vv.height + vv.offsetTop : window.innerHeight) - r.bottom - 16;
+caixa.style.maxHeight = Math.max(260, Math.round(alt)) + 'px';
+caixa.style.overflowY = 'auto';
+} else if (caixa.style.maxHeight) { caixa.style.maxHeight = ''; caixa.style.overflowY = ''; }
+}
 }
 function fechar() {
 if (caixa) caixa.style.display = 'none';
 if (campo) campo.setAttribute('aria-expanded', 'false');
-ativo = -1; atual = '';
+ativo = -1; atual = ''; lst = null;
+}
+var LOTE=30, lst = null, lstN = 0;
+function brl(n, curto) { return 'R$ ' + (curto && n % 1 === 0 ? String(n) : n.toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function linhaPreco(r) {
+var it=r.it, x = it.x, add = /\blbdep\b/.test(document.documentElement.className);
+var ch=(r.c || []).filter(function (v) { return v[4] && v[0] > 0 && v[5]; }).sort(function (a, b) { return a[0] - b[0]; });
+var tags=ch.map(function (v) {
+var t=String(v[0]).replace('.', ',') + ' ml';
+return (add ? '<i data-lbadd="' + esc(v[5]) + '" data-lbtam="' + t + '" role="button" tabindex="0" title="Adicionar ' + t + ' à sacola">' : '<i>') +
+t + ' <b>' + brl(v[1]) + '</b>' + (add ? '<s aria-hidden="true">+</s>' : '') + '</i>';
+}).join('');
+var preco=ch.length ? '' : (!r.c && x[4] ? 'a partir de ' : '') + '<b>' + brl(r.p) + '</b>';
+var rot=esc(it.rot) + (it.rot && preco ? ' · ' : '') + preco;
+/* data-lbp: as sugestões já vêm com os tamanhos (o Visual novo 18 não abre a página de cada produto);
+   data-lbesg: o Filtros 4 não acrescenta os tamanhos esgotados (fora da faixa de preço, só poluiriam a lista);
+   data-lbfx: o Visual novo 18 não troca os tamanhos da faixa por todos os tamanhos quando termina de conferir a página do produto */
+return '<a role="option" href="/' + esc(x[1]) + '" data-lbp="1" data-lbesg="1" data-lbfx="1"><img src="' + esc(foto(x)) + '" alt="" loading="lazy"><span><span class="lbN">' + esc(it.nome) + '</span>' +
+(rot ? '<span class="lbR">' + rot + '</span>' : '') + (tags ? '<span class="lbP">' + tags + '</span>' : '') + '</span></a>';
+}
+function maisLinhas() {
+if (!lst || !caixa) return;
+var ls=caixa.querySelector('.lbLs'), inf = lst.info;
+if (!ls || lstN >= inf.length) return;
+var fim=Math.min(inf.length, lstN + LOTE), h = '';
+for (var i=lstN; i < fim; i++) h += linhaPreco(inf[i]);
+lstN = fim;
+ls.insertAdjacentHTML('beforeend', h);
+links = [].slice.call(caixa.querySelectorAll('a'));
+}
+function mostrarPreco(q, ps) {
+var fx=ps.faixa, n = ps.length, add = /\blbdep\b/.test(document.documentElement.className);
+var de=fx.hi === Infinity ? 'A partir de ' + brl(fx.lo, 1) : fx.lo > 0 ? 'De ' + brl(fx.lo, 1) + ' a ' + brl(fx.hi, 1) : 'Até ' + brl(fx.hi, 1);
+var tipo=ps.amplo && ps.some(function (it) { return !/^Perfume /.test(it.x[0]); }) ? (n === 1 ? 'produto' : 'produtos') : (n === 1 ? 'perfume' : 'perfumes');
+var temAdd=add && ps.info.some(function (r) { return r.c && r.c.some(function (v) { return v[4] && v[0] > 0 && v[5]; }); });
+var h='<div class="lbHd lbPrc" style="position:sticky;top:0;z-index:2;background:#fff;padding:10px 14px 9px;border-bottom:1px solid rgba(64,58,52,.1);font:400 12.5px/1.4 Jost,Arial,sans-serif;color:#8a8178">' +
+(ps.parcial ? 'Não achamos “' + esc(ps.parcial.join(' ')) + '”. ' : '') +
+'<b style="font-weight:600;color:#141414">' + de + '</b>' + (n ? ' · ' + n + ' ' + tipo + (n > 1 ? ', do maior para o menor preço' : '') : '') +
+(temAdd ? '<br>Toque no tamanho para pôr direto na sacola' : '') + '</div>';
+if (!n) h += '<div class="lbV">Nenhum ' + (ps.amplo ? 'produto' : 'perfume') + ' nessa faixa de preço.</div>';
+if (!n || ps.parcial) h += '<a class="lbT" href="https://wa.me/5524981226521?text=' +
+encodeURIComponent('Olá! Procurei "' + q.trim() + '" no site da @LOJABIT e não achei. Vocês têm ou conseguem encomendar?') +
+'" target="_blank" rel="noopener" style="color:#1f7a4d;border-top:0;border-bottom:1px solid rgba(64,58,52,.1)">Não achou? Pergunte no WhatsApp</a>';
+h += '<div class="lbLs"></div>';
+el().innerHTML = h;
+lst = n ? ps : null; lstN = 0;
+links = [].slice.call(caixa.querySelectorAll('a'));
+caixa.scrollTop = 0;
+maisLinhas();
+ativo = -1;
+caixa.style.display = 'block';
+posicionar();
+campo.setAttribute('aria-expanded', 'true');
 }
 function mostrar(q) {
 atual = q;
 if (norm(q).length < 2) return fechar();
 if (!itens) { carregar(); return; }
-var ps=buscar(q), cs = buscarCats(q), h = '';
+var ps=buscar(q);
 clearTimeout(nota2s);
+if (ps.faixa) {
+if (!ps.length || ps.parcial) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
+return mostrarPreco(q, ps);
+}
+lst = null;
+var cs=buscarCats(q), h = '';
 if ((!ps.length && !cs.length) || ps.parcial) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
 if (cs.length) h += '<div class="lbC">' + cs.map(function (c) { return '<a href="' + c.h + '">' + esc(c.nome) + '</a>'; }).join('') + '</div>';
 if (ps.parcial && ps.length && !ps.digitando) h +='<div class="lbHd" style="padding:10px 14px 2px;font:400 12.5px/1.35 Jost,Arial,sans-serif;color:#8a8178">Não achamos “' + esc(ps.parcial.join(' ')) + '”. Veja os mais próximos:</div>';
@@ -400,7 +601,16 @@ if (a && campo && campo.form) { e.preventDefault(); enviar(campo.form); }
 });
 document.addEventListener('submit', function (e) {
 var f=e.target, c = f.querySelector && f.querySelector('input[name="q"]');
-if (!c || !ehBusca(c) || corrigido) return;
+if (!c || !ehBusca(c)) return;
+/* 07/12/2026: preço digitado: a lista completa já está na caixa de sugestões (a busca da loja não acha preço) */
+if (itens && faixa(c.value)) {
+e.preventDefault();
+campo = c;
+mostrar(c.value);
+try { if (window.matchMedia && window.matchMedia('(hover: none)').matches) c.blur(); } catch (x) {}
+return;
+}
+if (corrigido) return;
 campo = c;
 if (semNada(c.value)) anotar(c.value, 's');
 var novo=corrigir(c.value);
