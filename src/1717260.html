@@ -275,13 +275,24 @@ cats.push({ nome: nome.replace(/!$/, ''), h: h, t: t, s: t.map(sk) });
 });
 return cats;
 }
+/* 07/12/2026 (relatório de buscas, ok do Nevander): palavras que levam a uma página de família que já existe,
+   mesmo sem estar no nome dela (ex.: "pure musk" mostra Perfumes Almiscarados). Só a categoria; os produtos seguem a busca normal. */
+var CAT_APELIDOS=[[/\b(musk[a-z]*|almisc[a-z]*)\b/, 'perfumes-almiscarados'],
+  [/\b(floral|flores|iris|gardeni[a-z]*|jasm[a-z]*|tuberos[a-z]*|flores? brancas?|lirio[a-z]*|peoni[a-z]*)\b/, 'perfumes-florais'],
+  [/\b(vanil+a|vanille|vainilla|baunilha)\b/, 'perfumes-de-baunilha']];
 function buscarCats(q) {
 var ts=termos(q).filter(function (w) { return !opcional(w); });
 if (!ts.length) ts = termos(q);
 function ok(c, w, u) { return nota(w, sk(w), c, u) >= 5; }
 var r=categorias().filter(function (c) { return ts.every(function (w, k) { return ok(c, w, k === ts.length - 1 ? 2 : 0); }); });
 if (!r.length && ts.length > 1) r = categorias().filter(function (c) { return ts.some(function (w) { return ok(c, w, 0); }); });
-return r.sort(function (a, b) { return a.t.length - b.t.length; }).slice(0, 2);
+r = r.sort(function (a, b) { return a.t.length - b.t.length; });
+var n=norm(q), extra = [];
+CAT_APELIDOS.forEach(function (a) {
+if (!a[0].test(n)) return;
+categorias().forEach(function (c) { if (c.h.slice(-a[1].length - 1) === '/' + a[1] && extra.indexOf(c) === -1) extra.push(c); });
+});
+return extra.concat(r.filter(function (c) { return extra.indexOf(c) === -1; })).slice(0, 2);
 }
 var caixa=null, campo = null, atual = '', ativo = -1, links = [], nota2s = 0;
 function el() {
