@@ -158,9 +158,10 @@ function parecidosBusca(q) {
   var qn = palavras(q).filter(function (w) { return w.length >= 2 && STOP.indexOf(w) < 0 && !/^(perfume|perfumes|decant|decants|frasco|ml|\d+ml|parecido|parecidos|similar|tipo|igual|original)$/.test(w); });
   var forte = qn.filter(function (w) { return w.length >= 4 && GENERICAS.indexOf(' ' + w + ' ') < 0; });
   if (!forte.length || (qn.length === 1 && qn[0].length < 5)) return { ok: true, refs: [] };
-  var c = CacheService.getScriptCache(), ck = 'par_' + Utilities.base64EncodeWebSafe(qn.join(' ')).slice(0, 200), cv = c.get(ck);
+  var c = CacheService.getScriptCache(), ck = 'par2_' + Utilities.base64EncodeWebSafe(qn.join(' ')).slice(0, 200), cv = c.get(ck);
   if (cv) return JSON.parse(cv);
-  var b = catalogo(), kb = conhecimento(), ult = qn.length - 1;
+  var b = catalogo(), kb = conhecimento(), ult = qn.length - 1, mp = marcasPalavras(b, kb);
+  if (qn.every(function (w) { return mp[w] || w.length < 3; })) return { ok: true, refs: [] };   // busca só pela marca: a busca normal já mostra a marca inteira
   var bate = function (w, k, ws) { return ws.some(function (x) { return x === w || (k === ult && w.length >= 3 && x.indexOf(w) === 0); }); };
   // a loja tem o próprio perfume? então a busca normal já mostra; aqui não entra nada
   var temNaLoja = b.itens.some(function (p) { var ws = palavras(p.n).concat(palavras(p.m)); return qn.every(function (w, k) { return bate(w, k, ws); }) && qn.some(function (w, k) { return bate(w, k, palavras(p.n)); }); });
@@ -172,7 +173,7 @@ function parecidosBusca(q) {
     (kb.por[id].lembra || []).forEach(function (x) {
       var nw = palavras(x[0]), bw = palavras(marcaLembra(x)), todas = nw.concat(bw);
       if (!qn.every(function (w, k) { return bate(w, k, todas); })) return;
-      if (!qn.some(function (w, k) { return bate(w, k, nw); })) return;          // só a marca não basta ("dior")
+      if (!qn.some(function (w, k) { return !mp[w] && bate(w, k, nw); })) return;   // só a marca não basta ("dior", "lattafa": o "Ramz Lattafa Silver" não é o que ela procurou)
       if (forte.every(function (w) { return palavras(p.n).some(function (x) { return x === w || x.indexOf(w) === 0; }); })) return;   // é o próprio perfume (ou da mesma linha): a busca normal já mostra
       var chave = nw.join(' ') + '|' + bw.join(' ');
       var g = grupos[chave] = grupos[chave] || { nome: x[0], marca: marcaLembra(x), ids: {}, exato: nw.every(function (w) { return qn.indexOf(w) >= 0; }) };
@@ -197,12 +198,23 @@ function parecidosBusca(q) {
   return out;
 }
 
+/* palavras que são nome de marca (as da loja e as dos famosos): sozinhas não identificam um perfume famoso (07/12/2026) */
+function marcasPalavras(b, kb) {
+  if (marcasPalavras.c) return marcasPalavras.c;
+  var s = {};
+  var poe = function (m) { palavras(m).forEach(function (w) { if (w.length >= 3) s[w] = 1; }); };
+  b.itens.forEach(function (p) { poe(p.m); });
+  Object.keys(kb.por).forEach(function (id) { (kb.por[id].lembra || []).forEach(function (x) { poe(marcaLembra(x)); }); });
+  return (marcasPalavras.c = s);
+}
+
 function doPost(e) {
   var t0 = Date.now(), log = { q: '', nomes: '', modelo: '', ti: 0, to: 0, us: 0, erro: '' };
   try {
     var bruto = (e && e.postData && e.postData.contents) || '';
     if (bruto.length > 8000 && (bruto.length > 900000 || bruto.indexOf('"foto"') < 0)) return saida({ ok: false, erro: 'grande' });
     var pedido = JSON.parse(bruto);
+    if (pedido.uso) return saida(registraUso(pedido.uso));       // contador de uso do concierge e dos kits (v18)
     if (pedido.foto) return saida(leFoto(pedido, t0, log));      // foto do frasco (v16)
     var q = limpa(pedido.q).slice(0, 400);
     log.q = q;
@@ -1002,6 +1014,69 @@ function registraBusca(q, n, r) {
   var refs = (r && r.refs || []).map(function (g) { return g.nome + ' (' + (g.itens || []).length + ')'; }).join(', ');
   sh.appendRow([Utilities.formatDate(new Date(), FUSO, 'dd/MM/yyyy HH:mm'), limpa(q).slice(0, 80), n === undefined || n === '' ? '' : +n, refs]);
 }
+/* ---------------- CONTADOR DE USO (07/12/2026) ----------------
+   Pedido do Nevander ("sim, vamos fazer"): medir o uso do concierge e dos kits. O site junta o que aconteceu em cada página
+   (vitrine de kits vista, toque num kit, concierge aberto, item ou kit inteiro na sacola, ida para a finalização, parecidos
+   vistos/tocados na busca...) e manda UMA vez, ao sair da página, só contagens (nada de dado pessoal). Aqui soma por dia
+   (Propriedades do script, uso_AAAA-MM-DD) e, no máximo a cada 30 min, reescreve a aba "uso" da planilha das perguntas
+   (um dia por linha). O relatório de segunda traz a soma da semana. */
+var USO_COLS = [['kh_vista', 'Vitrine de kits vista'], ['kh_toque', 'Toques na vitrine de kits'], ['kp_vista', 'Aviso "está no kit" visto'], ['kp_toque', 'Toques no aviso de kit'],
+  ['ch_vista', 'Concierge da home visto'], ['con_abre', 'Concierge aberto'], ['con_ia', 'Perguntas à IA'], ['con_atalho', 'Respostas na hora (sem IA)'], ['con_ficha', 'Fichas de perfume abertas'],
+  ['sacola_item', 'Itens na sacola pelo concierge'], ['sacola_kit', 'Kits inteiros na sacola'], ['fim', 'Foi para a finalização pelo concierge'],
+  ['par_vista', 'Parecidos mostrados na busca'], ['par_toque', 'Toques nos parecidos'], ['pg_vista', '"Na mesma pegada" mostrado (esgotado)'], ['pp_toque', 'Toques em "Me explica"'],
+  ['sac_vista', 'Concierge na sacola mostrado'], ['foto', 'Fotos de frasco'], ['voz', 'Perguntas por voz']];
+var USO_DET = { kh_toque: 'kits tocados', sacola_kit: 'kits na sacola', con_abre: 'concierge aberto por', kp_toque: 'aviso de kit tocado', fim: 'finalização a partir de' };
+function registraUso(u) {
+  if (!u || typeof u !== 'object') return { ok: false };
+  var limpo = {}, n = 0;
+  Object.keys(u).slice(0, 40).forEach(function (k) {
+    var v = Math.floor(+u[k] || 0);
+    if (!/^[a-z_]{2,16}(:[a-z0-9_]{1,24})?$/.test(k) || v < 1) return;
+    limpo[k] = Math.min(v, 50); n++;
+  });
+  if (!n) return { ok: true };
+  var lk = LockService.getScriptLock();
+  if (!lk.tryLock(4000)) return { ok: false };
+  try {
+    var pp = PropertiesService.getScriptProperties(), ch = 'uso_' + hoje(), o = {};
+    try { o = JSON.parse(pp.getProperty(ch) || '{}'); } catch (e) { o = {}; }
+    Object.keys(limpo).forEach(function (k) { if (o[k] != null || Object.keys(o).length < 300) o[k] = (o[k] || 0) + limpo[k]; });
+    pp.setProperty(ch, JSON.stringify(o));
+    var ult = +(pp.getProperty('uso_flush') || 0);
+    if (Date.now() - ult > 30 * 6e4) { pp.setProperty('uso_flush', String(Date.now())); try { usoPlanilha(); } catch (e) { Logger.log('uso → planilha falhou: ' + e); } }
+  } finally { lk.releaseLock(); }
+  return { ok: true };
+}
+function usoDias(n) {   // [[AAAA-MM-DD, {evento: qtd}], ...] dos últimos n dias, do mais novo para o mais velho
+  var tudo = PropertiesService.getScriptProperties().getProperties(), lim = Utilities.formatDate(new Date(Date.now() - n * 864e5), FUSO, 'yyyy-MM-dd');
+  return Object.keys(tudo).filter(function (k) { return /^uso_\d{4}-\d{2}-\d{2}$/.test(k) && k.slice(4) > lim; }).sort().reverse().map(function (k) { var o = {}; try { o = JSON.parse(tudo[k]); } catch (e) {} return [k.slice(4), o]; });
+}
+function usoSoma(o) {   // {evento: total} + detalhes por tipo ("kits tocados: vendidos 3")
+  var t = {}, det = {};
+  Object.keys(o).forEach(function (k) { var b = k.split(':')[0]; t[b] = (t[b] || 0) + o[k]; if (k.indexOf(':') > 0 && USO_DET[b]) { (det[b] = det[b] || {})[k.split(':')[1]] = o[k]; } });
+  var txt = Object.keys(det).map(function (b) { return USO_DET[b] + ': ' + Object.keys(det[b]).sort(function (x, y) { return det[b][y] - det[b][x]; }).map(function (x) { return x + ' ' + det[b][x]; }).join(', '); }).join(' · ');
+  return { t: t, det: txt };
+}
+function usoPlanilha() {
+  var id = prop('PLANILHA_ID'); if (!id) return;
+  var ss = SpreadsheetApp.openById(id), sh = ss.getSheetByName('uso') || ss.insertSheet('uso', 0);
+  var dias = usoDias(120), linhas = [['Dia'].concat(USO_COLS.map(function (c) { return c[1]; })).concat(['Detalhes'])];
+  dias.forEach(function (x) { var s = usoSoma(x[1]); linhas.push([x[0].split('-').reverse().join('/')].concat(USO_COLS.map(function (c) { return s.t[c[0]] || 0; })).concat([s.det])); });
+  sh.clearContents();
+  sh.getRange(1, 1, linhas.length, linhas[0].length).setValues(linhas);
+  sh.setFrozenRows(1); sh.setFrozenColumns(1);
+  sh.getRange(1, 1, 1, linhas[0].length).setFontWeight('bold').setWrap(true);
+  sh.getRange(2, 1, Math.max(1, linhas.length - 1), 1).setNumberFormat('@');
+  // limpa os dias com mais de 120 dias
+  var pp = PropertiesService.getScriptProperties(), tudo = pp.getProperties(), lim = Utilities.formatDate(new Date(Date.now() - 120 * 864e5), FUSO, 'yyyy-MM-dd');
+  Object.keys(tudo).forEach(function (k) { if (/^uso_\d{4}-\d{2}-\d{2}$/.test(k) && k.slice(4) <= lim) pp.deleteProperty(k); });
+}
+function usoSemana() {
+  var tot = {}; usoDias(7).forEach(function (x) { Object.keys(x[1]).forEach(function (k) { tot[k] = (tot[k] || 0) + x[1][k]; }); });
+  var s = usoSoma(tot);
+  if (!Object.keys(s.t).length) return '';
+  return 'Uso na semana: ' + USO_COLS.filter(function (c) { return s.t[c[0]]; }).map(function (c) { return c[1].toLowerCase() + ' ' + s.t[c[0]]; }).join(' · ') + (s.det ? ' (' + s.det + ')' : '');
+}
 function dataLinha(v) {
   if (v instanceof Date) return v;
   var m = String(v || '').match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
@@ -1024,10 +1099,12 @@ function relatorioSemanal() {
     ['Perfumes mais indicados: ' + (ind.length ? ind.map(function (x) { return x[0] + ' (' + x[1] + ')'; }).join(', ') : 'nenhum ainda')],
     ['Buscas sem nenhum resultado: ' + (sem.length ? sem.map(function (x) { return x[0] + ' (' + x[1] + ')'; }).join(', ') : 'nenhuma')],
     ['Famosos procurados na busca (a loja mostrou parecidos): ' + (fam.length ? fam.map(function (x) { return x[0] + ' (' + x[1] + ')'; }).join(', ') : 'nenhum')]];
+  try { var lu = usoSemana(); if (lu) linhas.push([lu]); try { usoPlanilha(); } catch (e0) {} } catch (e) { Logger.log('uso da semana falhou: ' + e); }
   var resumo = '';
   if (pg.length + bu.length && prop('CLAUDE_KEY')) {
     var txt = 'PERGUNTAS DA SEMANA (uma por linha):\n' + pg.slice(-250).map(function (r) { return '- ' + String(r[1]).slice(0, 220); }).join('\n') +
-      '\n\nBUSCAS SEM RESULTADO: ' + sem.map(function (x) { return x[0] + ' (' + x[1] + 'x)'; }).join(', ') + '\nFAMOSOS PROCURADOS: ' + fam.map(function (x) { return x[0] + ' (' + x[1] + 'x)'; }).join(', ');
+      '\n\nBUSCAS SEM NENHUM RESULTADO NA LOJA: ' + (sem.length ? sem.map(function (x) { return x[0] + ' (' + x[1] + 'x)'; }).join(', ') : 'nenhuma') +
+      '\nFAMOSOS QUE OS CLIENTES BUSCARAM E PARA OS QUAIS A LOJA MOSTROU PERFUMES PARECIDOS (estes NÃO são buscas sem resultado nem perfumes em falta): ' + fam.map(function (x) { return x[0] + ' (' + x[1] + 'x)'; }).join(', ');
     var r = chamaApi({
       model: prop('MODELO_TRIAGEM', 'claude-haiku-5-5'), max_tokens: 3000, output_config: {},
       system: [{ type: 'text', text: 'Você analisa o que os clientes pediram ao concierge de perfumes da @LOJABIT (perfumaria de Volta Redonda: perfumes árabes, de nicho e importados, frasco lacrado e decants) e o que buscaram no site nesta semana. Não há dados pessoais. Escreva para o dono da loja, em português do Brasil, frases curtas, sem inventar números, sem emojis, em texto simples (sem markdown, sem asteriscos), com estes títulos em linhas próprias: "O que mais pediram" (estilos, ocasiões, para quem, faixa de valor), "Perfumes citados" (os famosos e as marcas que aparecem), "Dúvidas que se repetem" (o que vale virar texto no site), "Oportunidades" (perfumes ou estilos procurados que a loja pode ter ou destacar), "3 ações para a semana". Até 1.800 caracteres. Não comente os dados que faltaram nem pedidos que não são de compra (como mensagens de cartão); só o que ajuda a vender.' }],
