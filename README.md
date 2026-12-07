@@ -312,7 +312,9 @@ versão nova; o cliente comum pega a versão nova na página seguinte, sem recar
 O que entra: concierge (bloco na home, "Me explica este perfume", sacola, "na mesma pegada" no esgotado, foto do frasco, voz),
 "parecidos" na busca, **vitrine de kits na home** (`#lbkh`, cartões por tema com os frascos em leque) e **"Este perfume está no
 kit X"** na página do perfume (`#lbkp`, logo depois do comprar). Links diretos: `#concierge` e `#kit/<tema>/<F|M|U|C>`
-(ex.: `www.lojabit.com/#kit/vendidos/U`, usado no e-mail semanal). Os kits saem de `concierge/kits.json` (robô, com estoque;
+(ex.: `www.lojabit.com/#kit/vendidos/U`, usado no e-mail semanal). Desde 07/12/2026: contador de uso (`window.__lbUso`,
+manda só contagens ao sair da página para o intermediário do concierge, aba "uso" da planilha das perguntas), busca anotada
+só na 1ª página de resultados e atalho no concierge: nome de perfume ou de marca responde na hora, sem IA. Os kits saem de `concierge/kits.json` (robô, com estoque;
 `mini` = marca, nome e foto, sem preço: o preço é conferido na hora, ao abrir o kit).
 
 - Fonte: `v2/v2.src.css` e `v2/v2.src.js`. No CSS, `@@` vira `html.lbv2:not(#z)` e toda declaração ganha `!important`

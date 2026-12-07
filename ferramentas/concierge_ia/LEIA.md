@@ -131,3 +131,23 @@ Pedidas pelo Nevander, todas pensadas para o celular e sem mudar a cara do site:
    pela ordem "mais vendidos" da loja, mais exóticos, uma de cada família com 6 decants, árabes que lembram grifes com
    "Lembra o X", nicho para começar, clássicos importados, chegaram agora, kit casal). Tudo refeito 5x ao dia pelo robô.
 
+
+## 07/12/2026 (noite: versões 18 e 19)
+
+Pedido do Nevander ("sim, vamos fazer") depois de ver o desempenho do primeiro dia no ar:
+
+- **Busca só pela marca não puxa "parecidos"** (`marcasPalavras`): "lattafa" casava com o famoso "Ramz Lattafa Silver"
+  só porque o nome dele tem "Lattafa", e o relatório de segunda leu isso como "procurado sem resultado". Agora palavra de
+  marca (da loja ou dos famosos) sozinha não identifica um famoso; o cache dos parecidos virou `par2_`. O relatório (v19)
+  também ignora as linhas antigas de busca só da marca, e o texto para o Haiku deixa claro que "famosos procurados" NÃO é
+  falta de produto. As linhas erradas do relatório de 07/12 foram corrigidas à mão na planilha.
+- **Contador de uso** (`registraUso`, aba **uso** da planilha das perguntas): o site manda, ao sair de cada página, só
+  contagens (`{"uso":{"kh_vista":1,"kh_toque:vendidos":1}}`, por sendBeacon). Soma por dia nas Propriedades do script
+  (`uso_AAAA-MM-DD`, guarda 120 dias) e reescreve a aba "uso" no máximo a cada 30 min (ou rode `usoPlanilha` no editor).
+  Colunas: vitrine de kits vista/tocada, aviso de kit visto/tocado, concierge da home visto, concierge aberto, perguntas à
+  IA, respostas na hora (sem IA), fichas abertas, itens e kits inteiros na sacola, ida à finalização, parecidos vistos e
+  tocados na busca, "na mesma pegada", "Me explica", concierge na sacola, fotos e voz; "Detalhes" diz quais kits e de onde
+  o concierge foi aberto. O relatório de segunda ganhou a linha "Uso na semana". Os números de 07/12 (a partir de 20h20)
+  são quase todos dos testes do Claude.
+- No site (v2): a busca só é anotada na 1ª página de resultados (página 2, 3... não é busca nova) e o concierge responde
+  NA HORA, sem IA, quando a pessoa digita só o nome de um perfume ou de uma marca (`atalhoNome`).
