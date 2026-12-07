@@ -1092,7 +1092,10 @@ function relatorioSemanal() {
   var ok = pg.filter(function (r) { return !r[8]; }), custo = pg.reduce(function (a, r) { return a + (+String(r[6]).replace(',', '.') || 0); }, 0);
   var ind = conta([].concat.apply([], ok.map(function (r) { return String(r[2] || '').split(/\s*,\s*/); }))).slice(0, 10);
   var sem = conta(bu.filter(function (r) { return r[2] === 0 || r[2] === '0'; }).map(function (r) { return String(r[1]).toLowerCase(); })).slice(0, 15);
-  var fam = conta([].concat.apply([], bu.map(function (r) { return String(r[3] || '').split(/\s*,\s*/).map(function (x) { return x.replace(/\s*\(\d+\)$/, ''); }); }))).slice(0, 10);
+  // busca só pela marca ("lattafa") não é procura por um famoso: antes de 07/12/2026 20h ela puxava parecidos por engano
+  var mpR = {}; try { mpR = marcasPalavras(catalogo(), conhecimento()); } catch (e) {}
+  var soMarca = function (q) { var ws = palavras(q).filter(function (w) { return w.length >= 3; }); return ws.length && ws.every(function (w) { return mpR[w]; }); };
+  var fam = conta([].concat.apply([], bu.filter(function (r) { return !soMarca(r[1]); }).map(function (r) { return String(r[3] || '').split(/\s*,\s*/).map(function (x) { return x.replace(/\s*\(\d+\)$/, ''); }); }))).slice(0, 10);
   var fmt = function (d0) { return Utilities.formatDate(d0, FUSO, 'dd/MM'); };
   var linhas = [['Semana de ' + fmt(ini) + ' a ' + fmt(fim) + ' (gerado em ' + Utilities.formatDate(fim, FUSO, 'dd/MM/yyyy HH:mm') + ')'],
     ['Perguntas ao concierge: ' + pg.length + ' (' + ok.length + ' respondidas pela IA) · custo da IA: US$ ' + (Math.round(custo * 100) / 100) + ' · buscas no site registradas: ' + bu.length],
