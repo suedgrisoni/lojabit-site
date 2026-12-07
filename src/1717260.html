@@ -67,7 +67,11 @@ var APELIDOS=[[/\bone (?=mil)/g, '1 '], [/\bcdni\b/g, 'club de nuit intense'], [
 [/\b(aeef|afif|afeif)\b/g,'afeef'],[/\b(agua|aqua|acqua) d[ei] (gio|gioia|parma)\b/g,'acqua di $2'],[/\b(lhgit|ligth|ligt)\b/g,'light'],
 [/\bgud\b/g,'good'],[/\b(gilr|gurl)\b/g,'girl'],[/\b(on|uan|wan) (?=mil)/g,'1 '],[/\bgolt(ier|ie)\b/g,'gaultier'],[/\bjan paul\b/g,'jean paul'],
 [/\b(jorgio|georgio|jiorgio|giorgo)\b/g,'giorgio'],[/\bloren\b/g,'lauren'],[/\byves sant\b/g,'yves saint'],[/\bla vida (e|eh) bela\b/g,'la vie est belle'],
-[/\bblue de chanel\b/g,'bleu de chanel'],[/\buard\b/g,'ward'],[/\becler\b/g,'eclaire'],[/\bdevine\b/g,'divine'],[/\bpadra\b/g,'prada'],[/\brpse\b/g,'rose'],[/\bintnese\b/g,'intense'],[/\bean\b/g,'jean'],[/\bvicotri\b/g,'victoria'],[/\bcloe\b/g,'chloe'],[/\basad preto\b/g,'asad'],[/\b(miniatura|mini|decanter)s?\b/g,'decant'],[/\b(sangria|sun ?gria\d*)\b/g,'sun gria'],[/\bvers(acd|en|em)\b/g,'versace'],[/\bmuit\b/g,'nuit'],[/\bmyself( le)?\b/g,'myslf'],[/\bcedar blanc\b/g,'cedrus blanc']];
+[/\bblue de chanel\b/g,'bleu de chanel'],[/\buard\b/g,'ward'],[/\becler\b/g,'eclaire'],[/\bdevine\b/g,'divine'],[/\bpadra\b/g,'prada'],[/\brpse\b/g,'rose'],[/\bintnese\b/g,'intense'],[/\bean\b/g,'jean'],[/\bvicotri\b/g,'victoria'],[/\bcloe\b/g,'chloe'],[/\basad preto\b/g,'asad'],[/\b(miniatura|mini|decanter)s?\b/g,'decant'],[/\b(sangria|sun ?gria\d*)\b/g,'sun gria'],[/\bvers(acd|en|em)\b/g,'versace'],[/\bmuit\b/g,'nuit'],[/\bmyself( le)?\b/g,'myslf'],[/\bcedar blanc\b/g,'cedrus blanc'],
+/* 07/12/2026: erros de digitação do relatório da semana 30/11 a 06/12 (e os parecidos) */
+[/\b(bar+ac+a?t?|bac+ar+a?t?|barc+ar+a?t)\b/g,'baccarat'],[/\bbr ?540\b/g,'baccarat rouge 540'],[/\be?spect(ury?|ry|ri|er|or)\b|\bespectre\b/g,'spectre'],
+[/\b(club|clube) de (uit|niut|nuti|nuitt)\b/g,'club de nuit'],[/\bulri(c|ch|k|ck) de var[ae]n[ae]?[sz]?\b/g,'ulric de varens'],[/\bbulgar[iy]\b/g,'bvlgari'],
+[/\bsuprema(cy)? (con|col|edit|edic)[a-z]*\b/g,'supremacy collector'],[/\bs(a|ua|ao)va(g|ge|gi)?\b/g,'sauvage'],[/\basad bor(b|bo|bom)?\b/g,'asad bourbon'],[/\bpar[tf]un\b/g,'parfum']];
 function norm(s) {
 return String(s).toLowerCase().replace(/['’´\x60]/g, ' ').normalize('NFD')
 .replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
