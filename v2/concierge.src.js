@@ -164,6 +164,8 @@
 
   /* ---------------- utilidades ---------------- */
   function sa(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function uso(ev) { try { if (w.__lbUso) w.__lbUso(ev); } catch (e) {} }      // contador de uso (v2.js, 07/12/2026)
+  function vaiFim() { uso('fim:' + (E && E.modo ? String(E.modo).replace(/[^a-z_]/g, '').slice(0, 20) || 'outro' : 'outro')); location.href = FIM; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function brl(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function lista(a) { return a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]; }
@@ -584,7 +586,7 @@
        Lê /carrinho/minicart, o mesmo resumo que a loja usa no topo. */
   function poe(idv, ok, erro) {
     fetch('/carrinho/produto/' + idv + '/adicionar', { credentials: 'same-origin', redirect: 'manual' })
-      .then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; ok(); barra(); })
+      .then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; uso('sacola_item'); ok(); barra(); })
       .catch(erro || function () { location.href = '/carrinho/produto/' + idv + '/adicionar'; });
   }
   function sacLe(cb) {
@@ -662,7 +664,7 @@
     if (a === 'og') { eu(rot); E.og = v; outrosPasso(); return; }
     if (a === 'otet') { eu(rot); E.otet = +v; outrosPasso(); return; }
     if (a === 'addo') {
-      if (t.classList.contains('ok')) { location.href = FIM; return; }
+      if (t.classList.contains('ok')) { vaiFim(); return; }
       var ido = t.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando na sacola…';
       poe(ido, function () { t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola · finalizar compra'; });
       return;
@@ -712,15 +714,15 @@
       var bf = t.closest('.lbcn-b'), mf = bf && bf.getAttribute('data-msg'); if (!mf) return;
       copia('Cartão de presente: "' + mf + '"', null); t.disabled = true; t.textContent = 'Mensagem copiada · abrindo…';
       sacLe(function (c) {
-        if (c && c.items && c.items.length) { location.href = FIM; return; }
+        if (c && c.items && c.items.length) { vaiFim(); return; }
         var pp = POR[PRES_ID], sz = pp && tamanhoIdeal(pp);
-        if (sz) { poe(sz[3], function () { location.href = FIM; }); return; }
+        if (sz) { poe(sz[3], function () { vaiFim(); }); return; }
         t.disabled = false; t.textContent = 'Mensagem copiada';
         diz('<p>Mensagem copiada. Escolha o perfume e coloque na sacola; na finalização é só colar a mensagem no campo de observação.</p>');
       });
     }
     else if (a === 'addc') {
-      if (t.classList.contains('ok')) { location.href = FIM; return; }
+      if (t.classList.contains('ok')) { vaiFim(); return; }
       var cb = t.closest('[data-id]'); if (cb) memPoe('sac', cb.getAttribute('data-id'));
       var idc = t.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando…';
       poe(idc, function () { t.disabled = false; t.classList.add('ok'); t.textContent = 'Finalizar'; });
@@ -751,7 +753,7 @@
     }
     else if (a === 'add') {
       var ar = t.closest('[data-id]'), sel2 = ar.querySelector('[data-a="tam"][aria-pressed="true"]');
-      if (t.classList.contains('ok')) { location.href = FIM; return; }
+      if (t.classList.contains('ok')) { vaiFim(); return; }
       if (!sel2) return;
       var idv = sel2.getAttribute('data-s'); t.disabled = true; t.textContent = 'Colocando na sacola…'; memPoe('sac', ar.getAttribute('data-id')); if (E.modo === 'presente') PRES_ID = ar.getAttribute('data-id');
       poe(idv, function () { t.disabled = false; t.classList.add('ok'); t.textContent = 'Na sacola · finalizar compra'; });
@@ -784,11 +786,49 @@
     l.sort(function (a, b) { return b[0] - a[0]; });
     return l.filter(function (x) { return x[2] >= Math.max(1, Math.ceil(q.length * 0.6)); }).slice(0, 6).map(function (x) { return x[1]; });
   }
+  /* ATALHO (07/12/2026): quem digita só o nome de um perfume ou de uma marca ("Orientica", "Perfume árabe Zuhoor") vê os
+     perfumes da loja NA HORA, sem esperar a IA (e sem custo). Pergunta de verdade (quero, para, qual, doce, ?...) segue para a IA. */
+  var NAO_NOME = /[?]|\b(qual|quais|como|quanto|quando|porque|melhor|dura|duram|durar|combina|parecid\w*|lembra|presente|presentear|quero|queria|procuro|preciso|indica|indique|recomend\w*|sugere|sugest\w*|para|pra|doce|doces|fresc\w*|noite|trabalho|calor|frio|barat\w*|ate|reais|diferenca|compara\w*|versus|ou|mais|menos|algum|alguma|voces|tem|vale|bom|boa|explica\w*|fala)\b/;
+  var ENCHE = /^(o|a|os|as|de|do|da|du|des|le|la|the|perfume|perfumes|eau|parfum|toilette|cologne|extrait|edp|edt|arabe|arabes|importado|importados|nicho|feminino|masculino|unissex|original|decant|decants|frasco|ml|\d+ml|\d+)$/;
+  var ESTILO_P = /^(oud|rosa|rosas|rose|baunilha|vanilla|vanille|amadeirad\w*|citric\w*|floral|florais|almiscar|musk|couro|leather|tabaco|tobacco|cafe|coffee|chocolate|caramelo|lavanda|ambar|amber|incenso|patchouli|vetiver|sandalo|jasmim|limao|menta|fougere|oriental|gourmand|aquatic\w*|verao|inverno|sexy|elegante|marcante|intenso|suave|forte|kit|kits|presente|decant|amadeirado|especiado|frutado|frutad\w*)$/;
+  function atalhoNome(t) {
+    var st = sa(t).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!st || st.length > 60 || NAO_NOME.test(st)) return false;
+    var ws = st.split(' ').filter(function (x) { return x.length > 1 && !ENCHE.test(x); });
+    if (!ws.length || ws.length > 5) return false;
+    if (ws.every(function (x) { return ESTILO_P.test(x); })) return false;      // "oud", "baunilha", "rosa": é um estilo, a IA escolhe melhor
+    var tem = function (p, x) { return (' ' + p.busca + ' ').indexOf(' ' + x) >= 0; };
+    var l = D.itens.filter(function (p) { return p.s && p.s.length && ws.every(function (x) { return tem(p, x); }); });
+    if (!l.length) return false;
+    var ex = l.filter(function (p) { var pw = sa(p.n).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).join(' '); return pw === ws.join(' ') || sa(p.m + ' ' + p.n).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).join(' ') === ws.join(' '); });
+    uso('con_atalho');
+    if (l.length === 1 || ex.length === 1) { abreDet((ex.length === 1 ? ex[0] : l[0]).i); return true; }
+    var mw = function (p) { return sa(p.m).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/); };
+    var marca = l.every(function (p) { return ws.every(function (x) { return mw(p).some(function (y) { return y.indexOf(x) === 0; }); }); }) ? l[0].m : '';
+    carregaKits(function (o) {
+      var rk = {}; ((o && o.vendidos) || []).forEach(function (id, n) { rk[id] = n + 1; });
+      l.sort(function (a, b) { return (rk[a.i] || 999) - (rk[b.i] || 999) || a.n.length - b.n.length; });
+      var mostra = l.slice(0, 6);
+      diz('<p>' + (marca ? 'Estes são os perfumes da <b>' + esc(marca) + '</b> à venda agora' + (l.length > 6 ? ' (os ' + l.length + ' estão na busca da loja; aqui vão os mais pedidos)' : '') + ':' : 'Achei ' + (l.length > 6 ? 'estes ' + l.length + ' na loja. Os mais pedidos:' : 'estes na loja:')) + '</p>');
+      var b = d.createElement('div'); b.className = 'lbcn-rl';
+      b.innerHTML = mostra.map(function (p) { return cartao(p, 1); }).join('');
+      CONV.appendChild(b);
+      mostra.forEach(function (p) { confere(p, b, 1); });
+      var op = d.createElement('div'); op.className = 'lbcn-o';
+      op.innerHTML = (mostra.length >= 2 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') +
+        (iaLigada() ? chips([[(marca ? 'Qual perfume da ' + marca : 'Qual destes') + ' você indica para mim, e por quê?', 'Me ajuda a escolher']], 'iaq') : '') +
+        (l.length > 6 ? '<a class="lbcn-zap" href="/buscar?q=' + encodeURIComponent(ws.join(' ')) + '">Ver todos os ' + l.length + '</a>' : '');
+      CONV.appendChild(op);
+      rola(b);
+    });
+    return true;
+  }
   function livre(t) {
     if (!D) return;
     if (E.cartao === 2 && !/mensag|cartao|curt|roman|divert|carinh|formal|\btom\b|emocion|engracad/.test(sa(t))) E.cartao = 0;
     if (E.modo === 'colecao' && E.passo === 1) return colecao(t);
     if (E.cartao === 1) return cartaoTexto(t);
+    if (!(E.modo === 'presente' && E.passo === 3) && E.cartao !== 2 && atalhoNome(t)) return;
     if (!iaLigada() || (E.modo === 'presente' && E.passo === 3)) return livreLocal(t);
     var ach = achaPerfume(t), st = sa(t);
     // só o nome de um perfume: abre a explicação completa dele (é mais rico e não gasta IA)
@@ -808,6 +848,7 @@
   function tira(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
   function fmt(t) { return '<p>' + esc(t).replace(/\*\*([^*]{1,90})\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>') + '</p>'; }
   function perguntaIA(t, foco) {
+    uso('con_ia');
     var pensa = diz('<p class="lbcn-pensa"><i></i><i></i><i></i><span>Consultando os perfumes da loja…</span></p>');
     var rls = CONV.querySelectorAll('.lbcn-rl'), ult = rls.length ? rls[rls.length - 1] : null;
     var vis = ult ? [].map.call(ult.querySelectorAll('[data-id]'), function (a) { return a.getAttribute('data-id'); }) : [];
@@ -859,20 +900,20 @@
     if (op.length || itens.length >= 2) { var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (itens.length >= 2 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + (comDec.length >= 2 ? '<button type="button" data-a="kitdesc" data-ids="' + comDec.join(',') + '">Provar ' + (comDec.length > 2 ? 'os ' + Math.min(3, comDec.length) : 'os dois') + ' em decant (kit)</button>' : '') + chips(op, 'iaq'); CONV.appendChild(o); }
   }
   function addTodos(bt) {
-    if (bt.classList.contains('ok')) { location.href = FIM; return; }
+    if (bt.classList.contains('ok')) { vaiFim(); return; }
     var arts = [].slice.call(bt.closest('.lbcn-rl').querySelectorAll('article[data-id]')), feitos = 0, falhou = 0;
     bt.disabled = true;
     (function proximo(i) {
       if (i >= arts.length) {
         bt.disabled = false; bt.classList.add('ok'); barra();
-        if (!falhou && feitos) { bt.textContent = 'Abrindo a finalização…'; location.href = FIM; return; }
+        if (!falhou && feitos) { bt.textContent = 'Abrindo a finalização…'; vaiFim(); return; }
         bt.textContent = feitos ? feitos + ' na sacola · finalizar compra' : 'Não consegui colocar agora · ver a sacola'; if (!feitos) FIM = '/carrinho/index'; return;
       }
       var sel = arts[i].querySelector('[data-a="tam"][aria-pressed="true"]'), un = arts[i].querySelector('.lbcn-add');
       if (!sel) return proximo(i + 1);
       bt.textContent = 'Colocando na sacola… (' + (i + 1) + ' de ' + arts.length + ')';
       fetch('/carrinho/produto/' + sel.getAttribute('data-s') + '/adicionar', { credentials: 'same-origin', redirect: 'manual' })
-        .then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; feitos++; if (un) { un.classList.add('ok'); un.textContent = 'Na sacola · finalizar compra'; } })
+        .then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; feitos++; uso('sacola_item'); if (un) { un.classList.add('ok'); un.textContent = 'Na sacola · finalizar compra'; } })
         .catch(function () { falhou++; })
         .then(function () { proximo(i + 1); });
     })(0);
@@ -911,7 +952,7 @@
   function voltar() { var x = EL.querySelector('.lbcn-d'); x.hidden = true; x.innerHTML = ''; }
   function abreDet(id) {
     var p = POR[id], x = EL.querySelector('.lbcn-d'); if (!p) return;
-    memPoe('viu', id);
+    memPoe('viu', id); uso('con_ficha');
     x.hidden = false; x.scrollTop = 0;
     x.innerHTML = '<button type="button" class="lbcn-v" data-a="volta"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Voltar à conversa</button><p class="lbcn-car">Buscando o que a loja escreveu sobre ele…</p>';
     var feito = 0, kk = null, fim = function () {
@@ -1255,7 +1296,7 @@
       var cand = pegada(f, 8), mostra = cand.slice(0, 3), resto = cand.slice(3);
       if (!mostra.length) return some();
       box.querySelector('.lbpg-l').innerHTML = mostra.map(function (q) { return itemPg(f, q); }).join('');
-      box.hidden = false;
+      box.hidden = false; uso('pg_vista');
       mostra.forEach(function confPg(q) {
         aoVivo(q, function (r) {
           var a = box.querySelector('[data-id="' + q.i + '"]'); if (!a) return;
@@ -1391,18 +1432,18 @@
     [].forEach.call(b.querySelectorAll('.lbkt'), confereKit);
   }
   function kitAdd(bt) {
-    if (bt.classList.contains('ok')) { location.href = FIM; return; }
+    if (bt.classList.contains('ok')) { vaiFim(); return; }
     var art = bt.closest('.lbkt'), fmt = art.getAttribute('data-f'), ml = +art.getAttribute('data-ml') || 5, ids = art.getAttribute('data-ids').split(','), vs = [];
     ids.forEach(function (i) { var p = POR[i]; if (!p) return; var s = fmt === 'dec' ? kitTam(p, ml) : frascos(p).sort(function (x, y) { return x[1] - y[1]; })[0]; if (s) { vs.push(s[3]); memPoe('sac', p.i); } });
     var feitos = 0; bt.disabled = true;
     (function prox(n) {
       if (n >= vs.length) {
-        if (feitos === vs.length) { bt.textContent = 'Kit na sacola · abrindo a finalização…'; location.href = FIM; return; }
+        if (feitos === vs.length) { uso('sacola_kit:' + ((art.getAttribute('data-kc') || '').split('/')[0].replace(/[^a-z0-9_]/g, '') || 'monte')); bt.textContent = 'Kit na sacola · abrindo a finalização…'; vaiFim(); return; }
         bt.disabled = false; bt.classList.add('ok'); bt.textContent = feitos + ' de ' + vs.length + ' na sacola · finalizar compra'; barra(); return;
       }
       bt.textContent = 'Colocando o kit na sacola… (' + (n + 1) + ' de ' + vs.length + ')';
       fetch('/carrinho/produto/' + vs[n] + '/adicionar', { credentials: 'same-origin', redirect: 'manual' })
-        .then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; feitos++; }).catch(function () {}).then(function () { prox(n + 1); });
+        .then(function (r) { if (!r.ok && r.type !== 'opaqueredirect') throw 0; feitos++; uso('sacola_item'); }).catch(function () {}).then(function () { prox(n + 1); });
     })(0);
   }
 
@@ -1423,6 +1464,7 @@
     im.src = url;
   }
   function fotoFrasco(f) {
+    uso('foto');
     carrega(function (b) {
       if (!b) return;
       if (!iaLigada() || !IA) { diz('<p>A leitura de fotos está pausada agora. Escreva o nome do perfume aqui embaixo que eu procuro.</p>'); foca(); return; }
@@ -1523,7 +1565,7 @@
       if (sug.length) h += '<div class="lbsc-sg"><span class="lbsc-k">O concierge sugere</span><p class="lbsc-t">' + esc(tit) + '</p><div class="lbpg-l">' + sug.map(function (q) { return itemPg(f, q); }).join('') + '</div></div>';
       E.dec = antes.dec;
       h += '<button type="button" class="lbsc-con">Dúvida antes de fechar? Pergunte ao concierge</button>';
-      box.innerHTML = h; box.hidden = false;
+      box.innerHTML = h; box.hidden = false; uso('sac_vista');
       // frasco na sacola com creme ou body splash da mesma fragrância: "o mesmo cheiro no corpo" (faz o perfume durar mais)
       carregaOutros(function (o) {
         if (!o) return;
@@ -1553,6 +1595,7 @@
   /* ---------------- entrada ---------------- */
   function abrir(arg) {
     arg = arg || {}; monta();
+    uso('con_abre:' + (arg.kit ? 'kit' : arg.id ? 'produto' : arg.texto ? 'texto' : arg.foto ? 'foto' : arg.modo ? String(arg.modo).replace(/[^a-z_]/g, '').slice(0, 20) || 'modo' : 'inicio'));
     EL.classList.add('ab'); d.documentElement.classList.add('lbcon-ab');
     if (!D) { if (!CONV.children.length) diz('<p class="lbcn-car">Abrindo o catálogo da loja…</p>'); }
     carrega(function (b) {

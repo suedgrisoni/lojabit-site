@@ -28,6 +28,28 @@
     d.head.appendChild(s);
   }
   function concierge(arg) { carregaCon(function () { window.__lbCon.abrir(arg || {}); }); }
+  /* ---------------- CONTADOR DE USO (07/12/2026) ----------------
+     Pedido do Nevander: medir o uso do concierge e dos kits. Cada página junta só contagens (ex.: {"kh_vista":1,"kh_toque:vendidos":1})
+     e manda UMA vez, ao sair da página ou ir para outra aba (sendBeacon, sem atrasar nada). Nada de dado pessoal. O
+     intermediário do concierge soma por dia e grava na aba "uso" da planilha das perguntas. */
+  var USO = {}, USOV = {};
+  function uso(ev) { if (!ev || !/^[a-z_]{2,16}(:[a-z0-9_]{1,24})?$/.test(ev)) return; USO[ev] = (USO[ev] || 0) + 1; }
+  function usoUma(ev) { if (USOV[ev]) return; USOV[ev] = 1; uso(ev); }      // conta uma vez por página
+  function usoEnvia() {
+    var ks = Object.keys(USO); if (!ks.length || !IA) return;
+    var corpo = JSON.stringify({ uso: USO }); USO = {};
+    try { if (navigator.sendBeacon && navigator.sendBeacon(IA, corpo)) return; } catch (e) {}
+    try { fetch(IA, { method: 'POST', body: corpo, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' } }).catch(function () {}); } catch (e) {}
+  }
+  window.addEventListener('pagehide', usoEnvia);
+  d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden') usoEnvia(); });
+  function vista(el, ev) {                    // conta quando pelo menos 40% do bloco apareceu na tela (uma vez por página)
+    if (!el) return;
+    if (!window.IntersectionObserver) { usoUma(ev); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { usoUma(ev); io.disconnect(); } }); }, { threshold: 0.4 });
+    io.observe(el);
+  }
+  window.__lbUso = uso;
   window.lbConcierge = concierge;
   var ICO = {
     mim: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 3h6v3H9zM10 6v2.5M14 6v2.5M7 10.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg>',
@@ -60,7 +82,7 @@
         var t = (fim || inp.value).trim(); if (t) { inp.value = ''; envia(t); }
       };
       OUVINDO = rec; bt.classList.add('on'); bt.setAttribute('aria-pressed', 'true'); inp.value = ''; inp.placeholder = 'Pode falar, estou ouvindo…';
-      try { rec.start(); } catch (e) { OUVINDO = null; bt.classList.remove('on'); inp.placeholder = ph; }
+      try { rec.start(); uso('voz'); } catch (e) { OUVINDO = null; bt.classList.remove('on'); inp.placeholder = ph; }
     });
   }
   window.__lbMic = mic;
@@ -105,6 +127,7 @@
       '<div class="lbch-g">' + t.map(function (x, i) { return '<button type="button" class="lbch-t' + (i === 0 ? ' lbch-t1' : '') + (i === 4 ? ' lbch-t5' : '') + '" data-m="' + x[0] + '">' + (ICO[x[0]] || ICO.presente) + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>'; }).join('') + '</div></div>';
     if (depois && depois.parentNode === host) host.insertBefore(e, depois.nextSibling); else host.insertBefore(e, host.firstChild);
     r.classList.add('lbcon-h');
+    vista(e, 'ch_vista');
     e.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-m]') : null; if (b) concierge(b.getAttribute('data-m') ? { modo: b.getAttribute('data-m') } : {}); });
     e.querySelector('form').addEventListener('submit', function (ev) { ev.preventDefault(); var i = e.querySelector('input'), v = i.value.trim(); i.value = ''; i.blur(); concierge(v ? { texto: v } : {}); });
     mic(e.querySelector('form'), function (v) { concierge({ texto: v }); });
@@ -119,7 +142,7 @@
     var b = d.createElement('button'); b.type = 'button'; b.id = 'lbconPP';
     b.innerHTML = ICO.entender + '<span><b>Me explica este perfume</b><small>notas, quando usar e quantas borrifadas</small></span>';
     box.appendChild(b);
-    b.addEventListener('click', function () { concierge({ id: id }); });
+    b.addEventListener('click', function () { uso('pp_toque'); concierge({ id: id }); });
   }
   /* ---------- "EU USO O X" NA BUSCA (06/12/2026) ----------
      O cliente digita um perfume famoso na busca do site e vê, junto das sugestões, os perfumes da loja que a comunidade acha
@@ -155,12 +178,14 @@
     var tmp = d.createElement('div'); tmp.innerHTML = h;
     var ref = r.loja ? cx.querySelector('.lbT') : cx.firstChild;
     [].slice.call(tmp.children).forEach(function (n) { cx.insertBefore(n, ref); });
+    var qk = 'pq ' + normQ(parQ); if (!USOV[qk]) { USOV[qk] = 1; uso('par_vista'); }   // uma vez por busca diferente
   }
   function ehBusca(t) { return t && t.tagName === 'INPUT' && t.name === 'q' && t.form && /\/buscar/.test(t.form.getAttribute('action') || ''); }
   function buscaParecidos() {
     if (buscaParecidos.ja) return; buscaParecidos.ja = 1;
     // o intermediário do Google demora alguns segundos para "acordar": ao tocar na busca, já acorda ele (uma vez por visita)
     d.addEventListener('focusin', function (e) { if (!ehBusca(e.target) || buscaParecidos.acordou) return; buscaParecidos.acordou = 1; try { fetch(IA).catch(function () {}); } catch (x) {} });
+    d.addEventListener('click', function (e) { var a = e.target.closest ? e.target.closest('.lbParI') : null; if (a) uso('par_toque'); }, true);
     d.addEventListener('input', function (e) {
       if (!ehBusca(e.target)) return;
       parQ = e.target.value; clearTimeout(parT);
@@ -178,13 +203,16 @@
       var q = (location.search.match(/[?&]q=([^&]*)/) || [])[1];
       // a busca feita entra no relatório semanal do que os clientes procuram (sem dados pessoais): quantos produtos a loja mostrou
       var h1 = d.querySelector('#corpo h1'), nRes = h1 && /n[ãa]o encontrou nenhum resultado/i.test(h1.textContent || '') ? 0 : d.querySelectorAll('#corpo .listagem .listagem-item').length;
+      // anota só a 1ª página: passar para a página 2, 3... não é uma busca nova (07/12/2026)
+      var pg1 = !/[?&]pagina=([2-9]|\d{2,})(&|$)/.test(location.search);
       if (q) pedePar(decodeURIComponent(q.replace(/\+/g, ' ')), function (r) {
         var h = blocoPar(r, 1); if (!h) return;
+        if (pg1) uso('par_vista');
         var lista = d.querySelector('#corpo .listagem') || d.querySelector('#corpo .conteudo') || d.querySelector('#corpo');
         if (!lista) return;
         var e = d.createElement('section'); e.className = 'lbParPg'; e.innerHTML = h;
         if (r.loja) lista.parentNode.insertBefore(e, lista.nextSibling); else lista.parentNode.insertBefore(e, lista);
-      }, '&log=1&n=' + nRes);
+      }, pg1 ? '&log=1&n=' + nRes : '');
     }
   }
 
@@ -280,11 +308,13 @@
     else if (con && con.parentNode === host) host.insertBefore(e, con.nextSibling);      // computador: logo abaixo do concierge
     else host.insertBefore(e, host.firstChild);
     r.classList.add('lbkh-on');
+    vista(e.querySelector('.lbkh-l'), 'kh_vista');
     e.addEventListener('click', function (ev) {
       var nv = ev.target.closest ? ev.target.closest('.lbkh-nav button') : null;
       if (nv) { var ll = e.querySelector('.lbkh-l'); ll.scrollBy({ left: (+nv.getAttribute('data-d') || 1) * Math.max(280, ll.clientWidth * 0.8), behavior: 'smooth' }); return; }
       var b = ev.target.closest ? ev.target.closest('.lbkh-c') : null; if (!b) return;
       var k = b.getAttribute('data-k');
+      uso('kh_toque:' + (k || 'todos'));
       concierge(k ? { kit: k, g: b.getAttribute('data-g') } : { modo: 'kits' });
     });
     kitsDados(function (o) {
@@ -370,8 +400,9 @@
         (outros > 0 ? '<button type="button" class="lbkp-m">Ele está em mais ' + outros + (outros > 1 ? ' kits' : ' kit') + ': ver todos</button>' : '');
       kitLugar(e);
       if (!e.parentNode) return;
-      e.querySelector('.lbkp-b').addEventListener('click', function () { concierge({ kit: kt.k, g: kt.g }); });
-      var m = e.querySelector('.lbkp-m'); if (m) m.addEventListener('click', function () { concierge({ modo: 'kits' }); });
+      vista(e, 'kp_vista');
+      e.querySelector('.lbkp-b').addEventListener('click', function () { uso('kp_toque:' + kt.k); concierge({ kit: kt.k, g: kt.g }); });
+      var m = e.querySelector('.lbkp-m'); if (m) m.addEventListener('click', function () { uso('kp_toque:todos'); concierge({ modo: 'kits' }); });
     });
   }
 
