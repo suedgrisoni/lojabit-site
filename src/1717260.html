@@ -71,7 +71,8 @@ var APELIDOS=[[/\bone (?=mil)/g, '1 '], [/\bcdni\b/g, 'club de nuit intense'], [
 /* 07/12/2026: erros de digitação do relatório da semana 30/11 a 06/12 (e os parecidos) */
 [/\b(bar+ac+a?t?|bac+ar+a?t?|barc+ar+a?t)\b/g,'baccarat'],[/\bbr ?540\b/g,'baccarat rouge 540'],[/\be?spect(ury?|ry|ri|er|or)\b|\bespectre\b/g,'spectre'],
 [/\b(club|clube) de (uit|niut|nuti|nuitt)\b/g,'club de nuit'],[/\bulri(c|ch|k|ck) de var[ae]n[ae]?[sz]?\b/g,'ulric de varens'],[/\bbulgar[iy]\b/g,'bvlgari'],
-[/\bsuprema(cy)? (con|col|edit|edic)[a-z]*\b/g,'supremacy collector'],[/\bs(a|ua|ao)va(g|ge|gi)?\b/g,'sauvage'],[/\basad bor(b|bo|bom)?\b/g,'asad bourbon'],[/\bpar[tf]un\b/g,'parfum']];
+[/\bsuprema(cy)? (con|col|edit|edic)[a-z]*\b/g,'supremacy collector'],[/\bs(a|ua|ao)va(g|ge|gi)?\b/g,'sauvage'],[/\basad bor(b|bo|bom)?\b/g,'asad bourbon'],[/\bpar[tf]un\b/g,'parfum'],
+[/\bso candid( pour)? (f|tem ?m|wom)[a-z]*\b/g,'so candid']];
 function norm(s) {
 return String(s).toLowerCase().replace(/['’´\x60]/g, ' ').normalize('NFD')
 .replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
