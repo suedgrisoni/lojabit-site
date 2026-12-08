@@ -182,6 +182,24 @@ Pedido do Nevander: um vídeo em cada relógio, que gere desejo. Piloto aprovado
   Endereço: `https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@<vd>/v/<id>.mp4` (capa: `.jpg`).
 - **Relógio novo**: a tarefa "Carrossel: preços atualizados" roda `--novos` e `--publicar` e o vídeo entra sozinho.
 
+## Parcelamento: cartão em até 3x sem juros (08/12/2026)
+
+Pedido do Nevander: "Agora o site parcela somente até 3x sem juros". No checkout, o cartão (Mercado Pago) vai de 1x a 3x sem juros
+e de 4x a 12x com juros; a PagaLeve continua com o Pix parcelado em 4x.
+
+- `src/1799014.html` (cabeçalho, logo depois da nitidez): a Loja Integrada mostra na vitrine e no produto a MAIOR parcela sem juros
+  entre as formas de pagamento, que passou a ser a da PagaLeve ("até 4x de R$ X sem juros"). O código troca essa linha pela do
+  cartão, "até 3x de R$ (preço ÷ 3) sem juros", com o mesmo arredondamento da loja (corta os centavos), e vale também para o que
+  aparece depois (MutationObserver). Parcela mínima de R$ 5,00. `?lbparc=0` desliga só para teste. Se o cartão mudar, mude `MAX`.
+- Textos fixos com 3x: faixa do topo (1717249), selos e rodapé (1717249, 1717521, 1717549, 1717548), página do produto (1717474),
+  sacola (1717522), quiz dos relógios (1799006), meta de /ofertas (1717284), cálculo da parcela dos cartões (1718611, preço ÷ 3) e
+  etiqueta "até Nx sem juros" dos cartões limitada a 3x (1717246).
+- Fora do repositório (já trocados): 127 textos de categoria e 15 SEO de categoria (API), códigos de uma página só no painel
+  (1717248 vitrine da home, 1717250 descrições, 1719413 perguntas da home), 10 páginas de conteúdo (cidades, loja, "É seguro
+  comprar": "Cartão de crédito em até 3x sem juros (de 4x a 12x, com juros da operadora)"), cabeçalho dos e-mails e os 27 e-mails
+  de carrinho/navegação/cancelado no Editor de e-mail, robô de rastreio (Rastreio.gs), modelo de e-mail da Brevo
+  (email_12anos.html), prompt do concierge (v20), guia de categorias de estilo do dossiê e os vídeos dos relógios (VERSAO v3).
+
 ## Nitidez das fotos (14/11/2026)
 
 Pedido do Nevander: "fotos totalmente nítidas". O site pedia ao servidor de imagens fotos menores do que a tela mostra

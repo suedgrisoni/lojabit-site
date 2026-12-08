@@ -39,7 +39,7 @@ SITE = 'https://www.lojabit.com'
 CDN = 'https://cdn.awsli.com.br/2500x2500/278/278816/produto/%s/%s'
 VIDEOS_JSON = os.path.join(RAIZ, 'carrossel', 'videos.json')
 RELOGIOS_JSON = os.path.join(RAIZ, 'carrossel', 'relogios.json')
-VERSAO = 'v2-2026-11-14'  # muda quando o desenho do vídeo muda (força refazer todos)
+VERSAO = 'v3-2026-12-08'  # muda quando o desenho do vídeo muda (força refazer todos)
 W, H, FPS = 720, 1280, 30
 
 # ---------------------------------------------------------------- fotos
