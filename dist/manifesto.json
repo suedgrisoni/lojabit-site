@@ -7,10 +7,10 @@
    "fonte": "454ab3b0d52ba402"
   },
   "cab.js": {
-   "bytes": 210622,
-   "sha256": "6ebfedadb7a58e180ddc87946b400b9af0ff2e634a1d82bd59705b27f8726123",
+   "bytes": 212736,
+   "sha256": "2105411a8e2c59a44c111560abda15e0c51c0130ead464d19e46ee205cb37bd3",
    "minificado": true,
-   "fonte": "a2707aa0e6159398"
+   "fonte": "3c21708a8b695c23"
   },
   "rel.css": {
    "bytes": 28712,
@@ -31,10 +31,10 @@
    "fonte": "e7cb17538fe1f3be"
   },
   "rex.js": {
-   "bytes": 23821,
-   "sha256": "a0e71cd3dc81d89c32b60255f026b62f83a59e1370ca51c729e0c8cfe8ff0e35",
+   "bytes": 23701,
+   "sha256": "6512cc39c54517c5e4e383749b081d8b02944e3dec74ae71249e28ac6b53b7df",
    "minificado": true,
-   "fonte": "fcebdfb7688c642e"
+   "fonte": "8f499770e680d0ef"
   },
   "rod.css": {
    "bytes": 78302,
@@ -43,16 +43,21 @@
    "fonte": "d8b9488d94571f84"
   },
   "rod.js": {
-   "bytes": 400649,
-   "sha256": "532dd09d72a84ce81427adefa8ec6b8faf4c7ac2403fbdb90ed2fddafac0f982",
+   "bytes": 400666,
+   "sha256": "c39bc231f601e5f4e83559619fad159d6cb1e413e83e7fb55b20fd7ceefc78c8",
    "minificado": true,
-   "fonte": "e69bd0e412bfacf6"
+   "fonte": "3bba4d1c5d441b82"
   }
  },
  "codigos": [
   {
    "id": 1799008,
    "nome": "Nitidez das fotos: cada foto de produto no tamanho certo para a tela (só no repositório) — ?lbnit=0 desliga",
+   "grupo": "cab"
+  },
+  {
+   "id": 1799014,
+   "nome": "Parcelas do cartão: a linha \"até Nx sem juros\" da Loja Integrada mostra até 3x (só no repositório, 08/12/2026) — ?lbparc=0 desliga",
    "grupo": "cab"
   },
   {

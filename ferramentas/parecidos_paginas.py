@@ -123,7 +123,7 @@ def montar(e, P):
         h += '<!-- lb-estilo --><h2>Explore pelo estilo</h2>\n\n<p>Os perfumes desta página são, na maioria, %s. Clique no estilo para ver outros perfumes com a mesma pegada, além dos parecidos desta página.</p>\n<!-- /lb-estilo -->\n\n' % (
             ', '.join('<a href="%s">%s</a>' % (u, html.escape(n.lower())) for n, (_, u) in fams[:-1]) + (' e ' if len(fams) > 1 else '') + '<a href="%s">%s</a>' % (fams[-1][1][1], html.escape(fams[-1][0].lower())))
     h += ('<h2>Por que comprar na <strong>@LOJABIT</strong></h2>\n\n<ul>\n\t<li>Perfumes 100% originais, de distribuidores oficiais e importação própria.</li>\n'
-          '\t<li>Perfumaria familiar e independente desde 2014, em Volta Redonda (RJ).</li>\n\t<li>10% off no Pix ou até 6x sem juros no cartão.</li>\n'
+          '\t<li>Perfumaria familiar e independente desde 2014, em Volta Redonda (RJ).</li>\n\t<li>10% off no Pix ou até 3x sem juros no cartão.</li>\n'
           '\t<li>Frete grátis acima de R$ 200 no Sudeste e de R$ 400 no resto do Brasil, retirada na loja e motoboy em Volta Redonda e região.</li>\n</ul>\n')
     texto = re.sub(r'<[^>]+>', ' ', h)
     if PROIBIDO.search(texto):

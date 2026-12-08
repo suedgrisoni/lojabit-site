@@ -1,0 +1,85 @@
+<script>/* LOJABIT - Parcelas do cartão (só no repositório, 08/12/2026)
+   O cartão (Mercado Pago) parcela em até 3x sem juros (de 4x em diante, com juros).
+   A Loja Integrada mostra na vitrine e na página do produto a MAIOR parcela sem juros entre as formas de pagamento,
+   que hoje é a do Pix parcelado da PagaLeve (4x). Este código faz a linha "até Nx de R$ X sem juros" mostrar a do cartão:
+   "até 3x de R$ (preço ÷ 3) sem juros", com o mesmo arredondamento da Loja Integrada (corta os centavos: 59,90 -> 19,96).
+   - Só mexe quando a linha diz mais de 3x sem juros; 2x e 3x ficam como estão.
+   - Parcela mínima de R$ 5,00: produto barato mostra menos parcelas (e some a linha se sobrar 1x).
+   - Vale também para o que aparece depois (rolagem infinita, vitrines montadas pelos códigos do site).
+   - window.__lbParcFix(elemento, preço) para outros códigos usarem em HTML lido por fetch.
+   - Se o cartão voltar a ter mais parcelas sem juros, mude MAX. ?lbparc=0 desliga (só para teste). */
+(function () {
+  "use strict";
+  if (window.__lbParcFix) return;
+  var MAX = 3, MIN = 5;
+  try { if (/[?&]lbparc=0(&|$)/.test(location.search)) return; } catch (e) {}
+
+  function valor(t) {
+    var m = String(t || "").replace(/\s+/g, " ").match(/R\$\s*([\d.]+,\d{2})/);
+    return m ? parseFloat(m[1].replace(/\./g, "").replace(",", ".")) : 0;
+  }
+  function brl(v) {
+    return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+  /* preço no cartão do mesmo bloco de preço (promoção > preço normal > "a partir de") */
+  function preco(el) {
+    var b = el.closest ? el.closest(".preco-produto") : null;
+    if (!b) return 0;
+    var s = b.querySelector("[data-sell-price]");
+    if (s) { var v = parseFloat(s.getAttribute("data-sell-price")); if (v > 0) return v; }
+    var l = b.querySelectorAll(".preco-promocional, .preco-venda");
+    for (var i = 0; i < l.length; i++) {
+      if (l[i].closest && l[i].closest("s, del")) continue;   // preço antigo riscado não conta
+      var x = valor(l[i].textContent);
+      if (x > 0) return x;
+    }
+    return 0;
+  }
+  function fix(el, P) {
+    if (!el || el.nodeType !== 1) return;
+    var t = el.textContent.replace(/\s+/g, " ");
+    if (!/sem juros/i.test(t)) return;
+    var m = t.match(/(\d+)\s*x\s*de\s*R\$\s*([\d.]+,\d{2})/i);
+    if (!m) return;
+    var n = +m[1];
+    if (!(n > MAX)) return;
+    var v = parseFloat(m[2].replace(/\./g, "").replace(",", "."));
+    P = P > 0 ? P : (preco(el) || Math.round(n * v * 100) / 100);
+    if (!(P > 0)) return;
+    var k = MAX;
+    while (k > 1 && P / k < MIN) k--;
+    if (k < 2) { el.style.display = "none"; return; }
+    var q = Math.floor(P / k * 100 + 1e-6) / 100;
+    var s = el.querySelectorAll("strong");
+    if (s.length >= 2 && /\d\s*x/i.test(s[0].textContent) && /R\$/.test(s[1].textContent)) {
+      s[0].textContent = k + "x";
+      s[1].textContent = brl(q);
+    } else {
+      el.textContent = "até " + k + "x de " + brl(q) + " sem juros";
+    }
+  }
+  window.__lbParcFix = function (el, P) { try { fix(el, P); } catch (e) {} };
+
+  function tudo(raiz) {
+    var l = (raiz || document).querySelectorAll(".preco-parcela");
+    for (var i = 0; i < l.length; i++) fix(l[i]);
+  }
+  function olha(lista) {
+    for (var i = 0; i < lista.length; i++) {
+      var a = lista[i].addedNodes;
+      for (var j = 0; j < a.length; j++) {
+        var no = a[j], el = no.nodeType === 1 ? no : no.parentElement;
+        if (!el || !el.closest) continue;
+        var c = el.closest(".preco-parcela");
+        if (c) fix(c);
+        else if (no.nodeType === 1 && no.querySelector && no.querySelector(".preco-parcela")) tudo(no);
+      }
+    }
+  }
+  try {
+    tudo(document);
+    if (window.MutationObserver) new MutationObserver(function (l) { try { olha(l); } catch (e) {} })
+      .observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", function () { try { tudo(document); } catch (e) {} });
+  } catch (e) {}
+})();</script>

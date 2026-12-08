@@ -11,7 +11,7 @@ Como é feito:
   2. enquadra cada foto pelo recorte do relógio (onde a foto não é branca): relógio inteiro ou close que preenche a tela.
   3. escreve os textos pela ficha (carrossel/relogios.json): nome do produto SEM a marca (o vídeo também serve para as
      redes), o que o relógio tem de especial (GMT, cronógrafo, mergulho, COSC, silício, solar, reserva de marcha, safira...)
-     e o convite final (original, 10% off no Pix, 6x sem juros).
+     e o convite final (original, 10% off no Pix, 3x sem juros).
   4. filma a página ferramentas/relogios_video/modelo.html (Playwright) e junta o tique-taque sintetizado no ritmo do
      movimento (6 ou 8 batidas por segundo nos mecânicos; 1 por segundo no quartzo e no solar).
 
@@ -416,7 +416,7 @@ def plano(x, pasta, F=None):
     if fim[0] and ff == fp:
         ff = fim[0]
     cenas.append(dict(f=ff, papel='fim', txt=dict(fim=True, k='Original · caixa, manual e certificado', t=['10% off <em>no Pix</em>'],
-                                                    l='ou até 6x sem juros' + frete, top=800)))
+                                                    l='ou até 3x sem juros' + frete, top=800)))
     cenas = [c for c in cenas if c]
     # tempos: 3,7 s por cena com 0,5 s de transição; a última fica 3,3 s
     t = 0.0

@@ -159,7 +159,7 @@ Pedido do Nevander: um vídeo em cada relógio, que gere desejo. Piloto aprovado
 - **O que é**: vídeo em pé (720x1280, 30 qps, 13 a 16 s, cerca de 2 MB) feito só com as fotos reais do relógio e os dados
   da ficha. Cenas: a foto principal com o nome; um close (mostrador, cronógrafo, bisel ou zoom da foto principal) com o que
   ele tem de mais especial; outro ângulo (perfil ou três-quartos) com a segunda coisa especial ou o movimento; o fundo
-  transparente com o movimento, quando existe a foto; e o convite final (original, 10% off no Pix, 6x sem juros). Som:
+  transparente com o movimento, quando existe a foto; e o convite final (original, 10% off no Pix, 3x sem juros). Som:
   tique-taque sintetizado no ritmo do movimento (6 ou 8 batidas por segundo nos mecânicos; 1 por segundo no quartzo e no
   solar). Os textos não citam a marca (o vídeo também serve para as redes).
 - **Como gera**: `ferramentas/relogios_video.py` (lê a página do relógio, escolhe as fotos pelo nome do arquivo, leva o

@@ -53,7 +53,7 @@ FONTES = [
     'https://socialk.it/pt/tools/social-media-character-limits',
     'https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/',
 ]
-GANCHO = 'Original, com caixa, manual e certificado. 10% off no Pix e até 6x sem juros'
+GANCHO = 'Original, com caixa, manual e certificado. 10% off no Pix e até 3x sem juros'
 TN = {'auto': 'Automático', 'manual': 'Corda manual', 'quartzo': 'Quartzo', 'solar': 'Solar'}
 ORIG = {'japones': 'japonês', 'suico': 'suíço'}
 VIDRO = {'safira': 'vidro de safira', 'hardlex': 'vidro Hardlex', 'mineral': 'vidro mineral', 'acrilico': 'vidro acrílico'}
@@ -244,7 +244,7 @@ def monta(d):
     tit = 'Você sabia? %s | %s' % (T1, curto)
     if len(tit) > 100:
         tit = 'Você sabia? %s' % T1
-    out['shorts'] = {'titulo': tit[:100], 'texto': '%s\n\nQuem criou: %s. Da mesma casa: %s.\n\n%s original, com caixa, manual e certificado, com 10%% off no Pix e até 6x sem juros: %s\n\n%s' % (
+    out['shorts'] = {'titulo': tit[:100], 'texto': '%s\n\nQuem criou: %s. Da mesma casa: %s.\n\n%s original, com caixa, manual e certificado, com 10%% off no Pix e até 3x sem juros: %s\n\n%s' % (
         t1, quem, obras(cr), nome, url, '#relogios #relogiomasculino #vocesabia')}
     # WhatsApp Stories (700, sem hashtag)
     _, wa = cabe(lambda T, t: 'Você sabia? %s\n\n⌚ %s, %s.\n%s.\n\n%s.\nVeja aqui: %s' % (abre(T, t), nome, de(casa), d['ficha'], GANCHO, url), 700)

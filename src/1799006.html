@@ -314,7 +314,7 @@ html.lbrgd-on body>*:not(.lbrgd){display:none!important}
           return q ? [String(i), f[2], '', q + (q > 1 ? ' relógios' : ' relógio')] : null;
         }).filter(Boolean);
         L.push(['x', 'Tanto faz', 'Quero ver o que mais combina comigo']);
-        co.innerHTML = topo(3, 'Quanto você quer investir?', 'No Pix, todo relógio tem 10% off; no cartão, até 6x sem juros.') + opcoes(L, R.fx ? String(FAIXAS.indexOf(R.fx)) : '');
+        co.innerHTML = topo(3, 'Quanto você quer investir?', 'No Pix, todo relógio tem 10% off; no cartão, até 3x sem juros.') + opcoes(L, R.fx ? String(FAIXAS.indexOf(R.fx)) : '');
         aoEscolher(function (k) { R.fx = k === 'x' ? null : FAIXAS[+k]; resultado(); });
       }
     }
