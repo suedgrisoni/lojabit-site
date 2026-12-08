@@ -558,7 +558,7 @@ def publica(saida):
     shutil.rmtree(wt, ignore_errors=True)
     tem = sh('git', '-C', RAIZ, 'ls-remote', '--heads', 'origin', 'videos').stdout.strip()
     if tem:
-        sh('git', '-C', RAIZ, 'fetch', '-q', '--depth', '1', 'origin', 'videos:refs/remotes/origin/videos')
+        sh('git', '-C', RAIZ, 'fetch', '-q', '--depth', '1', 'origin', '+videos:refs/remotes/origin/videos')  # + : atualiza mesmo com cópia rasa antiga
         r = sh('git', '-C', RAIZ, 'worktree', 'add', '-f', '--detach', wt, 'origin/videos')
     else:
         r = sh('git', '-C', RAIZ, 'worktree', 'add', '-f', '--detach', wt)
