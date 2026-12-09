@@ -83,7 +83,7 @@ um conteúdo novo sempre tem um endereço novo.
 ## Verificador diário de todos os sistemas (12/11/2026)
 
 `python3 ferramentas/verificador.py [--corrigir]` confere, para cada perfume no ar (base pública do robô dos filtros):
-família olfativa, dia/noite, estação, ocasião, carrossel, decant na promoção (categoria escondida 24495076, menos a lista FORA)
+família olfativa, dia/noite, estação, ocasião, carrossel, decant na promoção (categoria escondida 24495076, menos a lista FORA, hoje vazia; só entra quem passa no preço x custo com 10% + Pix)
 e decant na página Decants. Com `--corrigir` e o token da API em `~/.lb/li_token`, acrescenta as categorias que faltam
 (nunca tira). Roda na tarefa diária do dossiê; o resultado vai no resumo para o Nevander.
 

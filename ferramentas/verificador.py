@@ -28,9 +28,12 @@ Confere, para cada perfume (árabe, nicho, importado):
 
 Com --corrigir e o token da API em ~/.lb/li_token, corrige 2, 3, 6 e 7 (SÓ ACRESCENTA categoria, nunca tira; a única exceção
 são as páginas-guia de relógio do item 10, que seguem a regra nos dois sentidos: preço passou de R$ 2.000, sai da guia):
-  - 6: todo produto com decant à venda entra na promoção, menos os da lista FORA (frasco daria prejuízo com 15% + Pix, regra de quando o máximo era 15%;
-       a mesma lista do código src/1799002.html, que mostra o aviso na página do perfume).
-  - 7: Decants + "Decants de Perfumes Árabes/de Nicho/Importados" (os da lista FORA só são avisados).
+  - 6: todo produto com decant à venda entra na promoção, menos os da lista FORA (a mesma lista EXCL do código src/1799002.html,
+       que mostra o aviso na página do perfume). Antes de pôr na promoção, confere o preço x custo de cada variação ativa no
+       painel: com o maior desconto da promoção + Pix (FATOR_PROMO), nada pode ficar abaixo do custo (decant: custo + R$ 5).
+       Se não passar, ou faltar preço/custo, NÃO põe e só avisa. 08/12/2026: promoção 3% / 6% / 10%; os 7 que estavam
+       FORA (frasco dava prejuízo com 15% + Pix) foram recalculados com 10% + Pix, passaram e entraram.
+  - 7: Decants + "Decants de Perfumes Árabes/de Nicho/Importados" (os da lista FORA, ou barrados no preço x custo, só são avisados).
   - 2: pela etiqueta dia/noite do robô (d -> Dia a Dia, n -> Noite, v -> Versáteis).
   - 3: sem estação no texto nem página de calor/frio: pela linha "Melhores estações" da página, com a regra do dossiê
        (verão entre as melhores -> Para o Calor; inverno -> Para o Frio).
@@ -47,7 +50,9 @@ LOJA = 'https://www.lojabit.com'
 API = 'https://api.awsli.com.br/v1'
 PROMO, DECANTS = 24495076, 22896349
 DEC_ARABES, DEC_NICHO, DEC_IMPORTADOS = 24474614, 24474615, 24474616  # subcategorias de Decants
-FORA = {35021295, 19254482, 351474067, 334121425, 8623615, 15746440, 403336099}  # igual ao EXCL do src/1799002.html
+FORA = set()  # igual ao EXCL do src/1799002.html (08/12/2026: vazia; os 7 de antes entraram com a promoção de até 10%)
+FATOR_PROMO = 0.90 * 0.90  # maior faixa da promoção (10%) x Pix (10%); se a promoção mudar, trocar aqui e no FAIXAS do src/1799002.html
+DEC_SKU = re.compile(r'-(3|5|10|30)ml$', re.I)
 DIA, NOITE, VERSATIL, CALOR, FRIO = 24474625, 24474626, 24474627, 24484495, 24484496
 # páginas de estilo (subcategorias de "Encontre seu Perfume" que são família); categoria nova de família: o dossiê avisa
 FAMILIAS = {24484487, 24474620, 24484485, 24484492, 24484481, 24484486, 24484480, 24474619, 24484490, 24474621, 24484491,
@@ -134,6 +139,37 @@ class Api:
                                                      [f'/api/v1/categoria/{x}' for x in falta]})
         return f'ok +{falta}' if st == 200 else f'ERRO {st} {t[:120]}'
 
+    def margem_promo(self, pid):
+        """Pode entrar na promoção de decants? Com o maior desconto + Pix, nenhuma variação ativa (frasco ou decant) pode ficar
+        abaixo do custo do painel (decant: + R$ 5, que somados aos R$ 5 já embutidos no custo dão os R$ 10 por decant).
+        Devolve '' se pode; senão, o motivo. Na dúvida (erro de leitura, sem preço ou sem custo) não deixa entrar."""
+        st, t = self.req('GET', f'/produto/{pid}')
+        if st != 200:
+            return f'erro de leitura {st}'
+        filhos = [f.rstrip('/').split('/')[-1] for f in json.loads(t).get('filhos') or []]
+        if not filhos:
+            return 'sem variações'
+        for fid in filhos:
+            st, t = self.req('GET', f'/produto/{fid}')
+            if st != 200:
+                return f'erro de leitura {st}'
+            v = json.loads(t)
+            if not v.get('ativo'):
+                continue
+            sku = v.get('sku') or fid
+            st, t = self.req('GET', f'/produto_preco/{fid}')
+            if st != 200:
+                return f'{sku}: erro ao ler o preço ({st})'
+            pr = json.loads(t)
+            cheio, promo, custo = (float(pr.get(k) or 0) for k in ('cheio', 'promocional', 'custo'))
+            preco = promo if 0 < promo < cheio else cheio
+            if preco <= 0 or custo <= 0:
+                return f'{sku}: sem preço ou sem custo no painel'
+            minimo = custo + (5 if DEC_SKU.search(sku) else 0)
+            if preco * FATOR_PROMO < minimo:
+                return f'{sku}: R$ {preco:.2f} com a promoção + Pix fica abaixo do custo'
+        return ''
+
     def renomeia(self, pid, antigo, novo):
         """Troca o nome só se ainda for o esperado; confere depois."""
         st, t = self.req('GET', f'/produto/{pid}')
@@ -189,16 +225,22 @@ def main():
     for p in P:
         if not tem_decant(p):
             continue
+        barrado = False
         if PROMO not in p['cs'] and p['id'] not in FORA:
             if api:
-                r = api.acrescenta(p['id'], [PROMO]); feito.append(f"{p['nome']}: promoção {r}")
-                if not r.startswith('ok'): av['promo'].append(p['nome'])
+                m = api.margem_promo(p['id'])
+                if m:
+                    barrado = True
+                    av['promo'].append(f"{p['nome']} (não entrou: {m})")
+                else:
+                    r = api.acrescenta(p['id'], [PROMO]); feito.append(f"{p['nome']}: promoção {r}")
+                    if not r.startswith('ok'): av['promo'].append(p['nome'])
             else:
                 av['promo'].append(p['nome'])
         if DECANTS not in p['cs'] and p['tipo'] in ('a', 'i', 'n'):
-            # entra em Decants e na subcategoria do tipo; os da lista FORA (sem promoção) só são avisados
+            # entra em Decants e na subcategoria do tipo; os da lista FORA ou barrados no preço x custo (sem promoção) só são avisados
             sub = {'a': DEC_ARABES, 'n': DEC_NICHO, 'i': DEC_IMPORTADOS}[p['tipo']]
-            if api and p['id'] not in FORA:
+            if api and p['id'] not in FORA and not barrado:
                 r = api.acrescenta(p['id'], [DECANTS, sub]); feito.append(f"{p['nome']}: página Decants {r}")
                 if not r.startswith('ok'): av['listagem_decants'].append(p['nome'])
             else:

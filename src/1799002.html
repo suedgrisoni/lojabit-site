@@ -6,8 +6,8 @@
             (3) cartão da promoção no topo de /decants; (4) quadro "Leve mais, pague menos" no produto, abaixo do "Quanto rende";
             (5) barra de progresso na sacola; (6) duas frases novas na faixa preta do topo; (7) linha extra no aviso "foi para a sacola".
      A contagem lê a sacola (/carrinho/minicart): soma a quantidade dos decants (SKU terminado em -3ml/-5ml/-10ml/-30ml)
-     que estão na categoria escondida da promoção (24495076, filha da inativa 977544). Quem fica fora: EXCL (7 perfumes cujo
-     frasco daria prejuízo com 15% + Pix, regra de quando o máximo era 15%). Perfume novo com decant precisa entrar na categoria 24495076 para valer a promoção. -->
+     que estão na categoria escondida da promoção (24495076, filha da inativa 977544). Quem fica fora: EXCL (hoje vazia;
+     o verificador diário só põe na categoria quem passa no preço x custo com 10% + Pix). Perfume novo com decant precisa entrar na categoria 24495076 para valer a promoção. -->
 <style>
 /* (1) faixa de confiança: uma linha fina que acompanha a página (fica presa logo abaixo do menu / do topo do celular) */
 .lbtc{position:-webkit-sticky;position:sticky;top:var(--lbtc-top,0px);z-index:60;background:#fff;border-bottom:1px solid var(--lb-line,#ECE5DA);font-family:var(--lb-sans,Jost,"Helvetica Neue",Arial,sans-serif)}
@@ -130,9 +130,11 @@ small.lbpd-av{display:block;margin-top:3px;color:var(--lb-gold,#C9A55C)!importan
 
   var FAIXAS = [[3, 3], [6, 6], [9, 10]];   /* 08/12/2026: igual à promoção DECANTS_3_6_9 do painel (antes 5/10/15) */
   var CAT = '24495076';                 /* categoria escondida "Promoção Decants (uso interno, não apagar)" */
-  /* fora da promoção (o frasco daria prejuízo com 15% + Pix): Chanel Chance Eau Tendre, Bvlgari Man In Black,
-     Chanel Chance Eau Fraîche, French Avenue Spectre Ghost, Polo Black, Chanel Chance EDP, CH Cedar Chic */
-  var EXCL = { '35021295': 1, '19254482': 1, '351474067': 1, '334121425': 1, '8623615': 1, '15746440': 1, '403336099': 1 };
+  /* fora da promoção: id do produto -> 1 (mostra "não entra na promoção" na página). Mesma lista FORA de ferramentas/verificador.py.
+     08/12/2026: vazia. Os 7 que estavam fora quando o máximo era 15% (Chanel Chance Eau Tendre, Bvlgari Man In Black,
+     Chanel Chance Eau Fraîche, French Avenue Spectre Ghost, Polo Black, Chanel Chance EDP, CH Cedar Chic) passaram na conta
+     com 10% + Pix e entraram na categoria 24495076. */
+  var EXCL = {};
   var DEC = /-(3|5|10|30)ml$/i;
   var MAPA = 'https://maps.app.goo.gl/39qh4fCFyPqTUp539?g_st=ac';
   var NOTA = '4,9', AVAL = '474';
