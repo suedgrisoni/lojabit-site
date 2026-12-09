@@ -57,6 +57,11 @@ def _sem_fim(s):
     return s.rstrip(' .;,')
 
 
+# Apelidos do radar que não começam com "perfume" (claude/radar/apelidos-aplicados.json no projeto). Fora isso, só vale
+# "conhecido como perfume ...": evita pegar frases como "conhecido como Club de Nuit Blue Iconic" ou "a casa do couro".
+APELIDOS_SEM_PERFUME = {'asad preto', 'yara rosa', 'princesa da arábia'}
+
+
 def campos(d):
     """Lê da descrição os fatos do resumo. Devolve dict (campos vazios ficam de fora do bloco)."""
     f = {}
@@ -66,6 +71,8 @@ def campos(d):
     marca = _li(d, 'Marca')
     ano = re.match(r'(\d{4})', _li(d, 'Lançamento'))
     quem = _sem_fim(_li(d, 'Para quem').split(';')[0])
+    if len(quem) > 45 and ', ' in quem:          # "mais masculino, ideal para quem..." -> "mais masculino"
+        quem = quem.split(', ')[0]
     if conc and marca:
         s = conc + (' ' + _lista_e(estilo) if estilo else '') + ' da ' + marca
         if ano:
@@ -76,7 +83,7 @@ def campos(d):
     # apelido ("também é conhecido como perfume da sereia", "conhecido como \"Princesa da Arábia\"")
     t = _txt(d)
     m = re.search(r'conhecid[oa] como "?([^",.;]+?)"?(?:,| ou |\.|;| por )', t)
-    if m and len(m.group(1)) < 60:
+    if m and len(m.group(1)) < 60 and (m.group(1).lower().startswith('perfume') or m.group(1).strip().lower() in APELIDOS_SEM_PERFUME):
         ap = m.group(1).strip()
         m2 = re.search(r'conhecid[oa] como "?' + re.escape(ap) + r'"? ou "?([^",.;]+?)"?(?:,|\.|;| por )', t)
         f['Conhecido como'] = ap + (' ou ' + m2.group(1).strip() if m2 and len(m2.group(1)) < 60 else '') + '.'
@@ -91,6 +98,8 @@ def campos(d):
             m4 = re.match(r'(.+?), d[aoe]s? ([A-Z][^,]+)', r)
             nome, casa = (m4.group(1), m4.group(2)) if m4 else (re.split(r',', r)[0], '')
         nome = re.sub(r' e (?:aos?|às?) ', ' e ', nome).strip()
+        casa = casa.split(':')[0]
+        nome = nome.split(':')[0]
         if 2 < len(nome) < 70 and '@LOJABIT' not in nome:
             f['Parece com'] = nome + (', da ' + casa.strip() if casa else '') + '.'
     fx, pj = _li(d, 'Fixação'), _li(d, 'Projeção')
