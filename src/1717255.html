@@ -1,5 +1,5 @@
 <script>
-/* LOJABIT - links antigos que deixaram de existir (anúncios agrupados de hidratantes e body splash inativados e páginas institucionais renomeadas, 18/10/2026; produtos fora do ar, 04/11/2026).
+/* LOJABIT - links antigos que deixaram de existir (anúncios agrupados de hidratantes e body splash inativados e páginas institucionais renomeadas, 18/10/2026; produtos fora do ar, 04/11 e 09/12/2026).
    Quem chega por eles vai para a página nova. Para acrescentar: '/link-antigo': '/link-novo'. */
 (function () {
   var M = {
@@ -24,7 +24,55 @@
     '/perfume-erba-gold-100ml-xerjoff-eau-de-parfum': '/perfumes-parecidos-com-erba-gold',
     '/perfume-arabe-maison-alhambra-alpine-homme-sport-eau-de-parfum-100ml': '/maison-alhambra',
     '/perfume-gris-charnel-extrait-100ml-bdk-parfums-paris-extrait-de-parfum': '/bdk-parfums-paris',
-    '/creme_angel_importado_hidratante_200ml': '/hidratantes'
+    '/creme_angel_importado_hidratante_200ml': '/hidratantes',
+    /* 09/12/2026: mais links que o Google ainda mostra e dão "Página não encontrada" (Search Console, 3 meses).
+       Vão para o parecido, a marca ou a categoria mais próxima. */
+    '/perfume-impadia-bdk-parfums-paris-extrait-de-parfum': '/bdk-parfums-paris',
+    '/perfume-de-nicho-bdk-parfums-impadia': '/bdk-parfums-paris',
+    '/perfume-pas-ce-soir-extrait-bdk-parfums-paris-extrait-de-parfum': '/bdk-parfums-paris',
+    '/perfume-vibrato-100ml-sospiro-eau-de-parfum': '/perfumes-parecidos-com-vibrato',
+    '/perfume-contralto-sospiro-eau-de-parfum': '/sospiro',
+    '/perfume-il-padrino-100ml-sospiro-eau-de-parfum': '/sospiro',
+    '/perfume-basso-sospiro-eau-de-parfum': '/sospiro',
+    '/perfume-pomelo-assoluto-gritti-extrait-de-parfum': '/gritti',
+    '/perfume-delina-75ml-parfums-de-marly-eau-de-parfum': '/perfumes-parecidos-com-delina',
+    '/perfume-layton-parfums-de-marly-eau-de-parfum': '/parfums-de-marly-pdm',
+    '/perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum': '/afnan',
+    '/perfume-energizer-boadicea-the-victorious-eau-de-parfum': '/boadicea',
+    '/perfume-hasu-boadicea-the-victorious-eau-de-parfum': '/boadicea',
+    '/bodicea': '/boadicea',
+    '/perfume-sunset-hour-goldfield-banks-australia-eau-de-parfum': '/goldfield-and-banks',
+    '/relogio-masculino-citizen-eco-drive-field-watch-bm8180-03e': '/citizen',
+    '/relogio-masculino-citizen-automatico-mostrador-azul-nj0191-83l': '/citizen',
+    '/perfume-arabe-club-de-nuit-precieux-55ml-armaf-extrait-de-parfum': '/armaf',
+    '/perfume-arabe-club-de-nuit-intense-man-limited-edition-a-collectors-pride-105ml-armaf-parfum': '/armaf',
+    '/perfume-kajal-iii-kajal-perfumes-paris-eau-de-parfum': '/perfumes-de-nicho-alta-perfumaria',
+    '/perfume-blue-heart-thameen-london-extrait-de-parfum': '/perfumes-de-nicho-alta-perfumaria',
+    '/perfume-aqua-de-dora-pana-dora-sweden-eau-de-parfum': '/perfumes-de-nicho-alta-perfumaria',
+    '/perfume-ambassador-for-men-gisada-eau-de-parfum': '/gisada',
+    '/perfume-blu-mediterraneo-buongiorno-acqua-di-parma-eau-de-toilette': '/acqua-di-parma',
+    '/perfume-de-nicho-nishane-favonius': '/nishane',
+    '/perfume-ani-100ml-nishane-extrait-de-parfum': '/perfumes-parecidos-com-nishane-ani',
+    '/kit-perfume-k-100ml-eau-de-parfum-dolce-gabbana': '/kit-perfume-dolce-gabbana',
+    '/conde-parfums': '/conde-parfum',
+    '/perfume-limonata-narcotica-extrait-de-parfum': '/narcotica',
+    '/rasasi-23006634': '/rasasi',
+    '/relogio-masculino-mathey-tissot-mathy-vintage-gmt-sprite-h903anv': '/mathey-tissot',
+    '/relogio-masculino-mathey-tissot-mathy-vintage-gmt-mostrador-preto-e-bisel-batman': '/mathey-tissot',
+    '/relogio-masculino-seiko-5-automatico-blue-dial-snke51k1': '/seiko',
+    '/relogio-masculino-seiko-5-automatico-mostrador-preto-snke53k1': '/seiko',
+    '/relogio-masculino-seiko-presage-cocktail-time-manhattan-srpe43j1': '/seiko',
+    '/relogio-masculino-seiko-presage-cocktail-time-mojito-srpe45j1': '/seiko',
+    '/relogio-masculino-seiko-presage-cocktail-time-negroni-srpe41j1': '/seiko',
+    '/relogio-masculino-invicta-pro-diver-automatico-pepsi-5053obxl': '/invicta',
+    '/perfume-body-musk-abdul-samad-al-qurashi-eau-de-parfum': '/abdul-samad-al-qurashi',
+    '/perfume-terre-dhermes-eau-givree-hermes-100ml-eau-de-parfum': '/perfume-importado-hermes-terre-dhermes',
+    '/perfume-dolce-gabbana-light-blue-intense-100ml-eau-de-parfum': '/perfume-importado-dolce-gabbana-light-blue',
+    '/perfume-lhomme-prada-eau-de-toilette': '/prada',
+    '/perfume-torino-21-100ml-xerjoff-eau-de-parfum': '/perfumes-parecidos-com-torino-21',
+    '/perfume-importado-emporio-armani-she': '/giorgio-armani',
+    '/pagina/fast-delivery.html': '/pagina/entrega-e-frete.html',
+    '/pagina/perfumes-em-resende.html': '/pagina/perfume-arabe-e-importado-em-resende-envio-no-mesmo-dia.html'
   };
   var n = N[p];
   if (n) {
