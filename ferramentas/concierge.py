@@ -11,7 +11,8 @@ Dois modos:
       - listagem da loja (a mesma dos carrosséis): quais perfumes estão no ar e as categorias de cada um;
       - feed do Google Merchant: tamanhos, preços e estoque (sim/não) de cada tamanho;
       - página pública do perfume: só para perfume NOVO e para reler aos poucos os antigos (uns 5% por rodada), assim
-        texto alterado no painel chega ao concierge em poucos dias sem pesar na loja.
+        texto alterado no painel chega ao concierge em poucos dias sem pesar na loja;
+      - menu público do site: categoria nova (marca ou família criada no painel) é aprendida sozinha (desde 08/12/2026).
   python3 ferramentas/concierge.py api RAW_DIR [--sem-feed]
       Remonta tudo de uma vez pela API da Loja Integrada (RAW_DIR vem de ferramentas/concierge_baixar.py). Também é o
       modo que aprende categoria nova (família criada no painel).
@@ -316,7 +317,7 @@ def montar(no_ar, saber, cats, feed, acordes, carr, frescos, avisos):
             avisos.append('sem família: ' + s['nome'])
     for c, n in sem_nome.most_common(12):
         if n >= 3:
-            avisos.append('categoria %d sem nome (em %d perfumes): rode o modo "api" para o concierge aprender' % (c, n))
+            avisos.append('categoria %d sem nome (em %d perfumes) e fora do menu público do site: rode o modo "api" para o concierge aprender' % (c, n))
     base.sort(key=lambda l: (l['t'], sem_acento(l['m']), sem_acento(l['n'])))
     # índice enxuto: famílias, acordes, notas e ocasiões viram números (o site desfaz com as listas fam/ac/nl/oc)
     fam_ids = sorted(familias, key=lambda k: sem_acento(familias[k][0]))
@@ -440,6 +441,70 @@ def modo_api(raw, sem_feed):
     finaliza(saida, cont, saber, avisos, 'modo api: %d perfumes lidos da API' % len(no_ar))
 
 
+def menu_publico(h):
+    """Árvore de categorias do menu público do site: {id: {'pai': id ou None, 'nome': ..., 'url': ...}}."""
+    from html.parser import HTMLParser
+
+    class Menu(HTMLParser):
+        def __init__(s):
+            super().__init__()
+            s.pilha, s.cat, s.pend = [], {}, None
+
+        def handle_starttag(s, tag, a):
+            a = dict(a)
+            if tag == 'li':
+                m = re.search(r'\bcategoria-id-(\d+)', a.get('class') or '')
+                s.pilha.append(int(m.group(1)) if m else None)
+                if m:
+                    cid = int(m.group(1))
+                    s.cat.setdefault(cid, {'pai': next((x for x in reversed(s.pilha[:-1]) if x), None)})
+                    s.pend = cid
+            elif tag == 'a' and s.pend and 'nome' not in s.cat[s.pend]:
+                s.cat[s.pend].update(nome=html.unescape(a.get('title') or '').strip(), url=a.get('href') or '')
+                s.pend = None
+
+        def handle_endtag(s, tag):
+            if tag == 'li' and s.pilha:
+                s.pilha.pop()
+    m = Menu()
+    m.feed(h or '')
+    return {k: v for k, v in m.cat.items() if v.get('nome')}
+
+
+def aprender_categorias(cards, cats, baixa):
+    """Categoria nova (marca ou família criada no painel) é aprendida sozinha pelo menu público do site, sem token.
+    Mesma regra do modo "api": filha de "Encontre seu Perfume" é família; descendente de Árabes/Nicho/Importados é tipo;
+    o resto fica em "outras". Só acrescenta (nunca tira nem troca o que já se sabe). Devolve os nomes aprendidos."""
+    conhecidas = {int(k) for k in cats['fam']} | {int(k) for k in cats['tipo']} | set(OCASIAO) | FORA | {ENCONTRE} | set(cats.get('outras', []))
+    falta = {int(x) for c in cards.values() if re.match(r'\s*Perfume\b', c.get('t') or '', re.I) for x in c['cats']} - conhecidas
+    if not falta:
+        return []
+    C = menu_publico(baixa('https://www.lojabit.com/'))
+    if len(C) < 100:                                   # menu não veio inteiro: tenta de novo na próxima rodada
+        return []
+
+    def raiz(cid):
+        visto = 0
+        while C.get(cid, {}).get('pai') and visto < 6:
+            cid = C[cid]['pai']; visto += 1
+        return cid
+    aprendidas = []
+    for cid in sorted(falta & set(C)):
+        c = C[cid]
+        if c['pai'] == ENCONTRE:
+            nome = re.sub(r'\s*\(.*?\)', '', re.sub(r'^Perfumes?\s+(com |de |para )?', '', c['nome']).strip())
+            cats['fam'][str(cid)] = [nome, '/' + c['url'].rstrip('/').split('/')[-1] if c['url'] else '']
+            aprendidas.append('%s (família)' % nome)
+        elif raiz(cid) in RAIZES_TIPO:
+            t = RAIZES_TIPO[raiz(cid)]
+            cats['tipo'][str(cid)] = t
+            aprendidas.append('%s (%s)' % (c['nome'], {'A': 'árabe', 'N': 'nicho', 'I': 'importado'}[t]))
+        else:
+            cats.setdefault('outras', []).append(cid)
+            aprendidas.append('%s (não é família nem tipo)' % c['nome'])
+    return aprendidas
+
+
 def modo_atualizar():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import carrossel as CR
@@ -450,6 +515,7 @@ def modo_atualizar():
     saber = carrega('saber.json', None)
     if not cats or not saber:
         sys.exit('faltam concierge/categorias.json ou concierge/saber.json — rode uma vez o modo "api"')
+    aprendidas = aprender_categorias(cards, cats, CR.baixa)
     feed = ler_feed()
     acordes = json.load(open(os.path.join(RAIZ, 'carrossel', 'acordes.json'), encoding='utf-8'))
     carr = json.load(open(os.path.join(RAIZ, 'carrossel', 'base.json'), encoding='utf-8'))
@@ -459,7 +525,8 @@ def modo_atualizar():
     vez = agora.tm_yday * 8 + agora.tm_hour // 3
     novos = [pid for pid in no_ar if pid not in saber or not saber[pid].get('v')]
     rever = [pid for pid in no_ar if pid not in novos and (int(pid) + vez) % 20 == 0]
-    frescos, avisos, lidos, falhou, mudou_txt = {}, [], 0, 0, 0
+    frescos, lidos, falhou, mudou_txt = {}, 0, 0, 0
+    avisos = ['categoria nova aprendida pelo menu do site: ' + ', '.join(aprendidas)] if aprendidas else []
     os.makedirs(os.path.join(SAIDA, 'p'), exist_ok=True)
     for pid in novos[:80] + rever[:60]:
         h = CR.baixa('https://www.lojabit.com' + no_ar[pid]['u'] if no_ar[pid]['u'].startswith('/') else no_ar[pid]['u'])
@@ -497,6 +564,8 @@ def modo_atualizar():
     saida, cont = montar(no_ar, saber, cats, feed, acordes, carr, frescos, avisos)
     finaliza(saida, cont, saber, avisos, 'listagem %d produtos · páginas lidas %d (novos %d, releitura %d, falhas %d, texto alterado %d)' % (
         len(cards), lidos, len(novos), len(rever[:60]), falhou, mudou_txt))
+    if aprendidas:                                     # só grava depois que a base passou pela trava de segurança
+        grava_json(os.path.join(SAIDA, 'categorias.json'), cats, separators=(',', ':'), sort_keys=True)
     try:                                               # cremes, body splash, skincare e relógios (concierge/outros.json)
         import concierge_outros
         concierge_outros.main()
