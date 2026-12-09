@@ -37,16 +37,16 @@
    "fonte": "8f499770e680d0ef"
   },
   "rod.css": {
-   "bytes": 79492,
-   "sha256": "3cc18221e96e5e03a2682e512f5e4205741bf04f923258b4fb38e9760917689b",
+   "bytes": 79500,
+   "sha256": "94ae78e747498b8626b378019e7ffc81582e47b384aeb00f0d4abbc35986fdda",
    "minificado": true,
-   "fonte": "d6ea9fb77ed42402"
+   "fonte": "4fc461232ac9ca5a"
   },
   "rod.js": {
-   "bytes": 402420,
-   "sha256": "21fd6630fb3f051a76bc43a6c814c9299fbf432bd9009548c26ecb05783981b2",
+   "bytes": 402555,
+   "sha256": "c683694b9582193e32547e509f99118e86a4f0eb35834e2a3543df4bea67e296",
    "minificado": true,
-   "fonte": "9ac41948648612f2"
+   "fonte": "b8e2e63bcd50df9c"
   }
  },
  "codigos": [

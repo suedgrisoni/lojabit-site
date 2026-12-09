@@ -1,18 +1,19 @@
 <style>
-/* LOJABIT - Vídeos do canal do YouTube na descrição (09/12/2026, item 7: "já tenho diversos vídeos assim no insta e
+/* LOJABIT - Vídeos do canal do YouTube na descrição do produto e nas guias (09/12/2026, item 7: "já tenho diversos vídeos assim no insta e
    youtube, acha que dá pra reaproveitar?"). A descrição traz só a capa pequena (hqdefault, ~13 KB, carregada quando a
    pessoa rola até ela) com link para o vídeo; o player do YouTube só é baixado quando a pessoa toca na capa. */
-#descricao a[href*="youtube.com/shorts/"]:has(img),#descricao a.lb-yt{position:relative;display:block;max-width:360px;margin:6px 0 4px;border-radius:14px;overflow:hidden;background:#111;line-height:0}
-#descricao a[href*="youtube.com/shorts/"]:has(img) img,#descricao a.lb-yt img{display:block;width:100%;height:auto;margin:0;opacity:.92}
-#descricao a[href*="youtube.com/shorts/"]:has(img)::after,#descricao a.lb-yt::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(10,10,11,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 0 0 2px rgba(201,165,92,.9)}
-#descricao .lb-ytp{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:6px 0 4px;border-radius:14px;overflow:hidden;background:#000}
-#descricao .lb-ytp iframe{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;border:0}
+.lb-yt-area a[href*="youtube.com/shorts/"]:has(img),.lb-yt-area a.lb-yt{position:relative;display:block;max-width:360px;margin:6px 0 4px;border-radius:14px;overflow:hidden;background:#111;line-height:0}
+.lb-yt-area a[href*="youtube.com/shorts/"]:has(img) img,.lb-yt-area a.lb-yt img{display:block;width:100%;height:auto;margin:0;opacity:.92}
+.lb-yt-area a[href*="youtube.com/shorts/"]:has(img)::after,.lb-yt-area a.lb-yt::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(10,10,11,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 0 0 2px rgba(201,165,92,.9)}
+.lb-yt-area .lb-ytp{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:6px 0 4px;border-radius:14px;overflow:hidden;background:#000}
+.lb-yt-area .lb-ytp iframe{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;border:0}
 </style>
 <script>
 /* LOJABIT - Vídeos do YouTube na descrição: toque na capa = o vídeo toca ali mesmo (sem sair do site); e o Google
    recebe os dados do vídeo (VideoObject). Sem capa de vídeo na página, não faz nada. */
 (function () {
-  var D = document.getElementById('descricao');
+  // descrição do produto (#descricao) ou texto das páginas /pagina/ (guias)
+  var D = document.getElementById('descricao') || document.querySelector('.pagina-pagina .conteudo, .conteudo.span12 .caixa-sombreada, #corpo .conteudo');
   if (!D) return;
   var RX = /youtube\.com\/shorts\/([\w-]{11})/;
   function links() {
@@ -20,6 +21,7 @@
   }
   var L = links();
   if (!L.length) return;
+  D.classList.add('lb-yt-area');
   D.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="youtube.com/shorts/"]');
     if (!a || !a.querySelector('img')) return;
