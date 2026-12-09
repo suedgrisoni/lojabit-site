@@ -21,6 +21,9 @@ Confere, para cada perfume (árabe, nicho, importado):
  10. páginas-guia      — cada relógio está exatamente nas páginas-guia que a regra manda (Relógios de Mergulho, Sociais,
                          Automáticos, Primeiro Automático, Cronógrafo, Para Presentear, Até R$ 2.000; regras em
                          ferramentas/relogios.py, GUIAS)                                               [corrige com chave]
+ 12. guias de dúvida   — cada perfume da base do concierge tem a seção "Dúvidas de quem compra o <perfume>" com 3 links
+                         para as guias (/pagina/guia-...), escolhidas pelo perfil dele (ferramentas/guias_produtos.py).
+                         Perfume novo ou com perfil mudado: grava a seção pela API (no máximo 60 por dia) [corrige com chave]
  11. página da marca   — a categoria de cada marca de relógio tem a lista viva dos modelos à venda ("Na @LOJABIT você
                          encontra…", do carrossel/relogios.json) e a história completa ("A história da <marca> em N
                          momentos" + "Você sabia?", de relogios_dossie_marcas.json)                    [corrige com chave]
@@ -316,9 +319,26 @@ def main():
                     av['relogio'].append(f'página da marca {mk}: {r}')
     except Exception as e:
         av['relogio'].append(f'não conferi os relógios ({e})')
+    # 12. links das guias de dúvida na descrição do perfume (ferramentas/guias_produtos.py; 09/12/2026)
+    av['guias'] = []
+    try:
+        sys.path.insert(0, os.path.join(RAIZ, 'ferramentas'))
+        import guias_produtos as GP
+        pend = GP.pendentes()
+        if api and pend:
+            for pid, r in GP.roda(api.req, pend[:60], log=lambda s: None).items():
+                if r == 'ok':
+                    feito.append(f"{GP.BASE[pid]['n']}: links das guias de dúvida na descrição")
+                elif r != 'já estava igual':
+                    av['guias'].append(f"{GP.BASE.get(pid, {}).get('n', pid)}: {r}")
+        elif pend:
+            av['guias'].append(f'{len(pend)} perfume(s) sem os links das guias (rodar com --corrigir)')
+    except Exception as e:
+        av['guias'].append(f'não conferi os links das guias ({e})')
     nomes = {'familia': 'sem família olfativa (dossiê)', 'dia_noite': 'sem dia/noite', 'estacao': 'sem estação',
              'ocasiao': 'sem ocasião no filtro (texto)', 'carrossel': 'sem carrossel', 'promo': 'decant fora da promoção',
-             'listagem_decants': 'decant à venda fora da página Decants', 'relogio': 'relógio fora do padrão'}
+             'listagem_decants': 'decant à venda fora da página Decants', 'relogio': 'relógio fora do padrão',
+             'guias': 'perfume sem os links das guias'}
     print(f'base do robô: {len(P)} produtos, {len(perf)} perfumes')
     for f in feito:
         print('  corrigido:', f)
