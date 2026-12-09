@@ -1,0 +1,19 @@
+{
+"data": "2026-12-09 09:58",
+"paginas": 1122,
+"problemas": {
+"https://www.lojabit.com/body-splash-armaf-i-am-legacy-250ml | link na descrição para produto fora do ar: /perfume-de-nicho-creed-aventus-cologne (o site leva para /creed)": "aviso",
+"https://www.lojabit.com/ofertas | sem descrição para o Google": "aviso",
+"https://www.lojabit.com/perfume-antonio-banderas-the-icon-100ml-eau-de-toilette | link na descrição para produto fora do ar: /antonio-banderas (o site leva para /marca/antonio-banderas.html)": "aviso",
+"https://www.lojabit.com/perfume-arabe-hawas-verde-100ml-rasasi-eau-de-parfum | link na descrição para produto fora do ar: /perfume-torino-21-100ml-xerjoff-eau-de-parfum (o site leva para /perfumes-parecidos-com-torino-21)": "aviso",
+"https://www.lojabit.com/perfume-arabe-riiffs-zenith | link na descrição para produto fora do ar: /perfume-sunset-hour-goldfield-banks-australia-eau-de-parfum (o site leva para /goldfield-and-banks)": "aviso",
+"https://www.lojabit.com/perfume-arabe-shaheen-silver-100ml-lattafa-eau-de-parfum | link na descrição para produto fora do ar: /perfume-arabe-armaf-club-de-nuit-intense-man-limited-edition-parfum (o site leva para /armaf)": "aviso",
+"https://www.lojabit.com/perfume-arabes-maahir-legacy-100ml-eau-de-parfum-lattafa | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)": "aviso",
+"https://www.lojabit.com/perfume-cedar-chic-carolina-herrera-eau-de-parfum | link na descrição para produto fora do ar: /perfume-contralto-sospiro-eau-de-parfum (o site leva para /sospiro)": "aviso",
+"https://www.lojabit.com/perfume-creed-absolu-aventus-2023-75ml-creed-eau-de-parfum | link na descrição para produto fora do ar: /perfume-arabe-club-de-nuit-precieux-55ml-armaf-extrait-de-parfum (o site leva para /armaf)": "aviso",
+"https://www.lojabit.com/perfume-de-nicho-creed-wild-vetiver | está no sitemap mas dá 404 (o site leva para /creed; produto fora do ar?)": "aviso",
+"https://www.lojabit.com/perfume-de-nicho-initio-cant-get-enough | link na descrição para produto fora do ar: /perfume-de-nicho-bdk-parfums-impadia (o site leva para /bdk-parfums-paris)": "aviso",
+"https://www.lojabit.com/perfume-importado-dolce-gabbana-light-blue-pour-homme | link na descrição para produto fora do ar: /perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum (o site leva para /afnan)": "aviso",
+"https://www.lojabit.com/perfume-mefisto-gentiluomo-casamorati-eau-de-parfum | está no sitemap mas dá 404 (o site leva para /casamorati; produto fora do ar?)": "aviso"
+}
+}
