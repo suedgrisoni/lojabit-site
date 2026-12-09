@@ -368,3 +368,26 @@ o porquê (notas, ocasião, borrifadas, tamanho). Não usa IA ao vivo nem servid
 - `concierge/saber.json` e `concierge/categorias.json` são do robô (o site não carrega). Família nova no painel: rodar o modo
   `api` uma vez (`concierge_baixar.py RAW` + `concierge.py api RAW`).
 - Pendente: IA ao vivo para perguntas livres (2ª etapa).
+
+## Descrição dos perfumes: guias, resumo e vídeo; links antigos; vigia diário (09/12/2026)
+
+Pedidos do Nevander (as 10 melhorias depois do vídeo "uma página por dúvida"):
+
+- **Guias de dúvida na página do perfume** — `ferramentas/guias_produtos.py`: seção "Dúvidas de quem compra o <perfume>"
+  com 3 links para as guias, escolhidas pelo perfil do perfume. Gravada nos 662 perfumes; os novos entram pelo item 12
+  do verificador (tarefa diária do dossiê). Registro: `ferramentas/guias_produtos_feitos.json`.
+- **"Em resumo" no alto da descrição** — `ferramentas/resumo_produtos.py`: o que é, apelido, parece com, fixação e
+  projeção, quando usar e tamanhos, tirados da própria descrição (nada inventado, sem preço). Fica antes da 1ª seção
+  (`<h3>`), nunca colado no "Estilo olfativo": o `concierge.py` lê a abertura até o 1º `<h3>` e o `carrossel_novos.py`
+  lê o "Estilo olfativo" no texto corrido. Novos: item 13 do verificador. Registro: `resumo_produtos_feitos.json`.
+- **Vídeo do canal na descrição e nas guias** — `ferramentas/videos_produtos.py` + `videos_produtos.json` (lista feita
+  à mão: só vídeos de 1 perfume, sem clone/dupe/preço no título; legenda nossa). Na página vai só a capa pequena
+  (hqdefault, ~13 KB, `loading=lazy`); o código **1799015** (rod.js) põe o play, toca o vídeo ali mesmo no toque
+  (youtube-nocookie) e manda o VideoObject para o Google. 4 guias também têm vídeo (veja `ferramentas/guias/LEIA.md`).
+- **Links antigos** — `src/1717255.html`, mapa `N`: 52 endereços que o Google ainda mostrava e davam "Página não
+  encontrada" (Search Console, 3 meses) levam ao parecido, à marca ou à categoria; só redireciona se a página continuar
+  não encontrada (produto que voltar aparece normal).
+- **Vigia diário** — `ferramentas/vigia.py` (tarefa "Vigia diário do site LOJABIT", 03:41): abre devagar, de fora do
+  site, todas as páginas do sitemap, os links internos das descrições, as fotos principais e os arquivos do jsDelivr;
+  guarda o estado em `ferramentas/vigia/` e só avisa o que é novo. Não pesa para o cliente (nada é acrescentado ao site).
+  Texto velho a procurar: lista `VELHOS` no começo do arquivo.

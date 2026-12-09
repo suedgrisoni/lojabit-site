@@ -48,3 +48,17 @@ lojabitvr@gmail.com, `authuser=2` no Chrome do Nevander). Comparar aos 30, 60 e 
 Tarefa agendada **"Medição mensal das guias de perfume"** (todo dia 8, às 10h23, horário de Brasília; a primeira em
 08/01/2027): lê o Search Console no Chrome do Nevander e a planilha de perguntas do concierge, grava o relatório em
 `relatorios/AAAA-MM-DD.md` e sugere as próximas páginas. Não mexe no site.
+
+## Vídeos do canal nas guias (09/12/2026)
+
+4 guias ganharam, logo antes do primeiro `<h2>`, um bloco "Em vídeo" com a capa de um Short do canal @lojabit
+(o vídeo só carrega quando a pessoa toca; código 1799015 no dist/rod.js):
+
+| Guia | Vídeo |
+|---|---|
+| guia-perfume-arabe-original (1041366) | SUA-gM0Tp0w (selo novo da Lattafa) |
+| guia-perfume-arabe-para-o-calor (1044130) | mev1EP3Ku2Y (3 árabes para o calor) |
+| guia-decant-de-perfume (1041367) | BnRWK_dQi_A (o que são decants) |
+| guia-edp-edt-extrait-diferenca (1044129) | DATLv1A9_oE (Extrait de Parfum) |
+
+Se alguma dessas páginas for regerada pelo gerar.py, recoloque o bloco (ele não está no gerador).
