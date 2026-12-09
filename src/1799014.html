@@ -3,6 +3,7 @@
    A Loja Integrada mostra na vitrine e na página do produto a MAIOR parcela sem juros entre as formas de pagamento,
    que hoje é a do Pix parcelado da PagaLeve (4x). Este código faz a linha "até Nx de R$ X sem juros" mostrar a do cartão:
    "até 3x de R$ (preço ÷ 3) sem juros", com o mesmo arredondamento da Loja Integrada (corta os centavos: 59,90 -> 19,96).
+   Na sacola a linha é "ou em até Nx de R$ X sem juros" (.descontos.parcelas) e a conta usa o total do pedido ([data-total-valor]).
    - Só mexe quando a linha diz mais de 3x sem juros; 2x e 3x ficam como estão.
    - Parcela mínima de R$ 5,00: produto barato mostra menos parcelas (e some a linha se sobrar 1x).
    - Vale também para o que aparece depois (rolagem infinita, vitrines montadas pelos códigos do site).
@@ -12,11 +13,20 @@
   "use strict";
   if (window.__lbParcFix) return;
   var MAX = 3, MIN = 5;
+  /* linhas de parcela da Loja Integrada: no produto e na vitrine (.preco-parcela) e na sacola (.descontos.parcelas, 08/12/2026) */
+  var SEL = ".preco-parcela, .descontos.parcelas";
   try { if (/[?&]lbparc=0(&|$)/.test(location.search)) return; } catch (e) {}
 
   function valor(t) {
     var m = String(t || "").replace(/\s+/g, " ").match(/R\$\s*([\d.]+,\d{2})/);
     return m ? parseFloat(m[1].replace(/\./g, "").replace(",", ".")) : 0;
+  }
+  /* "116.11" ou "116,11" ou "1.116,11" -> número */
+  function num(t) {
+    t = String(t || "").trim();
+    if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, "").replace(",", ".");
+    var v = parseFloat(t);
+    return v > 0 ? v : 0;
   }
   function brl(v) {
     return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -24,7 +34,13 @@
   /* preço no cartão do mesmo bloco de preço (promoção > preço normal > "a partir de") */
   function preco(el) {
     var b = el.closest ? el.closest(".preco-produto") : null;
-    if (!b) return 0;
+    if (!b) {   /* sacola: o total do pedido fica em [data-total-valor], perto da linha das parcelas */
+      for (var a = el.parentElement, k = 0; a && k < 5; a = a.parentElement, k++) {
+        var tv = a.querySelector && (a.querySelector(".valor-total[data-total-valor]") || a.querySelector("[data-total-valor]"));
+        if (tv) { var vt = num(tv.getAttribute("data-total-valor")) || valor(tv.textContent); return vt > 0 ? vt : 0; }
+      }
+      return 0;
+    }
     var s = b.querySelector("[data-sell-price]");
     if (s) { var v = parseFloat(s.getAttribute("data-sell-price")); if (v > 0) return v; }
     var l = b.querySelectorAll(".preco-promocional, .preco-venda");
@@ -61,7 +77,7 @@
   window.__lbParcFix = function (el, P) { try { fix(el, P); } catch (e) {} };
 
   function tudo(raiz) {
-    var l = (raiz || document).querySelectorAll(".preco-parcela");
+    var l = (raiz || document).querySelectorAll(SEL);
     for (var i = 0; i < l.length; i++) fix(l[i]);
   }
   function olha(lista) {
@@ -70,9 +86,9 @@
       for (var j = 0; j < a.length; j++) {
         var no = a[j], el = no.nodeType === 1 ? no : no.parentElement;
         if (!el || !el.closest) continue;
-        var c = el.closest(".preco-parcela");
+        var c = el.closest(SEL);
         if (c) fix(c);
-        else if (no.nodeType === 1 && no.querySelector && no.querySelector(".preco-parcela")) tudo(no);
+        else if (no.nodeType === 1 && no.querySelector && no.querySelector(SEL)) tudo(no);
       }
     }
   }
