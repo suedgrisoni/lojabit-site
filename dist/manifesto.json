@@ -7,10 +7,10 @@
    "fonte": "454ab3b0d52ba402"
   },
   "cab.js": {
-   "bytes": 216524,
-   "sha256": "2c7af8215795d03093b2468c474bf7bcf39f2115cc24b73f3e937a2b3d2f3bca",
+   "bytes": 216897,
+   "sha256": "30ea59fff4ebc281c4f2a679f82a260b58c4a8eeac51b0564feb52b082c6351b",
    "minificado": true,
-   "fonte": "4158c880abdbf8b6"
+   "fonte": "ebe3358ccb8b6fdb"
   },
   "rel.css": {
    "bytes": 28712,
@@ -37,16 +37,16 @@
    "fonte": "8f499770e680d0ef"
   },
   "rod.css": {
-   "bytes": 78302,
-   "sha256": "f6b4f62849259212059fe4cc3b817657ba5f56bf8be17982f2911466ada6a337",
+   "bytes": 79492,
+   "sha256": "3cc18221e96e5e03a2682e512f5e4205741bf04f923258b4fb38e9760917689b",
    "minificado": true,
-   "fonte": "d8b9488d94571f84"
+   "fonte": "d6ea9fb77ed42402"
   },
   "rod.js": {
-   "bytes": 400691,
-   "sha256": "dc221105aea99bb2bc253a7316f2e7f2f2420700d5d6a607fcc796dd4417a954",
+   "bytes": 402420,
+   "sha256": "21fd6630fb3f051a76bc43a6c814c9299fbf432bd9009548c26ecb05783981b2",
    "minificado": true,
-   "fonte": "59daa388e498855c"
+   "fonte": "9ac41948648612f2"
   }
  },
  "codigos": [
@@ -523,6 +523,11 @@
   {
    "id": 1799009,
    "nome": "Compartilhar produto: botão abaixo do nome (só no repositório)",
+   "grupo": "rod"
+  },
+  {
+   "id": 1799015,
+   "nome": "Vídeos do YouTube na descrição: capa leve, toca no toque e dados do vídeo para o Google (só no repositório, 09/12/2026)",
    "grupo": "rod"
   }
  ],

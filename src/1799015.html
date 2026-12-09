@@ -1,0 +1,54 @@
+<style>
+/* LOJABIT - Vídeos do canal do YouTube na descrição (09/12/2026, item 7: "já tenho diversos vídeos assim no insta e
+   youtube, acha que dá pra reaproveitar?"). A descrição traz só a capa pequena (hqdefault, ~13 KB, carregada quando a
+   pessoa rola até ela) com link para o vídeo; o player do YouTube só é baixado quando a pessoa toca na capa. */
+#descricao a[href*="youtube.com/shorts/"]:has(img),#descricao a.lb-yt{position:relative;display:block;max-width:360px;margin:6px 0 4px;border-radius:14px;overflow:hidden;background:#111;line-height:0}
+#descricao a[href*="youtube.com/shorts/"]:has(img) img,#descricao a.lb-yt img{display:block;width:100%;height:auto;margin:0;opacity:.92}
+#descricao a[href*="youtube.com/shorts/"]:has(img)::after,#descricao a.lb-yt::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(10,10,11,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 0 0 2px rgba(201,165,92,.9)}
+#descricao .lb-ytp{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:6px 0 4px;border-radius:14px;overflow:hidden;background:#000}
+#descricao .lb-ytp iframe{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;border:0}
+</style>
+<script>
+/* LOJABIT - Vídeos do YouTube na descrição: toque na capa = o vídeo toca ali mesmo (sem sair do site); e o Google
+   recebe os dados do vídeo (VideoObject). Sem capa de vídeo na página, não faz nada. */
+(function () {
+  var D = document.getElementById('descricao');
+  if (!D) return;
+  var RX = /youtube\.com\/shorts\/([\w-]{11})/;
+  function links() {
+    return Array.prototype.filter.call(D.querySelectorAll('a[href*="youtube.com/shorts/"]'), function (a) { return a.querySelector('img'); });
+  }
+  var L = links();
+  if (!L.length) return;
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="youtube.com/shorts/"]');
+    if (!a || !a.querySelector('img')) return;
+    var m = RX.exec(a.href);
+    if (!m) return;
+    e.preventDefault();
+    var box = document.createElement('div');
+    box.className = 'lb-ytp';
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&playsinline=1&rel=0" title="' +
+      (a.querySelector('img').alt || 'Vídeo').replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    a.parentNode.replaceChild(box, a);
+    try { if (window.gtag) gtag('event', 'video_produto', { video: m[1] }); } catch (x) {}
+  });
+  var vids = [];
+  L.forEach(function (a) {
+    var m = RX.exec(a.href), img = a.querySelector('img'), dt = a.getAttribute('data-data') || (img && img.getAttribute('data-data'));
+    if (!m || !dt) return;
+    var v = { '@type': 'VideoObject', name: img.alt || document.title, description: img.alt || document.title,
+      thumbnailUrl: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg', uploadDate: dt,
+      embedUrl: 'https://www.youtube.com/embed/' + m[1], contentUrl: 'https://www.youtube.com/shorts/' + m[1] };
+    var s = a.getAttribute('data-dur') || (img && img.getAttribute('data-dur'));
+    if (s && /^\d+$/.test(s)) v.duration = 'PT' + s + 'S';
+    vids.push(v);
+  });
+  if (vids.length) {
+    var j = document.createElement('script');
+    j.type = 'application/ld+json';
+    j.text = JSON.stringify({ '@context': 'https://schema.org', '@graph': vids });
+    document.head.appendChild(j);
+  }
+})();
+</script>
