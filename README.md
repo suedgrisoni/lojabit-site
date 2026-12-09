@@ -140,6 +140,10 @@ Tudo abaixo se atualiza sozinho quando entra um relógio novo (sai da ficha téc
   para mostrar (6 das 9 páginas de marca ainda mostravam o texto antigo 8 horas depois). Salvar a categoria pelo formulário do
   painel (`/painel/catalogo/categoria/ID/editar`, enviando o próprio formulário da página, com o campo `parent` conferido)
   atualiza na hora. O verificador diário só usa a API: a mudança dele aparece sozinha, com esse atraso.
+  **Cuidado com o `parent` (09/12/2026):** o HTML do formulário não marca a categoria-mãe no `<select name="parent">`; quem marca é
+  o JavaScript da página (`const parentId = '…'`). Enviar o formulário lido por `fetch` manda `parent=-` e joga a categoria para a
+  raiz do menu (aconteceu com Longa Duração, Para o Calor e Presentes de Natal, que são filhas de "Encontre seu Perfume" 24474617,
+  e o menu do computador estourou). Sempre ler `parentId` da página e enviar `parent` com esse valor ("" ou "None" = raiz).
 - **Menu Relógios em dois grupos** (`src/1799007.html`, só CSS + `src/1717276.html` no painel Departamentos): "Por marca" e
   "Por tipo e ocasião". Página-guia é a subcategoria cujo endereço tem "relogio"; marca é o resto. Está em PRÉVIA
   (`?lbmenu=1` liga, `?lbmenu=0` desliga); para publicar, `PUBLICADO = true` no `src/1799007.html`. O painel Departamentos
