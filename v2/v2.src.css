@@ -404,7 +404,7 @@
 
 /* ---------- KITS PRONTOS: vitrine da página inicial (06/12/2026) ----------
    Pedido do Nevander: "colocar os kits direto na home de forma espetacular e chamando atenção". Cartões coloridos por
-   tema, com os frascos do kit em leque, selo "10% OFF" brilhando e carrossel de arrastar no celular. Atenção: propriedade
+   tema, com os frascos do kit em leque, selo "6% OFF" (DESC_DEC do v2.src.js) brilhando e carrossel de arrastar no celular. Atenção: propriedade
    animada não pode ser declarada na regra (o build põe !important e o !important ganha da animação). */
 @keyframes lbkhBrilho { 0% { background-position: 120% 0 } 60%, 100% { background-position: -20% 0 } }
 @keyframes lbkhFlutua { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }

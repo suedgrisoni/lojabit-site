@@ -111,7 +111,7 @@ Pedidas pelo Nevander, todas pensadas para o celular e sem mudar a cara do site:
    campo da home e da janela do concierge; some onde o navegador não tem.
 3. **Kits prontos e kit de descoberta**: `ferramentas/concierge_kits.py` (chamado pelo `concierge.py atualizar`, 5x ao dia) grava
    `concierge/kits.json`: 8 temas (doce, cítrico, amadeirado, um pouco de tudo, ela/ele de noite, ela/ele de dia; os 4 primeiros
-   para ela, para ele e "tanto faz") em decants (3, com os 5%) e em frascos (2 lacrados do mesmo mundo), com reservas. Fica
+   para ela, para ele e "tanto faz") em decants (3, com os 3%) e em frascos (2 lacrados do mesmo mundo), com reservas. Fica
    estável: só troca o que esgotou. O site confere o estoque na hora e troca pelo reserva. "Colocar o kit na sacola e finalizar"
    põe tudo de uma vez. O kit de descoberta usa os 3 primeiros da indicação da pessoa, em decant.
 4. **Páginas "Perfumes parecidos com X" automáticas** (v15): `paginasParecidos()` roda toda segunda logo depois do relatório

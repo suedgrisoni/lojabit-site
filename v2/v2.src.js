@@ -4,6 +4,10 @@
    os kits e as melhorias, no visual de hoje. A cara nova (Vitrine) ficou guardada em v2/vitrine.src.css, fora do ar. */
 (function () {
   var d = document, r = d.documentElement;
+  /* promoção dos decants da loja (DECANTS_3_6_9 no painel), igual ao src/1799002.html: [quantos, % off].
+     08/12/2026: 3 = 3%, 6 = 6%, 9 = 10% (antes 5/10/15). Mudou no painel? Mude aqui, no 1799002 e no concierge_ia/Code.gs. */
+  var DESC_DEC = [[3, 3], [6, 6], [9, 10]];
+  function descDec(n) { var p = 0; for (var i = 0; i < DESC_DEC.length; i++) if (n >= DESC_DEC[i][0]) p = DESC_DEC[i][1]; return p; }
   if (!r.classList.contains('lbv2') || window.__lbV2) return;
   window.__lbV2 = 1;
   var cel = function () { return window.matchMedia('(max-width:979px)').matches; };
@@ -258,7 +262,7 @@
 
   /* ---------------- KITS PRONTOS NA HOME E NA PÁGINA DO PERFUME (06/12/2026) ----------------
      Pedido do Nevander: "colocar os kits direto na home de forma espetacular e chamando atenção" e, na página de cada
-     perfume, "este perfume está no kit X: leve os 6 com 10% off". Quem monta os kits é o robô (concierge/kits.json, com o
+     perfume, "este perfume está no kit X: leve os 6 com 6% off" (o % vem de DESC_DEC). Quem monta os kits é o robô (concierge/kits.json, com o
      que está em estoque, refeito a cada rodada dos carrosséis); aqui só a vitrine. Ao tocar, o concierge abre o kit,
      confere estoque e preço na hora e põe o kit inteiro na sacola. Sem preço aqui de propósito: o preço certo é o da hora. */
   var KITS = null, kitsFila = null;
@@ -286,14 +290,14 @@
     ['ela_noite', 'F', 'Ela de noite', 'Sedutores e marcantes', 'k9'], ['ele_noite', 'M', 'Ele de noite', 'Quentes e intensos', 'k10'],
     ['exoticos', 'U', 'Os mais exóticos', 'Tabaco, couro e defumados', 'k11'], ['nicho', 'U', 'Nicho para começar', 'A porta da alta perfumaria', 'k12']];
   var KH6 = { vendidos: 1, familias: 1, casal: 1 };
-  function kitSelo(n) { return n >= 6 ? ['6 decants', '10% OFF'] : n >= 3 ? [n + ' decants', '5% OFF'] : ['2 frascos', 'lacrados']; }
+  function kitSelo(n) { return n >= 3 ? [n + ' decants', descDec(n) + '% OFF'] : ['2 frascos', 'lacrados']; }
   function kitsHome() {
     if (d.getElementById('lbkh') || !d.body || !d.body.classList.contains('pagina-inicial')) return;
     var host = cel() ? d.getElementById('lbxTopo') : d.querySelector('.conteiner-principal > section.lbq');
     if (!host) return;
     var e = d.createElement('section'); e.id = 'lbkh'; e.setAttribute('aria-label', 'Kits prontos');
     e.innerHTML = '<div class="lbkh-in"><div class="lbkh-tx"><span class="lbkh-k"><i aria-hidden="true">✦</i> Kits prontos · novidade</span>' +
-      '<h2>Prove 6 perfumes <em>com 10% off</em></h2><p>Montados pelo nosso concierge com o que está em estoque hoje. Abra, confira e leve o kit inteiro para a sacola.</p>' +
+      '<h2>Prove 6 perfumes <em>com ' + descDec(6) + '% off</em></h2><p>Montados pelo nosso concierge com o que está em estoque hoje. Abra, confira e leve o kit inteiro para a sacola.</p>' +
       '<div class="lbkh-nav"><button type="button" data-d="-1" aria-label="Kits anteriores"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><button type="button" data-d="1" aria-label="Mais kits"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div></div>' +
       '<div class="lbkh-l" role="list">' + KH.map(function (x, n) {
         var sl = kitSelo(KH6[x[0]] ? 6 : 3);
@@ -390,10 +394,10 @@
       ach.sort(function (a, b) { return a[0] - b[0]; });
       var kt = ach[0][1], fmt = ach[0][2], ids = kt[fmt], n = ids.length, outros = ach.length - 1;
       var tit = KNOME[kt.k] + (kt.g === 'F' && kt.k.indexOf('_') < 0 ? ' para ela' : kt.g === 'M' && kt.k.indexOf('_') < 0 ? ' para ele' : '');
-      var frase = fmt === 'dec' ? 'Leve os ' + n + ' decants de 5 ml juntos com ' + (n >= 6 ? '10' : '5') + '% off. Abra o kit e coloque os ' + n + ' na sacola de uma vez.' :
+      var frase = fmt === 'dec' ? 'Leve os ' + n + ' decants de 5 ml juntos com ' + descDec(n) + '% off. Abra o kit e coloque os ' + n + ' na sacola de uma vez.' :
         'Os ' + n + ' frascos lacrados combinam entre si. Abra o kit e coloque os ' + n + ' na sacola de uma vez.';
       var e = d.createElement('section'); e.id = 'lbkp'; e.className = 'lbkp';
-      e.innerHTML = '<span class="lbkp-k"><i aria-hidden="true">✦</i> Kit pronto' + (fmt === 'dec' ? ' · ' + (n >= 6 ? '10' : '5') + '% OFF' : '') + '</span>' +
+      e.innerHTML = '<span class="lbkp-k"><i aria-hidden="true">✦</i> Kit pronto' + (fmt === 'dec' ? ' · ' + descDec(n) + '% OFF' : '') + '</span>' +
         '<p class="lbkp-t">Este perfume está no kit <b>' + escH(tit) + '</b></p><p class="lbkp-s">' + frase + '</p>' +
         '<div class="lbkp-f" aria-hidden="true">' + ids.map(function (i) { var u = miniFoto(o, i, '120x120'); return u ? '<span' + (i === id ? ' class="eu"' : '') + '><img src="' + escH(u) + '" alt="" loading="lazy" decoding="async"></span>' : ''; }).join('') + '</div>' +
         '<button type="button" class="lbkp-b">Ver o kit<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>' +

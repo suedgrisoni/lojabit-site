@@ -11,7 +11,7 @@ Como funciona:
   "mais vendidos" da própria loja (/encontre-seu-perfume?sort=mais_vendidos, 1ª página) e carrossel/paginas.json (as páginas
   "Perfumes parecidos com X": dão os clássicos importados e os árabes que lembram grifes).
 - Cada tema monta, para ela, para ele e "tanto faz" (ou só um gênero, quando o tema já diz), um kit de decants (3 ou 6:
-  os 5% ou os 10% da loja entram sozinhos) e, quando faz sentido, um kit de 2 frascos lacrados do mesmo mundo (árabes, ou
+  os 3% ou os 6% da loja entram sozinhos) e, quando faz sentido, um kit de 2 frascos lacrados do mesmo mundo (árabes, ou
   importados se não houver árabes que sirvam), com reservas (alt) para o site trocar na hora se algo esgotar.
 - ESTÁVEL: o que já estava no kit continua enquanto tiver estoque e combinar com o tema; só entra outro no lugar do que
   esgotou (os temas "mais vendidos" e "chegaram agora" seguem a loja e mudam quando ela muda).
@@ -272,7 +272,7 @@ def main():
                     kit['alt_' + fmt] = alt
                 kits.append(kit)
                 continue
-            if k == 'casal':                    # 3 para ela + 3 para ele (6 decants = 10%); 1 frasco de cada
+            if k == 'casal':                    # 3 para ela + 3 para ele (6 decants = 6%); 1 frasco de cada
                 for fmt, n in (('dec', 3), ('fr', 1)):
                     sel, alt = [], []
                     for gg, pesos in (('F', DOCE | FLORAL), ('M', MADEIRA | QUENTE)):

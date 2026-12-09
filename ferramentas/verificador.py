@@ -28,7 +28,7 @@ Confere, para cada perfume (árabe, nicho, importado):
 
 Com --corrigir e o token da API em ~/.lb/li_token, corrige 2, 3, 6 e 7 (SÓ ACRESCENTA categoria, nunca tira; a única exceção
 são as páginas-guia de relógio do item 10, que seguem a regra nos dois sentidos: preço passou de R$ 2.000, sai da guia):
-  - 6: todo produto com decant à venda entra na promoção, menos os da lista FORA (frasco daria prejuízo com 15% + Pix;
+  - 6: todo produto com decant à venda entra na promoção, menos os da lista FORA (frasco daria prejuízo com 15% + Pix, regra de quando o máximo era 15%;
        a mesma lista do código src/1799002.html, que mostra o aviso na página do perfume).
   - 7: Decants + "Decants de Perfumes Árabes/de Nicho/Importados" (os da lista FORA só são avisados).
   - 2: pela etiqueta dia/noite do robô (d -> Dia a Dia, n -> Noite, v -> Versáteis).

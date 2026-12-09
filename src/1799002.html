@@ -1,4 +1,4 @@
-<!-- LOJABIT - Promoção de decants (3 = 5%, 6 = 10%, 9 = 15%) + faixa de confiança de volta (12/11/2026).
+<!-- LOJABIT - Promoção de decants (3 = 3%, 6 = 6%, 9 = 10%; até 08/12/2026 era 5/10/15%) + faixa de confiança de volta (12/11/2026).
      Só no repositório. PUBLICADO desde 12/11/2026 (promoção DECANTS_3_6_9 ligada no painel). Com PUBLICADO=false
      volta a ser prévia: só aparece para quem abre o site com ?lbpromo=1 (e some com ?lbpromo=0).
      Peças: (1) faixa de confiança nas páginas internas (no celular vira fileira de selos que desliza);
@@ -7,7 +7,7 @@
             (5) barra de progresso na sacola; (6) duas frases novas na faixa preta do topo; (7) linha extra no aviso "foi para a sacola".
      A contagem lê a sacola (/carrinho/minicart): soma a quantidade dos decants (SKU terminado em -3ml/-5ml/-10ml/-30ml)
      que estão na categoria escondida da promoção (24495076, filha da inativa 977544). Quem fica fora: EXCL (7 perfumes cujo
-     frasco daria prejuízo com 15% + Pix). Perfume novo com decant precisa entrar na categoria 24495076 para valer a promoção. -->
+     frasco daria prejuízo com 15% + Pix, regra de quando o máximo era 15%). Perfume novo com decant precisa entrar na categoria 24495076 para valer a promoção. -->
 <style>
 /* (1) faixa de confiança: uma linha fina que acompanha a página (fica presa logo abaixo do menu / do topo do celular) */
 .lbtc{position:-webkit-sticky;position:sticky;top:var(--lbtc-top,0px);z-index:60;background:#fff;border-bottom:1px solid var(--lb-line,#ECE5DA);font-family:var(--lb-sans,Jost,"Helvetica Neue",Arial,sans-serif)}
@@ -128,7 +128,7 @@ small.lbpd-av{display:block;margin-top:3px;color:var(--lb-gold,#C9A55C)!importan
   if (!ligado || window.__lbpd) return;
   window.__lbpd = 1;
 
-  var FAIXAS = [[3, 5], [6, 10], [9, 15]];
+  var FAIXAS = [[3, 3], [6, 6], [9, 10]];   /* 08/12/2026: igual à promoção DECANTS_3_6_9 do painel (antes 5/10/15) */
   var CAT = '24495076';                 /* categoria escondida "Promoção Decants (uso interno, não apagar)" */
   /* fora da promoção (o frasco daria prejuízo com 15% + Pix): Chanel Chance Eau Tendre, Bvlgari Man In Black,
      Chanel Chance Eau Fraîche, French Avenue Spectre Ghost, Polo Black, Chanel Chance EDP, CH Cedar Chic */
@@ -200,7 +200,7 @@ small.lbpd-av{display:block;margin-top:3px;color:var(--lb-gold,#C9A55C)!importan
       '<div class="lbtc-i" data-k="pr">' + ICO.caixa + '<span><b>Pronta entrega</b><small> · produtos já no Brasil</small></span></div>',
       '<div class="lbtc-i">' + ICO.selo + '<span><b>100% originais</b></span></div>'
     ];
-    var promo = '<a class="lbtc-i lbtc-p" href="/decants">' + ICO.promo + '<span><b>Decants até 15% off ›</b></span></a>';
+    var promo = '<a class="lbtc-i lbtc-p" href="/decants">' + ICO.promo + '<span><b>Decants até ' + FAIXAS[FAIXAS.length - 1][1] + '% off ›</b></span></a>';
     if (mob() && LISTA && !DECANTS) itens.unshift(promo); else itens.push(promo);
     var tc = el('<section class="lbtc" aria-label="Por que comprar na @LOJABIT"><div class="lbtc-in">' + itens.join('') + '</div></section>');
     corpo.parentNode.insertBefore(tc, corpo);
@@ -357,7 +357,7 @@ small.lbpd-av{display:block;margin-top:3px;color:var(--lb-gold,#C9A55C)!importan
     var it = tr.querySelectorAll('.lbt-item'), n = it.length / 4;
     if (!n || n !== Math.floor(n)) return true;
     var tx = [].slice.call(it, 0, n).map(function (s) { return s.textContent; });
-    var novos = ['Decants: leve 3, 6 ou 9 e ganhe até 15% off', '\u0001'];
+    var novos = ['Decants: leve 3, 6 ou 9 e ganhe até ' + FAIXAS[FAIXAS.length - 1][1] + '% off', '\u0001'];
     tx.splice(1, 0, novos[0]); tx.splice(3, 0, novos[1]);
     var h = tx.map(function (t) { var s = document.createElement('span'); s.className = 'lbt-item'; s.textContent = t; return s.outerHTML; }).join('')
       .replace('\u0001', '<data data-lbnota>' + NOTA + '</data> no Google · <data data-lbav>' + AVAL + '</data> avaliações');

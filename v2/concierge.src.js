@@ -7,6 +7,10 @@
   'use strict';
   var w = window, d = document;
   if (w.__lbCon) return;
+  /* promoção dos decants da loja (DECANTS_3_6_9 no painel), igual ao src/1799002.html: [quantos, % off].
+     08/12/2026: 3 = 3%, 6 = 6%, 9 = 10% (antes 5/10/15). Mudou no painel? Mude aqui, no 1799002 e no concierge_ia/Code.gs. */
+  var DESC_DEC = [[3, 3], [6, 6], [9, 10]];
+  function descDec(n) { var p = 0; for (var i = 0; i < DESC_DEC.length; i++) if (n >= DESC_DEC[i][0]) p = DESC_DEC[i][1]; return p; }
   var VAR = {}, FIM = '/checkout', BASE = w.__lbV2Base || '', FOTO = 'https://cdn.awsli.com.br/', ZAP = 'https://wa.me/message/IDYQCXOLYE4QO1';
   var D = null, POR = {}, pedido = null, EL = null, CONV = null, E = novo();
   /* IA ao vivo: o intermediário (Google Apps Script do Nevander, ferramentas/concierge_ia/Code.gs) guarda a chave e conversa
@@ -561,7 +565,7 @@
     if (E.modo === 'presente' && (E.natal || NATAL)) op.push(['natalfr', 'Chega antes do Natal?'], ['cartao', 'Escrever a mensagem do cartão']);
     else if (E.modo === 'presente') op.push(['cartao', 'Escrever a mensagem do cartão']);
     if (lote.length >= 2) op.push(['cmp', 'Comparar lado a lado']);
-    if (LISTA.filter(function (x) { return decs(x[1]).length; }).length >= 3) op.push(['kitdesc', modoDec() ? 'Levar os 3 num kit (5% off)' : 'Provar os 3 primeiro (kit de decants)']);
+    if (LISTA.filter(function (x) { return decs(x[1]).length; }).length >= 3) op.push(['kitdesc', modoDec() ? 'Levar os 3 num kit (' + descDec(3) + '% off)' : 'Provar os 3 primeiro (kit de decants)']);
     if (VISTOS < LISTA.length && VISTOS < 12) op.push(['mais', 'Ver mais três']);
     if (!modoDec()) op.push(['dec', 'Prefiro provar antes (decant)']);
     op.push(['est', 'Trocar o estilo'], ['quando', 'Trocar a ocasião'], ['teto', 'Mudar o valor']);
@@ -600,7 +604,7 @@
       its.forEach(function (x) { var q = +x.quantity || 0, v = VAR[String(x.id)]; n += q; if (v && v[1][2]) nDec += q; });
       if (!n) { sb.hidden = true; return; }
       var t = c.totals || {}, tot = +t.total || +t.items || 0, desc = +t.offersDiscount || 0, dica = '';
-      if (nDec && nDec < 9 && nDec % 3) { var falta = 3 - nDec % 3; dica = 'Mais ' + falta + ' decant' + (falta > 1 ? 's' : '') + ' e você ganha ' + { 3: 5, 6: 10, 9: 15 }[nDec + falta] + '% off'; }
+      if (nDec && nDec < 9 && nDec % 3) { var falta = 3 - nDec % 3; dica = 'Mais ' + falta + ' decant' + (falta > 1 ? 's' : '') + ' e você ganha ' + descDec(nDec + falta) + '% off'; }
       else if (desc > 0.009) dica = 'Desconto dos decants: ' + brl(desc) + ' a menos';
       else if (tot && tot < 200) dica = 'Frete grátis a partir de R$ 200 no Sudeste e DF';
       sb.querySelector('b').textContent = 'Sacola: ' + n + (n > 1 ? ' itens' : ' item') + ' · ' + brl(tot);
@@ -737,7 +741,7 @@
       else if (v === 'natalfr') natalFrete();
       else if (v === 'cartao') cartaoPergunta();
       else if (v === 'zap') diz('<p>Nevander e Carla respondem pelo WhatsApp e indicam pelo seu gosto.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>');
-      else if (v === 'dec') { E.dec = 1; if (E.teto && E.teto > 150) E.teto = 0; DECX = 1; diz('<p>' + DECANT + ' ' + DECANT_PRA + ' Comprando 3 decants você ganha 5% de desconto; 6, 10%; 9, 15%.</p>'); resultado(); }
+      else if (v === 'dec') { E.dec = 1; if (E.teto && E.teto > 150) E.teto = 0; DECX = 1; diz('<p>' + DECANT + ' ' + DECANT_PRA + ' Comprando 3 decants você ganha ' + descDec(3) + '% de desconto; 6, ' + descDec(6) + '%; 9, ' + descDec(9) + '%.</p>'); resultado(); }
     }
     else if (a === 'vdec') {
       var av = t.closest('[data-id]'), pv = POR[av.getAttribute('data-id')]; DECV[pv.i] = 1;
@@ -1332,15 +1336,15 @@
     ['amadeirado', 'Amadeirado', 'Madeiras, oud e couro: presença e elegância.', 'e'], ['baunilha', 'Baunilha', 'Para quem ama baunilha: cremosos, quentes e viciantes.', 'e'],
     ['oud', 'Oud', 'O oud, o ingrediente mais nobre da perfumaria árabe, em três versões.', 'e'], ['floral', 'Florais', 'Rosas, flores brancas e buquês elegantes.', 'e'],
     ['banho', 'Banho tomado', 'Limpos, de sabonete e almíscar, sem doce.', 'e'], ['tudo', 'Um pouco de tudo', 'Um cítrico, um doce e um amadeirado: o guarda-roupa completo.', 'e'],
-    ['familias', 'Uma de cada família', 'Um cítrico, um floral, um doce, um amadeirado, um oriental e um aromático: o jeito mais rápido de descobrir do que você gosta, com 10% off.', 'e'],
+    ['familias', 'Uma de cada família', 'Um cítrico, um floral, um doce, um amadeirado, um oriental e um aromático: o jeito mais rápido de descobrir do que você gosta, com ' + descDec(6) + '% off.', 'e'],
     ['ela_noite', 'Ela de noite', 'Sedutores e marcantes, para sair e para encontros.', 'm'], ['ele_noite', 'Ele de noite', 'Quentes e intensos, para a noite e para encontros.', 'm'],
     ['ela_dia', 'Ela de dia', 'Florais e frescos, leves para o trabalho e o dia a dia.', 'm'], ['ele_dia', 'Ele de dia', 'Frescos e aromáticos, que não incomodam ninguém.', 'm'],
     ['trabalho', 'Para o trabalho', 'Discretos e agradáveis: presença sem invadir a sala.', 'm'], ['encontros', 'Para encontros', 'Sedutores, com rastro: para a noite a dois.', 'm'],
     ['verao', 'Verão', 'Frescos e solares para o calor brasileiro.', 'm'], ['frio', 'Noites de frio', 'Quentes e envolventes para quando esfria.', 'm'],
-    ['vendidos', 'Os mais vendidos', 'Os mais vendidos da @LOJABIT, com 10% off nos 6 decants.', 'p'], ['exoticos', 'Os mais exóticos', 'Tabaco, couro, defumado e outros acordes fora do comum.', 'p'],
+    ['vendidos', 'Os mais vendidos', 'Os mais vendidos da @LOJABIT, com ' + descDec(6) + '% off nos 6 decants.', 'p'], ['exoticos', 'Os mais exóticos', 'Tabaco, couro, defumado e outros acordes fora do comum.', 'p'],
     ['longa', 'Duram o dia todo', 'Fixação muito longa: do café da manhã ao jantar.', 'p'], ['arabes_grifes', 'Árabes que lembram grifes', 'Árabes na mesma linha de perfumes famosos de grife.', 'p'],
     ['nicho', 'Nicho para começar', 'A porta de entrada para a alta perfumaria, em decant.', 'p'], ['classicos', 'Clássicos importados', 'Os importados famosos que todo mundo conhece.', 'p'],
-    ['novos', 'Chegaram agora', 'Os perfumes que acabaram de chegar na loja.', 'p'], ['casal', 'Kit casal', '3 para ela e 3 para ele com 10% off, ou um frasco para cada um.', 'p']];
+    ['novos', 'Chegaram agora', 'Os perfumes que acabaram de chegar na loja.', 'p'], ['casal', 'Kit casal', '3 para ela e 3 para ele com ' + descDec(6) + '% off, ou um frasco para cada um.', 'p']];
   var KGRUPO = [['e', 'Por estilo'], ['m', 'Por momento'], ['p', 'Para descobrir']];
   var KTK = {}; KTEMA.forEach(function (x) { KTK[x[0]] = x; });
   function carregaKits(cb) {
@@ -1363,7 +1367,7 @@
   function kitsInicio() {
     E = novo(); E.modo = 'kits'; LISTA = [];
     carregaKits(function () {
-      diz('<p>Kits montados pelo concierge com o que está à venda agora, em <b>decants</b> (para provar: 3 decants têm 5% off e 6 têm 10%) ou em <b>frascos lacrados</b>. Qual combina com você?</p>', kitsChips());
+      diz('<p>Kits montados pelo concierge com o que está à venda agora, em <b>decants</b> (para provar: 3 decants têm ' + descDec(3) + '% off e 6 têm ' + descDec(6) + '%) ou em <b>frascos lacrados</b>. Qual combina com você?</p>', kitsChips());
     });
   }
   function kitTemG(k) { return !!(KITS && KITS.kits.some(function (x) { return x.k === k && x.g === 'F'; })) && k.indexOf('_') < 0; }
@@ -1378,7 +1382,7 @@
     var ps = ids.map(function (i) { return POR[i]; }).filter(Boolean), tot = 0, itens = [];
     ps.forEach(function (p) { var s = fmt === 'dec' ? kitTam(p, ml) : frascos(p).sort(function (x, y) { return x[1] - y[1]; })[0]; if (s) { tot += s[1]; itens.push([p, s]); } });
     if (itens.length < 2) return '';
-    var nDec = fmt === 'dec' ? itens.length : 0, pct = nDec >= 9 ? 15 : nDec >= 6 ? 10 : nDec >= 3 ? 5 : 0, fim = tot * (1 - pct / 100);
+    var nDec = fmt === 'dec' ? itens.length : 0, pct = descDec(nDec), fim = tot * (1 - pct / 100);
     return '<article class="lbkt" data-f="' + fmt + '" data-kc="' + esc(chave || '') + '" data-ids="' + itens.map(function (x) { return x[0].i; }).join(',') + '" data-ml="' + (ml || '') + '">' +
       '<span class="lbkt-k">' + (fmt === 'dec' ? 'Kit de decants · ' + itens.length + ' perfumes' : 'Kit de frascos · ' + itens.length + ' lacrados') + '</span>' +
       '<h3>' + esc(tit) + '</h3>' + (sub ? '<p class="lbkt-d">' + esc(sub) + '</p>' : '') +
@@ -1553,7 +1557,7 @@
       }
       var sug = [], tit = '', antes = { dec: E.dec };
       if (nDec && nDec < 9 && nDec % 3) {
-        var falta = 3 - nDec % 3, pct = { 3: 5, 6: 10, 9: 15 }[nDec + falta];
+        var falta = 3 - nDec % 3, pct = descDec(nDec + falta);
         E.dec = 1; sug = pegada(f, falta, fora, function (q) { return decs(q).length; });
         tit = (falta > 1 ? 'Faltam ' : 'Falta ') + falta + ' decant' + (falta > 1 ? 's' : '') + ' para ' + pct + '% off. ' + (falta > 1 ? 'Estes combinam' : 'Este combina') + ' com a sua sacola:';
       } else if (frs.length) {
