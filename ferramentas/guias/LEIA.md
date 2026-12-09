@@ -44,3 +44,7 @@ WhatsApp (o Nevander prefere menos mensagens no WhatsApp), menos na APC, que é 
 
 Ponto de partida em `ponto-de-partida-2026-12-09.md` (Search Console, propriedade https://www.lojabit.com/, conta
 lojabitvr@gmail.com, `authuser=2` no Chrome do Nevander). Comparar aos 30, 60 e 90 dias pelas páginas `/pagina/guia-`.
+
+Tarefa agendada **"Medição mensal das guias de perfume"** (todo dia 8, às 10h23, horário de Brasília; a primeira em
+08/01/2027): lê o Search Console no Chrome do Nevander e a planilha de perguntas do concierge, grava o relatório em
+`relatorios/AAAA-MM-DD.md` e sugere as próximas páginas. Não mexe no site.
