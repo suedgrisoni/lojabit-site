@@ -793,8 +793,29 @@
   /* ATALHO (07/12/2026): quem digita só o nome de um perfume ou de uma marca ("Orientica", "Perfume árabe Zuhoor") vê os
      perfumes da loja NA HORA, sem esperar a IA (e sem custo). Pergunta de verdade (quero, para, qual, doce, ?...) segue para a IA. */
   var NAO_NOME = /[?]|\b(qual|quais|como|quanto|quando|porque|melhor|dura|duram|durar|combina|parecid\w*|lembra|presente|presentear|quero|queria|procuro|preciso|indica|indique|recomend\w*|sugere|sugest\w*|para|pra|doce|doces|fresc\w*|noite|trabalho|calor|frio|barat\w*|ate|reais|diferenca|compara\w*|versus|ou|mais|menos|algum|alguma|voces|tem|vale|bom|boa|explica\w*|fala)\b/;
-  var ENCHE = /^(o|a|os|as|de|do|da|du|des|le|la|the|perfume|perfumes|eau|parfum|toilette|cologne|extrait|edp|edt|arabe|arabes|importado|importados|nicho|feminino|masculino|unissex|original|decant|decants|frasco|ml|\d+ml|\d+)$/;
+  var ENCHE = /^(o|a|os|as|de|do|da|du|di|del|dei|des|le|la|the|perfume|perfumes|eau|parfum|toilette|cologne|extrait|edp|edt|arabe|arabes|importado|importados|nicho|feminino|masculino|unissex|original|decant|decants|frasco|ml|\d+ml|\d+)$/;
   var ESTILO_P = /^(oud|rosa|rosas|rose|baunilha|vanilla|vanille|amadeirad\w*|citric\w*|floral|florais|almiscar|musk|couro|leather|tabaco|tobacco|cafe|coffee|chocolate|caramelo|lavanda|ambar|amber|incenso|patchouli|vetiver|sandalo|jasmim|limao|menta|fougere|oriental|gourmand|aquatic\w*|verao|inverno|sexy|elegante|marcante|intenso|suave|forte|kit|kits|presente|decant|amadeirado|especiado|frutado|frutad\w*)$/;
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var v = [], i, j, ant, tmp;
+    for (j = 0; j <= b.length; j++) v[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      ant = v[0]; v[0] = i;
+      for (j = 1; j <= b.length; j++) { tmp = v[j]; v[j] = Math.min(v[j] + 1, v[j - 1] + 1, ant + (a[i - 1] === b[j - 1] ? 0 : 1)); ant = tmp; }
+    }
+    return v[b.length];
+  }
+  function parecida(p, x) {
+    if (x.length < 4) return false;
+    var bw = p._bw || (p._bw = p.busca.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (y) { return y.length > 2; }));
+    return bw.some(function (y) {
+      var k = 0; while (k < x.length && k < y.length && x[k] === y[k]) k++;
+      if (k >= 5 && k >= x.length - 2) return true;                       // começo igual: "harmony" -> "harmonious"
+      if (x.length >= 7) return lev(x, y) <= 2;                           // "boadiceia" -> "boadicea"
+      if (x.length === 6) return lev(x, y) <= 1;                          // "latafa" -> "lattafa"
+      return false;
+    });
+  }
   function atalhoNome(t) {
     var st = sa(t).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
     if (!st || st.length > 60 || NAO_NOME.test(st)) return false;
@@ -803,17 +824,24 @@
     if (ws.every(function (x) { return ESTILO_P.test(x); })) return false;      // "oud", "baunilha", "rosa": é um estilo, a IA escolhe melhor
     var tem = function (p, x) { return (' ' + p.busca + ' ').indexOf(' ' + x) >= 0; };
     var l = D.itens.filter(function (p) { return p.s && p.s.length && ws.every(function (x) { return tem(p, x); }); });
+    /* 09/12/2026: nome digitado com erro ("boadiceia", "arabit ramad", "harmony" para Harmonious) também acha na hora.
+       Só se o nome exato não achou nada; palavra de 4-5 letras só pelo começo (evita "hawai" virar Hawas). */
+    var aprox = false;
+    if (!l.length) {
+      l = D.itens.filter(function (p) { return p.s && p.s.length && ws.every(function (x) { return tem(p, x) || parecida(p, x); }); });
+      aprox = l.length > 0;
+    }
     if (!l.length) return false;
     var ex = l.filter(function (p) { var pw = sa(p.n).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).join(' '); return pw === ws.join(' ') || sa(p.m + ' ' + p.n).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).join(' ') === ws.join(' '); });
-    uso('con_atalho');
-    if (l.length === 1 || ex.length === 1) { abreDet((ex.length === 1 ? ex[0] : l[0]).i); return true; }
+    uso(aprox ? 'con_atalho_aprox' : 'con_atalho');
+    if (!aprox && (l.length === 1 || ex.length === 1)) { abreDet((ex.length === 1 ? ex[0] : l[0]).i); return true; }
     var mw = function (p) { return sa(p.m).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/); };
     var marca = l.every(function (p) { return ws.every(function (x) { return mw(p).some(function (y) { return y.indexOf(x) === 0; }); }); }) ? l[0].m : '';
     carregaKits(function (o) {
       var rk = {}; ((o && o.vendidos) || []).forEach(function (id, n) { rk[id] = n + 1; });
       l.sort(function (a, b) { return (rk[a.i] || 999) - (rk[b.i] || 999) || a.n.length - b.n.length; });
       var mostra = l.slice(0, 6);
-      diz('<p>' + (marca ? 'Estes são os perfumes da <b>' + esc(marca) + '</b> à venda agora' + (l.length > 6 ? ' (os ' + l.length + ' estão na busca da loja; aqui vão os mais pedidos)' : '') + ':' : 'Achei ' + (l.length > 6 ? 'estes ' + l.length + ' na loja. Os mais pedidos:' : 'estes na loja:')) + '</p>');
+      diz('<p>' + (aprox ? 'Você quis dizer ' + (marca ? '<b>' + esc(marca) + '</b>' : 'algum destes') + '? Achei na loja:' : marca ? 'Estes são os perfumes da <b>' + esc(marca) + '</b> à venda agora' + (l.length > 6 ? ' (os ' + l.length + ' estão na busca da loja; aqui vão os mais pedidos)' : '') + ':' : 'Achei ' + (l.length > 6 ? 'estes ' + l.length + ' na loja. Os mais pedidos:' : 'estes na loja:')) + '</p>');
       var b = d.createElement('div'); b.className = 'lbcn-rl';
       b.innerHTML = mostra.map(function (p) { return cartao(p, 1); }).join('');
       CONV.appendChild(b);
