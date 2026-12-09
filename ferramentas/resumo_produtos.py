@@ -92,16 +92,17 @@ def campos(d):
     if m:
         r = m.group(1)
         m3 = re.match(r'(.+?) \(([^)]+)\)', r)
+        prep = 'da'
         if m3:
             nome, casa = m3.group(1), m3.group(2)
         else:
-            m4 = re.match(r'(.+?), d[aoe]s? ([A-Z][^,]+)', r)
-            nome, casa = (m4.group(1), m4.group(2)) if m4 else (re.split(r',', r)[0], '')
+            m4 = re.match(r'(.+?), (d[aoe]s?) ([A-Z][^,]+)', r)     # guarda "do Boticário", "de Jean Paul Gaultier"
+            nome, casa, prep = (m4.group(1), m4.group(3), m4.group(2)) if m4 else (re.split(r',', r)[0], '', 'da')
         nome = re.sub(r' e (?:aos?|às?) ', ' e ', nome).strip()
         casa = casa.split(':')[0]
         nome = nome.split(':')[0]
         if 2 < len(nome) < 70 and '@LOJABIT' not in nome:
-            f['Parece com'] = nome + (', da ' + casa.strip() if casa else '') + '.'
+            f['Parece com'] = nome + (', %s %s' % (prep, casa.strip()) if casa else '') + '.'
     fx, pj = _li(d, 'Fixação'), _li(d, 'Projeção')
     if fx or pj:
         f['Fixação e projeção'] = _lista_e([('fixação ' + fx) if fx else '', ('projeção ' + pj) if pj else '']) + '.'
