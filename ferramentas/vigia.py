@@ -180,6 +180,7 @@ def main():
     if len(urls) < 300:
         print('VIGIA: o sitemap veio com só %d endereços; o site pode estar fora do ar ou bloqueando. Nada conferido.' % len(urls))
         sys.exit(1)
+    todas = {u.rstrip('/') for u in urls}             # o sitemap inteiro (o --rapido/--max só encurta a conferência)
     if '--rapido' in a:
         urls = urls[:60]
     if arg('--max'):
@@ -199,7 +200,7 @@ def main():
             if foto:
                 fotos[foto] = u
     # links internos das descrições que não estão no sitemap
-    no_sm = {u.rstrip('/') for u in urls} | {LOJA}
+    no_sm = todas | {LOJA}
     fora = [l for l in todos_links if l not in no_sm]
 
     def tarefa_link(l):
@@ -242,7 +243,8 @@ def main():
     resolvidos = sorted(k for k in antes if k not in agora)
     erros = sorted(k for k, v in agora.items() if v == 'erro')
     avisos = sorted(k for k, v in agora.items() if v == 'aviso')
-    if estado_arq:
+    parcial = '--rapido' in a or bool(arg('--max'))
+    if estado_arq and not parcial:                       # rodada parcial não troca o estado (senão "resolveria" o resto)
         json.dump({'data': time.strftime('%Y-%m-%d %H:%M'), 'paginas': len(urls), 'problemas': agora},
                   open(estado_arq, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
 
