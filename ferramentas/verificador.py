@@ -24,6 +24,9 @@ Confere, para cada perfume (árabe, nicho, importado):
  12. guias de dúvida   — cada perfume da base do concierge tem a seção "Dúvidas de quem compra o <perfume>" com 3 links
                          para as guias (/pagina/guia-...), escolhidas pelo perfil dele (ferramentas/guias_produtos.py).
                          Perfume novo ou com perfil mudado: grava a seção pela API (no máximo 60 por dia) [corrige com chave]
+ 13. resumo           — cada perfume da base tem o bloco "Em resumo" no alto da descrição (o que é, apelido, parece
+                         com, fixação e projeção, quando usar, tamanhos), tirado da própria descrição
+                         (ferramentas/resumo_produtos.py). Perfume novo: grava (no máximo 60 por dia)  [corrige com chave]
  11. página da marca   — a categoria de cada marca de relógio tem a lista viva dos modelos à venda ("Na @LOJABIT você
                          encontra…", do carrossel/relogios.json) e a história completa ("A história da <marca> em N
                          momentos" + "Você sabia?", de relogios_dossie_marcas.json)                    [corrige com chave]
@@ -335,10 +338,28 @@ def main():
             av['guias'].append(f'{len(pend)} perfume(s) sem os links das guias (rodar com --corrigir)')
     except Exception as e:
         av['guias'].append(f'não conferi os links das guias ({e})')
+    # 13. bloco "Em resumo" no alto da descrição do perfume novo (ferramentas/resumo_produtos.py; 09/12/2026)
+    av['resumo'] = []
+    try:
+        sys.path.insert(0, os.path.join(RAIZ, 'ferramentas'))
+        import guias_produtos as GP
+        import resumo_produtos as RP
+        pend = RP.pendentes()
+        if api and pend:
+            for pid, r in RP.roda(api.req, pend[:60], log=lambda s: None).items():
+                if r == 'ok':
+                    feito.append(f"{GP.BASE[pid]['n']}: resumo no alto da descrição")
+                elif r.startswith(('ERRO', 'erro')) or 'MEXEU' in r:
+                    av['resumo'].append(f"{GP.BASE.get(pid, {}).get('n', pid)}: {r}")
+                # "fora do padrão" / "faltam dados": a descrição ainda não está pronta; tenta de novo amanhã
+        elif pend and not api:
+            av['resumo'].append(f'{len(pend)} perfume(s) sem o resumo no alto da descrição (rodar com --corrigir)')
+    except Exception as e:
+        av['resumo'].append(f'não conferi o resumo das descrições ({e})')
     nomes = {'familia': 'sem família olfativa (dossiê)', 'dia_noite': 'sem dia/noite', 'estacao': 'sem estação',
              'ocasiao': 'sem ocasião no filtro (texto)', 'carrossel': 'sem carrossel', 'promo': 'decant fora da promoção',
              'listagem_decants': 'decant à venda fora da página Decants', 'relogio': 'relógio fora do padrão',
-             'guias': 'perfume sem os links das guias'}
+             'guias': 'perfume sem os links das guias', 'resumo': 'resumo da descrição'}
     print(f'base do robô: {len(P)} produtos, {len(perf)} perfumes')
     for f in feito:
         print('  corrigido:', f)
