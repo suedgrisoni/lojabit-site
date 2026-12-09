@@ -106,41 +106,102 @@
    "casa": "Medicube",
    "art": "o",
    "perf": [],
-   "hist": [],
+   "hist": [
+    "O Kojic Acid Turmeric Vita Capsule Cream é o creme da linha dourada Kojic Acid Turmeric, que a Medicube criou para quem quer tom mais uniforme e pele com viço. O nome resume a fórmula: ácido kójico, cúrcuma (turmeric, em inglês) e vitamina C, o Vita do nome. No pote, as cápsulas de tom (Tone Care Capsule) ficam separadas do gel calmante (Soothing Gel), e cada pessoa mistura na proporção que a pele pede.",
+    "A linha vive um momento de ouro. O ácido kójico virou febre nas redes, com mais de 330 mil posts só no TikTok, e as vendas da Medicube na Amazon cresceram 432% em 2025. A família dourada já passa de 15 produtos na loja oficial americana, e a máscara noturna da linha, a Night Wrapping Mask, foi eleita a melhor máscara iluminadora numa premiação de beleza americana de 2026."
+   ],
    "vs": [
     [
      "Mais de um século de ciência",
      "O ácido kójico foi descoberto em 1907 como um produto natural de fungos, os mesmos que a ciência liga ao miso, ao saquê e ao shoyu, e hoje é estudado como clareador de manchas."
+    ],
+    [
+     "Cápsula de tom, gel calmante",
+     "No pote, as cápsulas se chamam Tone Care Capsule e o gel, Soothing Gel. Um cuida do tom, o outro acalma e hidrata, e você decide a dose de cada um."
+    ],
+    [
+     "Ativo com aprovação no Japão",
+     "No Japão, o ácido kójico é ingrediente de quase-medicamento, categoria de produtos com alegação de função que precisam de aprovação do governo antes de chegar às lojas."
+    ],
+    [
+     "Dourado que vira corante",
+     "A cor dourada da cúrcuma vem da curcumina. A raiz é tão pigmentada que é aprovada como corante de alimentos, com o código E100."
+    ],
+    [
+     "Cúrcuma de noiva",
+     "Em muitas comunidades hindus, uma pasta de cúrcuma é passada na pele dos noivos nas festas que antecedem o casamento."
     ]
    ],
    "fontes": [
-    "https://pubs.rsc.org/en/content/articlehtml/2006/np/b603758p"
+    "https://pubs.rsc.org/en/content/articlehtml/2006/np/b603758p",
+    "https://medicube.us/products/kojic-acid-turmeric-vita-capsule-cream",
+    "https://medicube.us/products/deep-vita-c-capsule-cream",
+    "https://www.newbeauty.com/awards/2026/skin/kojic-acid-turmeric-night-wrapping-mask",
+    "https://view.asiae.co.kr/en/article/2026021208445148787",
+    "https://mdpi.com/2079-9284/9/3/64",
+    "https://pubmed.ncbi.nlm.nih.gov/30537675/",
+    "https://health.ec.europa.eu/publications/kojic-acid_en",
+    "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884185",
+    "https://en.wikipedia.org/wiki/Turmeric",
+    "https://en.wikipedia.org/wiki/Quasi-drug"
    ],
-   "data": "2026-12-06"
+   "data": "2026-12-08"
   },
   "405672249": {
    "curto": "Kojic Acid Turmeric Brightening Gel Mask",
    "casa": "Medicube",
-   "art": "o",
+   "art": "a",
    "perf": [],
-   "hist": [],
+   "hist": [
+    "A Kojic Acid Turmeric Brightening Gel Mask é a versão dourada das máscaras de hidrogel que mudam de cor da Medicube. O formato ficou famoso com a máscara rosa da linha PDRN, lançada em junho de 2024, e ganhou esta versão focada em tom uniforme e viço. O nome conta a fórmula: ácido kójico, nascido da fermentação do koji, e cúrcuma (turmeric, em inglês).",
+    "O charme está na troca de cor: o gel amarelo vai ficando transparente conforme gruda na pele e libera a essência, um sinal visual de que o cuidado está agindo. E máscara é especialidade da casa: a Collagen Night Wrapping Mask da Medicube passou de 10 milhões de unidades vendidas em quatro anos, e logo depois da Black Friday de 2026 a máscara de colágeno em gel estava entre os dez mais vendidos de beleza da Amazon americana."
+   ],
    "vs": [
     [
      "Mais de um século de ciência",
      "O ácido kójico foi descoberto em 1907 como um produto natural de fungos, os mesmos que a ciência liga ao miso, ao saquê e ao shoyu, e hoje é estudado como clareador de manchas."
+    ],
+    [
+     "Gold Jelly lá fora",
+     "Na loja oficial americana, a máscara se chama Kojic Acid Turmeric Gold Jelly Gel Mask, um nome que combina com o gel dourado."
+    ],
+    [
+     "Irmã da máscara rosa",
+     "A versão amarela tem uma irmã famosa, a PDRN Pink Collagen Gel Mask, que vai do rosa ao transparente. A linha PDRN passou de 15 milhões de unidades vendidas no mundo em pouco mais de um ano."
+    ],
+    [
+     "Amarelo sem corante artificial",
+     "Apesar da cor viva, a marca informa que a máscara não leva corantes artificiais e que foi testada por dermatologistas."
+    ],
+    [
+     "Hidratação de dia inteiro",
+     "Segundo a marca, a hidratação da máscara dura até 24 horas, o que faz dela uma boa aliada antes de um dia longo."
     ]
    ],
    "fontes": [
-    "https://pubs.rsc.org/en/content/articlehtml/2006/np/b603758p"
+    "https://pubs.rsc.org/en/content/articlehtml/2006/np/b603758p",
+    "https://medicube.us/en-jp/products/kojic-acid-turmeric-gold-jelly-gel-mask",
+    "https://www.ulta.com/p/kojic-acid-turmeric-gel-mask-pimprod2053538",
+    "https://medicube.us/en-se/products/kojic-acid-tumeric-overnight-wrapping-mask",
+    "https://medicube.us/products/pdrn-pink-collagen-gel-mask",
+    "https://biz.newdaily.co.kr/site/data/html/2025/08/28/2025082800052.amp.html",
+    "https://cosinkorea.com/mobile/article.html?no=57304",
+    "https://news.mtn.co.kr/article/2026120214044836008",
+    "https://en.wikipedia.org/wiki/Turmeric",
+    "https://karger.com/spp/article/doi/10.1159/000535100/870348/Clinical-Studies-on-Topical-Curcumin"
    ],
-   "data": "2026-12-06"
+   "data": "2026-12-08"
   },
   "405672247": {
    "curto": "TXA Niacinamide Capsule Cream",
    "casa": "Medicube",
    "art": "o",
    "perf": [],
-   "hist": [],
+   "hist": [
+    "O TXA Niacinamide Capsule Cream é o creme da linha TXA da Medicube, feita para o tom irregular e para o cuidado com as marcas que ficam depois das espinhas, o que a marca chama de \"after spot care\". TXA é a sigla em inglês do ácido tranexâmico, ativo que nasceu como remédio no Japão. A ideia foi levá-lo para um hidratante leve do dia a dia: cápsulas vermelhas de ácido tranexâmico que derretem num gel com 5% de niacinamida.",
+    "Ele faz parte da família de cremes em cápsulas da Medicube, em que cada cor tem um ativo: rosa no PDRN Pink Collagen, dourado no Deep Vita C, azul no de ácido hialurônico e vermelho no TXA. A marca vende os pares \"Pink & Red\" e \"Gold & Red\" para quem quer combinar cuidados. Nos Estados Unidos, o creme está na Ulta Beauty, rede em que a Medicube entrou em 2025."
+   ],
    "vs": [
     [
      "Nasceu na medicina",
@@ -149,54 +210,124 @@
     [
      "Lista da OMS",
      "Desde 2009 o ácido tranexâmico está na lista de medicamentos essenciais da Organização Mundial da Saúde."
+    ],
+    [
+     "27 vezes mais forte",
+     "Antes do ácido tranexâmico, os pesquisadores Utako e Shosuke Okamoto estudavam outro composto contra sangramentos. Quando testaram o novo ativo, viram que ele era 27 vezes mais potente."
+    ],
+    [
+     "Remédio desde 1965",
+     "O primeiro produto com o ativo, o Transamin, foi lançado no Japão em 1965 pela farmacêutica Daiichi, uma das empresas que hoje formam a Daiichi Sankyo."
+    ],
+    [
+     "Quase-medicamento no Japão",
+     "No Japão, o ácido tranexâmico é aceito como \"quase-medicamento\" em produtos voltados ao tom da pele, uma categoria entre o cosmético e o remédio."
     ]
    ],
    "fontes": [
-    "https://en.wikipedia.org/wiki/Utako_Okamoto"
+    "https://en.wikipedia.org/wiki/Utako_Okamoto",
+    "https://medicube.us/products/txa-niacinamide-capsule-cream",
+    "https://medicube.us/collections/txa-line",
+    "https://medicube.us/products/txa-niacinamide-serum",
+    "https://medicube.us/pages/skincare_guide",
+    "https://www.ulta.com/p/txa-niacinamide-capsule-cream-pimprod2054910",
+    "https://en.wikipedia.org/wiki/Tranexamic_acid",
+    "https://www.daiichisankyo.com/our_stories/detail/index_4586.html",
+    "https://www.dermnetnz.org/topics/tranexamic-acid",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9165630",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10199364/"
    ],
-   "data": "2026-12-06"
+   "data": "2026-12-08"
   },
   "405672246": {
    "curto": "PDRN Pink Collagen Capsule Cream",
    "casa": "Medicube",
    "art": "o",
    "perf": [],
-   "hist": [],
+   "hist": [
+    "A linha PDRN da Medicube nasceu em junho de 2024. A APR, dona da marca, já estudava havia cerca de três anos o PDRN, o ativo de DNA de salmão que ficou famoso nas clínicas coreanas como skin booster, e decidiu levá-lo para a rotina de casa. Nessa família, o PDRN Pink Collagen Capsule Cream é o hidratante, o último passo: cápsulas rosas de PDRN, protegidas por encapsulamento, ficam num gel transparente para cada pessoa ajustar a mistura à própria pele.",
+    "A linha virou fenômeno mundial: passou de 15 milhões de unidades vendidas em julho de 2025, mais de 4,8 milhões só nos Estados Unidos, e chegou a 50 milhões em cerca de 20 meses. Na Coreia do Sul, o creme é vendido como cosmético funcional. A Medicube o colocou no centro da sua rotina PDRN completa, ao lado do disco em gel, do sérum e do creme de olhos."
+   ],
    "vs": [
     [
      "Raiz italiana",
      "O PDRN começou a ser estudado na Itália nos anos 1980, para ajudar na cicatrização da pele."
     ],
     [
-     "A explosão coreana",
-     "Na Coreia do Sul, o PDRN de salmão virou febre: em 2014 chegou às clínicas como \"skin booster\" e, a partir de 2017, aos cremes e ampolas."
+     "Antes do salmão, a placenta",
+     "O PDRN foi isolado primeiro da placenta humana, na Itália, para uso farmacêutico. Hoje ele vem do DNA de peixes, que pode ser obtido com alta pureza."
+    ],
+    [
+     "Truta e salmão-keta",
+     "O PDRN é extraído das células reprodutivas da truta-arco-íris e do salmão-keta e purificado até passar de 95% de pureza."
+    ],
+    [
+     "Remédio na Coreia desde 2008",
+     "Antes de virar estrela do skincare, o PDRN foi aprovado para uso medicinal na Coreia do Sul em 2008."
+    ],
+    [
+     "Por que cápsulas",
+     "O PDRN é uma molécula grande, e o jeito de entregar o ativo faz diferença. Por isso ele fica guardado nas cápsulas e só se mistura ao gel na hora de aplicar."
     ]
    ],
    "fontes": [
-    "https://www.newbeauty.com/view/history-of-pdrn"
+    "https://www.newbeauty.com/view/history-of-pdrn",
+    "https://medicube.us/products/pdrn-pink-collagen-capsule-cream",
+    "https://medicube.us/pages/skincare_guide",
+    "https://www.metroseoul.co.kr/article/20250910500530",
+    "https://www.heraldk.com/article/2026040116195242616",
+    "https://www.koreatimes.co.kr/amp/business/companies/20240809/apr-enhances-skin-booster-technologies-with-new-anti-aging-agents",
+    "https://mfds.go.kr/eng/wpge/m_24/de011014l001.do",
+    "https://en.wikipedia.org/wiki/Polydeoxyribonucleotide",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12388916/",
+    "https://www.harpersbazaar.com.sg/beauty/skincare/pdrn-things-to-know",
+    "https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol"
    ],
-   "data": "2026-12-06"
+   "data": "2026-12-08"
   },
   "405672248": {
    "curto": "PDRN Pink Collagen Toning Gel Toner Pad",
    "casa": "Medicube",
    "art": "o",
    "perf": [],
-   "hist": [],
+   "hist": [
+    "A Medicube lança um toner pad novo quase todo ano: Super Cica em 2021, Deep Vita C em 2022, Red Succinic Acid em 2023 e Exosome Cica em 2024. Em 2025 chegou o PDRN Pink Collagen Toning Gel Toner Pad, o primeiro disco em gel da marca. Ele levou para o formato de disco o PDRN de salmão que já fazia sucesso na ampola e na máscara em gel da linha PDRN, lançada em junho de 2024.",
+    "Os discos são o carro-chefe da Medicube: passaram de 10 milhões de unidades vendidas em março de 2025 e de 20 milhões um ano depois, cerca de 70% fora da Coreia. O disco PDRN trouxe o desenho Micro-Skin Fit: com a essência, ele vira um gel fino e elástico que gruda na pele como minimáscara e depois tonifica o rosto todo. Na Coreia do Sul, é vendido como cosmético funcional."
+   ],
    "vs": [
     [
      "Raiz italiana",
      "O PDRN começou a ser estudado na Itália nos anos 1980, para ajudar na cicatrização da pele."
     ],
     [
-     "A explosão coreana",
-     "Na Coreia do Sul, o PDRN de salmão virou febre: em 2014 chegou às clínicas como \"skin booster\" e, a partir de 2017, aos cremes e ampolas."
+     "Micro-Skin Fit",
+     "É o nome que a marca deu ao desenho do disco em gel, feito para se moldar à pele, diferente dos discos tradicionais de algodão."
+    ],
+    [
+     "Cinco segundos",
+     "Esse é o tempo que os discos levam para absorver a essência do sachê e virar gel na primeira abertura."
+    ],
+    [
+     "Remédio antes de cosmético",
+     "O PDRN foi isolado primeiro da placenta humana, na Itália, e aprovado para uso medicinal na Coreia do Sul em 2008, bem antes de chegar aos toner pads."
+    ],
+    [
+     "Um disco por ano",
+     "Desde 2021 a Medicube lança praticamente um toner pad novo por ano, e o de PDRN foi o primeiro feito de gel."
     ]
    ],
    "fontes": [
-    "https://www.newbeauty.com/view/history-of-pdrn"
+    "https://www.newbeauty.com/view/history-of-pdrn",
+    "https://medicube.us/products/pdrn-pink-collagen-gel-toner-pad",
+    "https://us.oliveyoung.com/products/UA61382046",
+    "https://medicube.us/pages/skincare_guide",
+    "https://www.finance-scope.com/article/view/scp202504290004",
+    "https://view.asiae.co.kr/en/article/2026030408303995681",
+    "https://www.heraldk.com/article/2026040116195242616",
+    "https://mfds.go.kr/eng/wpge/m_24/de011014l001.do",
+    "https://en.wikipedia.org/wiki/Polydeoxyribonucleotide"
    ],
-   "data": "2026-12-06"
+   "data": "2026-12-08"
   },
   "395104868": {
    "curto": "Creme Corporal Angel",
