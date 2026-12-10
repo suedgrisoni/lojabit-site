@@ -38,6 +38,9 @@ OC = _B['oc']                                    # dia, versatil, noite, marcant
 BASE = {p['i']: p for p in _B['itens']}
 FRESCAS = {'Aquáticos e Marinhos', 'Aromáticos e de Lavanda', 'Cítricos', 'Frescos e Cítricos', 'Verdes'}
 PESADAS = {'Ambarados', 'Baunilha', 'Doces', 'Oud', 'Tabaco', 'Couro'}
+# marcas vendidas como perfume árabe que não são casas árabes: a frase da originalidade diz a origem certa
+# (09/12/2026: a Mast Perfume é da Bharara Beauty, dos Estados Unidos; fonte: bhararabeauty.com/pages/about-us)
+NAO_ARABES = {'Mast Perfume': 'uma marca americana, da Bharara, com perfumes próprios'}
 CONC = {'Eau de Parfum': 'eau de parfum', 'Eau de Toilette': 'eau de toilette', 'Extrait de Parfum': 'extrait de parfum',
         'Parfum': 'parfum', 'Eau de Parfum Intense': 'eau de parfum intense', 'Eau de Cologne': 'eau de cologne',
         'Parfum Intense': 'parfum intense'}
@@ -84,8 +87,9 @@ def frases(p):
             'guia-perfume-arabe-para-o-calor', 'os perfumes árabes mais frescos')))
     # originalidade
     if t == 'A':
-        out.append((3, 'orig', 'A %s é uma casa árabe com perfumes próprios. Veja %s.' % (
-            m, G('guia-perfume-arabe-original', 'como saber se um perfume árabe é original'))))
+        out.append((3, 'orig', 'A %s é %s. Veja %s.' % (
+            m, NAO_ARABES.get(m, 'uma casa árabe com perfumes próprios'),
+            G('guia-perfume-arabe-original', 'como saber se um perfume árabe é original'))))
     elif t == 'I':
         out.append((3, 'orig', 'Comprando perfume importado, confira a origem. Veja %s.' % G(
             'guia-perfume-importado-original', 'como comprar perfume importado original sem cair em golpe')))
