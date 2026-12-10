@@ -1,5 +1,6 @@
 # Arquivos para IAs e agentes de compra (llms.txt, llms-full.txt, agents.md e catálogos) — 09/12/2026.
 # Refaz os arquivos sempre que o robô do site grava preços, estoque ou produtos novos no main, e uma vez por dia.
+# Também avisa o Bing (API de envio de URLs) das páginas do www.lojabit.com que mudaram (10/12/2026).
 # O resultado vai para o ramo "ia" (só os arquivos gerados), que é servido em ferramentas/ia/endereco.txt.
 name: Arquivos para IAs
 
@@ -62,6 +63,14 @@ jobs:
           TODOS=""
           if [ "${{ inputs.todos }}" = "true" ]; then TODOS="--todos"; fi
           python3 ferramentas/ia_indexnow.py comparar --antigo /tmp/ia-antigo --novo /tmp/ia --base "$BASE" --chave "$CHAVE" $TODOS
+      - name: Avisar o Bing das páginas do site que mudaram (preço, estoque, produtos e páginas novas)
+        continue-on-error: true
+        env:
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: |
+          TODOS=""
+          if [ "${{ inputs.todos }}" = "true" ]; then TODOS="--todos"; fi
+          python3 ferramentas/bing_aviso.py --antigo /tmp/ia-antigo/estado/bing.json --novo /tmp/ia/estado/bing.json $TODOS
       - name: Publicar no ramo ia
         run: |
           cd /tmp/ia

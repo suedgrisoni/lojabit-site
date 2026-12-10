@@ -73,3 +73,16 @@ menos de 300 perfumes, um arquivo não começar com H1, ou aparecer réplica/con
   `https://ia.lojabit.com/`; está no HTML e um script pequeno só o coloca no fim da coluna de páginas do rodapé.
 - No Bing Webmaster Tools o site é a propriedade de domínio `lojabit.com`, que cobre o `ia.lojabit.com`.
 
+
+## Aviso ao Bing das páginas do www.lojabit.com (10/12/2026)
+
+- Plano do Nevander para dominar as citações no Copilot: o Bing precisa saber logo quando um produto muda de preço,
+  esgota, volta ou entra no site, e quando sai uma página nova ("parecidos com", guias).
+- O IndexNow não serve para o www (a Loja Integrada não deixa pôr o arquivo da chave na raiz), então
+  `ferramentas/bing_aviso.py` usa a API de envio de URLs do Bing Webmaster Tools, com a chave no segredo
+  **BING_API_KEY** do repositório (Settings > Secrets and variables > Actions). A chave nunca aparece no log.
+- Roda no mesmo `.github/workflows/ia.yml` (a cada gravação dos robôs e todo dia às 06h17), antes de publicar o ramo `ia`.
+- Guarda no ramo `ia`, em `estado/bing.json`, a assinatura de cada página (nome, tamanhos, preço, estoque) e a fila do que
+  ainda não coube na cota diária do Bing. A primeira rodada põe todas as páginas na fila, na ordem: "parecidos com",
+  guias, perfumes, relógios, hidratantes e body splash.
+- Sem a chave, não envia nada e só guarda a fila. Com dados incompletos (menos de 300 páginas), mantém o estado anterior.
