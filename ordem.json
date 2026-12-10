@@ -478,5 +478,10 @@
   "id": 1799015,
   "nome": "Vídeos do YouTube na descrição: capa leve, toca no toque e dados do vídeo para o Google (só no repositório, 09/12/2026)",
   "grupo": "rod"
+ },
+ {
+  "id": 1799016,
+  "nome": "Preço de hoje na linha \"Na @LOJABIT:\" do \"Em resumo\" do produto (só no repositório, 10/12/2026) — ?lbpreco=0 desliga",
+  "grupo": "rod"
  }
 ]

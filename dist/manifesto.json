@@ -43,10 +43,10 @@
    "fonte": "4fc461232ac9ca5a"
   },
   "rod.js": {
-   "bytes": 402555,
-   "sha256": "c683694b9582193e32547e509f99118e86a4f0eb35834e2a3543df4bea67e296",
+   "bytes": 404641,
+   "sha256": "209b3e734dd95592f46be4b65c3a1e6e8f5f6da91ca8eb48b4da8a012af01592",
    "minificado": true,
-   "fonte": "b8e2e63bcd50df9c"
+   "fonte": "b3280c5223e23cc5"
   }
  },
  "codigos": [
@@ -528,6 +528,11 @@
   {
    "id": 1799015,
    "nome": "Vídeos do YouTube na descrição: capa leve, toca no toque e dados do vídeo para o Google (só no repositório, 09/12/2026)",
+   "grupo": "rod"
+  },
+  {
+   "id": 1799016,
+   "nome": "Preço de hoje na linha \"Na @LOJABIT:\" do \"Em resumo\" do produto (só no repositório, 10/12/2026) — ?lbpreco=0 desliga",
    "grupo": "rod"
   }
  ],

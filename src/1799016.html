@@ -1,0 +1,68 @@
+<script>/* LOJABIT - Preço de hoje no "Em resumo" da página do produto (só no repositório, 10/12/2026).
+   Plano do Nevander para as citações no Copilot (item 2, "vamos fazer sim"): as buscas que fazem o Copilot citar a
+   loja são de preço ("god of fire perfume preço"). O "Em resumo" já dizia os tamanhos na linha "Na @LOJABIT:";
+   agora diz também o preço de cada tamanho e o envio no mesmo dia, bem no alto da descrição.
+   - Lê os preços da própria página (os microdados de cada tamanho, que a Loja Integrada já põe no HTML: preço no Pix,
+     estoque e SKU "XXXX-5ml"). Assim nunca fica diferente do quadro de compra, nem quando o preço muda.
+   - Preço normal = preço no Pix ÷ 0,9 (o site dá 10% no Pix); se a conta não fechar certinho, mostra só o preço no Pix.
+   - Só mexe na linha "Na @LOJABIT:" dentro da descrição (#descricao). Produto sem essa linha fica como está.
+   - Não baixa nada e roda uma vez; ~2 KB. ?lbpreco=0 desliga (só para teste). */
+(function () {
+  "use strict";
+  try { if (/[?&]lbpreco=0(&|$)/.test(location.search)) return; } catch (e) {}
+  var desc = document.getElementById("descricao");
+  if (!desc || desc.querySelector(".lb-preco-hoje")) return;
+  var alvo = null, fortes = desc.querySelectorAll("li > strong");
+  for (var i = 0; i < fortes.length; i++) {
+    if (/^\s*Na @LOJABIT\s*:?\s*$/i.test(fortes[i].textContent)) { alvo = fortes[i].parentNode; break; }
+  }
+  if (!alvo) return;
+
+  /* código do produto ("Código: EZ9RB7L6J"); cada tamanho tem SKU "EZ9RB7L6J-5ml". Vitrines de outros produtos ficam de fora. */
+  var cod = document.querySelector('.codigo-produto [itemprop="sku"]');
+  cod = cod ? cod.textContent.trim() : "";
+  if (!cod) return;
+  var ofs = document.querySelectorAll('[itemprop="offers"]'), tam = {}, lista = [];
+  for (var j = 0; j < ofs.length; j++) {
+    var o = ofs[j];
+    var p = o.querySelector('meta[itemprop="price"]'), s = o.querySelector('meta[itemprop="sku"]'),
+        d = o.querySelector('meta[itemprop="availability"]');
+    if (!p || !s) continue;
+    var sku = s.getAttribute("content") || "";
+    if (sku.toUpperCase().indexOf(cod.toUpperCase() + "-") !== 0) continue;
+    var m = /-(\d+(?:[.,]\d+)?)\s*ml$/i.exec(sku);
+    var pix = parseFloat(p.getAttribute("content"));
+    if (!m || !(pix > 0)) continue;
+    var ml = parseFloat(m[1].replace(",", "."));
+    if (tam[ml]) continue;
+    tam[ml] = 1;
+    lista.push({ ml: ml, pix: pix, tem: !d || /InStock|PreOrder/i.test(d.getAttribute("content") || "") });
+  }
+  if (!lista.length) return;
+  lista.sort(function (a, b) { return a.ml - b.ml; });
+
+  function brl(v) { return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function normal(pix) {
+    var n = Math.round(pix / 0.9 * 100) / 100;
+    return Math.abs(Math.round(n * 90) / 100 - pix) < 0.005 ? n : 0;   // confere a volta: normal x 0,9 = Pix
+  }
+  var comEstoque = lista.filter(function (x) { return x.tem; });
+  var txt;
+  if (!comEstoque.length) {
+    txt = "Preço hoje: sem estoque no momento; use o botão “avise-me” para saber quando voltar.";
+  } else {
+    var todosNormais = comEstoque.every(function (x) { return normal(x.pix) > 0; });
+    var partes = comEstoque.map(function (x) {
+      return String(x.ml).replace(".", ",") + " ml " + brl(todosNormais ? normal(x.pix) : x.pix);
+    });
+    txt = "Preço hoje: " + partes.join(" · ") + (todosNormais ? " (10% off no Pix)" : " no Pix") +
+      ". Pedido pago até 13h em dia útil sai no mesmo dia.";
+    var fora = lista.filter(function (x) { return !x.tem; }).map(function (x) { return String(x.ml).replace(".", ",") + " ml"; });
+    if (fora.length) txt += " Esgotado agora: " + fora.join(", ") + ".";
+  }
+  var sp = document.createElement("span");
+  sp.className = "lb-preco-hoje";
+  sp.textContent = " " + txt;
+  alvo.appendChild(sp);
+})();
+</script>
