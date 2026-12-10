@@ -1,0 +1,274 @@
+{
+  "_leia": "Páginas fixas do site www.lojabit.com usadas pelo gerador dos arquivos para IAs (ferramentas/ia_arquivos.py). Ao criar, renomear ou apagar uma página no painel da Loja Integrada, atualize aqui. Conferido no sitemap em 09/12/2026.",
+  "confianca": [
+    [
+      "pagina/sobre-nos.html",
+      "Sobre nós",
+      "a história da loja desde 2014, quem são os donos (Nevander e Carla), a linha do tempo e o endereço da loja física"
+    ],
+    [
+      "pagina/e-seguro-comprar-na-lojabit.html",
+      "É seguro comprar na @LOJABIT?",
+      "loja física, nota no Google, produtos originais e como a compra é protegida"
+    ],
+    [
+      "pagina/entrega-e-frete.html",
+      "Entrega e frete",
+      "horário de corte para envio no mesmo dia, formas de entrega, motoboy em Volta Redonda, frete grátis, rastreio e extravio"
+    ],
+    [
+      "pagina/trocas-devolucoes-e-garantia.html",
+      "Trocas, devoluções e garantia",
+      "devolução em até 30 dias, regras de frasco lacrado, decant, APC e relógio, defeito e reembolso"
+    ],
+    [
+      "pagina/politica-de-seguranca.html",
+      "Segurança e proteção contra golpes",
+      "canais oficiais, em nome de quem sai o Pix e como reconhecer um golpe"
+    ],
+    [
+      "pagina/politica-de-privacidade.html",
+      "Política de privacidade",
+      "como a loja trata os dados pessoais, conforme a LGPD"
+    ]
+  ],
+  "guias_extra": [
+    [
+      "pagina/guias-de-perfume.html",
+      "Guias de perfume (página central)",
+      "todas as páginas de dúvida organizadas por assunto"
+    ]
+  ],
+  "cidades": [
+    [
+      "pagina/loja-de-perfumes-em-volta-redonda.html",
+      "Loja de perfumes em Volta Redonda",
+      "a loja física no Aterrado, retirada sem frete e motoboy em 1 dia útil"
+    ],
+    [
+      "pagina/perfume-arabe-em-volta-redonda.html",
+      "Perfume árabe em Volta Redonda",
+      "perfumes árabes originais à pronta entrega na cidade"
+    ],
+    [
+      "pagina/decants-em-volta-redonda.html",
+      "Decants em Volta Redonda",
+      "decants de 5, 10 e 30 ml tirados do frasco original"
+    ],
+    [
+      "pagina/relogios-originais-em-volta-redonda.html",
+      "Relógios originais em Volta Redonda",
+      "relógios com caixa, manual e certificado"
+    ],
+    [
+      "pagina/perfume-arabe-e-lattafa-em-barra-mansa-envio-no-mesmo-dia.html",
+      "Barra Mansa",
+      "perfume árabe e Lattafa com envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-resende-envio-no-mesmo-dia.html",
+      "Resende",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-itatiaia-e-penedo-envio-no-mesmo-dia.html",
+      "Itatiaia e Penedo",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-pinheiral-envio-no-mesmo-dia.html",
+      "Pinheiral",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-pirai-envio-no-mesmo-dia.html",
+      "Piraí",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-arrozal-pirai-envio-no-mesmo-dia.html",
+      "Arrozal (Piraí)",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-barra-do-pirai-envio-no-mesmo-dia.html",
+      "Barra do Piraí",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-porto-real-envio-no-mesmo-dia.html",
+      "Porto Real",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-quatis-envio-no-mesmo-dia.html",
+      "Quatis",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-rio-claro-rj-envio-no-mesmo-dia.html",
+      "Rio Claro (RJ)",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-valenca-rj-envio-no-mesmo-dia.html",
+      "Valença (RJ)",
+      "envio no mesmo dia"
+    ],
+    [
+      "pagina/perfume-arabe-e-importado-em-vassouras-envio-no-mesmo-dia.html",
+      "Vassouras",
+      "envio no mesmo dia"
+    ]
+  ],
+  "departamentos": [
+    [
+      "perfumes-arabes",
+      "Perfumes árabes",
+      "A"
+    ],
+    [
+      "perfumes-de-nicho-alta-perfumaria",
+      "Perfumes de nicho (alta perfumaria)",
+      "N"
+    ],
+    [
+      "perfumes-importados",
+      "Perfumes importados (de grife)",
+      "I"
+    ],
+    [
+      "decants",
+      "Decants de 5, 10 e 30 ml",
+      "decants"
+    ],
+    [
+      "kits-de-perfumes",
+      "Kits de perfumes",
+      ""
+    ],
+    [
+      "hidratantes",
+      "Hidratantes perfumados",
+      "creme"
+    ],
+    [
+      "body-splash",
+      "Body splash",
+      "body"
+    ],
+    [
+      "skincare-coreano",
+      "Skincare coreano (Medicube)",
+      ""
+    ],
+    [
+      "relogios-originais",
+      "Relógios originais",
+      "relogio"
+    ],
+    [
+      "ofertas",
+      "Ofertas e promoções",
+      ""
+    ]
+  ],
+  "subdepartamentos": [
+    [
+      "decants-de-perfumes-arabes",
+      "Decants de perfumes árabes"
+    ],
+    [
+      "decants-de-perfumes-de-nicho",
+      "Decants de perfumes de nicho"
+    ],
+    [
+      "decants-de-perfumes-importados",
+      "Decants de perfumes importados"
+    ],
+    [
+      "decants-granado",
+      "Decants Granado"
+    ],
+    [
+      "perfumes-arabes-masculinos",
+      "Perfumes árabes masculinos"
+    ],
+    [
+      "perfumes-arabes-femininos",
+      "Perfumes árabes femininos"
+    ],
+    [
+      "perfume_importado_masculino",
+      "Perfumes importados masculinos"
+    ],
+    [
+      "perfume_importado_feminino",
+      "Perfumes importados femininos"
+    ],
+    [
+      "perfumes-parecidos-com-famosos",
+      "Perfumes parecidos com famosos (todas as páginas)"
+    ]
+  ],
+  "ocasioes": [
+    [
+      "perfumes-para-o-dia-a-dia",
+      "Dia a dia",
+      "dia"
+    ],
+    [
+      "perfumes-para-a-noite",
+      "Noite",
+      "noite"
+    ],
+    [
+      "perfumes-versateis",
+      "Versáteis",
+      "versatil"
+    ],
+    [
+      "perfumes-marcantes",
+      "Marcantes",
+      "marcante"
+    ],
+    [
+      "perfumes-para-o-calor",
+      "Calor",
+      "calor"
+    ],
+    [
+      "perfumes-para-o-frio",
+      "Frio",
+      "frio"
+    ],
+    [
+      "perfumes-de-longa-duracao",
+      "Longa duração",
+      "longa"
+    ]
+  ],
+  "marcas_slug": {
+    "Parfums de Marly": "parfums-de-marly-pdm",
+    "Initio Parfums Privés": "initio-parfums",
+    "Initio": "initio-parfums",
+    "Mancera Paris": "mancera",
+    "Mancera": "mancera",
+    "Goldfield & Banks": "goldfield-and-banks",
+    "Dolce & Gabbana": "dolce-gabbana",
+    "Unique'e Luxury": "uniquee-luxury",
+    "Montale": "montale-paris",
+    "Montale Paris": "montale-paris",
+    "Jo Malone": "jo-malone-london",
+    "Jo Malone London": "jo-malone-london"
+  },
+  "guias_desc": {
+    "guia-perfume-importado-original": "como reconhecer um perfume importado original e comprar sem cair em golpe",
+    "guia-perfume-arabe-original": "como saber se um perfume árabe é original e onde comprar",
+    "e-seguro-comprar-na-lojabit": "loja física desde 2015, nota no Google, produtos originais e como a compra pelo site é protegida",
+    "guia-decant-de-perfume": "o que é decant, como é feito a partir do frasco original e para que serve",
+    "guia-validade-do-perfume": "quanto tempo um perfume dura fechado e depois de aberto",
+    "melhores-perfumes-arabes-masculinos": "seleção de perfumes árabes masculinos à venda na loja, por estilo e ocasião",
+    "melhores-perfumes-arabes-femininos": "seleção de perfumes árabes femininos à venda na loja, por estilo e ocasião"
+  }
+}

@@ -391,3 +391,10 @@ Pedidos do Nevander (as 10 melhorias depois do vídeo "uma página por dúvida")
   site, todas as páginas do sitemap, os links internos das descrições, as fotos principais e os arquivos do jsDelivr;
   guarda o estado em `ferramentas/vigia/` e só avisa o que é novo. Não pesa para o cliente (nada é acrescentado ao site).
   Texto velho a procurar: lista `VELHOS` no começo do arquivo.
+
+## Arquivos para IAs (llms.txt, agents.md) — 09/12/2026
+
+`ferramentas/ia_arquivos.py` gera o `llms.txt`, o `llms-full.txt`, o `agents.md`, as listas de preços e o catálogo de
+cada marca a partir dos dados do concierge e dos relógios. O GitHub Actions (`.github/workflows/ia.yml`) roda a cada
+atualização desses dados e publica tudo no ramo `ia`. Texto fixo da loja e passo a passo do domínio `ia.lojabit.com`:
+`ferramentas/ia/LEIA.md`.

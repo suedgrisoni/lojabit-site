@@ -1,0 +1,56 @@
+# Arquivos para IAs e agentes de compra (llms.txt, llms-full.txt, agents.md e catálogos) — 09/12/2026.
+# Refaz os arquivos sempre que o robô do site grava preços, estoque ou produtos novos no main, e uma vez por dia.
+# O resultado vai para o ramo "ia" (só os arquivos gerados), que é servido em ferramentas/ia/endereco.txt.
+name: Arquivos para IAs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - concierge/base.json
+      - concierge/outros.json
+      - carrossel/relogios.json
+      - carrossel/paginas.json
+      - ferramentas/ia/**
+      - ferramentas/ia_arquivos.py
+      - ferramentas/perfumes_dossie_*.json
+      - ferramentas/guias/base.py
+      - ferramentas/guias/out/manifesto.json
+      - .github/workflows/ia.yml
+  schedule:
+    - cron: '17 9 * * *'   # 06h17 em Brasília
+  workflow_dispatch:
+
+concurrency:
+  group: arquivos-ia
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gerar os arquivos
+        run: |
+          BASE=$(tr -d ' \r\n' < ferramentas/ia/endereco.txt)
+          python3 ferramentas/ia_arquivos.py --saida /tmp/ia --base-ia "$BASE" --online
+          DOM=$(tr -d ' \r\n' < ferramentas/ia/dominio.txt || true)
+          if [ -n "$DOM" ]; then echo "$DOM" > /tmp/ia/CNAME; fi
+      - name: Publicar no ramo ia
+        run: |
+          cd /tmp/ia
+          git init -q -b ia
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Arquivos para IAs: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ia
