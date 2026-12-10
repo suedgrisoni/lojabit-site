@@ -86,3 +86,14 @@ menos de 300 perfumes, um arquivo não começar com H1, ou aparecer réplica/con
   ainda não coube na cota diária do Bing. A primeira rodada põe todas as páginas na fila, na ordem: "parecidos com",
   guias, perfumes, relógios, hidratantes e body splash.
 - Sem a chave, não envia nada e só guarda a fila. Com dados incompletos (menos de 300 páginas), mantém o estado anterior.
+- 10/12/2026: chave criada pelo Nevander (segredo BING_API_KEY); a API aceitou o site como `https://www.lojabit.com/`, com cota
+  de 1.000 páginas por dia. Primeira rodada: as 841 páginas foram avisadas de uma vez.
+
+## Preço de hoje no "Em resumo" do produto (10/12/2026)
+
+- Código `src/1799016.html` (vai no `dist/rod.js`): na linha "Na @LOJABIT:" do "Em resumo" acrescenta
+  "Preço hoje: 5 ml R$ … · 10 ml R$ … (10% off no Pix). Pedido pago até 13h em dia útil sai no mesmo dia."
+- Lê os microdados de cada tamanho que a Loja Integrada já põe na página (preço no Pix, estoque e SKU "CODIGO-5ml"),
+  então acompanha sozinho qualquer mudança de preço. Preço normal = Pix ÷ 0,9 (confere a volta; se não fechar, mostra o Pix).
+  `?lbpreco=0` desliga para teste.
+
