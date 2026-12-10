@@ -20,6 +20,11 @@ on:
   schedule:
     - cron: '17 9 * * *'   # 06h17 em Brasília
   workflow_dispatch:
+    inputs:
+      todos:
+        description: 'Avisar o Bing (IndexNow) de todos os arquivos, não só dos que mudaram'
+        type: boolean
+        default: false
 
 concurrency:
   group: arquivos-ia
@@ -31,7 +36,7 @@ permissions:
 jobs:
   gerar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +50,18 @@ jobs:
           python3 ferramentas/ia_arquivos.py --saida /tmp/ia --base-ia "$BASE" --online
           DOM=$(tr -d ' \r\n' < ferramentas/ia/dominio.txt || true)
           if [ -n "$DOM" ]; then echo "$DOM" > /tmp/ia/CNAME; fi
+          # chave do IndexNow: um arquivo <chave>.txt na raiz prova aos buscadores que o aviso é nosso
+          CHAVE=$(tr -d ' \r\n' < ferramentas/ia/indexnow.txt)
+          echo "$CHAVE" > "/tmp/ia/$CHAVE.txt"
+      - name: Comparar com a versão publicada
+        run: |
+          BASE=$(tr -d ' \r\n' < ferramentas/ia/endereco.txt)
+          CHAVE=$(tr -d ' \r\n' < ferramentas/ia/indexnow.txt)
+          git clone -q --depth 1 --branch ia "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/ia-antigo || mkdir -p /tmp/ia-antigo
+          rm -rf /tmp/ia-antigo/.git
+          TODOS=""
+          if [ "${{ inputs.todos }}" = "true" ]; then TODOS="--todos"; fi
+          python3 ferramentas/ia_indexnow.py comparar --antigo /tmp/ia-antigo --novo /tmp/ia --base "$BASE" --chave "$CHAVE" $TODOS
       - name: Publicar no ramo ia
         run: |
           cd /tmp/ia
@@ -54,3 +71,9 @@ jobs:
           git add -A
           git commit -q -m "Arquivos para IAs: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ia
+      - name: Avisar o Bing e outros buscadores (IndexNow)
+        continue-on-error: true
+        run: |
+          BASE=$(tr -d ' \r\n' < ferramentas/ia/endereco.txt)
+          CHAVE=$(tr -d ' \r\n' < ferramentas/ia/indexnow.txt)
+          python3 ferramentas/ia_indexnow.py enviar --novo /tmp/ia --base "$BASE" --chave "$CHAVE" --espera 300

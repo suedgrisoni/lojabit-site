@@ -32,7 +32,7 @@ IA que procure saber algo da @LOJABIT.
 com `python3 ferramentas/ia_arquivos.py --saida /tmp/ia --online` e publica no ramo **`ia`** (só os arquivos gerados,
 um commit só, substituído a cada vez). Não mexe no main, então não atrapalha os robôs.
 
-Endereço dos arquivos: `endereco.txt` (hoje `https://raw.githubusercontent.com/suedgrisoni/lojabit-site/ia`).
+Endereço dos arquivos: `endereco.txt` (desde 10/12/2026 `https://ia.lojabit.com`, no GitHub Pages; CNAME `ia` → `suedgrisoni.github.io` na GoDaddy).
 Para usar o domínio próprio `https://ia.lojabit.com`:
 1. GitHub > Settings > Pages: Source "Deploy from a branch", branch `ia`, pasta `/ (root)`.
 2. GoDaddy > lojabit.com > DNS: registro CNAME, nome `ia`, valor `suedgrisoni.github.io`.
@@ -52,3 +52,24 @@ menos de 300 perfumes, um arquivo não começar com H1, ou aparecer réplica/con
 - O que mais pesa para aparecer nas respostas das IAs continua sendo o texto das próprias páginas, os dados estruturados,
   o Perfil da Empresa no Google, o Bing e as menções em outros sites.
 - A Loja Integrada não serve arquivo na raiz (`www.lojabit.com/llms.txt` dá 404) e só redireciona URL de produto.
+
+## Aviso aos buscadores e datas do sitemap (10/12/2026)
+
+- Todo arquivo traz a hora em que foi gerado, então "mudou" é decidido por `ferramentas/ia_indexnow.py comparar`,
+  que compara com a versão publicada **ignorando datas e horas**. Quem não mudou de verdade mantém no `sitemap.xml`
+  a data (`lastmod`) antiga, para o Bing e o Google confiarem nas datas.
+- Depois de publicar, `ia_indexnow.py enviar` espera a versão nova entrar no ar e avisa o **IndexNow** (Bing, Yandex,
+  Seznam, Naver...) só dos endereços que mudaram. A chave fica em `indexnow.txt` e é publicada como `/<chave>.txt`
+  (é pública por natureza). Sem HTTPS funcionando no domínio, não envia nada e só deixa um aviso no Actions.
+- Para avisar de todos os arquivos de novo: Actions > "Arquivos para IAs" > Run workflow, marcando a opção "todos".
+- O primeiro aviso, quando o ramo publicado ainda não tem a chave, vai com todos os endereços.
+
+## Ligações no site (painel da Loja Integrada > Códigos HTML, 10/12/2026)
+
+- **"IA - llms.txt no cabeçalho"** (cabeçalho, todas as páginas exceto checkout):
+  `<link rel="describedby" type="text/markdown" href="https://ia.lojabit.com/llms.txt">`. Fica no HTML de propósito
+  (não vai para os arquivos `dist/`), para robôs que não rodam JavaScript.
+- **"IA - link no rodapé"** (rodapé, todas as páginas exceto checkout): link "Informações para IAs (llms.txt)" para
+  `https://ia.lojabit.com/`; está no HTML e um script pequeno só o coloca no fim da coluna de páginas do rodapé.
+- No Bing Webmaster Tools o site é a propriedade de domínio `lojabit.com`, que cobre o `ia.lojabit.com`.
+
