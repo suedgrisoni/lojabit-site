@@ -1,0 +1,61 @@
+# Catálogo das lojas do Facebook, Instagram e WhatsApp (11/12/2026).
+# De hora em hora lê o feed do site (preços, estoque, perfumes novos) e refaz, no ramo "loja":
+#   feed.csv      decants (5/10/30 ml) e frascos lacrados como produtos separados, com a foto certa de cada um;
+#   esconder.csv  tira das lojas os produtos antigos de perfume do catálogo LOJABIT 2022 (os anúncios continuam iguais).
+# A Meta lê esses dois arquivos de hora em hora (fontes de dados do catálogo LOJABIT 2022).
+# Foto que falta (perfume novo no site) é gerada aqui, no mesmo modelo das fotos do site.
+name: Catálogo das lojas (Facebook, Instagram e WhatsApp)
+
+on:
+  schedule:
+    - cron: '25 * * * *'   # de hora em hora, aos 25 minutos
+  workflow_dispatch:
+
+concurrency:
+  group: catalogo-lojas
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            ferramentas/loja
+            .github
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar o gerador de fotos
+        run: pip install --quiet pillow numpy opencv-python-headless
+      - name: Abrir o ramo loja (sem baixar as fotos que já existem)
+        run: |
+          git clone -q --filter=blob:none --no-checkout --depth 1 --branch loja \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/loja
+          cd /tmp/loja
+          git sparse-checkout init --no-cone
+          printf '/fotos.json\n/feed.csv\n/esconder.csv\n/status.json\n/LEIA.md\n' > .git/info/sparse-checkout
+          git checkout -q loja
+          # o gerador só precisa saber quais fotos existem: lista os arquivos do ramo sem baixar o conteúdo
+          git ls-tree -r --name-only HEAD img > /tmp/fotos-existentes.txt
+      - name: Gerar o catálogo
+        working-directory: /tmp/loja
+        run: python3 "$GITHUB_WORKSPACE/ferramentas/loja/gerar.py" --dir /tmp/loja --gerar --max-novas 60 --lista /tmp/fotos-existentes.txt
+      - name: Publicar no ramo loja (só se mudou)
+        working-directory: /tmp/loja
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # --sparse: as fotos antigas não foram baixadas e continuam no ramo como estão
+          # só publica se o catálogo mudou de verdade (preço, estoque, produto ou foto nova)
+          if git diff --quiet -- fotos.json feed.csv esconder.csv && [ ! -s novas.txt ]; then echo "Nada mudou."; exit 0; fi
+          git add --sparse fotos.json feed.csv esconder.csv status.json
+          if [ -s novas.txt ]; then xargs -d '\n' git add --sparse -- < novas.txt; fi
+          git commit -q -m "Catálogo das lojas: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
+          git push -q origin loja
