@@ -1,16 +1,17 @@
-# Vigia do site - 10/12/2026 03:50
+# Vigia do site - 11/12/2026 03:50
 
-1142 páginas conferidas em 9 min, 22 links internos das descrições fora do sitemap, 765 fotos, 6 arquivos do site.
+1153 páginas conferidas em 9 min, 14 links internos das descrições fora do sitemap, 764 fotos, 6 arquivos do site.
 
-- Erros: 1 (novos hoje: 1)
+- Erros: 2 (novos hoje: 2)
 - Avisos: 11 (novos hoje: 1)
-- Resolvidos desde a última rodada: 3
+- Resolvidos desde a última rodada: 2
 
-## Erros novos (1)
-- /perfume-de-nicho-parfums-de-marly-valaya | página responde 404
+## Erros novos (2)
+- /body-splash-armaf-i-am-velvet-mirage-250ml | link quebrado na descrição: /perfume-de-nicho-parfums-de-marly-valaya
+- /perfume-leau-de-fruits-50ml-conde-parfum-eau-de-parfum | página responde 404
 
 ## Avisos novos (1)
-- /perfume-importado-mugler-alien-man | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)
+- /perfume-arabes-maahir-legacy-100ml-eau-de-parfum-lattafa | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)
 
 ## Avisos que já vinham de antes (10)
 - /body-splash-armaf-i-am-legacy-250ml | link na descrição para produto fora do ar: /perfume-de-nicho-creed-aventus-cologne (o site leva para /creed)
@@ -24,7 +25,6 @@
 - /perfume-de-nicho-initio-cant-get-enough | link na descrição para produto fora do ar: /perfume-de-nicho-bdk-parfums-impadia (o site leva para /bdk-parfums-paris)
 - /perfume-importado-dolce-gabbana-light-blue-pour-homme | link na descrição para produto fora do ar: /perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum (o site leva para /afnan)
 
-## Resolvidos (3)
-- /perfume-arabes-maahir-legacy-100ml-eau-de-parfum-lattafa | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)
-- /perfume-de-nicho-creed-wild-vetiver | está no sitemap mas dá 404 (o site leva para /creed; produto fora do ar?)
-- /perfume-mefisto-gentiluomo-casamorati-eau-de-parfum | está no sitemap mas dá 404 (o site leva para /casamorati; produto fora do ar?)
+## Resolvidos (2)
+- /perfume-de-nicho-parfums-de-marly-valaya | página responde 404
+- /perfume-importado-mugler-alien-man | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)
