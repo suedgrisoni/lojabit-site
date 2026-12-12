@@ -4463,6 +4463,13 @@
   }
  },
  "B52TW5VAK": {
+  "decant-10": {
+   "arq": "img/B52TW5VAK/decant-10ml.jpg",
+   "etq": "VANILLA VOYAGE",
+   "h": "cb48c1cbc5",
+   "origem": "gerada",
+   "quando": "2026-12-12"
+  },
   "decant-30": {
    "arq": "img/B52TW5VAK/decant-30ml.jpg",
    "foto": "perfume-arabe-maison-asrar-vanilla-voyage-decant-30ml.jpg",
@@ -4474,6 +4481,13 @@
    "foto": "perfume-arabe-maison-asrar-vanilla-voyage-decant-5ml.jpg",
    "h": "9cea825fcc",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/B52TW5VAK/frasco-100ml.jpg",
+   "etq": "VANILLA VOYAGE",
+   "h": "28843dcda1",
+   "origem": "gerada",
+   "quando": "2026-12-12"
   }
  },
  "B5V27V98M": {
