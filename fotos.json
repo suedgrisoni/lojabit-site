@@ -5928,6 +5928,20 @@
   }
  },
  "DEMJVLFT6": {
+  "decant-10": {
+   "arq": "img/DEMJVLFT6/decant-10ml.jpg",
+   "etq": "SHAHEEN SILVER",
+   "h": "74b8e38907",
+   "origem": "gerada",
+   "quando": "2026-12-12"
+  },
+  "decant-5": {
+   "arq": "img/DEMJVLFT6/decant-5ml.jpg",
+   "etq": "SHAHEEN SILVER",
+   "h": "0ebce080d1",
+   "origem": "gerada",
+   "quando": "2026-12-12"
+  },
   "frasco-100": {
    "arq": "img/DEMJVLFT6/frasco-100ml.jpg",
    "etq": "SHAHEEN SILVER",
@@ -7179,6 +7193,13 @@
    "foto": "perfume-arabe-french-avenue-spectre-ghost-decant-5ml.jpg",
    "h": "f920a4d455",
    "origem": "pc"
+  },
+  "frasco-80": {
+   "arq": "img/GATRNU8HP/frasco-80ml.jpg",
+   "etq": "SPECTRE GHOST",
+   "h": "cf4b134d8d",
+   "origem": "gerada",
+   "quando": "2026-12-12"
   }
  },
  "GB8GMC4E9": {
@@ -8360,6 +8381,13 @@
    "foto": "perfume-arabe-rayhaan-cedrus-blanc-decant-5ml.jpg",
    "h": "1264db2095",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/GYHYSEMHL/frasco-100ml.jpg",
+   "etq": "CEDRUS BLANC",
+   "h": "4710f203ed",
+   "origem": "gerada",
+   "quando": "2026-12-12"
   }
  },
  "GZ7UJBKL5": {
@@ -11020,6 +11048,13 @@
    "foto": "perfume-arabe-lattafa-yara-elixir-decant-5ml.jpg",
    "h": "19c9c6ce5f",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/NE3JNXUZ6/frasco-100ml.jpg",
+   "etq": "YARA ELIXIR",
+   "h": "f7ae2761dc",
+   "origem": "gerada",
+   "quando": "2026-12-12"
   }
  },
  "NGC48YVXW": {
@@ -12615,6 +12650,13 @@
    "foto": "perfume-arabe-riiffs-momento-decant-5ml.jpg",
    "h": "9b84df510e",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/RIIFFS-MOMENTO/frasco-100ml.jpg",
+   "etq": "MOMENTO",
+   "h": "3650bf8199",
+   "origem": "gerada",
+   "quando": "2026-12-12"
   }
  },
  "RIIFFS-ZENITH": {
@@ -14357,6 +14399,27 @@
   }
  },
  "VLXVTPZER": {
+  "decant-10": {
+   "arq": "img/VLXVTPZER/decant-10ml.jpg",
+   "etq": "HAWAS BLACK",
+   "h": "14401cd000",
+   "origem": "gerada",
+   "quando": "2026-12-12"
+  },
+  "decant-30": {
+   "arq": "img/VLXVTPZER/decant-30ml.jpg",
+   "etq": "HAWAS BLACK",
+   "h": "92455d761c",
+   "origem": "gerada",
+   "quando": "2026-12-12"
+  },
+  "decant-5": {
+   "arq": "img/VLXVTPZER/decant-5ml.jpg",
+   "etq": "HAWAS BLACK",
+   "h": "63d01ac8e4",
+   "origem": "gerada",
+   "quando": "2026-12-12"
+  },
   "frasco-100": {
    "arq": "img/VLXVTPZER/frasco-100ml.jpg",
    "etq": "HAWAS BLACK",
