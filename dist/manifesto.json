@@ -43,10 +43,10 @@
    "fonte": "4fc461232ac9ca5a"
   },
   "rod.js": {
-   "bytes": 407923,
-   "sha256": "bbe1b48b767ed0d7c8e6d992d177024ad50ff131b42efe452d03db6749ebb801",
+   "bytes": 412915,
+   "sha256": "856f0f56c24504b69cf3dd4fbfaddb89eddb8d5adf555d83c9d53b05fbc045b1",
    "minificado": true,
-   "fonte": "bc27e12d93cb0232"
+   "fonte": "b88390eb0104d883"
   }
  },
  "codigos": [
@@ -288,6 +288,11 @@
   {
    "id": 1720730,
    "nome": "Famílias - selos na foto",
+   "grupo": "rod"
+  },
+  {
+   "id": 1799017,
+   "nome": "Selo \"Original @LOJABIT\" na foto + fita de desconto no canto direito (só no repositório, 14/12/2026) — ?lbsorig=0 desliga",
    "grupo": "rod"
   },
   {
