@@ -1,9 +1,13 @@
 {
-"data": "2026-12-12 03:50",
+"data": "2026-12-15 03:50",
 "paginas": 1155,
 "problemas": {
 "https://www.lojabit.com/body-splash-armaf-i-am-legacy-250ml | link na descrição para produto fora do ar: /perfume-de-nicho-creed-aventus-cologne (o site leva para /creed)": "aviso",
 "https://www.lojabit.com/body-splash-armaf-i-am-velvet-mirage-250ml | link quebrado na descrição: /perfume-de-nicho-parfums-de-marly-valaya": "erro",
+"https://www.lojabit.com/creme-hidratante-ard-al-zaafaran-asad-280g | página responde 404": "erro",
+"https://www.lojabit.com/creme-hidratante-ard-al-zaafaran-safeer-al-ward-450g | página responde 404": "erro",
+"https://www.lojabit.com/creme-hidratante-isabelle-la-belle-fakhar-gold-200g | página responde 404": "erro",
+"https://www.lojabit.com/creme-hidratante-isabelle-la-belle-liquid-brun-200g | página responde 404": "erro",
 "https://www.lojabit.com/ofertas | sem descrição para o Google": "aviso",
 "https://www.lojabit.com/perfume-antonio-banderas-the-icon-100ml-eau-de-parfum | link na descrição para produto fora do ar: /antonio-banderas (o site leva para /marca/antonio-banderas.html)": "aviso",
 "https://www.lojabit.com/perfume-arabe-hawas-verde-100ml-rasasi-eau-de-parfum | link na descrição para produto fora do ar: /perfume-torino-21-100ml-xerjoff-eau-de-parfum (o site leva para /perfumes-parecidos-com-torino-21)": "aviso",
