@@ -37,11 +37,17 @@ No painel ficaram só **2 códigos carregadores** (veja `painel/`), mais os que 
 3. Teste antes de publicar: `python3 ferramentas/testa.py` abre o site ao vivo com os arquivos novos de `dist/`
    (só no navegador do teste) e compara com o site de hoje, no celular e no computador.
 4. Faça o commit e o push.
-5. Rode `python3 ferramentas/carregador.py` — ele gera `painel/cabecalho.html` e `painel/rodape.html`
-   com o endereço de cada arquivo preso ao **commit em que ele mudou pela última vez**
-   (assim o cliente só baixa de novo o arquivo que mudou).
-6. Cole no painel só o carregador que mudou — cabeçalho no código **1720982 "Etapa 3 - arquivos cabeçalho"**,
-   rodapé no **1718611 "Etapa 3 - arquivos rodapé"** — e confira o site no celular (as páginas ficam ~5 min em cache).
+5. Rode `python3 ferramentas/carregador.py` (antes: `git fetch --depth=500 origin main`). Ele gera `painel/versoes.json`
+   com o commit de cada arquivo (o **commit em que ele mudou pela última vez**, assim o cliente só baixa de novo o que mudou).
+6. Faça o commit e o push de `painel/versoes.json` (pode ir junto `painel/cabecalho.html` e `painel/rodape.html`). **Pronto: não precisa mexer no painel.**
+   Desde 15/12/2026 o carregador do painel se atualiza sozinho: cada celular confere o `painel/versoes.json` do main
+   (raw.githubusercontent.com, cache de 5 min; reserva: jsDelivr @main) 3 s depois que a página carrega, no máximo a cada 10 min,
+   guarda a lista e já baixa (prefetch) só o arquivo que mudou; a página seguinte usa a versão nova, do cache.
+   Para conferir no site: abra duas páginas (a 2ª já usa a nova) ou veja `window.lbV` no console. `?lbver=0` ignora a lista guardada.
+   **Para voltar atrás**: publique um `versoes.json` com `"t"` maior e os commits antigos.
+   Se um commit da lista não carregar (cdn e fastly), o celular volta sozinho para as versões "de fábrica" gravadas no painel.
+   O painel (cabeçalho **1720982 "Etapa 3 - arquivos cabeçalho"**, rodapé **1718611 "Etapa 3 - arquivos rodapé"**) só precisa ser
+   colado de novo se o formato do carregador mudar (ou, de vez em quando, para atualizar as versões de fábrica).
 
 **Não cole o código de volta no painel**: ele rodaria duas vezes (no painel e no arquivo).
 
