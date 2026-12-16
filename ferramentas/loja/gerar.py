@@ -7,12 +7,18 @@ de 100 ml pelo preço do decant de 5 ml. Por isso cada perfume vira dois produto
     e a foto do decant daquele tamanho, no modelo de foto do site);
   - "Frasco lacrado 100 ml · <perfume>"  (a foto do frasco com o selo "FRASCO 100 ML / LACRADO DE FÁBRICA").
 
+Desde 16/12/2026 o feed tem a loja inteira: o perfume que o site só vende em frasco (sem decant) também
+vira "Frasco lacrado <tamanho> ml · <perfume>", e relógios, hidratantes, body splash, skincare e kits
+entram com o título e a foto do próprio site, cada um com a sua categoria no custom_label_0.
+
 Este script lê o feed do site (googlemerchant.xml, com as variações e preços de hoje) e grava,
 na pasta do ramo "loja":
-  feed.csv      os produtos novos das lojas (todos com disabled_capabilities ['da'],
+  feed.csv      os produtos das lojas (todos com disabled_capabilities ['da'],
                 para NÃO entrarem nos anúncios de catálogo que já rodam);
-  esconder.csv  feed complementar que tira das LOJAS (mini_shops) os produtos antigos de perfume do
-                catálogo LOJABIT 2022, sem tirá-los dos anúncios;
+  esconder.csv  lista dos produtos antigos do catálogo LOJABIT 2022 que já têm produto novo no feed.csv
+                (saem das LOJAS, mini_shops, e continuam nos anúncios);
+  outros.json   o que entrou além dos perfumes com decant (frascos avulsos, relógios, hidratantes, kits)
+                e o que ficou de fora, com o motivo;
   fotos.json    de onde veio cada foto; img/<grupo>/...  as fotos;
   mais_vendidos.json  os perfumes mais vendidos de cada família (15/12/2026), na ordem "mais vendidos" das
                 páginas do próprio site. Os escolhidos saem no feed com o custom_label_4 preenchido
@@ -174,6 +180,136 @@ def grupos_do_site(raw):
         if contagem[g['etq']] > 1 and g['conc']:
             g['etq'] = f"{g['etq']} {g['conc']}"
     return out
+
+
+# ---------------------------------------------------------------- o resto da loja
+# Pedido do Nevander (15/12/2026): o feed das lojas com a loja inteira, e com categorias.
+#   - Perfume que o site só vende em frasco (produto sem variação "-<N>ml"): vira "Frasco lacrado <N> ml · <perfume>",
+#     com a mesma foto com selo dos outros frascos, e entra nas divisões de frascos (custom_label_0 = frasco).
+#   - Relógios, hidratantes, body splash, skincare e kits: entram com o título e a foto do próprio site;
+#     a categoria vai no custom_label_0 (relogio, hidratante, bodysplash, skincare, kit ou outro).
+# Os ids novos nunca repetem os do feed antigo do site (que continua valendo só para os anúncios):
+# frasco avulso = <código>-<N>ml; os demais = <código>-loja.
+SUFIXO_OUTROS = '-loja'
+CATEGORIAS_OUTROS = (   # (categoria, palavra no tipo de produto do site, começo do título); vale a 1ª que combinar
+    ('kit', r'\bkits?\b', r'kits?\b'),
+    ('relogio', r'relogio', r'relogio'),
+    ('bodysplash', r'body ?(splash|mist)', r'body ?(splash|mist)'),
+    ('skincare', r'skin ?care|coreano', r'(creme facial|creme coreano|serum|tonico|mascara facial|essencia)\b'),
+    ('hidratante', r'hidratante|creme|locao', r'(creme|locao|hidratante|manteiga|oleo corporal)\b'),
+)
+ML_MIN_FRASCO = 40      # tamanho mínimo para chamar de frasco (5, 10 e 30 ml são decants)
+
+
+def sem_acento(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s or '') if unicodedata.category(c) != 'Mn')
+
+
+def categoria_outros(titulo, tipos, fam='outro'):
+    """Categoria de um produto que não é perfume: primeiro pelo começo do título, depois pelo tipo de produto
+    do site. Título que começa com "Perfume" numa família de perfume (nicho, árabe ou grife) é perfume."""
+    n = sem_acento(titulo).lower().strip()
+    for cat, _tipo, no_titulo in CATEGORIAS_OUTROS:
+        if re.match(no_titulo, n):
+            return cat
+    if n.startswith('perfume') and fam != 'outro':
+        return ''
+    t = sem_acento(' '.join(tipos)).lower()
+    for cat, no_tipo, _titulo in CATEGORIAS_OUTROS:
+        if re.search(no_tipo, t):
+            return cat
+    return ''
+
+
+def ml_do_titulo(titulo, tamanho=''):
+    """Tamanho escrito no título ("... 100ml", "... 80 ml"); sem ele, o do campo de tamanho do site.
+    Dois tamanhos diferentes no mesmo texto = não sei."""
+    for t in (titulo, tamanho):
+        ms = {int(m) for m in re.findall(r'(?<![\d.,])(\d{2,3})\s*ml\b', t or '', flags=re.I)}
+        if len(ms) == 1:
+            return ms.pop()
+        if ms:
+            return None
+    return None
+
+
+def nome_sem_tamanho(titulo):
+    n = re.sub(r'\s*[-–·]?\s*\(?(?<![\d.,])\d{2,3}\s*ml\b\)?', ' ', nome_perfume(titulo), flags=re.I)
+    return re.sub(r'\s+', ' ', n).strip(' -–·')
+
+
+def resto_do_site(raw, grupos):
+    """Produtos do feed do site que não viram decant nem frasco pela regra das variações.
+    Devolve (avulsos, outros, fora):
+      avulsos  perfumes vendidos só em frasco, no mesmo formato de grupos_do_site (um grupo por produto);
+      outros   relógios, hidratantes, body splash, skincare, kits e o que mais o site vender;
+      fora     o que não entra no feed, com o motivo."""
+    marcas = {g['marca'] for g in grupos.values() if g['marca']}
+    avulsos, outros, fora = {}, [], []
+    vistos = set()
+    for it in ET.fromstring(raw).findall('.//item'):
+        vid, gid = txt(it, 'id'), txt(it, 'item_group_id')
+        if not vid or vid in vistos or vid in grupos or gid in grupos:
+            continue
+        vistos.add(vid)
+        titulo = txt(it, 'title')
+        if ml_do_id(vid):   # variação "-<N>ml" que não formou grupo (tamanho fora da regra ou sem grupo no site)
+            fora.append({'id': vid, 'titulo': titulo, 'motivo': 'variação com tamanho fora da regra de decant e frasco'})
+            continue
+        tipos = [html.unescape(e.text) for e in it.findall(G + 'product_type') if e.text]
+        d = {'id': vid, 'gid': gid, 'titulo': titulo, 'marca': txt(it, 'brand'), 'img': txt(it, 'image_link'),
+             'extras': [e.text.strip() for e in it.findall(G + 'additional_image_link') if e.text and e.text.strip()][:8],
+             'desc': txt(it, 'description'), 'tipos': tipos, 'preco': preco(txt(it, 'price')),
+             'promo': preco(txt(it, 'sale_price')), 'estoque': txt(it, 'availability') or 'out of stock',
+             'link': txt(it, 'link'), 'gpc': txt(it, 'google_product_category'), 'tam': txt(it, 'size'),
+             'familia': familia(tipos), 'genero': genero(tipos)}
+        if d['preco'] <= 0 or not d['link'] or not d['img'] or not titulo:
+            fora.append({'id': vid, 'titulo': titulo, 'motivo': 'sem preço, link, foto ou título no feed do site'})
+            continue
+        cat = categoria_outros(titulo, tipos, d['familia'])
+        ml = ml_do_titulo(titulo, d['tam'])
+        if not cat and d['familia'] != 'outro' and ml and ml >= ML_MIN_FRASCO:
+            nome = nome_sem_tamanho(titulo)
+            etq, conc = etiqueta(nome, d['marca'], marcas)
+            avulsos[vid] = {
+                'var': {ml: {'id': f'{vid}-{ml}ml', 'preco': d['preco'], 'promo': d['promo'], 'estoque': d['estoque'],
+                             'link': d['link']}},
+                'titulo': titulo, 'marca': d['marca'], 'img': d['img'], 'desc': d['desc'], 'tipos': tipos,
+                'dec': [], 'fr': [ml], 'nome': nome, 'familia': d['familia'], 'genero': d['genero'],
+                'etq': etq, 'conc': conc, 'avulso': True, 'gid_site': gid,
+            }
+            continue
+        # perfume sem tamanho de frasco no título (ou menor que 40 ml): entra como está no site, marcado "perfume"
+        d['cat'] = cat or ('perfume' if d['familia'] != 'outro' else 'outro')
+        outros.append(d)
+    return avulsos, outros, fora
+
+
+def linhas_outros(outros):
+    """Linhas do feed para relógios, hidratantes, body splash, skincare e kits: título e foto do próprio site."""
+    irmaos = {}
+    for d in outros:
+        if d['gid'] and d['gid'] != d['id']:
+            irmaos[d['gid']] = irmaos.get(d['gid'], 0) + 1
+    linhas = []
+    for d in outros:
+        linhas.append({
+            'id': d['id'] + SUFIXO_OUTROS,
+            'item_group_id': (d['gid'] + SUFIXO_OUTROS) if irmaos.get(d['gid'], 0) > 1 else '',
+            'title': d['titulo'][:200],
+            'description': (resumo_site(d['desc']) or d['titulo'])[:9000],
+            'availability': 'in stock' if d['estoque'] == 'in stock' else 'out of stock',
+            'condition': 'new', 'price': valor(d['preco']),
+            'sale_price': valor(d['promo']) if 0 < d['promo'] < d['preco'] else '',
+            'link': link_meta(d['link']),
+            'image_link': d['img'],
+            'additional_image_link': ','.join(u for u in d['extras'] if u != d['img']),
+            'brand': d['marca'] or 'LOJABIT', 'google_product_category': d['gpc'],
+            'size': d['tam'],
+            'custom_label_0': d['cat'], 'custom_label_1': d['familia'] if d['familia'] != 'outro' else '',
+            'custom_label_2': d['genero'], 'custom_label_3': 'lojas2026', 'disabled_capabilities': "['da']",
+        })
+    return linhas
 
 
 # ---------------------------------------------------------------- fotos
@@ -506,9 +642,13 @@ def main():
     arq_fotos = os.path.join(pasta, 'fotos.json')
     fotos = json.load(open(arq_fotos, encoding='utf-8')) if os.path.exists(arq_fotos) else {}
 
-    grupos = grupos_do_site(baixar(a.gm))
+    bruto = baixar(a.gm)
+    grupos = grupos_do_site(bruto)
     if len(grupos) < MIN_GRUPOS:
         sys.exit(f'ERRO: o feed do site veio com só {len(grupos)} perfumes (mínimo {MIN_GRUPOS}). Nada foi gravado.')
+    n_com_decant = len(grupos)
+    avulsos, outros, fora = resto_do_site(bruto, grupos)
+    grupos.update(avulsos)   # frasco avulso segue o mesmo caminho dos outros frascos (foto com selo, título, rótulos)
 
     # fotos que faltam
     geradas, pendentes, erros = 0, [], []
@@ -550,18 +690,45 @@ def main():
                'lido_em': lido_em, 'paginas': MV_PAGINAS, 'escolhidos': escolhidos, 'ordem': ordens},
               open(arq_mv, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-    escrever_csv(os.path.join(pasta, 'feed.csv'), CAMPOS, linhas)
+    extras = linhas_outros(outros)
+    escrever_csv(os.path.join(pasta, 'feed.csv'), CAMPOS, linhas + extras)
 
-    # esconder das lojas os produtos antigos de perfume (continuam nos anúncios)
+    # produtos antigos (feed do site usado nos anúncios) que já têm produto novo aqui: saem das lojas, não dos anúncios
     fb = ET.fromstring(baixar(a.fb)).findall('.//item')
-    antigos = [txt(it, 'id') for it in fb if txt(it, 'id') in grupos]
+    ids_outros = {d['id'] for d in outros} | {d['gid'] for d in outros if d['gid']}
+    # só conta como "já tem produto novo" o perfume que saiu com alguma linha no feed (tem foto)
+    com_linha = {gid for gid in grupos if por_grupo.get(gid)}
+    com_linha |= {g['gid_site'] for gid, g in avulsos.items() if g.get('gid_site') and gid in com_linha}
+    antigos = [txt(it, 'id') for it in fb if txt(it, 'id') in com_linha or txt(it, 'id') in ids_outros]
+    ids_fb = {txt(it, 'id') for it in fb}
+    no_feed = {l['id'] for l in linhas}
+    json.dump({
+        'o_que_e': 'o que o feed.csv tem além dos perfumes com decant, e o que ficou de fora',
+        'frascos_avulsos': [{'id': g['var'][g['fr'][0]]['id'], 'titulo_do_site': g['titulo'], 'perfume': g['nome'],
+                             'ml': g['fr'][0], 'familia': g['familia'], 'genero': g['genero'],
+                             'no_feed': g['var'][g['fr'][0]]['id'] in no_feed,
+                             'no_feed_antigo': gid in ids_fb or (g.get('gid_site') or '') in ids_fb}
+                            for gid, g in sorted(avulsos.items())],
+        'outros': [{'id': d['id'] + SUFIXO_OUTROS, 'titulo': d['titulo'], 'categoria': d['cat'], 'tipos_do_site': d['tipos'],
+                    'preco': d['preco'], 'estoque': d['estoque'], 'foto': d['img'], 'grupo_do_site': d['gid'],
+                    'tamanho_do_site': d['tam'],
+                    'no_feed_antigo': d['id'] in ids_fb or (d['gid'] in ids_fb if d['gid'] else False)}
+                   for d in sorted(outros, key=lambda d: (d['cat'], d['titulo']))],
+        'fora_do_feed': fora,
+        'so_no_feed_antigo': [{'id': txt(it, 'id'), 'titulo': txt(it, 'title'), 'tipo': txt(it, 'product_type')}
+                              for it in fb if txt(it, 'id') not in grupos and txt(it, 'id') not in ids_outros
+                              and txt(it, 'id') not in com_linha],
+    }, open(os.path.join(pasta, 'outros.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     escrever_csv(os.path.join(pasta, 'esconder.csv'), ['id', 'disabled_capabilities'],
                  [{'id': i, 'disabled_capabilities': "['mini_shops']"} for i in antigos])
 
     status = {
         'quando': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()),
-        'perfumes': len(grupos), 'itens_no_feed': len(linhas), 'decants': n_dec,
+        'perfumes': len(grupos), 'itens_no_feed': len(linhas) + len(extras), 'decants': n_dec,
         'frascos': len(linhas) - n_dec, 'antigos_escondidos': len(antigos),
+        'perfumes_com_decant_ou_variacao': n_com_decant, 'frascos_avulsos': len(avulsos),
+        'outros': {c: sum(1 for d in outros if d['cat'] == c) for c in sorted({d['cat'] for d in outros})},
+        'fora_do_feed': len(fora),
         'fotos_geradas_agora': geradas, 'sem_foto_ainda': len([1 for x in pendentes if not x[1]]),
         'mais_vendidos': {r: len(v) for r, v in sorted(escolhidos.items())}, 'mais_vendidos_lido_em': lido_em,
         'erros': (erros_mv + erros)[:30],
