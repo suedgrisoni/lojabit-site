@@ -151,3 +151,21 @@ Pedido do Nevander ("sim, vamos fazer") depois de ver o desempenho do primeiro d
   são quase todos dos testes do Claude.
 - No site (v2): a busca só é anotada na 1ª página de resultados (página 2, 3... não é busca nova) e o concierge responde
   NA HORA, sem IA, quando a pessoa digita só o nome de um perfume ou de uma marca (`atalhoNome`).
+
+## 16/12/2026 (versão 22 da implantação; código "v20" no cabeçalho do Code.gs)
+
+Pedido do Nevander: o concierge e a busca também com relógios, cremes, body splash e skincare, "com todos os detalhes possíveis".
+
+- `catalogo()` lê também `concierge/outros.json` do mesmo commit (`outrosLe`, em partes no cache como o catálogo) em `b.out`/`b.opor`.
+  Se não responder, os perfumes seguem normais.
+- Triagem: o catálogo ganha a seção "OUTROS PRODUTOS À VENDA" (uma linha curta por item, `linhaO`; ~12 mil caracteres, para o total
+  ficar abaixo dos 100 mil tokens do Haiku) e a regra de não misturar perfume com relógio, a não ser em presente completo ou conjunto.
+- Consultor: `fichaOutro` monta a ficha a partir de `concierge/o/<id>.json` (o que a página escreveu: números, design, dossiê,
+  feito para quê, a marca, notas, como usar, perfume da mesma fragrância, o famoso que ele lembra, perguntas). A ferramenta
+  `fichas` serve os dois tipos. Novas regras no SISTEMA (relógio: movimento, tamanho, água, safira, onde usar, sem borrifadas e
+  sem inventar garantia ou medida; creme/body: camadas e conjunto; skincare: sem promessa médica). `ml` = 0 para esses itens.
+- `confere()` aceita os ids desses produtos. O site (v2/concierge.src.js, `IA_OUT`) manda os citados pelo nome em `c`, os da tela
+  em `v` e o aberto em `f`, e mostra os cartões deles na resposta.
+- Testado no ar: "qual relógio de mergulho você indica para usar com terno também?" → Invicta Pro Diver, Technos Skydiver, Orient
+  Mako; "qual body splash dura mais e é doce para usar no verão?" → Yara Tous, Eclaire, Yara; perguntas de perfume seguem iguais.
+

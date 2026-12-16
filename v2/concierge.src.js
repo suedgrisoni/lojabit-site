@@ -18,7 +18,7 @@
   // intermediário no Apps Script (conta suedgrisoni@gmail.com, projeto "Concierge LOJABIT (IA)"); w.__lbConIA = '' desliga
   var IA = w.__lbConIA != null ? w.__lbConIA : 'https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec', HIST = [], MLIA = {};
   // 16/12/2026: a IA ao vivo também conhece relógios, cremes e body splash (intermediário a partir da versão que lê concierge/outros.json)
-  var IA_OUT = w.__lbConIAo != null ? !!w.__lbConIAo : false;
+  var IA_OUT = w.__lbConIAo != null ? !!w.__lbConIAo : true;   // ligado em 16/12/2026 com o intermediário v22 (Apps Script, versão 22)
 
   function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0, dec: 0, natal: 0, cartao: 0 }; }
 
