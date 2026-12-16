@@ -17,6 +17,8 @@
      com a IA. Vazio = IA desligada (o concierge segue só com as regras da casa, aqui no aparelho). */
   // intermediário no Apps Script (conta suedgrisoni@gmail.com, projeto "Concierge LOJABIT (IA)"); w.__lbConIA = '' desliga
   var IA = w.__lbConIA != null ? w.__lbConIA : 'https://script.google.com/macros/s/AKfycbyadrUq7cZc4qD_aqr1KIREPKLbpihRR_V7DqlmkDlmMeTTEiLEJUpfG8Ds_kRFqxRKjQ/exec', HIST = [], MLIA = {};
+  // 16/12/2026: a IA ao vivo também conhece relógios, cremes e body splash (intermediário a partir da versão que lê concierge/outros.json)
+  var IA_OUT = w.__lbConIAo != null ? !!w.__lbConIAo : false;
 
   function novo() { return { modo: '', quem: '', est: [], quando: '', teto: 0, tipo: '', pres: 0, ref: '', estiloP: '', longa: 0, passo: 0, dec: 0, natal: 0, cartao: 0 }; }
 
@@ -422,7 +424,7 @@
     EL.querySelector('.lbcn-d').addEventListener('click', clique);
     EL.querySelector('.lbcn-d').addEventListener('submit', function (ev) {
       var f = ev.target; if (!f.classList || !f.classList.contains('lbcn-pf')) return;
-      ev.preventDefault(); var i = f.querySelector('input'), t = i.value.trim(), id = f.getAttribute('data-id'); if (!t || !POR[id]) return;
+      ev.preventDefault(); var i = f.querySelector('input'), t = i.value.trim(), id = f.getAttribute('data-id'); if (!t || !(POR[id] || OPOR[id])) return;
       i.value = ''; i.blur(); voltar(); eu(t); perguntaIA(t, id);
     });
     d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && EL.classList.contains('ab')) { if (!EL.querySelector('.lbcn-d').hidden) voltar(); else fecha(); } });
@@ -483,8 +485,9 @@
       diz(txt, chips(op, 'mem').replace('data-a="mem" data-v="natal"', 'data-a="modo" data-v="natal"') + '<button type="button" class="lbcn-esq" data-a="mem" data-v="esquecer">Esquecer minhas preferências</button>');
       return;
     }
-    diz('<h2>O que você procura <em>hoje?</em></h2><p>Eu conheço os ' + (D ? D.itens.length : '') + ' perfumes à venda na loja. Respondo em poucos toques e explico o porquê de cada indicação.</p>',
-      chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['kits', 'Kits prontos'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção'], ['outros', 'Cremes, skincare e relógios']]), 'modo'));
+    carregaOutros();
+    diz('<h2>O que você procura <em>hoje?</em></h2><p>Eu conheço os ' + (D ? D.itens.length : '') + ' perfumes à venda na loja, e também os relógios, os cremes e os body splash. Respondo em poucos toques e explico o porquê de cada indicação.</p>',
+      chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['kits', 'Kits prontos'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção'], ['relogios', 'Relógios'], ['corpo', 'Cremes e body splash']]), 'modo'));
   }
   function pergunta() {
     var m = E.modo;
@@ -564,6 +567,7 @@
     var op = [];
     if (E.modo === 'presente' && (E.natal || NATAL)) op.push(['natalfr', 'Chega antes do Natal?'], ['cartao', 'Escrever a mensagem do cartão']);
     else if (E.modo === 'presente') op.push(['cartao', 'Escrever a mensagem do cartão']);
+    if (E.modo === 'presente' && VISTOS <= 3) { if (E.quem !== 'F') op.push(['orel', 'Ou um relógio de presente']); op.push(['ocorpo', 'Completar com creme ou body splash']); }
     if (lote.length >= 2) op.push(['cmp', 'Comparar lado a lado']);
     if (LISTA.filter(function (x) { return decs(x[1]).length; }).length >= 3) op.push(['kitdesc', modoDec() ? 'Levar os 3 num kit (' + descDec(3) + '% off)' : 'Provar os 3 primeiro (kit de decants)']);
     if (VISTOS < LISTA.length && VISTOS < 12) op.push(['mais', 'Ver mais três']);
@@ -632,13 +636,14 @@
     if (a === 'mem') {
       var me = memLe() || {}; eu(rot);
       if (v === 'esquecer') { try { localStorage.removeItem(MEMK); sessionStorage.removeItem('lbcon_pf'); } catch (x) {} E = novo(); LISTA = []; diz('<p>Pronto, esqueci. Nada do que você escolheu fica guardado neste aparelho.</p>'); inicio(); return; }
-      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['kits', 'Kits prontos'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção'], ['outros', 'Cremes, skincare e relógios']]), 'modo')); return; }
+      if (v === 'zero') { E = novo(); LISTA = []; diz('<h2>O que você procura <em>hoje?</em></h2>', chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['kits', 'Kits prontos'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção'], ['relogios', 'Relógios'], ['corpo', 'Cremes e body splash']]), 'modo')); return; }
       if (v === 'continua' && me.E) { E = novo(); for (var kk in me.E) E[kk] = me.E[kk]; E.passo = 9; resultado(); return; }
       if (v === 'parecidos') { var g0 = POR[(me.sac || []).concat(me.viu || []).filter(function (i) { return POR[i]; })[0]]; if (g0) { E = novo(); E.ref = g0.i; E.quem = g0.g !== 'U' ? g0.g : ''; E.est = []; var l = pegada(g0, 6, {}); LISTA = l.map(function (p, i) { return [100 - i, p]; }); VISTOS = 0; diz('<p>Na mesma pegada do <b>' + esc(g0.n) + '</b>, com frasco pronto para enviar:</p>'); mais(); } return; }
       if (v === 'novos' && me.E) { E = novo(); for (var k2 in me.E) E[k2] = me.E[k2]; var nv = {}; (NOVOS || []).forEach(function (p) { nv[p.i] = 1; }); LISTA = escolhe().filter(function (x) { return nv[x[1].i]; }); VISTOS = 0; if (!LISTA.length) { diz('<p>Dos que chegaram, nenhum bate com o seu estilo de antes. Veja os que mais combinam com você hoje:</p>'); resultado(); } else { diz('<p>Chegaram depois da sua última visita e combinam com o que você procura:</p>'); mais(); } return; }
       return;
     }
     if (a === 'modo' && v === 'outros') { eu(rot); outrosInicio(); return; }
+    if (a === 'modo' && (v === 'relogios' || v === 'corpo')) { eu(rot); E = novo(); E.modo = 'outros'; E.om = v === 'relogios' ? 'relogio' : 'corpo'; outrosPasso(); return; }
     if (a === 'modo' && v === 'kits') { eu(rot); kitsInicio(); return; }
     if (a === 'kit') {
       eu(rot); E.modo = 'kits'; E.kit = v;
@@ -663,7 +668,21 @@
       return;
     }
     if (a === 'oset') { eu(rot); E = novo(); E.modo = 'outros'; E.om = v; outrosPasso(); return; }
-    if (a === 'otp') { eu(rot); E.ot = v; outrosPasso(); return; }
+    if (a === 'otp') { eu(rot); if (v === 'pele') { E.om = 'pele'; E.ot = ''; } else E.ot = v; outrosPasso(); return; }
+    if (a === 'deto') { var ido0 = t.getAttribute('data-id'); carregaOutros(function () { abreDetO(ido0); }); return; }
+    if (a === 'ovid') { videoO(t); return; }
+    if (a === 'pulso') { var pw = t.closest('.lbcn-pw'), vv = parseFloat(String(pw.querySelector('input').value).replace(',', '.')); if (!(vv >= 12 && vv <= 24)) { pw.querySelector('input').focus(); return; } try { localStorage.setItem('lbPulso', String(vv)); } catch (x) {} uso('con_pulso'); var xo = OPOR[pw.getAttribute('data-oid')]; if (xo) { var nw = d.createElement('div'); nw.innerHTML = pulsoH(xo); pw.parentNode.replaceChild(nw.firstChild, pw); } return; }
+    if (a === 'ocmp') { var idsC = (t.getAttribute('data-ids') || '').split(',').filter(Boolean); voltar(); eu(rot); comparaO(idsC); return; }
+    if (a === 'oaj') {
+      var blo = t.closest('.lbcn-o'); while (blo && !(blo.classList && blo.classList.contains('lbcn-rl'))) blo = blo.previousElementSibling;   // antes do eu(), que tira os botões
+      var idsO = blo ? [].map.call(blo.querySelectorAll('article[data-oid]'), function (x) { return x.getAttribute('data-oid'); }) : [];
+      eu(rot);
+      if (v === 'omais') maisO();
+      else if (v === 'ocmp') comparaO(idsO);
+      else if (v === 'oest') { E.oe = ''; outrosPasso(); }
+      else if (v === 'otet') { E.otet = null; outrosPasso(); }
+      return;
+    }
     if (a === 'oest') { eu(rot); E.oe = v; outrosPasso(); return; }
     if (a === 'og') { eu(rot); E.og = v; outrosPasso(); return; }
     if (a === 'otet') { eu(rot); E.otet = +v; outrosPasso(); return; }
@@ -738,6 +757,7 @@
       else if (v === 'quando') diz('<p>Para quando é esse perfume?</p>', quizQdo());
       else if (v === 'teto') diz('<p>Até quanto você quer investir?</p>', chips(modoDec() ? TETOS_DEC : TETOS, 'teto'));
       else if (v === 'outros') outrosInicio();
+      else if (v === 'orel' || v === 'ocorpo') { var q0 = E.quem; E = novo(); E.modo = 'outros'; E.om = v === 'orel' ? 'relogio' : 'corpo'; E.og = v === 'orel' ? (q0 || null) : (q0 || ''); outrosPasso(); }
       else if (v === 'natalfr') natalFrete();
       else if (v === 'cartao') cartaoPergunta();
       else if (v === 'zap') diz('<p>Nevander e Carla respondem pelo WhatsApp e indicam pelo seu gosto.</p><p><a class="lbcn-zap" href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>');
@@ -860,7 +880,16 @@
     if (E.cartao === 2 && !/mensag|cartao|curt|roman|divert|carinh|formal|\btom\b|emocion|engracad/.test(sa(t))) E.cartao = 0;
     if (E.modo === 'colecao' && E.passo === 1) return colecao(t);
     if (E.cartao === 1) return cartaoTexto(t);
-    if (!(E.modo === 'presente' && E.passo === 3) && E.cartao !== 2 && atalhoNome(t)) return;
+    if (!(E.modo === 'presente' && E.passo === 3) && E.cartao !== 2 && E.modo !== 'outros' && atalhoNome(t)) return;
+    /* 16/12/2026: relógio, creme, body splash e skincare: nome ou pedido ("seiko", "relógio de mergulho até 3 mil", "body splash
+       doce") responde na hora, aqui no aparelho. Pergunta aberta ("qual combina com terno?") vai para a IA quando ela conhece esses produtos. */
+    if (!(E.modo === 'presente' && E.passo === 3) && E.cartao !== 2 && querOutros(t)) {
+      var pergunta0 = /[?]|\b(qual|quais|como|combina|diferenca|vale a pena|melhor|indica|indique|recomend\w*|sugest\w*|presente|presentear|dura|duram)\b/.test(sa(t));
+      if (!(IA_OUT && iaLigada() && pergunta0)) { carregaOutros(function (o) { if ((!o || !outrosLivre(t)) && !atalhoNome(t)) livreResto(t); }); return; }
+    }
+    livreResto(t);
+  }
+  function livreResto(t) {
     if (!iaLigada() || (E.modo === 'presente' && E.passo === 3)) return livreLocal(t);
     var ach = achaPerfume(t), st = sa(t);
     // só o nome de um perfume: abre a explicação completa dele (é mais rico e não gasta IA)
@@ -883,8 +912,8 @@
     uso('con_ia');
     var pensa = diz('<p class="lbcn-pensa"><i></i><i></i><i></i><span>Consultando os perfumes da loja…</span></p>');
     var rls = CONV.querySelectorAll('.lbcn-rl'), ult = rls.length ? rls[rls.length - 1] : null;
-    var vis = ult ? [].map.call(ult.querySelectorAll('[data-id]'), function (a) { return a.getAttribute('data-id'); }) : [];
-    var c = achaPerfume(t).map(function (p) { return p.i; }).slice(0, 4).concat(LISTA.slice(0, 8).map(function (x) { return x[1].i; }));
+    var vis = ult ? [].map.call(ult.querySelectorAll('[data-id],[data-oid]'), function (a) { return a.getAttribute('data-id') || a.getAttribute('data-oid'); }) : [];
+    var c = achaPerfume(t).map(function (p) { return p.i; }).slice(0, 4).concat(IA_OUT ? achaOutros(t) : []).concat(LISTA.slice(0, 8).map(function (x) { return x[1].i; }));
     var corpo = { q: t.slice(0, 400), h: HIST.slice(-6), e: { quem: E.quem, est: E.est, quando: E.quando, teto: E.teto, tipo: E.tipo, modo: E.modo, dec: E.dec ? 1 : 0 }, c: c, v: vis.slice(0, 6), f: foco || '', p: perfil(), s: sessao() };
     var feito = false, tm = setTimeout(function () { if (feito) return; feito = true; tira(pensa); iaOff('lenta', 3); livreLocal(t); }, 45000);
     // o consultor lê o catálogo inteiro e as fichas: mostra em que etapa está
@@ -901,7 +930,7 @@
           if (/sem_chave|limite|desligado|sessao/.test(er)) iaOff(er, 30);
           return livreLocal(t);
         }
-        mostraIA(foco && POR[foco] ? '(sobre o ' + nomeC(POR[foco]) + ') ' + t : t, r);
+        mostraIA(foco && POR[foco] ? '(sobre o ' + nomeC(POR[foco]) + ') ' + t : foco && OPOR[foco] ? '(sobre o ' + OPOR[foco].n + ') ' + t : t, r);
       })
       .catch(function () { if (feito) return; feito = true; clearTimeout(tm); tira(pensa); iaOff('rede', 3); livreLocal(t); });
   }
@@ -912,23 +941,23 @@
     return ((g.length ? 'já gostou de: ' + g.join(', ') + (m.col ? '; ' : ' | ') : '') + (m.col ? 'já tem: ' + m.col.slice(0, 6).join(', ') + ' | ' : '') + (m.pf || '')).slice(0, 300);
   }
   function mostraIA(q, r) {
-    var itens = (r.itens || []).filter(function (x) { return POR[x.i] && POR[x.i].s.length; });
+    var itens = (r.itens || []).filter(function (x) { return (POR[x.i] && POR[x.i].s.length) || (IA_OUT && OPOR[x.i]); });
     if (r.perfil) perfil(r.perfil);
     HIST.push({ r: 'u', t: q });
-    HIST.push({ r: 'a', t: r.texto + (itens.length ? ' [indiquei: ' + itens.map(function (x) { return nomeC(POR[x.i]); }).join(', ') + ']' : '') });
+    HIST.push({ r: 'a', t: r.texto + (itens.length ? ' [indiquei: ' + itens.map(function (x) { return POR[x.i] ? nomeC(POR[x.i]) : OPOR[x.i].n; }).join(', ') + ']' : '') });
     if (HIST.length > 12) HIST = HIST.slice(-12);
     if (E.cartao === 2 && r.texto && !itens.length) { mostraCartao(String(r.texto).replace(/\*\*/g, '').trim()); var opc = (r.sugestoes || []).slice(0, 3).map(function (x) { return [x, x]; }); if (opc.length) { var oc = d.createElement('div'); oc.className = 'lbcn-o'; oc.innerHTML = chips(opc, 'iaq'); CONV.appendChild(oc); } E.cartao = 2; return; }
     diz('<div class="lbcn-ia">' + fmt(r.texto || '') + '</div>');
     if (itens.length) {
       itens.forEach(function (x) { if (x.ml) MLIA[x.i] = x.ml; });
       var b = d.createElement('div'); b.className = 'lbcn-rl';
-      b.innerHTML = itens.map(function (x) { var h = cartao(POR[x.i], 1); return x.p ? h.replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-pp">' + esc(x.p) + '</span>') : h; }).join('') +
+      b.innerHTML = itens.map(function (x) { if (!POR[x.i]) return cartaoO(OPOR[x.i], x.p); var h = cartao(POR[x.i], 1); return x.p ? h.replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-pp">' + esc(x.p) + '</span>') : h; }).join('') +
         (r.sacola && itens.length > 1 ? '<div class="lbcn-todos"><button type="button" class="lbcn-add" data-a="addtodos">Colocar os ' + itens.length + ' na sacola e finalizar</button><p class="lbcn-mi">Cada um vai no tamanho marcado no cartão. Na finalização você vê o frete e o total.</p></div>' : '');
       CONV.appendChild(b);
-      itens.forEach(function (x) { confere(POR[x.i], b, 1); });
+      itens.forEach(function (x) { if (POR[x.i]) confere(POR[x.i], b, 1); });
     }
     var op = (r.sugestoes || []).slice(0, 3).map(function (x) { return [x, x]; });
-    var comDec = itens.filter(function (x) { return decs(POR[x.i]).length; }).map(function (x) { return x.i; });
+    var comDec = itens.filter(function (x) { return POR[x.i] && decs(POR[x.i]).length; }).map(function (x) { return x.i; });
     if (op.length || itens.length >= 2) { var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (itens.length >= 2 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + (comDec.length >= 2 ? '<button type="button" data-a="kitdesc" data-ids="' + comDec.join(',') + '">Provar ' + (comDec.length > 2 ? 'os ' + Math.min(3, comDec.length) : 'os dois') + ' em decant (kit)</button>' : '') + chips(op, 'iaq'); CONV.appendChild(o); }
   }
   function addTodos(bt) {
@@ -1082,12 +1111,17 @@
     var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (sug.length > 1 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + chips([['zap', 'Falar com a loja']], 'ajuste'); CONV.appendChild(o);
   }
 
-  /* ---------------- CREMES, BODY SPLASH, SKINCARE E RELÓGIOS (06/12/2026) ----------------
-     Base: concierge/outros.json (ferramentas/concierge_outros.py, só o que a loja escreveu nas páginas). Cremes e body
-     splash pelo cheiro (as mesmas figuras do quiz) e com o perfume da mesma fragrância; skincare pelo cuidado que a pessoa
-     quer; relógios por para quem, estilo e valor. O perfume ganha "o mesmo cheiro no corpo" na ficha e na sacola. */
-  var OUT = null, OPOR = {}, opedido = null, OXQ = {};
+  /* ---------------- CREMES, BODY SPLASH, SKINCARE E RELÓGIOS (06/12/2026; ficha completa em 16/12/2026) ----------------
+     Base: concierge/outros.json (cartões e as palavras "tg" de cada um) e concierge/o/<id>.json (a ficha completa, baixada só
+     quando o cliente abre "Me explica"), montados por ferramentas/concierge_outros.py com o que a loja escreveu em cada página
+     e a ficha em números dos relógios. Cremes e body splash pelo cheiro e com o perfume da mesma fragrância ("monte o
+     conjunto"); skincare pelo cuidado; relógios por para quem, estilo, valor e pulso. 16/12/2026, pedido do Nevander
+     ("vamos fazer todo o trabalho que foi feito nos perfumes para esses produtos também... chique demais"): ficha completa,
+     nome digitado responde na hora ("seiko", "body splash yara"), pedido livre ("relógio de mergulho até 3 mil", "creme de
+     baunilha"), comparar relógios lado a lado, "no seu pulso" e "ver em vídeo", e o botão "Me explica" na página do produto. */
+  var OUT = null, OPOR = {}, opedido = null, OXQ = {}, ODET = {};
   function carregaOutros(cb) {
+    cb = cb || function () {};
     if (OUT) { cb(OUT); return; }
     if (opedido) { opedido.push(cb); return; }
     opedido = [cb];
@@ -1096,35 +1130,74 @@
       var u = urls.shift();
       if (!u) { var f = opedido; opedido = null; f.forEach(function (c) { c(null); }); return; }
       fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (o) {
-        o.itens.forEach(function (x) { OPOR[x.i] = x; (x.perf || []).forEach(function (pi) { (OXQ[pi] = OXQ[pi] || []).push(x); }); });
+        o.itens.forEach(function (x) {
+          OPOR[x.i] = x; x._n = sa(x.m + ' ' + x.n).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ');
+          x._b = ' ' + x._n + ' ' + (x.tg || '') + ' ';
+          (x.perf || []).forEach(function (pi) { (OXQ[pi] = OXQ[pi] || []).push(x); });
+        });
         OUT = o; var f = opedido; opedido = null; f.forEach(function (c) { c(OUT); });
       }).catch(tenta);
     })();
   }
+  function carregaOD(id, cb) {                     // a ficha completa de um item (concierge/o/<id>.json)
+    if (ODET[id]) { cb(ODET[id]); return; }
+    var urls = [BASE + 'concierge/o/' + id + '.json', BASE.replace('//cdn.', '//fastly.') + 'concierge/o/' + id + '.json'];
+    (function tenta() {
+      var u = urls.shift(); if (!u) { cb(null); return; }
+      fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (k) { ODET[id] = k; setTimeout(function () { cb(k); }, 0); }, tenta);   // erro de desenho não vira nova tentativa
+    })();
+  }
   var OTIPO = { creme: 'Creme hidratante', body: 'Body splash', pele: 'Skincare coreano', relogio: 'Relógio' };
-  var MOVN = { auto: 'Automático', quartzo: 'Quartzo', solar: 'Solar' };
+  var MOVN = { auto: 'Automático', quartzo: 'Quartzo', solar: 'Solar', manual: 'Corda manual' };
+  var MOVX = { auto: 'ganha corda sozinho com o movimento do pulso, sem pilha', quartzo: 'preciso e sem corda; a pilha dura anos', solar: 'carrega com qualquer luz, sem troca de pilha comum', manual: 'de corda manual: um ritual de poucos segundos por dia' };
+  var VIDRO = { safira: ['Safira', 'resiste aos riscos do dia a dia'], mineral: ['Mineral', 'resistente e fácil de polir'], hardlex: ['Hardlex', 'o cristal reforçado da Seiko'], acrilico: ['Acrílico', 'o clássico abaulado dos anos 60'] };
+  var PULN = { couro: 'couro', metal: 'aço', borracha: 'borracha', tecido: 'tecido' };
+  var OCN = { t: 'trabalho', n: 'terno e eventos', d: 'dia a dia', v: 'viagem', p: 'praia e piscina', e: 'esporte', r: 'trilha', j: 'jantar e noite' };
   function curtoO(x) { return curtoO0(x).replace(/\s+\d+\s?(ml|g|unidades)\b.*$/i, '').trim() || curtoO0(x); }
-  function curtoO0(x) { return x.n.replace(/^(Creme (Hidratante|Corporal|Facial Coreano)|Body Splash|T[ôo]nico em Disco Coreano|M[áa]scara Facial Coreana|Rel[óo]gio (Masculino|Feminino|Unissex))\s+/i, '').replace(new RegExp('^' + (x.m || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), ''); }
+  function curtoO0(x) { return x.n.replace(/^(Creme (Hidratante|Corporal|Facial Coreano)|Body Splash|Lo[çc][ãa]o Hidratante( Corporal)?|T[ôo]nico em Disco Coreano|M[áa]scara Facial Coreana|Patch para Olhos Coreano|Rel[óo]gio (Masculino|Feminino|Unissex))\s+/i, '').replace(new RegExp('^' + (x.m || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), ''); }
   function fotoO(x, t) { return FOTO + (t || '300x300') + x.f; }
+  function nomeO(x) { var n = curtoO(x); return x.t === 'relogio' ? n.replace(/\s+-?\s*[A-Z0-9][A-Z0-9.\-\/]*\d[A-Z0-9.\-\/]*$/, '').trim() || n : n; }
+  function mini(lst) {                            // mini-cartões (foto, nome, linha e preço) que abrem a ficha
+    return lst.length ? '<div class="lbcn-mn">' + lst.map(function (q) {
+      if (q.s) return '<button type="button" data-a="det" data-id="' + q.i + '"><img loading="lazy" src="' + esc(foto(q, '120x120')) + '" alt=""><span><small>' + esc(q.m) + ' · perfume</small><b>' + esc(q.n) + '</b>' + (q.min ? '<em>a partir de ' + brl(q.min) + '</em>' : '') + '</span></button>';
+      return '<button type="button" data-a="deto" data-id="' + q.i + '"><img loading="lazy" src="' + esc(fotoO(q, '120x120')) + '" alt=""><span><small>' + esc(q.m) + ' · ' + OTIPO[q.t].toLowerCase() + '</small><b>' + esc(nomeO(q)) + '</b><em>' + (q.t === 'relogio' ? esc(linhaRel(q)) + ' · ' : '') + brl(q.p) + '</em></span></button>';
+    }).join('') + '</div>' : '';
+  }
+  function num(v, c) { return String(c ? Math.round(v * 10) / 10 : v).replace('.', ','); }
+  function pulsoCm() { try { var v = parseFloat(localStorage.getItem('lbPulso')); return v >= 12 && v <= 24 ? v : 0; } catch (e) { return 0; } }
+  function encaixe(x, cm) { var l = x.l2l || (x.diam ? x.diam * 1.2 : 0); if (!l || !cm) return ''; var q = l / (cm * 3.2); return q <= .78 ? 'd' : q <= .95 ? 'i' : q <= 1.03 ? 'm' : 'g'; }   // mesma conta do simulador da página do relógio
+  var ENC = { d: ['Discreto no seu pulso', 'fica discreto e elegante, do jeito de um relógio social'], i: ['Ideal no seu pulso', 'a proporção ideal para a medida do seu pulso'], m: ['Marcante no seu pulso', 'marca presença sem passar da medida'], g: ['Grande no seu pulso', 'um relógio de presença, para quem gosta de ser notado'] };
+  function linhaRel(x) { return [MOVN[x.mov] || '', x.diam ? num(x.diam) + ' mm' : '', x.agua ? x.agua + ' m' : '', x.vidro === 'safira' ? 'vidro de safira' : ''].filter(Boolean).join(' · '); }
   function cartaoO(x, rot) {
-    var linha = x.t === 'relogio' ? [MOVN[x.mov] || '', x.diam ? String(x.diam).replace('.', ',') + ' mm' : '', x.agua ? x.agua + ' m' : '', x.vidro === 'safira' ? 'vidro de safira' : ''].filter(Boolean).join(' · ')
-      : x.t === 'pele' ? (x.at ? 'Ativos: ' + x.at : '') : (x.nt || []).slice(0, 3).join(' · ');
-    var pf = (x.perf || []).map(function (i) { return POR[i]; }).filter(Boolean)[0];
+    var linha = x.t === 'relogio' ? linhaRel(x) : x.t === 'pele' ? (x.at ? 'Ativos: ' + x.at : '') : (x.nt || []).slice(0, 3).join(' · ');
+    var pf = (x.perf || []).map(function (i) { return POR[i]; }).filter(Boolean)[0], en = x.t === 'relogio' ? encaixe(x, pulsoCm()) : '';
     return '<article class="lbcn-r lbcn-ro" data-oid="' + x.i + '"><a class="lbcn-ri" href="' + esc(x.u) + '"><img loading="lazy" src="' + esc(fotoO(x)) + '" alt="' + esc(x.n) + '"></a>' +
-      '<div class="lbcn-rt">' + (rot ? '<span class="lbcn-pp">' + esc(rot) + '</span>' : '') + '<span class="lbcn-rm">' + esc(x.m) + ' · ' + OTIPO[x.t].toLowerCase() + '</span><h3>' + esc(curtoO(x)) + '</h3>' +
+      '<div class="lbcn-rt">' + (rot ? '<span class="lbcn-pp">' + esc(rot) + '</span>' : '') + '<span class="lbcn-rm">' + esc(x.m) + ' · ' + OTIPO[x.t].toLowerCase() + '</span><h3>' + esc(nomeO(x)) + '</h3>' +
       (x.sub ? '<p class="lbcn-rn">' + esc(x.sub) + '</p>' : '') + '</div>' +
       (linha ? '<p class="lbcn-rb">' + esc(linha) + '</p>' : '') +
+      (en ? '<p class="lbcn-pu"><b>' + ENC[en][0] + '</b> · ' + ENC[en][1] + '</p>' : '') +
+      (x.lem ? '<p class="lbcn-mi">Na mesma pegada do ' + esc(x.lem) + '.</p>' : '') +
       (x.t === 'pele' && x.ben ? '<ul class="lbcn-rq">' + x.ben.slice(0, 3).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
       (x.uso && x.t !== 'relogio' ? '<p class="lbcn-mi">' + esc(x.uso) + '</p>' : '') +
       (x.vs && x.vs[0] ? '<p class="lbcn-vs1"><b>Você sabia?</b> ' + esc(x.vs[0].replace(/^[^.]{1,40}\.\s/, '')) + '</p>' : x.casa ? '<p class="lbcn-vs1"><b>A marca.</b> ' + esc(x.casa) + '</p>' : '') +
       (pf ? '<button type="button" class="lbcn-vd" data-a="det" data-id="' + pf.i + '">Mesma fragrância do perfume ' + esc(pf.n) + ' (' + esc(pf.m) + ')</button>' : '') +
-      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="addo" data-s="' + x.i + '">Adicionar · ' + brl(x.p) + '</button><a class="lbcn-mais" href="' + esc(x.u) + '">Ver na loja</a></div></article>';
+      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="addo" data-s="' + x.i + '">Adicionar · ' + brl(x.p) + '</button><button type="button" class="lbcn-mais" data-a="deto" data-id="' + x.i + '">Me explica ' + (x.t === 'relogio' ? 'este relógio' : x.t === 'body' ? 'este body splash' : x.t === 'pele' ? 'este cuidado' : 'este creme') + '</button></div></article>';
   }
   function mostraO(lista, txt, extra) {
     if (!lista.length) { diz('<p>Com essas escolhas não achei nada à venda agora. Quer trocar alguma coisa?</p>', chips([['outros', 'Começar de novo'], ['zap', 'Falar com a loja']], 'ajuste')); return; }
-    diz('<p>' + txt + '</p>');
-    var b = d.createElement('div'); b.className = 'lbcn-rl'; b.innerHTML = lista.slice(0, 3).map(function (z) { return cartaoO(z[1], z[2]); }).join(''); CONV.appendChild(b);
-    var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (extra || '') + chips([['outros', 'Ver outra categoria'], ['zap', 'Falar com a loja']], 'ajuste'); CONV.appendChild(o);
+    if (txt) diz('<p>' + txt + '</p>');
+    E.olista = lista; E.ovistos = 0; E.oextra = extra || ''; maisO();
+  }
+  function maisO() {
+    var l = E.olista || [], lote = l.slice(E.ovistos, E.ovistos + 3); E.ovistos += lote.length;
+    var b = d.createElement('div'); b.className = 'lbcn-rl'; b.innerHTML = lote.map(function (z) { return cartaoO(z[1], z[2]); }).join(''); CONV.appendChild(b);
+    var rel = lote.filter(function (z) { return z[1].t === 'relogio'; }).length >= 2, op = [];
+    if (E.ovistos < l.length && E.ovistos < 12) op.push(['omais', 'Ver mais três']);
+    if (rel) op.push(['ocmp', 'Comparar lado a lado']);
+    if (E.om === 'relogio') op.push(['oest', 'Mudar o estilo'], ['otet', 'Mudar o valor']);
+    if (E.om === 'corpo') op.push(['oest', 'Mudar o cheiro']);
+    var o = d.createElement('div'); o.className = 'lbcn-o';
+    o.innerHTML = (E.oextra || '') + chips(op, 'oaj') + chips([['outros', 'Ver outra categoria'], ['zap', 'Falar com a loja']], 'ajuste'); CONV.appendChild(o);
     rola(b);
   }
   function estiloDe(x) {                           // cheiro de cremes e body splash pelas notas e pela fragrância que a loja escreveu
@@ -1134,38 +1207,227 @@
     return r;
   }
   var PELE = [['manchas', 'Manchas e tom uniforme', /mancha|uniform|clare|kojic|k[óo]jic|txa|tranex|c[úu]rcuma|vitamina c|niacinamida/], ['firmeza', 'Firmeza e viço', /firme|elastic|pdrn|col[áa]geno|pept[íi]d|rejuvenesc|vi[çc]o/],
-    ['hidratacao', 'Hidratação e pele de vidro', /hidrat|vidro|glass|hialur|barreira/], ['acalmar', 'Acalmar a pele', /acalm|calm|sens[íi]vel|irrit|vermelh/]];
+    ['hidratacao', 'Hidratação e pele de vidro', /hidrat|vidro|glass|hialur|barreira/], ['acalmar', 'Acalmar a pele', /acalm|calm|sens[íi]vel|irrit|vermelh/], ['olhos', 'Olheiras e olhar cansado', /olh|olheir|cafe[íi]na|desinch/]];
   var REL = [['social', 'Social e clássico', function (x) { return /s|i/.test(x.ct) || /n/.test(x.oi); }], ['esporte', 'Esportivo e mergulho', function (x) { return /m|c/.test(x.ct) || x.agua >= 200; }],
-    ['crono', 'Cronógrafo', function (x) { return /k/.test(x.ct); }], ['dia', 'Para o dia a dia', function (x) { return /d|t/.test(x.oi + x.oc); }], ['viagem', 'Viagem (GMT)', function (x) { return /g/.test(x.ct) || /v/.test(x.oi); }]];
-  function outrosInicio() { E = novo(); E.modo = 'outros'; diz('<p>Além dos perfumes, eu conheço os cremes e body splash, o skincare coreano e os relógios da loja. O que você procura?</p>', chips([['corpo', 'Cremes e body splash'], ['pele', 'Skincare coreano'], ['relogio', 'Relógios']], 'oset')); }
+    ['crono', 'Cronógrafo', function (x) { return /k/.test(x.ct); }], ['dia', 'Para o dia a dia', function (x) { return /d|t/.test(x.oi + x.oc); }], ['viagem', 'Viagem (GMT)', function (x) { return /g/.test(x.ct) || /v/.test(x.oi); }],
+    ['auto', 'Automático (mecânico)', function (x) { return x.mov === 'auto' || x.mov === 'manual'; }]];
+  function outrosInicio() { E = novo(); E.modo = 'outros'; carregaOutros(); diz('<p>Além dos perfumes, eu conheço os relógios, os cremes e body splash e o skincare coreano da loja, com tudo o que a loja escreveu de cada um. O que você procura?</p>', chips([['relogio', 'Relógios'], ['corpo', 'Cremes e body splash'], ['pele', 'Skincare coreano']], 'oset')); }
   function outrosPasso() {
     carregaOutros(function (o) {
       if (!o) { diz('<p>Não consegui abrir essa parte do catálogo agora. Tente de novo em instantes.</p>'); return; }
       var it = o.itens, m = E.om;
       if (m === 'corpo') {
-        if (!E.ot) return diz('<p>Prefere creme ou body splash? O creme hidrata e segura o cheiro na pele por mais tempo; o body splash é mais leve e refresca ao longo do dia.</p>', chips([['creme', 'Creme'], ['body', 'Body splash'], ['ambos', 'Tanto faz']], 'otp'));
+        if (!E.ot) return diz('<p>Prefere creme ou body splash? O creme hidrata e segura o cheiro na pele por mais tempo; o body splash é mais leve, refresca e dá para reaplicar ao longo do dia.</p>', chips([['creme', 'Creme'], ['body', 'Body splash'], ['ambos', 'Tanto faz'], ['pele', 'Skincare coreano']], 'otp'));
         if (!E.oe) return diz('<p>Qual cheiro te atrai?</p>', quadros(QZE.filter(function (q) { return /doce|baunilha|fresco|floral|frutado|ambar|atalcado/.test(q[0]); }).map(function (q) { return [q[0], q[1], q[2], q[3], q[4], '']; }), 'oest'));
-        var l = it.filter(function (x) { return (x.t === 'creme' || x.t === 'body') && (E.ot === 'ambos' || x.t === E.ot); }).map(function (x) { var r = estiloDe(x); return [(r[E.oe] || 0) * 10 + (x.perf ? 3 : 0), x, x.perf ? 'Mesma fragrância de um perfume da loja' : '']; }).filter(function (z) { return z[0] >= 10; }).sort(function (a, b) { return b[0] - a[0]; });
-        return mostraO(l, 'Estes têm o cheiro que você escolheu' + (E.ot === 'creme' ? ' e hidratam a pele' : '') + ':');
+        var l = it.filter(function (x) { return (x.t === 'creme' || x.t === 'body') && (E.ot === 'ambos' || x.t === E.ot) && (!E.og || !/\b(masculino|feminino)\b/.test(x.tg || '') || (E.og === 'M' ? /\bmasculino\b/ : /\bfeminino\b/).test(x.tg)); }).map(function (x) { var r = estiloDe(x); return [(r[E.oe] || 0) * 10 + (x.perf ? 3 : 0), x, x.perf ? 'Mesma fragrância de um perfume da loja' : '']; }).filter(function (z) { return z[0] >= 10; }).sort(function (a, b) { return b[0] - a[0]; });
+        return mostraO(l, 'Estes têm o cheiro que você escolheu' + (E.ot === 'creme' ? ' e hidratam a pele' : '') + '. Toque em "Me explica" para ver as notas, como usar e o perfume da mesma fragrância:');
       }
       if (m === 'pele') {
         if (!E.oe) return diz('<p>O que você quer cuidar na pele?</p>', chips(PELE.map(function (x) { return [x[0], x[1]]; }), 'oest'));
         var rx = PELE.filter(function (x) { return x[0] === E.oe; })[0][2];
-        var lp = it.filter(function (x) { return x.t === 'pele'; }).map(function (x) { var t = sa([x.sub, x.at, (x.ben || []).join(' '), (x.ing || []).join(' '), x.para].join(' ')), n = (t.match(new RegExp(rx.source, 'g')) || []).length; return [n, x, '']; }).filter(function (z) { return z[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; });
+        var lp = it.filter(function (x) { return x.t === 'pele'; }).map(function (x) { var t = sa([x.sub, x.at, (x.ben || []).join(' '), (x.ing || []).join(' '), x.para, x.n].join(' ')), n = (t.match(new RegExp(rx.source, 'g')) || []).length; return [n, x, '']; }).filter(function (z) { return z[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; });
         return mostraO(lp, 'Do skincare coreano da loja, estes cuidam disso:');
       }
       if (m === 'relogio') {
-        if (!E.og) return diz('<p>O relógio é para quem?</p>', chips([['M', 'Masculino'], ['F', 'Feminino'], ['', 'Tanto faz']], 'og'));
-        if (!E.oe) return diz('<p>Qual estilo?</p>', chips(REL.map(function (x) { return [x[0], x[1]]; }), 'oest'));
-        if (E.otet == null) return diz('<p>Até quanto você quer investir?</p>', chips([[2500, 'Até R$ 2.500'], [5000, 'Até R$ 5.000'], [0, 'Sem limite']], 'otet'));
-        var f = REL.filter(function (x) { return x[0] === E.oe; })[0][2];
-        var lr = it.filter(function (x) { return x.t === 'relogio' && (!E.og || x.g === E.og || x.g === 'U') && (!E.otet || x.p <= E.otet); }).map(function (x) { return [(f(x) ? 10 : 0) + (x.vidro === 'safira' ? 1 : 0), x, f(x) ? REL.filter(function (y) { return y[0] === E.oe; })[0][1] : '']; }).filter(function (z) { return z[0] >= 10; }).sort(function (a, b) { return b[0] - a[0] || a[1].p - b[1].p; });
-        return mostraO(lr, 'Estes relógios combinam com o que você pediu:', lr.length ? '<a class="lbcn-zap lbcn-zq" href="' + esc(lr[0][1].u) + '#quiz">Fazer o quiz completo dos relógios</a>' : '');
+        var gs = {}; it.forEach(function (x) { if (x.t === 'relogio') gs[x.g] = 1; });
+        if (E.og == null && (gs.F || gs.U) && gs.M) return diz('<p>O relógio é para quem?</p>', chips([['M', 'Masculino'], ['F', 'Feminino'], ['', 'Tanto faz']], 'og'));
+        if (!E.oe) return diz('<p>Qual estilo de relógio você procura?</p>', chips(REL.map(function (x) { return [x[0], x[1]]; }), 'oest'));
+        if (E.otet == null) return diz('<p>Até quanto você quer investir?</p>', chips([[2500, 'Até R$ 2.500'], [5000, 'Até R$ 5.000'], [10000, 'Até R$ 10.000'], [0, 'Sem limite']], 'otet'));
+        var f = REL.filter(function (x) { return x[0] === E.oe; })[0], cm = pulsoCm();
+        var lr = it.filter(function (x) { return x.t === 'relogio' && (!E.og || x.g === E.og || x.g === 'U') && (!E.otet || x.p <= E.otet); }).map(function (x) { var en = encaixe(x, cm); return [(f[2](x) ? 10 : 0) + (x.vidro === 'safira' ? 1 : 0) + (en === 'i' ? 2 : en === 'g' ? -2 : 0), x, f[2](x) ? f[1] : '']; }).filter(function (z) { return z[0] >= 9; }).sort(function (a, b) { return b[0] - a[0] || a[1].p - b[1].p; });
+        return mostraO(lr, 'Estes relógios combinam com o que você pediu' + (cm ? ', já pensando na medida do seu pulso' : '') + ':', lr.length ? '<a class="lbcn-zap lbcn-zq" href="' + esc(lr[0][1].u) + '#quiz">Fazer o quiz completo dos relógios</a>' : '');
       }
     });
   }
   // na ficha do perfume e na sacola: o mesmo cheiro no corpo (creme e body splash da mesma fragrância)
   function mesmoCheiro(pid, cb) { carregaOutros(function (o) { cb(o ? (OXQ[pid] || []) : []); }); }
+
+  /* ---- pedido livre e nome digitado (16/12/2026) ---- */
+  var OTIPO_RX = [['relogio', /\b(relogio|relogios|relojo|relogo|seiko|tissot|citizen|orient|invicta|timex|technos|mido|cronografo|cronometro)\b/], ['body', /\b(body|splash|mist|bruma|nevoa)\b/],
+    ['creme', /\b(creme|cremes|hidratante|hidratantes|hidratacao|locao|pomada)\b/], ['pele', /\b(skincare|skin care|medicube|serum|tonico|mascara facial|manchas|olheiras?|colageno|niacinamida)\b/]];
+  var OTIPO_PAL = /^(relogio|relogios|relojo|relogo|body|splash|mist|creme|cremes|hidratante|hidratantes|hidratacao|locao|skincare|skin|care)$/;
+  var OENCHE = /^(o|a|os|as|de|do|da|dos|das|um|uma|uns|umas|e|ou|que|com|sem|para|pra|pro|por|no|na|nos|nas|em|me|eu|meu|minha|quero|queria|procuro|preciso|tem|voces|vcs|algum|alguma|indica|indique|mostra|mostre|ver|quais|qual|tipo|bem|mais|muito|ate|reais|real|rs|mil|masculino|feminino|unissex|ele|ela|homem|mulher|marido|esposa|namorado|namorada|pai|mae|presente|presentear|bom|boa|bonito|bonita|lindo|linda|\d+)$/;
+  var ACENTO = { citrico: 'cítrico', ambar: 'âmbar', aco: 'aço', titanio: 'titânio', japones: 'japonês', suico: 'suíço', cronografo: 'cronógrafo', automatico: 'automático', classico: 'clássico', mecanico: 'mecânico', diario: 'diário', calendario: 'calendário', escritorio: 'escritório', natacao: 'natação', exibicao: 'fundo de exibição', medio: 'médio', luminoso: 'luminoso', almiscarado: 'almiscarado', baunilha: 'baunilha', cafe: 'café', hidratacao: 'hidratação', nevoa: 'névoa', lirio: 'lírio', pessego: 'pêssego', macia: 'macia' };
+  function querOutros(t) {
+    var s = sa(t).replace(/[^a-z0-9 ]/g, ' ');
+    if (E.modo === 'outros' || OTIPO_RX.some(function (r) { return r[1].test(s); })) return true;
+    if (!OUT) return false;
+    var ws = s.split(/\s+/).filter(function (x) { return x.length > 2 && !OENCHE.test(x); });
+    return ws.length > 0 && ws.length <= 5 && OUT.itens.some(function (x) { return ws.every(function (w) { return x._n.indexOf(w) >= 0; }); });
+  }
+  function achaOutros(t) {                         // ids de relógios, cremes e body splash citados pelo nome (para a IA)
+    if (!OUT) return [];
+    var ws = sa(t).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (x) { return x.length > 2 && !OENCHE.test(x) && !OTIPO_PAL.test(x); });
+    if (!ws.length) return [];
+    return OUT.itens.filter(function (x) { return ws.every(function (w) { return x._n.indexOf(w) >= 0; }); }).slice(0, 4).map(function (x) { return x.i; });
+  }
+  function outrosLivre(t) {
+    if (!OUT) return false;
+    var s = sa(t).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), tipo = '';
+    OTIPO_RX.forEach(function (r) { if (!tipo && r[1].test(s)) tipo = r[0]; });
+    var tipoTexto = tipo;
+    if (!tipo && E.modo === 'outros') tipo = { relogio: 'relogio', pele: 'pele' }[E.om] || (E.om === 'corpo' ? (E.ot === 'creme' || E.ot === 'body' ? E.ot : 'corpo') : '');
+    var teto = 0, m = s.match(/(?:ate|menos de|no maximo|maximo de|por|uns|r\$)\s*(\d{1,3}(?:[ .]?\d{3})*|\d+)\s*(mil)?/) || s.match(/(\d+)\s*(mil|reais|conto)/);
+    if (m) { teto = +String(m[1]).replace(/[ .]/g, '') * (m[2] === 'mil' ? 1000 : 1); if (teto && teto < 100 && /mil/.test(m[0])) teto *= 1000; }
+    var g = /\b(masculin\w*|homem|homens|marido|namorado|pai|para ele|pra ele)\b/.test(s) ? 'M' : /\b(feminin\w*|mulher|mulheres|esposa|namorada|mae|para ela|pra ela)\b/.test(s) ? 'F' : '';
+    var ws = s.split(' ').filter(function (x) { return x.length > 1 && !OENCHE.test(x); });
+    var pede = ws.filter(function (x) { return !OTIPO_PAL.test(x); });
+    var doTipo = function (x) { return !tipo || x.t === tipo || (tipo === 'corpo' && (x.t === 'creme' || x.t === 'body')); };
+    var temW = function (x, w) { return x._b.indexOf(' ' + w) >= 0 || (w.length >= 5 && x._b.indexOf(' ' + w.slice(0, w.length - 1)) >= 0); };
+    // 1) pelo nome: "seiko", "prx", "body splash yara", "creme athena"
+    var nomeL = pede.length ? OUT.itens.filter(function (x) { return doTipo(x) && pede.every(function (w) { return (' ' + x._n).indexOf(' ' + w) >= 0; }); }) : [];
+    if (nomeL.length === 1 && pede.length) { uso('con_atalho_o'); abreDetO(nomeL[0].i); return true; }
+    var lst, txt;
+    if (nomeL.length) {
+      lst = nomeL.filter(function (x) { return !teto || x.p <= teto; }).map(function (x) { return [1, x, '']; });
+      var mk = nomeL.every(function (x) { return x.m === nomeL[0].m; }) ? nomeL[0].m : '';
+      txt = (mk ? 'Estes são ' + (tipo === 'relogio' || nomeL[0].t === 'relogio' ? 'os relógios' : 'os produtos') + ' <b>' + esc(mk) + '</b> à venda agora' : 'Achei estes na loja') + (teto ? ' até ' + brl(teto).replace(',00', '') : '') + ':';
+    } else {
+      // 2) pelo que a pessoa quer: "relógio de mergulho até 3 mil", "body splash doce", "creme de baunilha para ela"
+      if (!tipoTexto && !pede.length) return false;
+      if (!pede.length && !teto) {
+        E = novo(); E.modo = 'outros'; E.om = tipo === 'relogio' || tipo === 'pele' ? tipo : 'corpo'; if (tipo === 'creme' || tipo === 'body') E.ot = tipo; if (g) E.og = g;
+        outrosPasso(); return true;
+      }
+      var cand = OUT.itens.filter(function (x) { return doTipo(x) && (!teto || x.p <= teto) && (!g || !x.g || x.g === g || x.g === 'U') && (!g || x.t === 'relogio' || !/\b(masculino|feminino)\b/.test(x.tg || '') || (g === 'M' ? /\bmasculino\b/ : /\bfeminino\b/).test(x.tg)); });
+      var sc = cand.map(function (x) { var n = pede.filter(function (w) { return temW(x, w); }); return [n.length * 10 + (x.vidro === 'safira' ? 1 : 0), x, n]; }).filter(function (z) { return z[0] >= 10 || !pede.length; });
+      if (!tipoTexto && !sc.length) return false;
+      var mx = sc.reduce(function (a, z) { return Math.max(a, z[0]); }, 0);
+      lst = sc.filter(function (z) { return z[0] >= mx - 1; }).sort(function (a, b) { return b[0] - a[0] || (tipo === 'relogio' ? a[1].p - b[1].p : 0); })
+        .map(function (z) { return [z[0], z[1], z[2].length ? z[2].map(function (w) { return ACENTO[w] || w; }).join(' · ') : '']; });
+      if (!lst.length) {
+        diz('<p>Com tudo isso junto não achei ' + (tipo === 'relogio' ? 'relógio' : 'nada') + ' à venda agora. Quer escolher pelos passos?</p>', chips([[tipo === 'relogio' ? 'relogio' : tipo === 'pele' ? 'pele' : 'corpo', 'Escolher pelos passos']], 'oset') + chips([['zap', 'Falar com a loja']], 'ajuste'));
+        return true;
+      }
+      txt = (mx >= pede.length * 10 ? 'Estes têm o que você pediu' : 'Não achei com tudo isso junto; estes são os que mais chegam perto') + (teto ? ', até ' + brl(teto).replace(',00', '') : '') + ':';
+    }
+    uso('con_livre_o');
+    E.modo = 'outros'; E.om = (lst[0] && lst[0][1].t === 'relogio') ? 'relogio' : (lst[0] && lst[0][1].t === 'pele') ? 'pele' : 'corpo';
+    mostraO(lst, txt);
+    return true;
+  }
+
+  /* ---- ficha completa: "Me explica este relógio / creme / body splash" (16/12/2026) ---- */
+  var VOLTA = '<button type="button" class="lbcn-v" data-a="volta"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Voltar à conversa</button>';
+  function abreDetO(id) {
+    var x = OPOR[id], el = EL.querySelector('.lbcn-d'); if (!x) return;
+    uso('con_ficha_o'); memPoe('viuo', id);
+    el.hidden = false; el.scrollTop = 0;
+    el.innerHTML = VOLTA + '<p class="lbcn-car">Buscando tudo o que a loja escreveu sobre ' + (x.t === 'relogio' ? 'este relógio' : 'ele') + '…</p>';
+    carregaOD(id, function (k) { if (el.hidden) return; el.innerHTML = fichaO(x, k || {}); el.scrollTop = 0; });
+  }
+  function pars(a) { return (typeof a === 'string' ? [a] : a || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); }
+  function kvs(a) { return '<dl class="lbcn-fx">' + (a || []).map(function (k) { return k[0] ? '<dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd>' : '<dd class="lbcn-fx1">' + esc(k[1]) + '</dd>'; }).join('') + '</dl>'; }
+  function vsLista(a) { return (a || []).length ? '<ul class="lbcn-vs">' + a.map(function (v) { var t = typeof v === 'string' ? v : (v[0] ? v[0] + ' ' : '') + v[1], i = t.indexOf('. '); return '<li>' + (i > 0 && i < 60 ? '<b>' + esc(t.slice(0, i)) + '.</b> ' + esc(t.slice(i + 2)) : esc(t)) + '</li>'; }).join('') + '</ul>' : ''; }
+  function faqH(a) { return (a || []).map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join(''); }
+  function numerosRel(x) {                         // o relógio em números, cada número com o que ele quer dizer
+    var T = [];
+    if (x.diam) T.push([num(x.diam), 'mm', 'Diâmetro', x.diam <= 38 ? 'discreto e clássico' : x.diam < 42 ? 'o tamanho mais versátil' : 'presença no pulso']);
+    if (x.esp) T.push([num(x.esp), 'mm', 'Espessura', x.esp <= 11 ? 'fino: passa por baixo do punho da camisa' : x.esp <= 13 ? 'na medida para o dia a dia' : 'robusto, de presença']);
+    if (x.l2l) T.push([num(x.l2l), 'mm', 'Ponta a ponta', 'é o que diz se ele cabe no pulso']);
+    if (x.agua) T.push([x.agua, 'm', 'Resistência à água', x.agua >= 200 ? 'mergulho livre, snorkel e mar' : x.agua >= 100 ? 'natação, praia e piscina' : x.agua >= 50 ? 'chuva e banho rápido' : 'chuva e respingos']);
+    if (x.res) T.push([x.res, 'h', 'Reserva de marcha', 'tempo que ele fica fora do pulso e continua andando']);
+    if (x.freq) T.push([Math.round(x.freq / 3600), '/s', 'Batidas', num(x.freq).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' por hora: o ponteiro de segundos desliza']);
+    if (x.peso) T.push([x.peso, 'g', 'Peso', x.peso <= 100 ? 'leve no pulso' : 'peso de relógio robusto']);
+    return T.length ? '<div class="lbcn-nr">' + T.map(function (t) { return '<div><b>' + esc(t[0]) + '<small>' + t[1] + '</small></b><span>' + t[2] + '</span><em>' + esc(t[3]) + '</em></div>'; }).join('') + '</div>' : '';
+  }
+  function pulsoH(x) {
+    var cm = pulsoCm(), en = encaixe(x, cm);
+    return '<div class="lbcn-pw" data-oid="' + x.i + '">' + (en ? '<p><b>' + ENC[en][0] + '.</b> Com ' + num(cm, 1) + ' cm de pulso, ' + ENC[en][1] + '.</p>' : '<p>Me diga a medida do seu pulso que eu digo como ele fica em você (meça com uma fita ou um barbante, logo acima do osso do punho).</p>') +
+      '<div class="lbcn-pwf"><input type="number" inputmode="decimal" min="12" max="24" step="0.5" aria-label="Medida do pulso em centímetros" placeholder="' + (cm ? num(cm, 1) : 'Ex.: 17') + '"><span>cm</span><button type="button" data-a="pulso">' + (cm ? 'Trocar' : 'Ver no meu pulso') + '</button></div>' +
+      '<p class="lbcn-mi">A medida fica guardada só neste aparelho e vale para todos os relógios do site.</p></div>';
+  }
+  function semelhantes(x) {                        // com a mesma proposta: mesmo tipo de relógio, ocasiões parecidas e preço por perto
+    var l = OUT.itens.filter(function (y) { return y.t === x.t && y.i !== x.i; }).map(function (y) {
+      var sc = 0, k;
+      if (x.t === 'relogio') { for (k = 0; k < (x.ct || '').length; k++) if ((y.ct || '').indexOf(x.ct[k]) >= 0) sc += 3; for (k = 0; k < (x.oi || '').length; k++) if ((y.oi || '').indexOf(x.oi[k]) >= 0) sc += 1; if (y.mov === x.mov) sc += 1; }
+      else { var a = estiloDe(x), b = estiloDe(y); for (k in a) if (b[k]) sc += Math.min(a[k], b[k]); if (y.m === x.m) sc += 1; }
+      sc -= Math.abs(Math.log((y.p || 1) / (x.p || 1)));
+      return [sc, y];
+    }).filter(function (z) { return z[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; });
+    return l.slice(0, 3).map(function (z) { return z[1]; });
+  }
+  function fichaO(x, k) {
+    var rel = x.t === 'relogio', cp = x.t === 'creme' || x.t === 'body', pr = rel ? 'o relógio' : x.t === 'body' ? 'o body splash' : x.t === 'pele' ? 'o produto' : 'o creme';
+    var h = VOLTA + '<article class="lbcn-e lbcn-eo" data-oid="' + x.i + '"><div class="lbcn-ef"><img src="' + esc(fotoO(x, '600x700')) + '" alt="' + esc(x.n) + '"></div>' +
+      '<span class="lbcn-rm">' + esc(x.m) + ' · ' + OTIPO[x.t].toLowerCase() + (rel && x.orig ? ' · ' + (x.orig === 'suico' ? 'suíço' : 'japonês') : '') + '</span><h3>' + esc(nomeO(x)) + '</h3>' +
+      (x.sub ? '<p class="lbcn-es">' + esc(x.sub) + '</p>' : '') +
+      (rel ? '<p class="lbcn-rb">' + esc(linhaRel(x)) + '</p>' : '') +
+      '<div class="lbcn-ra"><button type="button" class="lbcn-add" data-a="addo" data-s="' + x.i + '">Adicionar à sacola · ' + brl(x.p) + '</button></div>' +
+      (rel && x.vd ? '<button type="button" class="lbcn-vid" data-a="ovid" data-id="' + x.i + '" data-vd="' + esc(x.vd) + '"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>Ver em vídeo' + (x.vt ? ' · ' + x.vt + ' s' : '') + '</button>' : '');
+    h += bloco('Em poucas palavras', pars((k.ab || []).slice(0, 1)) + (k.resumo ? pars(k.resumo) : ''));
+    if (rel) {
+      h += bloco('O relógio em números', numerosRel(x) + (x.mov ? '<p class="lbcn-mi"><b>' + MOVN[x.mov] + ':</b> ' + MOVX[x.mov] + '.' + (VIDRO[x.vidro] ? ' <b>Vidro ' + VIDRO[x.vidro][0].toLowerCase() + ':</b> ' + VIDRO[x.vidro][1] + '.' : '') + (x.pul ? ' <b>Pulseira:</b> ' + PULN[x.pul] + '.' : '') + '</p>' : ''));
+      h += bloco('No seu pulso', pulsoH(x));
+      h += bloco('Destaques', (k.dest || []).length ? '<ul class="lbcn-dl">' + k.dest.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '');
+      (k.des || []).forEach(function (s) { h += bloco(esc(s[0]), pars(s[1])); });
+      h += bloco(esc(k.dossieT || 'A história do modelo'), pars(k.dossie));
+      var fe = k.feito || [], lead = fe.filter(function (f) { return /^Feito para/i.test(f[0]); })[0], ocs = fe.filter(function (f) { return f !== lead; });
+      h += bloco('Feito para quê e onde usar', (lead ? '<p><b>' + esc(lead[0]) + '</b> ' + esc(lead[1]) + '</p>' : '') + (ocs.length ? '<ul class="lbcn-oc">' + ocs.map(function (o) { return '<li class="' + (/^Ideal/i.test(o[0]) ? 'lbcn-oci' : '') + '"><b>' + esc(o[0]) + '</b> ' + esc(o[1]) + '</li>'; }).join('') + '</ul>' : ''));
+      if (k.marca) h += bloco(esc(k.marca.t), pars(k.marca.p) + '<ol class="lbcn-tl">' + (k.marca.l || []).map(function (m) { return '<li><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></li>'; }).join('') + '</ol>');
+    } else {
+      h += bloco('Como é o cheiro', pars(k.sens));
+      var cam = '', ns = k.notas || [], rot = [['topo|sa[íi]da', 0], ['cora', 1], ['fundo|base', 2]];
+      ns.forEach(function (c) {
+        var lb = c[0] || 'Notas', ci = -1; rot.forEach(function (r) { if (new RegExp(r[0], 'i').test(lb)) ci = r[1]; });
+        var notas = c[1].split(/,\s*|\s+e\s+/).map(function (n) { return n.trim(); }).filter(Boolean);
+        cam += '<div class="lbcn-ca"><h5>' + (ci >= 0 ? CAMADA[ci][0] + ' <small>' + CAMADA[ci][1] + '</small>' : 'As notas') + '</h5><dl>' + notas.slice(0, 6).map(function (n) { var q = nota(n); return '<dt>' + esc(n.charAt(0).toUpperCase() + n.slice(1)) + '</dt><dd>' + esc(q ? q[1] : 'entra para dar nuance ao conjunto') + '.</dd>'; }).join('') + '</dl></div>';
+      });
+      h += bloco('As notas e o papel de cada uma', cam);
+      if (cp) { var es = estiloDe(x), fk = Object.keys(es).sort(function (a, b) { return es[b] - es[a]; }).slice(0, 3).filter(function (f) { return ESTK[f]; }); h += bloco('O estilo', fk.length ? '<p class="lbcn-es">' + esc(fk.map(function (f) { return ESTK[f][1]; }).join(' · ')) + '</p><p>' + esc(ESTK[fk[0]][4]) + '</p>' : ''); }
+      h += bloco('Benefícios', (k.ben || []).length ? '<ul class="lbcn-dl">' + k.ben.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '');
+      h += bloco('Ingredientes principais', (k.ing || []).length ? '<ul class="lbcn-dl">' + k.ing.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '');
+      h += bloco('Como usar', pars(k.uso) + (cp ? '<p class="lbcn-ci"><b>O truque das camadas.</b> ' + (x.t === 'creme' ? 'O creme hidrata e prepara a pele: passe depois do banho, espere absorver e finalize com o perfume. A pele hidratada segura melhor a fragrância.' : 'O body splash é leve: use à vontade depois do banho e ao longo do dia. Para durar mais, passe antes um creme da mesma linha e finalize com o perfume.') + '</p>' : ''));
+      if (cp) {
+        var pfs = (x.perf || []).map(function (i) { return POR[i]; }).filter(Boolean), par = (x.par || []).map(function (i) { return OPOR[i]; }).filter(Boolean);
+        h += bloco('Monte o conjunto', pfs.length || par.length ? '<p>O mesmo cheiro em mais de um formato faz a fragrância durar mais e ficar mais presente: ' + (x.t === 'creme' ? 'o creme prepara a pele' : 'o body splash refresca') + ' e o perfume finaliza.</p>' + mini(pfs.concat(par)) : '');
+        var lm = k.lembra;
+        h += bloco('Na mesma pegada de', lm ? '<p>Quem gosta do <b>' + esc(lm.n) + '</b>' + (lm.m ? ', da ' + esc(lm.m) + ',' : '') + ' costuma gostar ' + (x.t === 'body' ? 'deste body splash' : 'deste creme') + '.</p>' + pars(k.lembraP) +
+          (lm.i && POR[lm.i] ? '<p class="lbcn-mi">O ' + esc(lm.n) + ' também está na loja:</p>' + mini([POR[lm.i]]) : '') +
+          (lm.u ? '<p class="lbcn-mi"><a href="' + esc(lm.u) + '">Ver todos os perfumes parecidos com o ' + esc(lm.n) + '</a></p>' : '') : '');
+      }
+    }
+    h += bloco('Para quem é', pars(k.quem) || (x.quem ? '<p>' + esc(x.quem.charAt(0).toUpperCase() + x.quem.slice(1)) + '.</p>' : ''));
+    h += bloco('Você sabia?', vsLista(k.vs));
+    if (!rel) h += bloco(k.casaT ? 'A ' + esc(k.casaT) : 'A casa ' + esc(x.m), pars(k.casa) || (k.casa1 ? '<p>' + esc(k.casa1) + '</p>' : ''));
+    if (!rel && k.marca) h += bloco(esc(k.marca.t), pars(k.marca.p) + '<ol class="lbcn-tl">' + (k.marca.l || []).map(function (m) { return '<li><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></li>'; }).join('') + '</ol>');
+    h += bloco('Ficha técnica', (k.ficha || []).length ? '<details' + (rel ? '' : ' open') + '><summary>' + (rel ? 'Ver a ficha completa' : 'Ver os detalhes') + '</summary>' + kvs(k.ficha) + '</details>' : '');
+    h += bloco('Perguntas frequentes', faqH(k.faq));
+    var sm = OUT ? semelhantes(x) : [];
+    h += bloco(rel ? 'Com a mesma proposta' : 'Você também pode gostar', sm.length ? mini(sm) + (rel ? '<div class="lbcn-o"><button type="button" data-a="ocmp" data-ids="' + [x.i].concat(sm.slice(0, 2).map(function (q) { return q.i; })).join(',') + '">Comparar com estes lado a lado</button></div>' : '') : '');
+    if (iaLigada() && IA_OUT) h += '<form class="lbcn-pf" data-id="' + x.i + '"><label for="lbcnpf' + x.i + '">Ficou alguma dúvida sobre ' + pr + '?</label><div><input id="lbcnpf' + x.i + '" type="text" autocomplete="off" enterkeyhint="send" placeholder="' + (rel ? 'Ex.: dá para nadar com ele?' : 'Ex.: dura quanto tempo na pele?') + '"><button type="submit" aria-label="Perguntar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div></form>';
+    h += '<p class="lbcn-fo"><a href="' + esc(x.u) + '">Abrir a página ' + (rel ? 'do relógio' : x.t === 'body' ? 'do body splash' : 'do produto') + '</a></p></article>';
+    return h;
+  }
+  function videoO(bt) {                            // o vídeo do relógio (o mesmo da página dele), só quando o cliente toca
+    var id = bt.getAttribute('data-id'), vd = bt.getAttribute('data-vd'), u = 'https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@' + vd + '/v/' + id;
+    var v = d.createElement('video'); v.className = 'lbcn-vv'; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.poster = u + '.jpg'; v.src = u + '.mp4';
+    v.onerror = function () { if (v.src.indexOf('//cdn.') > 0) v.src = v.src.replace('//cdn.', '//fastly.'); };
+    bt.parentNode.replaceChild(v, bt); uso('con_video_o');
+    try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  }
+  function comparaO(ids) {                         // relógios lado a lado
+    var xs = ids.map(function (i) { return OPOR[i]; }).filter(function (x) { return x && x.t === 'relogio'; }).slice(0, 3), n = xs.length;
+    if (n < 2) { diz('<p>Para comparar, escolha pelo menos dois relógios.</p>'); return; }
+    var cm = pulsoCm(), lin = [
+      ['Movimento', function (x) { return MOVN[x.mov] || '—'; }], ['Diâmetro', function (x) { return x.diam ? num(x.diam) + ' mm' : '—'; }], ['Espessura', function (x) { return x.esp ? num(x.esp) + ' mm' : '—'; }],
+      ['Água', function (x) { return x.agua ? x.agua + ' m' : '—'; }], ['Vidro', function (x) { return VIDRO[x.vidro] ? VIDRO[x.vidro][0] : '—'; }], ['Reserva de marcha', function (x) { return x.res ? x.res + ' horas' : (x.mov === 'auto' ? '—' : 'não precisa'); }],
+      ['Pulseira', function (x) { return PULN[x.pul] || '—'; }], ['Ideal para', function (x) { return (x.oi || '').split('').map(function (c) { return OCN[c]; }).filter(Boolean).join(', ') || '—'; }]];
+    if (cm) lin.push(['No seu pulso', function (x) { var e = encaixe(x, cm); return e ? ENC[e][0].replace(' no seu pulso', '') : '—'; }]);
+    var h = '<div class="lbcn-cmp" style="--n:' + n + '"><p class="lbcn-cmk">Lado a lado</p><div class="lbcn-cg">';
+    xs.forEach(function (x) { h += '<div class="lbcn-ch"><a href="' + esc(x.u) + '"><img loading="lazy" src="' + esc(fotoO(x, '200x200')) + '" alt=""></a><span class="lbcn-rm">' + esc(x.m) + '</span><b>' + esc(nomeO(x).replace(/\s+(Autom[áa]tico|Quartzo|Solar|Cron[óo]grafo|\d+[,.]?\d*\s?mm)\b.*$/i, '') || nomeO(x)) + '</b></div>'; });
+    lin.forEach(function (l) { h += '<p class="lbcn-cl">' + l[0] + '</p>' + xs.map(function (x) { return '<div class="lbcn-cc lbcn-ct">' + esc(l[1](x)) + '</div>'; }).join(''); });
+    h += xs.map(function (x) { return '<div class="lbcn-cb" data-oid="' + x.i + '"><span><b>' + brl(x.p) + '</b></span><button type="button" class="lbcn-add" data-a="addo" data-s="' + x.i + '">Adicionar</button></div>'; }).join('');
+    h += '</div>';
+    var ag = xs.slice().sort(function (a, b) { return (b.agua || 0) - (a.agua || 0); })[0], fi = xs.filter(function (x) { return x.esp; }).sort(function (a, b) { return a.esp - b.esp; })[0];
+    var dica = [];
+    if (ag && ag.agua >= 200) dica.push('Para água e aventura, o ' + esc(curtoO(ag).split(' ').slice(0, 3).join(' ')) + ' (' + ag.agua + ' m).');
+    if (fi && fi.esp <= 12) dica.push('Para usar com camisa social, o ' + esc(curtoO(fi).split(' ').slice(0, 3).join(' ')) + ', o mais fino (' + num(fi.esp) + ' mm).');
+    if (dica.length) h += '<p class="lbcn-cr">' + dica.join(' ') + '</p>';
+    h += '</div>';
+    diz(h); uso('con_cmp_o');
+  }
+
 
   /* ---------------- PRESENTE DE NATAL COMPLETO (06/12/2026) ----------------
      De 15/11 a 24/12: "Presente de Natal" no menu. Indica (fluxo do presente), mostra se chega antes do Natal pelo CEP
@@ -1638,6 +1900,7 @@
       if (iaLigada()) { EL.querySelector('.lbcn-pv').hidden = false; EL.querySelector('.lbcn-f input').placeholder = EL.querySelector('.lbcn-f.lbcam-on') ? 'Escreva, fale ou fotografe' : EL.querySelector('.lbcn-f.lbmic-on') ? 'Escreva ou fale sua pergunta' : 'Pergunte o que quiser sobre perfumes'; }
       var cb = EL.querySelector('.lbcn-f .lbcam'); if (cb) cb.hidden = !iaLigada();
       var vazio = !CONV.querySelector('.lbcn-u') && !CONV.querySelector('.lbcn-rl');
+      if (arg.id && arg.o) { if (vazio) { CONV.innerHTML = ''; inicio(); } carregaOutros(function () { if (OPOR[arg.id]) abreDetO(String(arg.id)); else diz('<p>Não achei a ficha deste produto agora. Tente de novo em instantes.</p>'); }); return; }
       if (arg.id && POR[arg.id]) { if (vazio) { CONV.innerHTML = ''; inicio(); } abreDet(String(arg.id)); return; }
       if (arg.texto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; eu(arg.texto); livre(arg.texto); return; }
       if (arg.foto) { voltar(); if (vazio) CONV.innerHTML = ''; E = novo(); LISTA = []; fotoFrasco(arg.foto); return; }

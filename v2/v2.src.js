@@ -141,12 +141,17 @@
     if (d.getElementById('lbconPP') || !d.body || !d.body.classList.contains('pagina-produto')) return;
     var h = d.querySelector('#corpo .principal h1.nome-produto'), box = d.querySelector('#corpo .principal .info-principal-produto');
     var fav = d.querySelector('a[href*="/conta/favorito/"][href$="/adicionar"]'), id = fav && (fav.getAttribute('href').match(/favorito\/(\d+)\//) || [])[1];
-    if (!h || !box || !id || !/^\s*Perfume/i.test(h.textContent || '')) return;
+    /* 16/12/2026: também nos relógios, cremes, body splash e skincare (a ficha completa vem de concierge/o/<id>.json) */
+    var nm = (h && h.textContent || '').replace(/\s+/g, ' ').trim();
+    var tipo = /^Perfume/i.test(nm) ? 'p' : /^Rel[óo]gio/i.test(nm) ? 'rel' : /^Body Splash|^Body Mist/i.test(nm) ? 'body' : /^(Creme (Hidratante|Corporal)|Lo[çc][ãa]o)/i.test(nm) ? 'creme' : /^(Creme Facial|T[ôo]nico|M[áa]scara Facial|Patch|Medicube)/i.test(nm) ? 'pele' : '';
+    if (!h || !box || !id || !tipo) return;
     var mt = d.querySelector('meta[name="twitter:data2"]'); if (mt && /indispon/i.test(mt.getAttribute('content') || '')) return;   // esgotado: no lugar entra "na mesma pegada"
+    var TX = { p: ['Me explica este perfume', 'notas, quando usar e quantas borrifadas'], rel: ['Me explica este relógio', 'em números, no seu pulso, onde usar e a história'],
+      body: ['Me explica este body splash', 'notas, como usar e o perfume da mesma fragrância'], creme: ['Me explica este creme', 'notas, como usar e o perfume da mesma fragrância'], pele: ['Me explica este cuidado', 'ativos, benefícios e como usar'] }[tipo];
     var b = d.createElement('button'); b.type = 'button'; b.id = 'lbconPP';
-    b.innerHTML = ICO.entender + '<span><b>Me explica este perfume</b><small>notas, quando usar e quantas borrifadas</small></span>';
+    b.innerHTML = ICO.entender + '<span><b>' + TX[0] + '</b><small>' + TX[1] + '</small></span>';
     box.appendChild(b);
-    b.addEventListener('click', function () { uso('pp_toque'); concierge({ id: id }); });
+    b.addEventListener('click', function () { uso('pp_toque' + (tipo === 'p' ? '' : ':' + tipo)); concierge(tipo === 'p' ? { id: id } : { id: id, o: 1 }); });
   }
   /* ---------- "EU USO O X" NA BUSCA (06/12/2026) ----------
      O cliente digita um perfume famoso na busca do site e vê, junto das sugestões, os perfumes da loja que a comunidade acha

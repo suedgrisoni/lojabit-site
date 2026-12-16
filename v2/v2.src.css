@@ -503,3 +503,55 @@
   @@ #lbkh .lbkh-nav button:hover { border-color: var(--v2-ink); background: #FFF; color: var(--v2-ink) }
   @@ .lbkp { max-width: 440px }
 }
+
+/* ---------- CONCIERGE: relógios, cremes e body splash (16/12/2026) ----------
+   Ficha completa ("Me explica"), o relógio em números, no seu pulso, vídeo, linha do tempo da marca, ocasiões e ficha técnica. */
+@@ #lbcon .lbcn-eo .lbcn-ra { margin-top: 4px }
+@@ #lbcon .lbcn-eo > .lbcn-rb { margin: 0; font: 500 13px/1.4 var(--v2-sans); letter-spacing: .02em; color: #4A443C }
+@@ #lbcon .lbcn-pu { grid-column: 1 / -1; margin: 0; padding: 7px 10px; border-radius: 10px; background: rgba(169, 132, 69, .1); font: 400 12.5px/1.4 var(--v2-sans); color: #4A443C }
+@@ #lbcon .lbcn-pu b { font-weight: 600; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-vid { display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; min-height: 44px; margin-top: 2px; padding: 0 18px; border: 1px solid #14120F; border-radius: 22px; background: #fff; color: #14120F; font: 500 13.5px var(--v2-sans); cursor: pointer }
+@@ #lbcon .lbcn-vid:hover, @@ #lbcon .lbcn-vid:focus-visible { background: #14120F; color: #fff }
+@@ #lbcon .lbcn-vv { display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; margin: 4px auto 0; border-radius: 14px; background: #0C0B0A; object-fit: cover }
+@@ #lbcon .lbcn-nr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+@@ #lbcon .lbcn-nr > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 12px 11px; background: #fff; border: 1px solid #E2D9C8; border-radius: 12px }
+@@ #lbcon .lbcn-nr b { font: 600 27px/1 var(--v2-serif); color: #14120F }
+@@ #lbcon .lbcn-nr b small { margin-left: 3px; font: 500 12px/1 var(--v2-sans); color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-nr span { margin-top: 3px; font: 500 10px/1.2 var(--v2-sans); letter-spacing: .14em; text-transform: uppercase; color: #6B645A }
+@@ #lbcon .lbcn-nr em { font: 400 12px/1.35 var(--v2-sans); font-style: normal; color: #4A443C }
+@@ #lbcon .lbcn-pw { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: #fff; border: 1px solid #E2D9C8; border-radius: 12px }
+@@ #lbcon .lbcn-pw b { color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-pwf { display: flex; align-items: center; gap: 8px }
+@@ #lbcon .lbcn-pwf input { width: 92px; min-height: 44px; padding: 0 12px; border: 1px solid #D8CDB8; border-radius: 12px; background: #FAF8F4; font: 500 16px var(--v2-sans); color: #14120F }
+@@ #lbcon .lbcn-pwf span { font-size: 13px; color: #5A5349 }
+@@ #lbcon .lbcn-pwf button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #14120F; color: #fff; font: 500 13.5px var(--v2-sans); cursor: pointer }
+@@ #lbcon .lbcn-dl { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none }
+@@ #lbcon .lbcn-dl li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.45; color: #2B2722 }
+@@ #lbcon .lbcn-dl li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--v2-gold) }
+@@ #lbcon .lbcn-oc { display: grid; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none }
+@@ #lbcon .lbcn-oc li { padding: 9px 12px; background: #fff; border: 1px solid #E9E1D2; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #4A443C }
+@@ #lbcon .lbcn-oc li b { display: block; font-weight: 600; color: #14120F }
+@@ #lbcon .lbcn-oc .lbcn-oci { border-color: var(--v2-gold-l); background: #FFFCF5 }
+@@ #lbcon .lbcn-oc .lbcn-oci b { color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-tl { position: relative; display: grid; gap: 10px; margin: 4px 0 0; padding: 0 0 0 18px; list-style: none }
+@@ #lbcon .lbcn-tl::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px; background: var(--v2-gold-l) }
+@@ #lbcon .lbcn-tl li { position: relative; display: flex; flex-direction: column; gap: 1px }
+@@ #lbcon .lbcn-tl li::before { content: ""; position: absolute; left: -18px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #F7F2E8; border: 2px solid var(--v2-gold) }
+@@ #lbcon .lbcn-tl b { font: 600 18px/1.1 var(--v2-serif); color: #14120F }
+@@ #lbcon .lbcn-tl span { font-size: 13px; line-height: 1.45; color: #4A443C }
+@@ #lbcon .lbcn-fx { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 0 12px; margin: 0; padding: 4px 0 10px }
+@@ #lbcon .lbcn-fx dt { padding: 8px 0; border-bottom: 1px solid #EFE8DB; font: 600 12.5px/1.35 var(--v2-sans); color: #14120F }
+@@ #lbcon .lbcn-fx dd { margin: 0; padding: 8px 0; border-bottom: 1px solid #EFE8DB; font-size: 12.5px; line-height: 1.45; color: #4A443C }
+@@ #lbcon .lbcn-fx .lbcn-fx1 { grid-column: 1 / -1 }
+@@ #lbcon .lbcn-eo .lbcn-pp button, @@ #lbcon .lbcn-eo .lbcn-o button { text-align: left }
+@media (min-width: 560px) {
+  @@ #lbcon .lbcn-nr { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@@ #lbcon .lbcn-mn { display: grid; gap: 8px }
+@@ #lbcon .lbcn-mn button { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 76px; padding: 8px 12px 8px 8px; border: 1px solid #E2D9C8; border-radius: 14px; background: #fff; color: #14120F; text-align: left; cursor: pointer; transition: border-color .2s }
+@@ #lbcon .lbcn-mn button:hover, @@ #lbcon .lbcn-mn button:focus-visible { border-color: #14120F }
+@@ #lbcon .lbcn-mn img { width: 64px; height: 64px; object-fit: contain; border-radius: 10px; background: var(--v2-stone); mix-blend-mode: multiply }
+@@ #lbcon .lbcn-mn span { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+@@ #lbcon .lbcn-mn small { font: 500 10px/1.2 var(--v2-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--v2-gold-d) }
+@@ #lbcon .lbcn-mn b { font: 600 17px/1.15 var(--v2-serif); color: #14120F }
+@@ #lbcon .lbcn-mn em { font: 400 12px/1.3 var(--v2-sans); font-style: normal; color: #5A5349 }
