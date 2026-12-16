@@ -199,6 +199,9 @@ CATEGORIAS_OUTROS = (   # (categoria, palavra no tipo de produto do site, começ
     ('hidratante', r'hidratante|creme|locao', r'(creme|locao|hidratante|manteiga|oleo corporal)\b'),
 )
 ML_MIN_FRASCO = 40      # tamanho mínimo para chamar de frasco (5, 10 e 30 ml são decants)
+# categoria do Google usada quando o feed do site não traz nenhuma (201 relógios; 567 cuidados com a pele; 479 perfumes)
+GOOGLE_OUTROS = {'relogio': '201', 'hidratante': '567', 'skincare': '567', 'bodysplash': CATEGORIA_GOOGLE,
+                 'kit': CATEGORIA_GOOGLE, 'perfume': CATEGORIA_GOOGLE}
 
 
 def sem_acento(s):
@@ -304,9 +307,11 @@ def linhas_outros(outros):
             'link': link_meta(d['link']),
             'image_link': d['img'],
             'additional_image_link': ','.join(u for u in d['extras'] if u != d['img']),
-            'brand': d['marca'] or 'LOJABIT', 'google_product_category': d['gpc'],
+            'brand': d['marca'] or 'LOJABIT', 'google_product_category': d['gpc'] or GOOGLE_OUTROS.get(d['cat'], ''),
             'size': d['tam'],
-            'custom_label_0': d['cat'], 'custom_label_1': d['familia'] if d['familia'] != 'outro' else '',
+            # a família (nicho/arabe/grife) só vai no perfume: assim kit e body splash não entram nos conjuntos
+            # das lojas que filtram só pelo custom_label_1
+            'custom_label_0': d['cat'], 'custom_label_1': d['familia'] if d['cat'] == 'perfume' else '',
             'custom_label_2': d['genero'], 'custom_label_3': 'lojas2026', 'disabled_capabilities': "['da']",
         })
     return linhas
