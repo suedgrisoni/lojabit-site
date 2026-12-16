@@ -1,11 +1,19 @@
 {
- "quando": "2026-12-15 14:09 UTC",
+ "quando": "2026-12-16 00:36 UTC",
  "perfumes": 643,
- "itens_no_feed": 2333,
+ "itens_no_feed": 2334,
  "decants": 1872,
- "frascos": 461,
+ "frascos": 462,
  "antigos_escondidos": 643,
- "fotos_geradas_agora": 0,
+ "fotos_geradas_agora": 1,
  "sem_foto_ainda": 0,
+ "mais_vendidos": {
+  "maisvendido-arabe-feminino": 10,
+  "maisvendido-arabe-masculino": 10,
+  "maisvendido-grife-feminino": 10,
+  "maisvendido-grife-masculino": 10,
+  "maisvendido-nicho": 20
+ },
+ "mais_vendidos_lido_em": "2026-12-15",
  "erros": []
 }
