@@ -1,7 +1,8 @@
 {
-"data": "2026-12-15 03:50",
+"data": "2026-12-16 03:50",
 "paginas": 1155,
 "problemas": {
+"https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)": "erro",
 "https://www.lojabit.com/body-splash-armaf-i-am-legacy-250ml | link na descrição para produto fora do ar: /perfume-de-nicho-creed-aventus-cologne (o site leva para /creed)": "aviso",
 "https://www.lojabit.com/body-splash-armaf-i-am-velvet-mirage-250ml | link quebrado na descrição: /perfume-de-nicho-parfums-de-marly-valaya": "erro",
 "https://www.lojabit.com/creme-hidratante-ard-al-zaafaran-asad-280g | página responde 404": "erro",
@@ -17,6 +18,9 @@
 "https://www.lojabit.com/perfume-creed-absolu-aventus-2023-75ml-creed-eau-de-parfum | link na descrição para produto fora do ar: /perfume-arabe-club-de-nuit-precieux-55ml-armaf-extrait-de-parfum (o site leva para /armaf)": "aviso",
 "https://www.lojabit.com/perfume-de-nicho-initio-cant-get-enough | link na descrição para produto fora do ar: /perfume-de-nicho-bdk-parfums-impadia (o site leva para /bdk-parfums-paris)": "aviso",
 "https://www.lojabit.com/perfume-importado-dolce-gabbana-light-blue-pour-homme | link na descrição para produto fora do ar: /perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum (o site leva para /afnan)": "aviso",
-"https://www.lojabit.com/perfume-importado-mugler-alien-man | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)": "aviso"
+"https://www.lojabit.com/perfume-importado-giorgio-armani-acqua-di-gio-profondo-eau-de-parfum | página responde 404": "erro",
+"https://www.lojabit.com/perfume-importado-mugler-alien-man | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)": "aviso",
+"https://www.lojabit.com/perfume-importado-yves-saint-laurent-y | página responde 404": "erro",
+"https://www.lojabit.com/relogio-masculino-tissot-prx-powermatic-80-automatico-azul-gelo-t137-407-11-351-00 | página responde 404": "erro"
 }
 }
