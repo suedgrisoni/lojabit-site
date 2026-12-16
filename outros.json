@@ -1,0 +1,1634 @@
+{
+ "o_que_e": "o que o feed.csv tem além dos perfumes com decant, e o que ficou de fora",
+ "frascos_avulsos": [
+  {
+   "id": "25DVYRQB8-80ml",
+   "titulo_do_site": "Perfume Árabe Zakat World Cup VIP 80ml EDP – Perfume da Copa do Mundo",
+   "perfume": "Zakat World Cup VIP EDP – Perfume da Copa do Mundo",
+   "ml": 80,
+   "familia": "arabe",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "2BRH5WCCM-100ml",
+   "titulo_do_site": "Perfume Importado Dior J'adore 100ml Eau de Parfum",
+   "perfume": "Dior J'adore Eau de Parfum",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "feminino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "7BYFZSRL8-100ml",
+   "titulo_do_site": "Perfume Importado New Brand Rich 100ml Eau de Parfum",
+   "perfume": "New Brand Rich Eau de Parfum",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "feminino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "8XFSRKUCK-100ml",
+   "titulo_do_site": "Perfume Importado New Brand Cool Woman 100ml Eau de Parfum",
+   "perfume": "New Brand Cool Woman Eau de Parfum",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "feminino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "A8YB6VK59-100ml",
+   "titulo_do_site": "Perfume Importado New Brand GT for Men 100ml Eau de Toilette",
+   "perfume": "New Brand GT for Men Eau de Toilette",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AJFCTJ8EN-60ml",
+   "titulo_do_site": "Perfume Importado Gabriela Sabatini 60ml Eau de Toilette",
+   "perfume": "Gabriela Sabatini Eau de Toilette",
+   "ml": 60,
+   "familia": "grife",
+   "genero": "feminino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "BN7V22CCD-100ml",
+   "titulo_do_site": "Perfume Importado New Brand 4 Men 100ml Eau de Toilette",
+   "perfume": "New Brand 4 Men Eau de Toilette",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "DEDJXZ9K7-100ml",
+   "titulo_do_site": "Perfume Importado Linn Young Last Frontier 100ml Eau de Toilette",
+   "perfume": "Linn Young Last Frontier Eau de Toilette",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "FL4LSQ4NF-100ml",
+   "titulo_do_site": "Perfume Importado Linn Young Club 420 Pink 100ml Eau de Parfum",
+   "perfume": "Linn Young Club 420 Pink Eau de Parfum",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "feminino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "FX2LH3BTV-100ml",
+   "titulo_do_site": "Perfume Importado Adidas UEFA Best of The Best 100ml Eau de Toilette",
+   "perfume": "Adidas UEFA Best of The Best Eau de Toilette",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MWH7TB47Q-80ml",
+   "titulo_do_site": "Perfume Árabe Zakat World Cup 80ml EDP – Perfume da Copa do Mundo",
+   "perfume": "Zakat World Cup EDP – Perfume da Copa do Mundo",
+   "ml": 80,
+   "familia": "arabe",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "P6GW4ABB9-100ml",
+   "titulo_do_site": "Perfume Importado Beverly Hills Polo Club For Men Nº 2 100ml Eau de Toilette",
+   "perfume": "Beverly Hills Polo Club For Men Nº 2 Eau de Toilette",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "Q4RYQ96DS-100ml",
+   "titulo_do_site": "Perfume Importado Antonio Banderas The Icon 100ml Eau de Toilette",
+   "perfume": "Antonio Banderas The Icon Eau de Toilette",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "QT4EXNPGV-200ml",
+   "titulo_do_site": "Perfume Importado Davidoff Cool Water 200ml Eau de Toilette",
+   "perfume": "Davidoff Cool Water Eau de Toilette",
+   "ml": 200,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "QZATBLNNE-125ml",
+   "titulo_do_site": "Perfume Importado Davidoff Cool Water 125ml Eau de Toilette",
+   "perfume": "Davidoff Cool Water Eau de Toilette",
+   "ml": 125,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "RC62SSQ7F-100ml",
+   "titulo_do_site": "Perfume Importado Dior Hypnotic Poison 100ml Eau de Toilette",
+   "perfume": "Dior Hypnotic Poison Eau de Toilette",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "feminino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "SSYLLRKE8-150ml",
+   "titulo_do_site": "Perfume Importado Prada Paradigme Refil 150ml Eau de Parfum",
+   "perfume": "Prada Paradigme Refil Eau de Parfum",
+   "ml": 150,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "UHYAK8RGK-90ml",
+   "titulo_do_site": "Perfume Importado Benetton We Are Tribe 90ml Eau de Toilette",
+   "perfume": "Benetton We Are Tribe Eau de Toilette",
+   "ml": 90,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "W4XGZ7Y3S-100ml",
+   "titulo_do_site": "Perfume Importado Antonio Banderas The Icon 100ml Eau de Parfum",
+   "perfume": "Antonio Banderas The Icon Eau de Parfum",
+   "ml": 100,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  },
+  {
+   "id": "X7ZFJH3RV-50ml",
+   "titulo_do_site": "Perfume Importado Antonio Banderas The Icon 50ml Eau de Parfum",
+   "perfume": "Antonio Banderas The Icon Eau de Parfum",
+   "ml": 50,
+   "familia": "grife",
+   "genero": "masculino",
+   "no_feed": true,
+   "no_feed_antigo": true
+  }
+ ],
+ "outros": [
+  {
+   "id": "LERG6VBZK-loja",
+   "titulo": "Body Splash Armaf I Am Celestial 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978850/body-splash-armaf-i-am-celestial-250ml-20e40b70-t7dl5oi2p9.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "G3D7DUEJY-loja",
+   "titulo": "Body Splash Armaf I Am Divine 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978854/body-splash-armaf-i-am-divine-250ml-5f2ceed3-9m9yw24ikb.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "QMDW38MB9-loja",
+   "titulo": "Body Splash Armaf I Am Eba 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978859/body-splash-armaf-i-am-eba-250ml-1d002d1f-55fypbti2v.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "X4TBVGUBX-loja",
+   "titulo": "Body Splash Armaf I Am Enigma 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978867/body-splash-armaf-i-am-enigma-250ml-9b28e8b7-bus6d4irhy.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "ULEPK97C2-loja",
+   "titulo": "Body Splash Armaf I Am Fire 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978873/body-splash-armaf-i-am-fire-250ml-3940a307-1vngtc2dk7.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "JE99C45UA-loja",
+   "titulo": "Body Splash Armaf I Am Frozen Blossom 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978874/body-splash-armaf-i-am-frozen-blossom-250ml-44443fe8-1ek6vl0pb3.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "DNGQ26KZS-loja",
+   "titulo": "Body Splash Armaf I Am Heavenly 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978878/body-splash-armaf-i-am-heavenly-250ml-ac0c015d-966i4pctil.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "3T3NBKSLQ-loja",
+   "titulo": "Body Splash Armaf I Am Kaya 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978881/body-splash-armaf-i-am-kaya-250ml-2ec955fd-xepkcnor7k.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "YJNYKKJTD-loja",
+   "titulo": "Body Splash Armaf I Am Legacy 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978888/body-splash-armaf-i-am-legacy-250ml-863dd992-kks87844db.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "UBQM8TQND-loja",
+   "titulo": "Body Splash Armaf I Am Lyna 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978895/body-splash-armaf-i-am-lyna-250ml-c74941c6-kkj0k0tzlw.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "VZSKYRV8P-loja",
+   "titulo": "Body Splash Armaf I Am Magic 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978901/body-splash-armaf-i-am-magic-250ml-a40490c7-kdrbze0sfw.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "DHAMRV9U5-loja",
+   "titulo": "Body Splash Armaf I Am Selfless 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978921/body-splash-armaf-i-am-selfless-250ml-b8976d7e-t0u2a80ckd.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "Q55VWSA7E-loja",
+   "titulo": "Body Splash Armaf I Am Velvet Mirage 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978923/body-splash-armaf-i-am-velvet-mirage-250ml-89829bc9-jlgpcrznk4.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-FKY9TNWTA-ANGHAM-250ML-loja",
+   "titulo": "Body Splash Lattafa Angham 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Body Splash > Lattafa"
+   ],
+   "preco": 129.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533435/body-splash-lattafa-angham-250ml-10d1e8cc-ljs4mqh88r.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "GQNWBCN4F-loja",
+   "titulo": "Body Splash Lattafa Badee Al Oud Noble Blush 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash > Lattafa",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/397471019/body-splash-lattafa-badee-al-oud-noble-blush-250ml-667d2bc1-csn2nuww0v.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "ARFHTEXB5-loja",
+   "titulo": "Body Splash Lattafa Eclaire 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash > Lattafa",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978840/body-splash-lattafa-eclaire-250ml-b75729fd-bri7yqpsvl.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "GGHU3MY4Q-loja",
+   "titulo": "Body Splash Lattafa Fakhar Rose 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash > Lattafa",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/397476092/body-splash-lattafa-fakhar-rose-250ml-35800af4-kdouzmx5de.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "2UCS9528X-loja",
+   "titulo": "Body Splash Lattafa Haya 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash > Lattafa",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/397469980/body-splash-lattafa-haya-250ml-fc11faea-nyrlra1irm.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "JVTCSLVPT-loja",
+   "titulo": "Body Splash Lattafa Mayar Cherry Intense 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash > Lattafa",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/397475147/body-splash-lattafa-mayar-cherry-intense-250ml-08e6321e-6nunp8ngqh.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "X6SEF7KJL-loja",
+   "titulo": "Body Splash Lattafa Mayar Natural Intense 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash > Lattafa",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/397473691/body-splash-lattafa-mayar-natural-intense-250ml-e9351ff6-lx25dtr2j6.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "CLCVFHVCU-loja",
+   "titulo": "Body Splash Lattafa Yara 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash > Lattafa",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/397471701/body-splash-lattafa-yara-250ml-69570a7b-4g23yj60f6.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "VTDQYBR89-loja",
+   "titulo": "Body Splash Lattafa Yara Tous 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash > Lattafa",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 149.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404978846/body-splash-lattafa-yara-tous-250ml-b08208fe-2vgf3bs9c0.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-RJB7TJ5FB-AMBER-ROMANCE-250ML-loja",
+   "titulo": "Body Splash Victoria's Secret Amber Romance 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Body Splash > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533424/body-splash-victorias-secret-amber-romance-250ml-14b3adc9-9gaeodwcpn.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "SD5X3SGU3-loja",
+   "titulo": "Body Splash Victoria's Secret Bare Vanilla 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Body Splash > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/244832264/body-splash-victorias-secret-bare-vanilla-250ml-aa1825a5-k9wq34pkzf.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "TBPRNVVB3-loja",
+   "titulo": "Body Splash Victoria's Secret Midnight Bloom 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Body Splash > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/399291253/body-splash-victorias-secret-midnight-bloom-250ml-644d2b7f-yc0rnzibkl.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "QZ4RL8UW9-loja",
+   "titulo": "Body Splash Victoria's Secret Pear Glacé 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Body Splash > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/397461866/body-splash-victorias-secret-pear-glace-250ml-8b00fc56-95wjtb6cri.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "UBAEFHFK3-loja",
+   "titulo": "Body Splash Victoria's Secret Strawberries & Champagne 250ml",
+   "categoria": "bodysplash",
+   "tipos_do_site": [
+    "Body Splash",
+    "Body Splash > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/351750321/body-splash-victorias-secret-strawberries-champagne-250ml-5878897d-6xuu9hm0jk.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "DEKA3QLHE-loja",
+   "titulo": "Creme Corporal Mugler Angel Perfumado 200ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Mugler"
+   ],
+   "preco": 1199.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/395104868/creme-corporal-mugler-angel-perfumado-200ml-26aa405d-6m9xz5kt4u.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-CZWT4GAJ2-DIRHAM-WARDI-270G-loja",
+   "titulo": "Creme Hidratante Ard Al Zaafaran Dirham Wardi 270g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Ard Al Zaafaran"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533433/creme-hidratante-ard-al-zaafaran-dirham-wardi-270g-c7f00293-rytix3adhh.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-CZWT4GAJ2-JAZZAB-270G-loja",
+   "titulo": "Creme Hidratante Ard Al Zaafaran Jazzab Gold 270g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Ard Al Zaafaran"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533432/creme-hidratante-ard-al-zaafaran-jazzab-gold-270g-a47e4c77-1iebb94vw0.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-CZWT4GAJ2-MANAAL-270G-loja",
+   "titulo": "Creme Hidratante Ard Al Zaafaran Manaal 270g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Ard Al Zaafaran"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533431/creme-hidratante-ard-al-zaafaran-manaal-270g-c65167e9-6fvxok39qk.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "CR-AAZ-PINK-BLUSH-250G-loja",
+   "titulo": "Creme Hidratante Ard Al Zaafaran Shams Al Emarat Pink Blush 250g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Ard Al Zaafaran"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404600483/creme-hidratante-ard-al-zaafaran-shams-al-emarat-pink-blush-250g-0d399d26-hgt56ltyuo.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "CAEFJUK9S-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Dalila 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/398760429/creme-hidratante-isabelle-la-belle-dalila-200g-82b4e87c-nuxbmmpt82.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "YS2JHWG33-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Fakhar Rose 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/365472969/creme-hidratante-isabelle-la-belle-fakhar-rose-200g-67182470-skgv70smtq.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "43FU98TDE-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Habibi 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/398760854/creme-hidratante-isabelle-la-belle-habibi-200g-a8ebc605-40jrp3mcka.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "M5X2GY2NC-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Hassan Aura 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/365496113/creme-hidratante-isabelle-la-belle-hassan-aura-200g-94a5e830-hptxlzf5kk.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MRXJ7DBBX-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Nice Girl 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/398759072/creme-hidratante-isabelle-la-belle-nice-girl-200g-9ac68a05-4eedvxr2i2.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MX48TYDN4-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Raki 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/398758326/creme-hidratante-isabelle-la-belle-raki-200g-0f61b152-gmalaor9o9.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "Q8FDDF3GU-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Royal Amber 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/398758581/creme-hidratante-isabelle-la-belle-royal-amber-200g-6448d551-0rwyqfd48d.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "P5J9WVLJ4-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Sabah Al Ward 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/365473152/creme-hidratante-isabelle-la-belle-sabah-al-ward-200g-ce91a1f2-q3xj8g7iac.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "LBTB3AC9J-loja",
+   "titulo": "Creme Hidratante Isabelle La Belle Yara 200g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Isabelle La Belle"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/326420903/creme-hidratante-isabelle-la-belle-yara-200g-d7b3ef14-em1w671o08.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-S5FDJYWPB-ATHENA-110G-loja",
+   "titulo": "Creme Hidratante Maison Alhambra Athena 110g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Maison Alhambra"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533426/creme-hidratante-maison-alhambra-athena-110g-6a5698a1-y8dlsfqlh6.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-S5FDJYWPB-LEONIE-110G-loja",
+   "titulo": "Creme Hidratante Maison Alhambra Léonie 110g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Maison Alhambra"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533427/creme-hidratante-maison-alhambra-leonie-110g-bd708918-on5sakha4m.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-S5FDJYWPB-SALVO-110G-loja",
+   "titulo": "Creme Hidratante Maison Alhambra Salvo 110g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Maison Alhambra"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533428/creme-hidratante-maison-alhambra-salvo-110g-8ed7a07e-znje3equ2h.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AEK9BQHZA-loja",
+   "titulo": "Creme Hidratante Maison Alhambra So Candid Pour Homme 110g",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Maison Alhambra"
+   ],
+   "preco": 189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/401028429/creme-hidratante-maison-alhambra-so-candid-pour-homme-110g-4f23e52d-h987zqjt1w.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AmberRomance236ml-loja",
+   "titulo": "Creme Hidratante Victoria's Secret Amber Romance 236ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/37958378/creme-hidratante-victorias-secret-amber-romance-236ml-3f275bc4-cix8sw4v2w.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MP5V99C2Q-loja",
+   "titulo": "Creme Hidratante Victoria's Secret Aqua Kiss 236ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/168180970/creme-hidratante-victorias-secret-aqua-kiss-236ml-b9cd1005-gnk1pvxa2g.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "S52LVWS8T-loja",
+   "titulo": "Creme Hidratante Victoria's Secret Bare Vanilla 236ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/244701939/creme-hidratante-victorias-secret-bare-vanilla-236ml-24aee83f-qw53vet2i3.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "FNQB4WCS7-loja",
+   "titulo": "Creme Hidratante Victoria's Secret Coconut Passion Shimmer 236ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/351290661/creme-hidratante-victorias-secret-coconut-passion-shimmer-236ml-6e93dd02-0t1ciaiahq.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AT6FQBZL9-loja",
+   "titulo": "Creme Hidratante Victoria's Secret Midnight Bloom 236ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/399291339/creme-hidratante-victorias-secret-midnight-bloom-236ml-04b23585-ovc5xgoelr.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "X5Q2NGZF6-loja",
+   "titulo": "Creme Hidratante Victoria's Secret Pear Glacé 236ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/244813532/creme-hidratante-victorias-secret-pear-glace-236ml-cce83b8d-72cf0u1z4s.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "DYBYA995L-loja",
+   "titulo": "Creme Hidratante Victoria's Secret Strawberries & Champagne 236ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/351749865/creme-hidratante-victorias-secret-strawberries-champagne-236ml-dbe79907-zmj2jtjit6.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "VFTS6FZSP-loja",
+   "titulo": "Creme Hidratante Victoria's Secret Temptation 236ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Victoria's Secret"
+   ],
+   "preco": 179.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/244812923/creme-hidratante-victorias-secret-temptation-236ml-87deec5d-snzimcp3st.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "WF35EAHPG-loja",
+   "titulo": "Loção Hidratante Corporal Mugler Angel Perfumada 200ml",
+   "categoria": "hidratante",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Mugler"
+   ],
+   "preco": 629.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/21598565/locao-corporal-mugler-angel-perfumada-200ml-f3ced9e9-53x4urwyf5.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AV-L94ER6TKZ-KIT-loja",
+   "titulo": "Kit Perfume Importado Dolce & Gabbana K Eau de Parfum 100ml com Pós-Barba e Gel de Banho",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Kits de Perfumes > Dolce & Gabbana"
+   ],
+   "preco": 589.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404533436/kit-perfume-importado-dolce-e-gabbana-k-eau-de-parfum-100ml-com-pos-ba-5bf26449-p9cuh8h2t4.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "93652W652-loja",
+   "titulo": "Kit Perfume Árabe French Avenue Aromatix Summer Vibes 5x30ml Extrait de Parfum",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Perfumes Árabes"
+   ],
+   "preco": 589.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403865798/kit-perfume-arabe-french-avenue-aromatix-summer-vibes-5x30ml-380929d5-6cn8e3aigw.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "LFX2D7DY7-loja",
+   "titulo": "Kit Perfume Árabe Lattafa Badee Al Oud Collection 4x25ml Eau de Parfum",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Kits de Perfumes > Lattafa"
+   ],
+   "preco": 339.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/400989318/kit-perfume-arabe-lattafa-badee-al-oud-collection-4x25ml-b4eb9f28-xdnwcg49bb.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "RYCBRPENS-loja",
+   "titulo": "Kit Perfume Árabe Lattafa Badee Al Oud Collection 5x5ml Eau de Parfum",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Perfumes Árabes"
+   ],
+   "preco": 219.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/401048800/kit-perfume-arabe-lattafa-badee-al-oud-collection-5x5ml-6bb5339c-0m6bzst9ro.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "ETQ4YRRMR-loja",
+   "titulo": "Kit Perfume Árabe Lattafa Pride 5x20ml Affection, Tharwah Gold, Breeze e mais",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Perfumes Árabes > Lattafa Pride"
+   ],
+   "preco": 319.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/401976737/kit-perfume-arabe-lattafa-pride-5x20ml-affection-tharwah-gold-breeze-e-599e7161-j859136l3d.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "HA3ZGMTHW-loja",
+   "titulo": "Kit Perfume Árabe Lattafa Pride 5x20ml Eternal Oud, Ishq Al Shuyukh Gold, Artisan Ethnique e mais",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Perfumes Árabes > Lattafa Pride"
+   ],
+   "preco": 319.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/401976769/kit-perfume-arabe-lattafa-pride-5x20ml-eternal-oud-ishq-al-shuyukh-gol-b592e521-w4xqamarb1.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "NTLMAGPG9-loja",
+   "titulo": "Kit Perfume Árabe Lattafa Pride 5x20ml Masa, Art of Arabia III, Brioche Vanille e mais",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Perfumes Árabes > Lattafa Pride"
+   ],
+   "preco": 319.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/401976797/kit-perfume-arabe-lattafa-pride-5x20ml-masa-art-of-arabia-iii-brioche-75fd3965-whtwqfpcp7.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "JF8V2R79H-loja",
+   "titulo": "Kit Perfume Árabe Lattafa Pride 5x20ml Nebras, Art of Universe, Ansaam Gold e mais",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Perfumes Árabes > Lattafa Pride"
+   ],
+   "preco": 319.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/401976864/kit-perfume-arabe-lattafa-pride-5x20ml-nebras-art-of-universe-ansaam-g-5a671804-dcwhih6pyd.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "ORIENTICA-KIT-LUXURY-5X75-loja",
+   "titulo": "Kit Perfume Árabe Orientica Luxury Collection 5x7,5ml Royal Amber, Amber Rouge, Royal Bleu e mais",
+   "categoria": "kit",
+   "tipos_do_site": [
+    "Kits de Perfumes",
+    "Encontre seu Perfume > Presentes de Natal"
+   ],
+   "preco": 419.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404647622/kit-perfume-arabe-orientica-luxury-collection-5x7-5ml-7d3a3a1a-o2iru2yli1.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "2J92YVEVT-loja",
+   "titulo": "Relógio Masculino Citizen Automático 40mm Mostrador Azul NH8350-59L",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Citizen"
+   ],
+   "preco": 1689.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402339518/relogio-masculino-citizen-automatico-nh8350-59l-e859b4ba-q6x6xnpzub.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "4VCMWBURV-loja",
+   "titulo": "Relógio Masculino Citizen Super Titanium Zenshin 60 Automático 40,5mm Mostrador Verde NK5020-58X",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Citizen"
+   ],
+   "preco": 3699.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403410539/relogio-masculino-citizen-super-titanium-zenshin-60-nk5020-58x-92a538a6-0pskunbv33.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "RFASVYZ56-loja",
+   "titulo": "Relógio Masculino Invicta Pro Diver 40mm Automático Mostrador Preto 8926OB",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Invicta"
+   ],
+   "preco": 1889.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402523155/relogio-masculino-invicta-pro-diver-8926ob-cb75de33-szdcqp8j2d.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "2W6LQ4ERP-loja",
+   "titulo": "Relógio Masculino Invicta Pro Diver 43mm Automático Mostrador Azul 9094OBXL",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Invicta"
+   ],
+   "preco": 1889.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402517761/relogio-masculino-invicta-pro-diver-9094obxl-1f588083-s24ommxov1.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "G5PXAFN49-loja",
+   "titulo": "Relógio Masculino Invicta Pro Diver 43mm Automático Mostrador Preto 9403OBXL",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Invicta"
+   ],
+   "preco": 1889.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402517255/relogio-masculino-invicta-pro-diver-9403obxl-91cc090d-4yvc4du6pg.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "DPHQMK5ZE-loja",
+   "titulo": "Relógio Masculino Invicta Pro Diver Automático Bicolor Dourado 40mm Mostrador Preto 8927OB",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Invicta"
+   ],
+   "preco": 1889.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402522968/relogio-masculino-invicta-pro-diver-8927ob-bef6fae3-9fs60hsrfg.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "YUBJ32E24-loja",
+   "titulo": "Relógio Masculino Mido Multifort TV Big Date Automático 40mm Mostrador Azul M049.526.11.041.00",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Mido"
+   ],
+   "preco": 8989.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403369306/relogio-masculino-mido-multifort-tv-big-date-m0495261104100-4352c2d9-5ic8re0lea.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "CNSC7PSLN-loja",
+   "titulo": "Relógio Masculino Orient FAB IV T6 Cronógrafo Automático 40mm Edição Limitada NE8SS001 B2SX-EL",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Orient"
+   ],
+   "preco": 29989.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402526517/relogio-masculino-orient-fab-iv-t6-edicao-limitada-ne8ss001-78746172-crypwdv4fe.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "AVV5H89AP-loja",
+   "titulo": "Relógio Masculino Orient Mako Cronógrafo Solar 42,8mm Mostrador Azul RA-TX0201L10B",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Orient"
+   ],
+   "preco": 2699.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403418231/relogio-masculino-orient-mako-solar-cronografo-ra-tx0201l10b-4c7e753f-8t9oxzvk2k.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "HS632ZDLZ-loja",
+   "titulo": "Relógio Masculino Seiko 5 Automático 38mm Mostrador Prateado SNKK87K1",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Seiko"
+   ],
+   "preco": 1889.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402331960/relogio-masculino-seiko-5-automatico-snkk87k1-a4463927-fbmgrs1uu7.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "SEIKO-HDB002J-loja",
+   "titulo": "Relógio Masculino Seiko 5 Sports Field GMT Automático 39,4mm Mostrador Bege HDB002J",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Seiko"
+   ],
+   "preco": 4989.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404642708/relogio-masculino-seiko-5-sports-field-gmt-automatico-bege-hdb002j-8aed2d56-vwqwqpfrbq.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "ZFTK2QNF2-loja",
+   "titulo": "Relógio Masculino Seiko Cronógrafo Quartzo Panda 41,5mm Mostrador Branco SSB425P1",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Seiko"
+   ],
+   "preco": 2389.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402352749/relogio-masculino-seiko-cronografo-panda-ssb425p1-232e4418-ssbgit8049.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "SEIKO-SRPB41J1-loja",
+   "titulo": "Relógio Masculino Seiko Presage Cocktail Time Blue Moon Automático 40,5mm Mostrador Azul SRPB41J1",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Seiko"
+   ],
+   "preco": 3989.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404620654/relogio-masculino-seiko-presage-cocktail-time-blue-moon-automatico-azu-66d8cdb0-v3cnzv4fmc.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "3XV7SVYXH-loja",
+   "titulo": "Relógio Masculino Seiko Presage Cocktail Time Skydiving Automático 40,5mm Mostrador Azul-Gelo SRPB43J1",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Seiko"
+   ],
+   "preco": 3899.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403425043/relogio-masculino-seiko-presage-cocktail-time-skydiving-srpb43j1-599a22ef-rnmucl0af4.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "SEIKO-HBC006J-loja",
+   "titulo": "Relógio Masculino Seiko Prospex Alpinist Edição Limitada 145 Anos Automático 39,5mm Mostrador Roxo HBC006J",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Seiko"
+   ],
+   "preco": 8989.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405537534/relogio-masculino-seiko-alpinist-edicao-limitada-roxo-hbc006j-57436983-9axl37fx4g.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "SEIKO-SPB515J1-loja",
+   "titulo": "Relógio Masculino Seiko Prospex Speedtimer Automático 39,5mm Mostrador Preto SPB515J1",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Seiko"
+   ],
+   "preco": 7989.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405537530/relogio-masculino-seiko-prospex-speedtimer-automatico-preto-spb515j1-1481b1b2-hyesio50zx.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "SEIKO-HBJ001P1-loja",
+   "titulo": "Relógio Masculino Seiko Prospex Speedtimer Cronógrafo Solar Panda 41,4mm Mostrador Prata HBJ001P1",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Seiko"
+   ],
+   "preco": 5889.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404925563/relogio-masculino-seiko-prospex-speedtimer-cronografo-solar-panda-hbj0-3f6634cd-bc7zgv3cm9.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "LKF6MFW5Y-loja",
+   "titulo": "Relógio Masculino Technos Skydiver Automático 500M Edição Limitada 37,5mm Mostrador Preto - SW2001A/T1P",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Technos"
+   ],
+   "preco": 9899.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403418415/relogio-masculino-technos-skydiver-500m-edicao-limitada-preto-fbbfb3df-ol0iinx71g.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "TIMEX-TW2V22800-loja",
+   "titulo": "Relógio Masculino Timex Expedition North Sierra Quartzo 40mm Mostrador Branco TW2V22800",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Timex"
+   ],
+   "preco": 1189.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404657484/relogio-masculino-timex-expedition-north-sierra-quartzo-branco-tw2v228-8bc6be52-7sbyklo6hc.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "9XE7ZR2TR-loja",
+   "titulo": "Relógio Masculino Timex Q GMT Quartzo 38mm Mostrador Preto Bisel Batman TW2V38100",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Timex"
+   ],
+   "preco": 2289.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/402524740/relogio-masculino-timex-q-gmt-batman-tw2v38100-a6449d13-2q8oacvqh2.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "TISSOT-T1564081135300-loja",
+   "titulo": "Relógio Masculino Tissot Ballade Powermatic 80 COSC Automático 39mm Mostrador Azul-Gelo T156.408.11.353.00",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Tissot"
+   ],
+   "preco": 8899.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404642724/relogio-masculino-tissot-ballade-t156-408-11-353-00-f4267c65-v28jmjernn.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "FNFVYUCX6-loja",
+   "titulo": "Relógio Masculino Tissot Carson Premium Powermatic 80 Automático 40mm Mostrador Azul T122.407.16.043.00",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Tissot"
+   ],
+   "preco": 3489.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403369673/relogio-masculino-tissot-carson-premium-powermatic-80-t1224071604300-0c3df829-q60ffdd5vk.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "4MYN8E7JY-loja",
+   "titulo": "Relógio Masculino Tissot Carson Premium Powermatic 80 Automático 40mm Mostrador Preto T122.407.11.051.00",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Tissot"
+   ],
+   "preco": 3989.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403412257/relogio-masculino-tissot-carson-premium-powermatic-80-t1224071105100-d369cf5a-q1un1msjii.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "9WEUQAKH2-loja",
+   "titulo": "Relógio Masculino Tissot Gentleman Powermatic 80 Silicium Automático 40mm Mostrador Azul T127.407.11.041.00",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Tissot"
+   ],
+   "preco": 6899.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/403368499/relogio-masculino-tissot-gentleman-powermatic-80-silicium-t12740711041-6cf37555-n2iwmehd6e.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "TISSOT-T1374271104100-loja",
+   "titulo": "Relógio Masculino Tissot PRX Cronógrafo Automático 42mm Mostrador Azul T137.427.11.041.00",
+   "categoria": "relogio",
+   "tipos_do_site": [
+    "Relógios",
+    "Relógios > Tissot"
+   ],
+   "preco": 13989.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/404925562/tissot-prx-cronografo-t137-427-11-041-00-azul-48fd2709-a6i135ddn5.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-KOJIC-GEL-MASK-4UN-loja",
+   "titulo": "Medicube Kojic Acid Turmeric Brightening Gel Mask 4 Unidades - Máscara Facial Coreana em Gel com Ácido Kójico",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 299.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405672249/mascara-coreana-medicube-kojic-acid-turmeric-gel-mask-4-unidades-cc0a191c-gurwmmispe.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-KOJIC-CAPSULE-53G-loja",
+   "titulo": "Medicube Kojic Acid Turmeric Vita Capsule Cream 53g - Creme Facial Coreano Clareador com Ácido Kójico",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 319.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405672245/creme-coreano-medicube-kojic-acid-turmeric-vita-capsule-cream-89b55cfd-dly2z8h19n.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-PDRN-EYE-PATCH-60-loja",
+   "titulo": "Medicube PDRN Pink Caffeine Collagen Eye Patch 60 Unidades - Patch para Olhos e Olheiras Coreano",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 369.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405743560/patch-para-olhos-medicube-pdrn-pink-caffeine-collagen-60-unidades-d41d55a6-w6br3mrwds.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-PDRN-CAPSULE-55G-loja",
+   "titulo": "Medicube PDRN Pink Collagen Capsule Cream 55g - Creme Facial Coreano PDRN com Colágeno em Cápsulas",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 319.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405672246/creme-coreano-medicube-pdrn-pink-collagen-capsule-cream-483119c7-ywkk5en4on.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-PDRN-PEPTIDE-MASK-10UN-loja",
+   "titulo": "Medicube PDRN Pink Peptide Serum Mask 10 Unidades - Máscara Facial Coreana PDRN",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 339.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405743559/mascara-coreana-medicube-pdrn-pink-peptide-serum-mask-10-unidades-7094f4d0-5c7v64kxis.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-TXA-CAPSULE-55G-loja",
+   "titulo": "Medicube TXA Niacinamide Capsule Cream 55g - Creme Facial Coreano em Cápsulas com TXA e Niacinamida",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 449.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405672247/creme-coreano-medicube-txa-niacinamide-capsule-cream-9e4e78b2-tc226sozlr.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-PDRN-TONER-PAD-70-loja",
+   "titulo": "Medicube Toner Pad PDRN Pink Collagen Toning Gel 70 Unidades - Tônico Facial em Disco Coreano",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 359.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405672248/tonico-em-disco-coreano-medicube-pdrn-pink-collagen-toner-pad-3dd3ad23-gyqoargs88.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  }
+ ],
+ "fora_do_feed": [],
+ "so_no_feed_antigo": []
+}
