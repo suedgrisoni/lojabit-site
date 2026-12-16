@@ -1,7 +1,11 @@
 # Catálogo das lojas do Facebook, Instagram e WhatsApp (11/12/2026).
 # Várias vezes por dia lê o feed do site (preços, estoque, perfumes novos) e refaz, no ramo "loja":
 #   feed.csv      decants (5/10/30 ml) e frascos lacrados como produtos separados, com a foto certa de cada um;
-#   esconder.csv  tira das lojas os produtos antigos de perfume do catálogo LOJABIT 2022 (os anúncios continuam iguais);
+#                 desde 16/12/2026 também os perfumes vendidos só em frasco, relógios, hidratantes, body splash e kits,
+#                 cada um com a sua categoria no custom_label_0;
+#   esconder.csv  lista dos produtos antigos do catálogo LOJABIT 2022 que já têm produto novo no feed.csv
+#                 (saem das lojas; os anúncios continuam iguais);
+#   outros.json   o que entrou além dos perfumes com decant e o que ficou de fora, com o motivo;
 #   mais_vendidos.json  os mais vendidos de cada família, na ordem "mais vendidos" das páginas do site (15/12/2026).
 #                 Os escolhidos saem no feed.csv com o custom_label_4 preenchido; as categorias "Mais vendidos"
 #                 das lojas são conjuntos da Meta filtrados por esse rótulo.
@@ -50,7 +54,7 @@ jobs:
             "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/loja
           cd /tmp/loja
           git sparse-checkout init --no-cone
-          printf '/fotos.json\n/feed.csv\n/esconder.csv\n/status.json\n/mais_vendidos.json\n/LEIA.md\n' > .git/info/sparse-checkout
+          printf '/fotos.json\n/feed.csv\n/esconder.csv\n/status.json\n/mais_vendidos.json\n/outros.json\n/LEIA.md\n' > .git/info/sparse-checkout
           git checkout -q loja
           # o gerador só precisa saber quais fotos existem: lista os arquivos do ramo sem baixar o conteúdo
           git ls-tree -r --name-only HEAD img > /tmp/fotos-existentes.txt
@@ -64,8 +68,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # --sparse: as fotos antigas não foram baixadas e continuam no ramo como estão
           # só publica se o catálogo mudou de verdade (preço, estoque, produto ou foto nova)
-          if [ -z "$(git status --porcelain -- fotos.json feed.csv esconder.csv mais_vendidos.json)" ] && [ ! -s novas.txt ]; then echo "Nada mudou."; exit 0; fi
-          git add --sparse fotos.json feed.csv esconder.csv status.json mais_vendidos.json
+          if [ -z "$(git status --porcelain -- fotos.json feed.csv esconder.csv mais_vendidos.json outros.json)" ] && [ ! -s novas.txt ]; then echo "Nada mudou."; exit 0; fi
+          git add --sparse fotos.json feed.csv esconder.csv status.json mais_vendidos.json outros.json
           if [ -s novas.txt ]; then xargs -d '\n' git add --sparse -- < novas.txt; fi
           git commit -q -m "Catálogo das lojas: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
           if [ "$RAMO_SAIDA" = "loja" ]; then git push -q origin loja; else git push -q --force origin "HEAD:refs/heads/$RAMO_SAIDA"; fi
