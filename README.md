@@ -375,6 +375,41 @@ o porquê (notas, ocasião, borrifadas, tamanho). Não usa IA ao vivo nem servid
   `api` uma vez (`concierge_baixar.py RAW` + `concierge.py api RAW`).
 - Pendente: IA ao vivo para perguntas livres (2ª etapa).
 
+## Relógios, cremes e body splash no concierge e na busca (16/12/2026)
+
+Pedido do Nevander: "o concierge e a busca do site não estão incluindo os relógios, os hidratantes e os body splashes. Vamos
+fazer todo o trabalho que foi feito nos perfumes para esses produtos também... com todos os detalhes possíveis, chique demais".
+
+- **Dados** (`ferramentas/concierge_outros.py`, chamado pelo `concierge.py atualizar`, 5x ao dia, sem token):
+  - `concierge/outros.json`: cartões de todos os relógios, cremes, body splash e skincare à venda, agora com a ficha dos
+    relógios em números (espessura, ponta a ponta, reserva, batidas, peso, material, funções, cor, vídeo), o "lembra" do
+    body splash e `tg`, as palavras que a pessoa usaria sem saber o nome (mergulho, safira, 40mm, doce, baunilha...).
+  - `concierge/o/<id>.json`: a ficha completa de cada um (o concierge baixa só ao abrir "Me explica"): tudo o que a página
+    escreveu, por assunto (sensação, notas, como usar, ficha técnica, design, dossiê, feito para quê, a marca em N momentos,
+    você sabia, para quem, perguntas frequentes) + o perfume famoso que ele lembra. Frases com réplica/contratipo/inspirado
+    ficam de fora. Produto que sai de venda perde a ficha na rodada seguinte.
+  - `concierge/busca_outros.json` (~24 KB): endereço → [palavras que valem sempre, palavras que só valem com o tipo na busca].
+  - O skincare Medicube (nome começando pela marca) passou a entrar.
+- **Concierge** (`v2/concierge.src.js`): "Relógios" e "Cremes e body splash" na entrada; nome digitado responde na hora
+  ("seiko", "prx", "body splash yara", "creme do yara"); pedido livre ("relógio de mergulho até 3 mil", "body splash doce",
+  "creme de baunilha para ela"); ficha "Me explica" (relógio: em números com o que cada número quer dizer, no seu pulso com a
+  medida do site `lbPulso`, ver em vídeo, destaques, design, dossiê, onde usar, a marca em N momentos, ficha completa, com a
+  mesma proposta + comparar; creme/body splash: o cheiro, as notas e o papel de cada uma, o estilo, como usar e o truque das
+  camadas, monte o conjunto com o perfume da mesma fragrância, na mesma pegada do famoso, a casa, ficha e perguntas);
+  relógios lado a lado; no presente, "Ou um relógio de presente" e "Completar com creme ou body splash".
+  `IA_OUT` (no topo do arquivo; `window.__lbConIAo` força) liga a IA ao vivo para perguntas abertas sobre esses produtos
+  quando o intermediário conhece `concierge/outros.json` (ver `ferramentas/concierge_ia/LEIA.md`).
+- **Página do produto** (`v2/v2.src.js`, `conciergeProduto`): "Me explica este relógio / creme / body splash / cuidado".
+- **Busca** (`src/1717260.html`, v1.8): lê `busca_outros.json` (commit do concierge, `lbv2c`; guardado 6 h em `lbBuscaTg`);
+  "relógio de mergulho", "safira", "relógio 40mm", "body splash doce", "creme de baunilha" acham o produto certo; as palavras
+  de contexto ("noite", "azul", "couro", "doce") só contam com "relógio", "creme", "body splash"... na busca, para não puxar
+  relógio ou creme no lugar de perfume. Relógio famoso que a loja não vende ("rolex submariner", "royal oak", "speedmaster")
+  mostra os da loja com a mesma proposta (também no alto da página de resultados); só a marca ("rolex", "relógio cartier")
+  mostra os relógios da loja. Nomes que também são de perfume (explorer, tank, black bay...) só contam com "relógio" ou a
+  marca. Erros novos: body spash, bodysplash, idratante, relojo, seico, tisso, citisen, isabele la bele...
+  Testes (`claude/site/busca-teste/` no projeto, com `LB_TAGS=concierge/busca_outros.json`): 0 produtos piores, 337 erros de
+  digitação acham o produto, busca por preço sem falhas.
+
 ## Descrição dos perfumes: guias, resumo e vídeo; links antigos; vigia diário (09/12/2026)
 
 Pedidos do Nevander (as 10 melhorias depois do vídeo "uma página por dúvida"):
