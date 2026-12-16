@@ -1,5 +1,5 @@
 # Catálogo das lojas do Facebook, Instagram e WhatsApp (11/12/2026).
-# De hora em hora lê o feed do site (preços, estoque, perfumes novos) e refaz, no ramo "loja":
+# Várias vezes por dia lê o feed do site (preços, estoque, perfumes novos) e refaz, no ramo "loja":
 #   feed.csv      decants (5/10/30 ml) e frascos lacrados como produtos separados, com a foto certa de cada um;
 #   esconder.csv  tira das lojas os produtos antigos de perfume do catálogo LOJABIT 2022 (os anúncios continuam iguais);
 #   mais_vendidos.json  os mais vendidos de cada família, na ordem "mais vendidos" das páginas do site (15/12/2026).
@@ -11,7 +11,9 @@ name: Catálogo das lojas (Facebook, Instagram e WhatsApp)
 
 on:
   schedule:
-    - cron: '25 * * * *'   # de hora em hora, aos 25 minutos
+    # O GitHub não garante o horário: entre 11 e 15/12/2026 a linha única "aos 25 minutos" só rodou
+    # 1 ou 2 vezes por dia. Com três horários por hora há mais chances de rodar; rodada sem mudança não grava nada.
+    - cron: '5,25,45 * * * *'
   workflow_dispatch:
 
 concurrency:
