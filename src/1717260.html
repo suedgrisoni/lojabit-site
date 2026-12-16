@@ -1,5 +1,5 @@
 <script type="text/javascript" charset="utf-8">
-      /*LB busca v1.7*/
+      /*LB busca v1.8*/
 (function () {
 var PUBLICADO=true;
 var ROBO='https://script.google.com/macros/s/AKfycbz38mCpIBq9a1tlmwBAZG3LdmhTaKQRKDDAAbz5DCAU3Jw-7HpZZJkssxODPcK8zUBi/exec?arquivo=produtos';
@@ -75,7 +75,12 @@ var APELIDOS=[[/\bone (?=mil)/g, '1 '], [/\bcdni\b/g, 'club de nuit intense'], [
 [/\bso candid( pour)? (f|tem ?m|wom)[a-z]*\b/g,'so candid'],
 /* 15/12/2026: erros de digitação do relatório da semana 07/12 a 13/12 (e os parecidos) */
 [/\bbl(ue|u|eu) de cha(n|ne|nel|nell|nnel)?\b/g,'bleu de chanel'],[/\broyal blue?\b/g,'royal bleu'],[/\b(scanl|scandl|scadal|scandall|scandel|scandle)\b/g,'scandal'],
-[/\b(qead|qeid|qaid|kead)\b/g,'qaed'],[/\b(acgua|acgqua|aqcua|acua|acqa)\b/g,'acqua']];
+[/\b(qead|qeid|qaid|kead)\b/g,'qaed'],[/\b(acgua|acgqua|aqcua|acua|acqa)\b/g,'acqua'],
+/* 16/12/2026: relógios, cremes e body splash (erros comuns de digitação) */
+[/\b(body ?spl?ash|bo[dr]y ?e?spl?ash|bad[yi] ?e?splash|bod[yi] ?e?spl?a[sc]h|boby ?splash|body ?splah|body ?splsh|body ?splach|bodysplas)\b/g,'body splash'],[/\bbodymist\b/g,'body mist'],
+[/\b(idratante|hidrante|hidradante|hidratente|hidatante|hidrtante|hidratanti)(s?)\b/g,'hidratante$2'],[/\b(relojo|relogo|reloggio|rellogio|relgio|reloigo|relogi|relojio)(s?)\b/g,'relogio$2'],
+[/\b(seico|seyko|saiko|seikko)\b/g,'seiko'],[/\b(tisso|tissote|tisott|tisote)\b/g,'tissot'],[/\b(citzen|citisen|sitizen|citizem)\b/g,'citizen'],[/\b(tecnos|thecnos|techinos)\b/g,'technos'],
+[/\b(isabele|izabele|izabelle|isabel) (la )?bel{1,2}e?\b/g,'isabelle la belle'],[/\bvitoria\b/g,'victoria'],[/\b(cronografo|chronografo|cronogafo|cronografu)s?\b/g,'cronografo']];
 function norm(s) {
 return String(s).toLowerCase().replace(/['’´\x60]/g, ' ').normalize('NFD')
 .replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -118,8 +123,74 @@ t.forEach(function (w, i) {
 voc[w] = 1; vocSk[s[i]] = vocSk[s[i]] || w;
 if (i && !voc[t[i - 1] + w]) juntos[t[i - 1] + w] = t[i - 1] + ' ' + w;
 });
-return { x: x, nome: nome, rot: rot, sec: sec, t: t, s: s };
+return { x: x, nome: nome, rot: rot, sec: sec, t: t, s: s, tp: /^Rel[óo]gio/.test(x[0]) ? 'rel' : /^(Creme Hidratante|Creme Corporal|Body Splash|Body Mist|Lo[çc][ãa]o)/.test(x[0]) ? 'corpo' : /^(Creme Facial|T[ôo]nico|M[áa]scara Facial|Patch|Medicube)/.test(x[0]) ? 'pele' : '' };
 });
+poeTags();
+}
+/* 16/12/2026 (pedido do Nevander: relógios, cremes e body splash com o mesmo trabalho dos perfumes): as palavras que a pessoa usaria
+   sem saber o nome ("mergulho", "safira", "40mm", "body splash doce", "creme de baunilha") vêm de concierge/busca_outros.json
+   (ferramentas/concierge_outros.py; ~24 KB, guardado no aparelho 6 h; o commit é o do concierge, lbv2c). [0] vale sempre;
+   [1] só quando a busca diz o tipo ("relógio", "creme", "body splash"...), para "noite" ou "doce" não puxarem relógio no lugar de perfume. */
+var TAGS=null, TAGK = 'lbBuscaTg', CTX = {}, tagPedido = false;
+function poeTags() {
+if (!itens || !TAGS) return;
+itens.forEach(function (it) {
+var g=TAGS[it.x[1]];
+it.gf = it.gc = null;
+if (!g) return;
+if (g[0]) { it.gf = g[0].split(' '); it.gfs = it.gf.map(sk); }
+if (g[1]) { it.gc = g[1].split(' '); it.gcs = it.gc.map(sk); }
+});
+}
+function pedirTags() {
+if (tagPedido) return; tagPedido = true;
+var c=null;
+try { c = JSON.parse(lsGet(TAGK)); } catch (e) {}
+if (c && c.t) { TAGS = c.t; poeTags(); }
+var OK=/^[0-9a-f]{40}$/, cm = lsGet('lbv2c');
+if (c && c.t && Date.now() - (c.ok || 0) < VALE && (!OK.test(cm || '') || c.c === cm)) return;
+var baixa=function (cmt) {
+if (!OK.test(cmt || '')) return;
+var u='/gh/suedgrisoni/lojabit-site@' + cmt + '/concierge/busca_outros.json';
+fetch('https://cdn.jsdelivr.net' + u).then(function (r) { if (!r.ok) throw 0; return r.json(); })['catch'](function () { return fetch('https://fastly.jsdelivr.net' + u).then(function (r) { return r.json(); }); })
+.then(function (d) { if (!d || !d.t) return; TAGS = d.t; poeTags(); lsSet(TAGK, JSON.stringify({ c: cmt, ok: Date.now(), t: d.t })); if (atual && caixa && caixa.style.display === 'block') mostrar(atual); })['catch'](function () {});
+};
+if (OK.test(cm || '')) baixa(cm);
+else fetch('https://raw.githubusercontent.com/suedgrisoni/lojabit-site/main/v2/v.json?t=' + Math.floor(Date.now() / 3e5)).then(function (r) { return r.json(); }).then(function (v) { baixa(v && v.c); })['catch'](function () {});
+}
+/* 16/12/2026: relógio famoso que a loja não vende ("rolex submariner", "royal oak", "speedmaster"): mostra os da loja com a mesma
+   proposta (mergulho, cronógrafo, GMT, aço integrado, social, campo), como os "parecidos" dos perfumes. Só a marca ("rolex"): os relógios
+   da loja, dos mais sofisticados. Se a loja tem o que foi digitado ("tissot prx", "montblanc explorer"), segue a busca normal. */
+var REL_FAMOSOS=[[/\bsubmariner\b|\bseamaster\b|\bblack ?bay\b|\bpelagos\b|\baquaracer\b|\bsuperocean\b|\bhydro ?conquest\b|\bluminor\b|\bfifty fathoms\b|\bplanet ocean\b|\bsea ?dweller\b|\byacht ?master\b/, 'mergulho', 'de mergulho'],
+[/\bdaytona\b|\bspeedmaster\b|\bcarrera\b|\bnavitimer\b|\bmonaco\b|\bel primero\b|\bchronomat\b|\bmoon ?watch\b/, 'cronografo', 'cronógrafos'],
+[/\bgmt ?master\b|\bpepsi\b|\bbatman\b|\bsprite\b|\bbatgirl\b|\broot ?beer\b/, 'gmt', 'com GMT'],
+[/\broyal ?oak\b|\bnautilus\b|\boverseas\b|\baquanaut\b|\blaureato\b|\bodysseus\b|\bpolaris\b|\balpine eagle\b/, 'integrado', 'esportivos de aço com pulseira integrada'],
+[/\bdatejust\b|\bday ?date\b|\btank\b|\bsantos\b|\bcalatrava\b|\bmaster control\b|\bballon bleu\b|\bconstellation\b|\boyster perpetual\b|\baqua terra\b/, 'social', 'sociais'],
+[/\bexplorer\b|\bkhaki\b|\bbig pilot\b|\bpilot\b|\bair king\b/, 'campo', 'de campo e aviação']];
+var REL_AMBIGUO=/\b(explorer|khaki|pilot|big pilot|air king|tank|santos|monaco|carrera|chronomat|polaris|overseas|odysseus|laureato|pepsi|batman|sprite|batgirl|root beer|constellation|defy|aqua terra|master control|black ?bay|luminor|pelagos)\b/;
+var REL_FORTE_M=/\b(submariner|seamaster|daytona|speedmaster|navitimer|datejust|day ?date|royal ?oak|nautilus|aquanaut|gmt ?master|aquaracer|superocean|hydro ?conquest|calatrava|oyster perpetual|yacht ?master|sea ?dweller|el primero|fifty fathoms|planet ocean|moon ?watch|ballon bleu)\b/;
+var REL_MARCAS=/\b(rolex|omega|audemars|piguet|patek|breitling|iwc|tudor|tag heuer|heuer|panerai|hublot|vacheron|longines|zenith|jaeger|blancpain|richard mille|grand seiko|frederique|rado|oris|hamilton|bulova|casio|g ?shock)\b|\brelogios? (cartier|montblanc|hermes|chanel|bvlgari|bulgari|gucci|armani|dior|tommy|lacoste|boss|diesel|guess|michael kors|fossil)\b/;
+function famosoRel(q) {
+if (!itens || !TAGS) return null;
+var n=norm(q), m = null, mk = n.match(REL_MARCAS);
+for (var i=0; i < REL_FAMOSOS.length && !m; i++) if (REL_FAMOSOS[i][0].test(n)) m = REL_FAMOSOS[i];
+/* nomes que também são de perfume ou palavras comuns (explorer, pilot, tank, santos, monaco, carrera...): só com "relógio" ou a marca do relógio */
+if (m && !mk && !/\brelogios?\b/.test(n) && REL_AMBIGUO.test(n) && !REL_FORTE_M.test(n)) m = null;
+if (!m && !mk) return null;
+var ws=termos(q).filter(function (w) { return !opcional(w) && !/^relogios?$/.test(w); });
+if (ws.length && itens.some(function (it) { return ws.every(function (w) { return nota(w, sk(w), it, 0, 1) >= 7; }); })) return null;
+var lst=itens.filter(function (it) { return it.tp === 'rel' && (!m || [].concat(it.t, it.gf || [], it.gc || []).indexOf(m[1]) >= 0); });
+if (!lst.length) return null;
+lst.sort(function (a, b) { return reais(b.x[3]) - reais(a.x[3]); });
+var r=lst.slice(0, MAX), nome = q.trim().replace(/\s+/g, ' ').slice(0, 40).replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); });
+var mn=(mk ? mk[1] || mk[2] || '' : '').replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); });
+r.famoso = m ? 'Quem procura o ' + nome + ' costuma gostar destes relógios ' + m[2] + ' da loja:' : 'Não vendemos relógios ' + mn + '. Estes relógios originais estão à venda na loja:';
+r.semExato = 1;
+return r;
+}
+function ctxDe(q) {
+var n=norm(q);
+CTX = { rel: /\b(relogios?|seiko|tissot|citizen|orient|invicta|timex|technos|mido|mathey)\b/.test(n), corpo: /\b(cremes?|hidrat\w*|body|splash|mist|locao|locoes|pomada)\b/.test(n), pele: /\b(skin ?care|medicube|serum|tonico|facial|rosto|manchas|olheiras?)\b/.test(n) };
 }
 function baixar() {
 if (!window.DecompressionStream) return fetch(ROBO).then(function (r) { return r.json(); });
@@ -132,6 +203,7 @@ return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('
 });
 }
 function carregar() {
+pedirTags();
 if (carregando) return carregando;
 var c=null;
 try { c = JSON.parse(lsGet(COPIA)); } catch (e) {}
@@ -170,6 +242,15 @@ else if (lim && dist(ws, s[i], lim) <= lim) v = 5;
 else if (lim && n >= 6 && s[i + 1] && /^[a-z]+$/.test(t[i] + t[i + 1]) && dist(ws, s[i] + s[i + 1], lim) <= lim) v = 5; /* 01/12/2026: duas palavras grudadas com erro (doceegabana) */
 else if (ult && !semErro && n >= 6 && s[i].length > ws.length && dist(ws, s[i].slice(0, ws.length), 1) <= 1) v = 4;
 if (v > best) best = v;
+}
+/* palavras do produto (concierge/busca_outros.json): no máximo 8 (o nome continua valendo mais); sem erro de letra */
+if (best < 8 && (it.gf || (it.gc && CTX[it.tp]))) {
+var L=[[it.gf, it.gfs], [CTX[it.tp] ? it.gc : null, it.gcs]];
+for (var a=0; a < 2; a++) if (L[a][0]) for (var j=0; j < L[a][0].length; j++) {
+var g=L[a][0][j], v2 = 0;
+if (g === w) v2 = 8; else if (n > 3 && L[a][1][j] === ws) v2 = 7; else if (ult && n >= 4 && g.indexOf(w) === 0) v2 = 6;
+if (v2 > best) best = v2;
+}
 }
 return best;
 }
@@ -295,6 +376,7 @@ return fx.hi < Infinity ? 'até ' + brl(fx.hi, 1) : fx.lo > 0 ? 'a partir de ' +
 }
 /* separa as palavras da busca: nome/marca (ws), atributos da base (atr), decant/frasco e as que nenhum produto tem (fora) */
 function palavras(fx) {
+ctxDe(fx.resto || '');
 var P={ ws: [], req: [], atr: [], fora: [], dec: 0, fr: 0 };
 termos(fx.resto).forEach(function (w) {
 if (/^(decants?|amostras?)$/.test(w)) { P.dec = 1; return; }
@@ -424,6 +506,9 @@ var ts=termos(q), obrig = ts.filter(function (w) { return !opcional(w); });
 if (!obrig.length) obrig = ts;
 if (!obrig.length || !itens) return [];
 var querSec=/creme|hidrat|body|splash|kit|locao/.test(norm(q));
+ctxDe(q);
+var fam=famosoRel(q);
+if (fam) return fam;
 var n=obrig.length, ult = !/\s$/.test(q);
 function u(k) { return k === n - 1 && ult ? (n > 1 ? 2 : 1) : 0; }
 function lista(res, nk) {
@@ -657,8 +742,9 @@ return mostrarPreco(q, ps);
 }
 lst = null;
 var cs=buscarCats(q), h = '';
-if ((!ps.length && !cs.length) || ps.parcial) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
+if ((!ps.length && !cs.length) || ps.parcial || ps.famoso) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
 if (cs.length) h += '<div class="lbC">' + cs.map(function (c) { return '<a href="' + c.h + '">' + esc(c.nome) + '</a>'; }).join('') + '</div>';
+if (ps.famoso) h += '<div class="lbHd" style="padding:10px 14px 2px;font:400 12.5px/1.35 Jost,Arial,sans-serif;color:#8F6E2E">' + esc(ps.famoso) + '</div>';
 if (ps.parcial && ps.length && !ps.digitando) h +='<div class="lbHd" style="padding:10px 14px 2px;font:400 12.5px/1.35 Jost,Arial,sans-serif;color:#8a8178">Não achamos “' + esc(ps.parcial.join(' ')) + '”. Veja os mais próximos:</div>';
 var dec=soDecant(q) && ps.length;
 if (dec) h += '<div class="lbHd" style="padding:9px 12px 3px;font:600 10.5px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8F6E2E">Decants mais vendidos</div>';
@@ -669,7 +755,7 @@ return '<a role="option" href="/' + esc(x[1]) + '"><img src="' + esc(foto(x)) + 
 }).join('');
 if (!ps.length && !cs.length) h += '<div class="lbV">Nenhuma sugestão para “' + esc(q.trim()) + '”.</div>';
 /* 01/12/2026: o que a loja não tem vira conversa no WhatsApp (1 toque, mensagem pronta com o que a pessoa buscou) */
-if ((!ps.length && !cs.length) || (ps.parcial && !ps.digitando)) h += '<a class="lbT" href="https://wa.me/5524981226521?text=' +
+if ((!ps.length && !cs.length) || (ps.parcial && !ps.digitando) || ps.famoso) h += '<a class="lbT" href="https://wa.me/5524981226521?text=' +
 encodeURIComponent('Olá! Procurei "' + q.trim() + '" no site da @LOJABIT e não achei. Vocês têm ou conseguem encomendar?') +
 '" target="_blank" rel="noopener" style="color:#1f7a4d">Não achou? Pergunte no WhatsApp</a>';
 h += dec ? '<a class="lbT" href="/decants">Ver todos os decants</a>' : '<a class="lbT" href="#" data-todos="1">Ver todos os resultados para “' + esc(q.trim()) + '”</a>';
@@ -818,6 +904,28 @@ Promise.resolve(carregar()).then(abrirPag)['catch'](semPag);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', irPag); else irPag();
 }
 if (pq && !pagQ) {
+/* 16/12/2026: Enter em "rolex submariner": no alto dos resultados, os relógios da loja com a mesma proposta */
+var famPag=function () {
+var q0='';
+try { q0 = decodeURIComponent(pq.replace(/\+/g, ' ')).trim(); } catch (e) { return; }
+if (!REL_MARCAS.test(norm(q0)) && !REL_FAMOSOS.some(function (f) { return f[0].test(norm(q0)); })) return;
+Promise.resolve(carregar()).then(function () {
+var t0=Date.now();
+(function tenta() {
+var r=famosoRel(q0);
+if (!r) { if (!TAGS && Date.now() - t0 < 6000) setTimeout(tenta, 400); return; }
+var alvo=document.querySelector('#corpo .conteudo') || document.getElementById('corpo');
+if (!alvo || document.getElementById('lbFamPg')) return;
+var b=document.createElement('section'); b.id = 'lbFamPg';
+b.style.cssText = 'margin:0 0 22px;padding:16px;border:1px solid rgba(64,58,52,.14);border-radius:14px;background:#fff';
+b.innerHTML = '<p style="margin:0 0 12px;font:500 15px/1.4 Jost,Arial,sans-serif;color:#141414">' + esc(r.famoso) + '</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">' +
+r.map(function (it) { return '<a href="/' + esc(it.x[1]) + '" style="display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#141414"><img src="' + esc(foto(it.x).replace('/120x120/', '/300x300/')) + '" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#F4F1EB;border-radius:10px"><span style="font:500 13px/1.3 Jost,Arial,sans-serif">' + esc(it.nome) + '</span><b style="font:600 14px Jost,Arial,sans-serif">R$ ' + esc(it.x[3]) + '</b></a>'; }).join('') + '</div>';
+alvo.insertBefore(b, alvo.firstChild);
+anotar(q0, 'r');
+})();
+});
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', famPag); else famPag();
 var semRes=function () { try { if (!document.querySelector('.listagem-item')) anotar(decodeURIComponent(pq.replace(/\+/g, ' ')), 'r'); } catch (e) {} };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', semRes); else semRes();
 }
