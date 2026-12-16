@@ -13,7 +13,12 @@ na pasta do ramo "loja":
                 para NÃO entrarem nos anúncios de catálogo que já rodam);
   esconder.csv  feed complementar que tira das LOJAS (mini_shops) os produtos antigos de perfume do
                 catálogo LOJABIT 2022, sem tirá-los dos anúncios;
-  fotos.json    de onde veio cada foto; img/<grupo>/...  as fotos.
+  fotos.json    de onde veio cada foto; img/<grupo>/...  as fotos;
+  mais_vendidos.json  os perfumes mais vendidos de cada família (15/12/2026), na ordem "mais vendidos" das
+                páginas do próprio site. Os escolhidos saem no feed com o custom_label_4 preenchido
+                (maisvendido-grife-masculino, maisvendido-grife-feminino, maisvendido-arabe-masculino,
+                maisvendido-arabe-feminino e maisvendido-nicho); as categorias "Mais vendidos" das lojas
+                são conjuntos da Meta filtrados por esse rótulo, então se atualizam sozinhas.
 
 Foto que falta (perfume novo no site) é gerada aqui com o mesmo gerador das fotos do site
 (v3/v3gen.py para os decants e v3/frasco_v3.py para o frasco). Produto sem foto fica fora do feed
@@ -36,12 +41,12 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
 # ---------------------------------------------------------------- leitura do site
-def baixar(url, tentativas=4):
+def baixar(url, tentativas=4, agente='lojabit-catalogo/1.0', espera=90):
     erro = None
     for i in range(tentativas):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'lojabit-catalogo/1.0'})
-            with urllib.request.urlopen(req, timeout=90) as r:
+            req = urllib.request.Request(url, headers={'User-Agent': agente})
+            with urllib.request.urlopen(req, timeout=espera) as r:
                 return r.read()
         except Exception as e:  # rede instável: tenta de novo com espera crescente
             erro = e
@@ -274,10 +279,140 @@ def valor(v):
     return f'{v:.2f} BRL'
 
 
+# ---------------------------------------------------------------- mais vendidos
+# Pedido do Nevander (15/12/2026): categorias "Mais vendidos" nas lojas, na frente das outras:
+# 20 de designer (10 masculinos e 10 femininos), 20 árabes (10 e 10) e 20 de nicho.
+# A ordem vem das páginas do próprio site com ?sort=mais_vendidos (a mesma leitura que o concierge já usa).
+# O site não informa o período dessa ordem. Ela é relida uma vez por dia; a escolha é refeita toda hora
+# com o estoque do momento (perfume esgotado sai e entra o próximo da ordem).
+MV_PAGINAS = {
+    'grife': 'https://www.lojabit.com/perfumes-importados',
+    'arabe': 'https://www.lojabit.com/perfumes-arabes',
+    'nicho': 'https://www.lojabit.com/perfumes-de-nicho-alta-perfumaria',
+}
+MV_COTAS = {   # família -> ((gênero, quantos), ...); gênero '' = qualquer um
+    'grife': (('masculino', 10), ('feminino', 10)),
+    'arabe': (('masculino', 10), ('feminino', 10)),
+    'nicho': (('', 20),),
+}
+MV_MAX_PAG = 6       # páginas lidas por família (40 perfumes por página)
+MV_MIN_ORDEM = 20    # menos que isso numa família = leitura com problema: vale a ordem guardada
+MV_ITEM = re.compile(r'<div class="listagem-item([^"]*)"\s+data-id="(\d+)">(.*?)'
+                     r'(?=<div class="listagem-item|<div class="pagination|</section|<footer)', re.S)
+MV_MASC = re.compile(r"\b(pour homme|homme|for him|for men|man|men|uomo|him|male|masculino)\b", re.I)
+MV_FEM = re.compile(r"\b(pour femme|femme|for her|for women|woman|women|donna|her|lady|girl|miss|mademoiselle|"
+                    r"elle|female|feminino)\b", re.I)
+
+
+def caminho_url(u):
+    """'https://www.lojabit.com/perfume-x?sku=1' -> '/perfume-x'."""
+    u = re.sub(r'^https?://[^/]+', '', (u or '').strip())
+    return re.split(r'[?#]', u, maxsplit=1)[0].rstrip('/')
+
+
+def hoje_brasilia():
+    return time.strftime('%Y-%m-%d', time.gmtime(time.time() - 3 * 3600))
+
+
+def ordem_do_site(url):
+    """Caminhos dos produtos de uma página de categoria do site, na ordem "mais vendidos"."""
+    ordem = []
+    for pg in range(1, MV_MAX_PAG + 1):
+        h = baixar(url + '?sort=mais_vendidos' + (f'&pagina={pg}' if pg > 1 else ''), tentativas=2,
+                   agente='Mozilla/5.0 (compatible; lojabit-catalogo/1.0)', espera=40).decode('utf-8', 'replace')
+        novos = 0
+        for _classes, _pid, bloco in MV_ITEM.findall(h):
+            m = re.search(r'<a href="([^"]+)" class="produto-sobrepor"', bloco)
+            c = caminho_url(html.unescape(m.group(1))) if m else ''
+            if c and c not in ordem:
+                ordem.append(c)
+                novos += 1
+        if not novos:   # página vazia ou repetida: acabou a categoria
+            break
+        time.sleep(1.5)
+    return ordem
+
+
+def ler_ordens(guardado):
+    """Ordem "mais vendidos" de cada família. Relê o site uma vez por dia; se a leitura falhar ou vier
+    curta demais, continua valendo a última ordem guardada (e tenta de novo na próxima rodada)."""
+    ordens = dict(guardado.get('ordem') or {})
+    erros = []
+    if guardado.get('lido_em') == hoje_brasilia() and all(len(ordens.get(f) or []) >= MV_MIN_ORDEM for f in MV_PAGINAS):
+        return ordens, guardado.get('lido_em'), erros
+    completo = True
+    for fam, url in MV_PAGINAS.items():
+        try:
+            o = ordem_do_site(url)
+            if len(o) < MV_MIN_ORDEM:
+                raise RuntimeError(f'a página veio com só {len(o)} produtos')
+            ordens[fam] = o
+        except Exception as e:   # o catálogo não pode parar por causa da lista de mais vendidos
+            completo = False
+            erros.append(f'mais vendidos ({fam}): {e}')
+            break                # site fora do ar ou lento: não insiste nas outras famílias nesta rodada
+    return ordens, (hoje_brasilia() if completo else guardado.get('lido_em')), erros
+
+
+def genero_mv(g, caminho, base_generos):
+    """Gênero para a lista de mais vendidos: categoria do site; sem ela, o gênero da base do concierge;
+    sem ele, o nome do perfume ("Pour Homme", "Woman"...). O que sobrar é unissex."""
+    if g['genero'] in ('masculino', 'feminino'):
+        return g['genero']
+    b = {'M': 'masculino', 'F': 'feminino'}.get(base_generos.get(caminho, ''))
+    if b:
+        return b
+    m, f = bool(MV_MASC.search(g['nome'])), bool(MV_FEM.search(g['nome']))
+    if m != f:
+        return 'masculino' if m else 'feminino'
+    return 'unissex'
+
+
+def escolher_mais_vendidos(grupos, por_grupo, ordens, base_generos):
+    """Devolve ({gid: rótulo}, {rótulo: [perfumes escolhidos, na ordem do site]}).
+    Só entra perfume que está no feed (tem foto) e tem algum tamanho em estoque agora."""
+    por_caminho = {}
+    for gid, g in grupos.items():
+        for v in g['var'].values():
+            c = caminho_url(v['link'])
+            if c:
+                por_caminho.setdefault(c, gid)
+    rotulos, escolhidos = {}, {}
+    for fam, cotas in MV_COTAS.items():
+        vagas = dict(cotas)
+        for pos, c in enumerate(ordens.get(fam) or [], 1):
+            if not any(vagas.values()):
+                break
+            gid = por_caminho.get(c)
+            if not gid or gid in rotulos or grupos[gid]['familia'] != fam:
+                continue
+            if not any(l['availability'] == 'in stock' for l in por_grupo.get(gid, [])):
+                continue
+            gen = genero_mv(grupos[gid], c, base_generos)
+            chave = gen if gen in vagas else ('' if '' in vagas else None)
+            if chave is None or vagas[chave] <= 0:
+                continue
+            vagas[chave] -= 1
+            rot = f'maisvendido-{fam}' + (f'-{chave}' if chave else '')
+            rotulos[gid] = rot
+            escolhidos.setdefault(rot, []).append({'posicao': pos, 'perfume': grupos[gid]['nome'], 'genero': gen,
+                                                    'grupo': gid, 'pagina': c})
+    return rotulos, escolhidos
+
+
+def generos_da_base(arq):
+    """{'/perfume-x': 'M'|'F'|'U'} da base do concierge (concierge/base.json). Sem o arquivo: vazio."""
+    try:
+        return {i['u']: i.get('g', '') for i in json.load(open(arq, encoding='utf-8'))['itens'] if i.get('u')}
+    except Exception:
+        return {}
+
+
 # ---------------------------------------------------------------- feed
 CAMPOS = ['id', 'item_group_id', 'title', 'description', 'availability', 'condition', 'price', 'sale_price',
           'link', 'image_link', 'additional_image_link', 'brand', 'google_product_category', 'size',
-          'custom_label_0', 'custom_label_1', 'custom_label_2', 'custom_label_3', 'disabled_capabilities']
+          'custom_label_0', 'custom_label_1', 'custom_label_2', 'custom_label_3', 'custom_label_4',
+          'disabled_capabilities']
 
 
 def linhas_do_grupo(gid, g, fotos, pasta):
@@ -362,6 +497,8 @@ def main():
     ap.add_argument('--gm', default=GM_URL)
     ap.add_argument('--fb', default=FB_URL)
     ap.add_argument('--lista', help='arquivo com as fotos que já existem no ramo (git ls-tree)')
+    ap.add_argument('--base', default=os.path.join(AQUI, '..', '..', 'concierge', 'base.json'),
+                    help='base do concierge, usada só para o gênero na lista de mais vendidos')
     a = ap.parse_args()
     pasta = a.dir
     if a.lista and os.path.exists(a.lista):
@@ -390,12 +527,29 @@ def main():
             erros.append(f"{g['titulo']}: {e}")
     json.dump(fotos, open(arq_fotos, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
 
-    linhas = []
+    linhas, por_grupo = [], {}
     for gid in sorted(grupos):
-        linhas += linhas_do_grupo(gid, grupos[gid], fotos, pasta)
+        por_grupo[gid] = linhas_do_grupo(gid, grupos[gid], fotos, pasta)
+        linhas += por_grupo[gid]
     n_dec = sum(1 for l in linhas if l['custom_label_0'] == 'decant')
     if n_dec < MIN_GRUPOS:
         sys.exit(f'ERRO: só {n_dec} decants com foto. Nada foi gravado (feed anterior continua valendo).')
+
+    # mais vendidos: rótulo custom_label_4 nos perfumes escolhidos (decant e frasco)
+    arq_mv = os.path.join(pasta, 'mais_vendidos.json')
+    try:
+        guardado = json.load(open(arq_mv, encoding='utf-8'))
+    except Exception:
+        guardado = {}
+    ordens, lido_em, erros_mv = ler_ordens(guardado)
+    rotulos, escolhidos = escolher_mais_vendidos(grupos, por_grupo, ordens, generos_da_base(a.base))
+    for gid, rot in rotulos.items():
+        for l in por_grupo[gid]:
+            l['custom_label_4'] = rot
+    json.dump({'fonte': 'ordem "mais vendidos" das páginas de categoria do site (o site não informa o período)',
+               'lido_em': lido_em, 'paginas': MV_PAGINAS, 'escolhidos': escolhidos, 'ordem': ordens},
+              open(arq_mv, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
     escrever_csv(os.path.join(pasta, 'feed.csv'), CAMPOS, linhas)
 
     # esconder das lojas os produtos antigos de perfume (continuam nos anúncios)
@@ -409,7 +563,8 @@ def main():
         'perfumes': len(grupos), 'itens_no_feed': len(linhas), 'decants': n_dec,
         'frascos': len(linhas) - n_dec, 'antigos_escondidos': len(antigos),
         'fotos_geradas_agora': geradas, 'sem_foto_ainda': len([1 for x in pendentes if not x[1]]),
-        'erros': erros[:30],
+        'mais_vendidos': {r: len(v) for r, v in sorted(escolhidos.items())}, 'mais_vendidos_lido_em': lido_em,
+        'erros': (erros_mv + erros)[:30],
     }
     json.dump(status, open(os.path.join(pasta, 'status.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     with open(os.path.join(pasta, 'novas.txt'), 'w', encoding='utf-8') as f:
