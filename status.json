@@ -1,9 +1,9 @@
 {
- "quando": "2026-12-17 19:37 UTC",
+ "quando": "2026-12-17 23:04 UTC",
  "perfumes": 664,
- "itens_no_feed": 2448,
- "decants": 1872,
- "frascos": 481,
+ "itens_no_feed": 2444,
+ "decants": 1870,
+ "frascos": 479,
  "antigos_escondidos": 759,
  "perfumes_com_decant_ou_variacao": 644,
  "frascos_avulsos": 20,
@@ -15,7 +15,7 @@
   "skincare": 7
  },
  "fora_do_feed": 0,
- "fotos_geradas_agora": 16,
+ "fotos_geradas_agora": 0,
  "sem_foto_ainda": 0,
  "mais_vendidos": {
   "maisvendido-arabe-feminino": 10,
