@@ -1,23 +1,24 @@
-# Vigia do site - 16/12/2026 03:50
+# Vigia do site - 17/12/2026 03:50
 
-1155 páginas conferidas em 8 min, 11 links internos das descrições fora do sitemap, 760 fotos, 4 arquivos do site.
+1155 páginas conferidas em 9 min, 11 links internos das descrições fora do sitemap, 759 fotos, 4 arquivos do site.
 
-- Erros: 9 (novos hoje: 4)
+- Erros: 10 (novos hoje: 1)
 - Avisos: 11 (novos hoje: 0)
 - Resolvidos desde a última rodada: 0
 
-## Erros novos (4)
-- https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)
-- /perfume-importado-giorgio-armani-acqua-di-gio-profondo-eau-de-parfum | página responde 404
-- /perfume-importado-yves-saint-laurent-y | página responde 404
-- /relogio-masculino-tissot-prx-powermatic-80-automatico-azul-gelo-t137-407-11-351-00 | página responde 404
+## Erros novos (1)
+- /perfume-acqua-di-gio-armani-200ml | página responde 404
 
-## Erros que já vinham de antes (5)
+## Erros que já vinham de antes (9)
+- https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)
 - /body-splash-armaf-i-am-velvet-mirage-250ml | link quebrado na descrição: /perfume-de-nicho-parfums-de-marly-valaya
 - /creme-hidratante-ard-al-zaafaran-asad-280g | página responde 404
 - /creme-hidratante-ard-al-zaafaran-safeer-al-ward-450g | página responde 404
 - /creme-hidratante-isabelle-la-belle-fakhar-gold-200g | página responde 404
 - /creme-hidratante-isabelle-la-belle-liquid-brun-200g | página responde 404
+- /perfume-importado-giorgio-armani-acqua-di-gio-profondo-eau-de-parfum | página responde 404
+- /perfume-importado-yves-saint-laurent-y | página responde 404
+- /relogio-masculino-tissot-prx-powermatic-80-automatico-azul-gelo-t137-407-11-351-00 | página responde 404
 
 ## Avisos que já vinham de antes (11)
 - /body-splash-armaf-i-am-legacy-250ml | link na descrição para produto fora do ar: /perfume-de-nicho-creed-aventus-cologne (o site leva para /creed)

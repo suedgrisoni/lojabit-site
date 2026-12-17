@@ -1,5 +1,5 @@
 {
-"data": "2026-12-16 03:50",
+"data": "2026-12-17 03:50",
 "paginas": 1155,
 "problemas": {
 "https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)": "erro",
@@ -10,6 +10,7 @@
 "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-fakhar-gold-200g | página responde 404": "erro",
 "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-liquid-brun-200g | página responde 404": "erro",
 "https://www.lojabit.com/ofertas | sem descrição para o Google": "aviso",
+"https://www.lojabit.com/perfume-acqua-di-gio-armani-200ml | página responde 404": "erro",
 "https://www.lojabit.com/perfume-antonio-banderas-the-icon-100ml-eau-de-parfum | link na descrição para produto fora do ar: /antonio-banderas (o site leva para /marca/antonio-banderas.html)": "aviso",
 "https://www.lojabit.com/perfume-arabe-hawas-verde-100ml-rasasi-eau-de-parfum | link na descrição para produto fora do ar: /perfume-torino-21-100ml-xerjoff-eau-de-parfum (o site leva para /perfumes-parecidos-com-torino-21)": "aviso",
 "https://www.lojabit.com/perfume-arabe-riiffs-zenith | link na descrição para produto fora do ar: /perfume-sunset-hour-goldfield-banks-australia-eau-de-parfum (o site leva para /goldfield-and-banks)": "aviso",
