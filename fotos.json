@@ -389,6 +389,13 @@
    "foto": "perfume-de-nicho-xerjoff-naxos-decant-5ml.jpg",
    "h": "bd9c6470df",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/2NNJ827RP/frasco-100ml.jpg",
+   "etq": "NAXOS",
+   "h": "de6255000d",
+   "origem": "gerada",
+   "quando": "2026-12-17"
   }
  },
  "2QQNTSH9W": {
@@ -4857,6 +4864,36 @@
    "origem": "pc"
   }
  },
+ "BGB2349DF": {
+  "decant-10": {
+   "arq": "img/BGB2349DF/decant-10ml.jpg",
+   "etq": "AVENTUS COLOGNE",
+   "h": "e61562377d",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "decant-30": {
+   "arq": "img/BGB2349DF/decant-30ml.jpg",
+   "etq": "AVENTUS COLOGNE",
+   "h": "39d89d13e0",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "decant-5": {
+   "arq": "img/BGB2349DF/decant-5ml.jpg",
+   "etq": "AVENTUS COLOGNE",
+   "h": "86491dabc2",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "frasco-100": {
+   "arq": "img/BGB2349DF/frasco-100ml.jpg",
+   "etq": "AVENTUS COLOGNE",
+   "h": "31f44e8c52",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  }
+ },
  "BGZW6WQ73": {
   "frasco-80": {
    "arq": "img/BGZW6WQ73/frasco-80ml.jpg",
@@ -4983,6 +5020,13 @@
    "foto": "perfume-de-nicho-boadicea-the-victorious-almas-decant-5ml.jpg",
    "h": "ab1c58c123",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/BOADICEA-ALMAS/frasco-100ml.jpg",
+   "etq": "THE VICTORIOUS ALMAS",
+   "h": "49e0a561a5",
+   "origem": "gerada",
+   "quando": "2026-12-17"
   }
  },
  "BQZTP297P": {
@@ -5637,6 +5681,22 @@
    "foto": "perfume-importado-chanel-n19-decant-5ml.jpg",
    "h": "342c5b8944",
    "origem": "pc"
+  }
+ },
+ "CLIVE-HEDONISTIC": {
+  "decant-10": {
+   "arq": "img/CLIVE-HEDONISTIC/decant-10ml.jpg",
+   "etq": "JUMP UP AND KISS ME HEDONISTIC PERFUME",
+   "h": "fe3be55834",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "decant-5": {
+   "arq": "img/CLIVE-HEDONISTIC/decant-5ml.jpg",
+   "etq": "JUMP UP AND KISS ME HEDONISTIC PERFUME",
+   "h": "e73a3306fb",
+   "origem": "gerada",
+   "quando": "2026-12-17"
   }
  },
  "CNU5B45KJ": {
@@ -8876,6 +8936,36 @@
    "h": "3b4bccc8bf",
    "origem": "gerada",
    "quando": "2026-12-11"
+  }
+ },
+ "JAQ5FZK9U": {
+  "decant-10": {
+   "arq": "img/JAQ5FZK9U/decant-10ml.jpg",
+   "etq": "ERBA GOLD",
+   "h": "147a9a6fc5",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "decant-30": {
+   "arq": "img/JAQ5FZK9U/decant-30ml.jpg",
+   "etq": "ERBA GOLD",
+   "h": "e647076914",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "decant-5": {
+   "arq": "img/JAQ5FZK9U/decant-5ml.jpg",
+   "etq": "ERBA GOLD",
+   "h": "76efda9c73",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "frasco-100": {
+   "arq": "img/JAQ5FZK9U/frasco-100ml.jpg",
+   "etq": "ERBA GOLD",
+   "h": "e9c318c837",
+   "origem": "gerada",
+   "quando": "2026-12-17"
   }
  },
  "JEAN-PAUL-GAULTIER-CLASSIQUE-EDT": {
@@ -12641,6 +12731,29 @@
    "quando": "2026-12-11"
   }
  },
+ "REGALIEN-DEM": {
+  "decant-10": {
+   "arq": "img/REGALIEN-DEM/decant-10ml.jpg",
+   "etq": "DEM",
+   "h": "c55e143602",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "decant-30": {
+   "arq": "img/REGALIEN-DEM/decant-30ml.jpg",
+   "etq": "DEM",
+   "h": "eb3dba6ec8",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  },
+  "decant-5": {
+   "arq": "img/REGALIEN-DEM/decant-5ml.jpg",
+   "etq": "DEM",
+   "h": "9c0d308bc6",
+   "origem": "gerada",
+   "quando": "2026-12-17"
+  }
+ },
  "RFCFVJNVZ": {
   "decant-10": {
    "arq": "img/RFCFVJNVZ/decant-10ml.jpg",
@@ -15923,6 +16036,13 @@
    "foto": "perfume-de-nicho-regalien-turkuaz-decant-5ml.jpg",
    "h": "2e425f2be9",
    "origem": "pc"
+  },
+  "frasco-80": {
+   "arq": "img/ZJHF3UA45/frasco-80ml.jpg",
+   "etq": "TURKUAZ",
+   "h": "b34bc7d4e4",
+   "origem": "gerada",
+   "quando": "2026-12-17"
   }
  },
  "ZJYB6T7FW": {
