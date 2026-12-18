@@ -1,6 +1,6 @@
 {
  "fonte": "ordem \"mais vendidos\" das páginas de categoria do site (o site não informa o período)",
- "lido_em": "2026-12-17",
+ "lido_em": "2026-12-18",
  "paginas": {
   "grife": "https://www.lojabit.com/perfumes-importados",
   "arabe": "https://www.lojabit.com/perfumes-arabes",
@@ -382,59 +382,59 @@
    },
    {
     "posicao": 13,
+    "perfume": "Creed Aventus Cologne Eau de Parfum",
+    "genero": "masculino",
+    "grupo": "BGB2349DF",
+    "pagina": "/perfume-de-nicho-creed-aventus-cologne"
+   },
+   {
+    "posicao": 14,
     "perfume": "Pernoire Anelo Extrait de Parfum",
     "genero": "unissex",
     "grupo": "FNLPLVVRQ",
     "pagina": "/perfume-de-nicho-pernoire-anelo"
    },
    {
-    "posicao": 14,
+    "posicao": 15,
     "perfume": "Byredo Mojave Ghost Eau de Parfum",
     "genero": "unissex",
     "grupo": "PDXHM9BEL",
     "pagina": "/perfume-mojave-ghost-byredo-eau-de-parfum"
    },
    {
-    "posicao": 15,
+    "posicao": 16,
     "perfume": "Parfums de Marly Althaïr Eau de Parfum",
     "genero": "unissex",
     "grupo": "LRKQBNK7R",
     "pagina": "/perfume-althair-parfums-de-marly-eau-de-parfum"
    },
    {
-    "posicao": 16,
+    "posicao": 17,
     "perfume": "Fragrance Du Bois Lucius Maximus Parfum",
     "genero": "unissex",
     "grupo": "WJRXPZATT",
     "pagina": "/perfume-lucius-maximus-fragrance-du-bois-parfum"
    },
    {
-    "posicao": 17,
+    "posicao": 18,
     "perfume": "Initio Atomic Rose Eau de Parfum",
     "genero": "unissex",
     "grupo": "AEPRTGLS5",
     "pagina": "/perfume-atomic-rose-90ml-initio-parfums-prive-eau-de-parfum"
    },
    {
-    "posicao": 18,
+    "posicao": 19,
     "perfume": "Xerjoff Naxos Eau de Parfum",
     "genero": "unissex",
     "grupo": "2NNJ827RP",
     "pagina": "/perfume-naxos-100ml-xerjoff-eau-de-parfum"
    },
    {
-    "posicao": 19,
+    "posicao": 20,
     "perfume": "Tiziana Terenzi Kirkè Extrait de Parfum",
     "genero": "unissex",
     "grupo": "W26ULM4ZU",
     "pagina": "/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum"
-   },
-   {
-    "posicao": 20,
-    "perfume": "Granado Yes, Nós Temos Banana Parfum",
-    "genero": "unissex",
-    "grupo": "GRN992000P",
-    "pagina": "/perfume-de-nicho-granado-yes-nos-temos-banana-parfum"
    }
   ]
  },
@@ -485,7 +485,7 @@
    "/perfume-jean-paul-gaultier-le-male-le-parfum-125ml-eau-de-parfum",
    "/perfume-chloe-signature-100-ml-perfume-eau-de-parfum",
    "/perfume-la-nuit-tresor-lancome-100ml",
-   "/perfume_importado_chanel_chance_edp_100ml",
+   "/perfume-chanel-chance-eau-de-parfum-100ml",
    "/perfume-importado-lacoste-match-point",
    "/perfume-importado-yves-saint-laurent-kouros",
    "/perfume-ck-be-200ml",
@@ -639,7 +639,7 @@
    "/perfume-importado-carolina-herrera-very-good-girl-glam",
    "/perfume-importado-viktor-rolf-spicebomb",
    "/perfume-212-men-heroes-forever-young-150ml-carolina-herrera-perfume-importado-original",
-   "/perfume-invictus-edt-2100ml-paco-rabanne-perfume-importado-original",
+   "/perfume-invictus-edt-200ml-paco-rabanne-perfume-importado-original",
    "/perfume-cool-water-masculino-davidoff-125ml",
    "/produto/perfume-montblanc-legend-parfum-edp-100ml-perfume-original-importado.html",
    "/perfume-my-way-90ml-giorgio-armani-eau-de-parfum",
@@ -655,7 +655,7 @@
    "/perfume-importado-chanel-chance-eau-tendre-eau-de-parfum",
    "/produto/perfume-tommy-girl-edt-30ml-tommy-hilfiger-perfume-importado-original.html",
    "/perfume-importado-paco-rabanne-olympea-blossom",
-   "/perfume_importado_212_feminino_nyc_100ml",
+   "/perfume-212-nyc-carolina-herrera-feminino-100ml",
    "/perfume-versace-eros-pour-femme-100ml",
    "/perfume-versace-eros-100ml",
    "/perfume-importado-calvin-klein-eternity",
@@ -751,7 +751,6 @@
    "/perfume-arabe-asad-eau-de-parfum-100ml-lattafa",
    "/perfume-arabes-como-moiselle-100ml-eau-de-parfum-maison-alhambra",
    "/perfume-arabes-fakhar-100ml-eau-de-parfum-lattafa",
-   "/perfumes-arabes-yara-moi-100ml-eau-de-parfum-lattafa",
    "/perfume-arabe-salvo-eau-de-parfum-100ml-maison-alhambra",
    "/perfume-arabe-maison-asrar-belgravia-eau-de-parfum",
    "/perfume-arabe-arabiyat-prestige-al-noor-eau-de-parfum",
@@ -902,7 +901,8 @@
    "/perfume-arabe-aether-extrait-100ml-french-avenue-extrait-de-parfum",
    "/perfume-arabe-dania-exclusive-80ml-orientica-extrait-de-parfum",
    "/perfume-arabe-la-vivacite-intensa-100ml-maison-alhambra-eau-de-parfum",
-   "/perfume-arabe-jorge-di-profumo-100ml-maison-alhambra-eau-de-parfum"
+   "/perfume-arabe-jorge-di-profumo-100ml-maison-alhambra-eau-de-parfum",
+   "/perfume-arabe-galactic-men-intense-100ml-maison-alhambra-eau-de-parfum"
   ],
   "nicho": [
    "/perfume-vibrato-100ml-sospiro-eau-de-parfum",
@@ -917,6 +917,7 @@
    "/perfume-de-nicho-nishane-hacivat",
    "/perfume-de-nicho-granado-patchouli-eau-de-toilette",
    "/perfume-de-nicho-granado-citrus-brasilis-parfum",
+   "/perfume-de-nicho-creed-aventus-cologne",
    "/perfume-de-nicho-pernoire-anelo",
    "/perfume-mojave-ghost-byredo-eau-de-parfum",
    "/perfume-althair-parfums-de-marly-eau-de-parfum",
@@ -958,6 +959,8 @@
    "/perfume-bois-dorange-50ml-conde-parfum-eau-de-parfum",
    "/perfume-vanille-bourbon-50ml-conde-parfum-eau-de-parfum",
    "/perfume-caipi-dargent-50ml-conde-parfum-eau-de-parfum",
+   "/perfume-de-nicho-clive-christian-jump-up-and-kiss-me-hedonistic-perfume",
+   "/perfume-de-nicho-regalien-dem-extrait-de-parfum",
    "/perfume-de-nicho-boadicea-the-victorious-almas-eau-de-parfum",
    "/perfume-de-nicho-granado-tuberosa-eau-de-toilette",
    "/perfume-de-nicho-granado-tropicalia-parfum",
@@ -1029,9 +1032,9 @@
    "/perfume-bohemian-lime-100ml-goldfield-banks-australia-eau-de-parfum",
    "/perfume-creed-absolu-aventus-2023-75ml-creed-eau-de-parfum",
    "/perfume-de-nicho-initio-side-effect",
+   "/perfume-erba-gold-100ml-xerjoff-eau-de-parfum",
    "/perfume-ingenious-ginger-100ml-goldfield-banks-australia-eau-de-parfum",
    "/perfume-instant-crush-120ml-mancera-eau-de-parfum",
-   "/perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum",
    "/perfume-cologne-bleue-50ml-conde-parfum-eau-de-parfum",
    "/perfume-jardin-jaune-50ml-conde-parfum-eau-de-parfum",
    "/perfume-bouquet-lilas-50ml-conde-parfum-eau-de-parfum",
