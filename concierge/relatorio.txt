@@ -1,7 +1,7 @@
 Concierge — base de conhecimento
 perfumes à venda na base: 661 (árabes 309, nicho 133, importados 219)
-com pirâmide: 661 · com acordes medidos: 661 · com fixação: 565 · com projeção: 566 · com ocasião/clima: 661
+com pirâmide: 661 · com acordes medidos: 661 · com fixação: 556 · com projeção: 557 · com ocasião/clima: 661
 notas diferentes citadas nas pirâmides: 660
-tamanho do índice: 305 KB
+tamanho do índice: 309 KB
 
 avisos (0):
