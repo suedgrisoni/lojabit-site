@@ -318,13 +318,6 @@
     "pagina": "/perfume-cedar-chic-carolina-herrera-eau-de-parfum"
    },
    {
-    "posicao": 4,
-    "perfume": "Byredo Bal d'Afrique Eau de Parfum",
-    "genero": "unissex",
-    "grupo": "8MS72SV7N",
-    "pagina": "/perfume-bal-d-afrique-byredo-eau-de-parfum"
-   },
-   {
     "posicao": 5,
     "perfume": "Roja Parfums Burlington 1819 Eau de Parfum",
     "genero": "unissex",
@@ -435,6 +428,13 @@
     "genero": "unissex",
     "grupo": "W26ULM4ZU",
     "pagina": "/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum"
+   },
+   {
+    "posicao": 21,
+    "perfume": "Granado Yes, Nós Temos Banana Parfum",
+    "genero": "unissex",
+    "grupo": "GRN992000P",
+    "pagina": "/perfume-de-nicho-granado-yes-nos-temos-banana-parfum"
    }
   ]
  },
