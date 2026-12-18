@@ -274,13 +274,6 @@
     "pagina": "/perfumes-arabe-lattafa-yara-100ml-eau-de-parfum"
    },
    {
-    "posicao": 31,
-    "perfume": "Maison Alhambra Delilah Eau de Parfum",
-    "genero": "feminino",
-    "grupo": "PGZA6NE7Y",
-    "pagina": "/perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra"
-   },
-   {
     "posicao": 39,
     "perfume": "Ard Al Zaafaran Rafeef Eau de Parfum",
     "genero": "feminino",
@@ -293,6 +286,13 @@
     "genero": "feminino",
     "grupo": "5DT5YKX7V",
     "pagina": "/perfume-arabe-divine-rayhaan-eau-de-parfum"
+   },
+   {
+    "posicao": 47,
+    "perfume": "Armaf Club de Nuit Woman Extrait de Parfum",
+    "genero": "feminino",
+    "grupo": "PFS2X4VBR",
+    "pagina": "/perfume-arabe-club-de-nuit-woman-armaf-extrait-de-parfum"
    }
   ],
   "maisvendido-nicho": [
