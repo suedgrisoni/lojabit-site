@@ -1,10 +1,14 @@
-# Vigia do site - 17/12/2026 07:19
+# Vigia do site - 18/12/2026 03:50
 
-1155 páginas conferidas em 9 min, 11 links internos das descrições fora do sitemap, 759 fotos, 4 arquivos do site.
+1155 páginas conferidas em 9 min, 18 links internos das descrições fora do sitemap, 757 fotos, 4 arquivos do site.
 
-- Erros: 10 (novos hoje: 0)
-- Avisos: 11 (novos hoje: 0)
-- Resolvidos desde a última rodada: 0
+- Erros: 12 (novos hoje: 2)
+- Avisos: 10 (novos hoje: 0)
+- Resolvidos desde a última rodada: 1
+
+## Erros novos (2)
+- /perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum | página responde 404
+- /perfumes-arabes-yara-moi-100ml-eau-de-parfum-lattafa | página responde 404
 
 ## Erros que já vinham de antes (10)
 - https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)
@@ -18,8 +22,7 @@
 - /perfume-importado-yves-saint-laurent-y | página responde 404
 - /relogio-masculino-tissot-prx-powermatic-80-automatico-azul-gelo-t137-407-11-351-00 | página responde 404
 
-## Avisos que já vinham de antes (11)
-- /body-splash-armaf-i-am-legacy-250ml | link na descrição para produto fora do ar: /perfume-de-nicho-creed-aventus-cologne (o site leva para /creed)
+## Avisos que já vinham de antes (10)
 - /ofertas | sem descrição para o Google
 - /perfume-antonio-banderas-the-icon-100ml-eau-de-parfum | link na descrição para produto fora do ar: /antonio-banderas (o site leva para /marca/antonio-banderas.html)
 - /perfume-arabe-hawas-verde-100ml-rasasi-eau-de-parfum | link na descrição para produto fora do ar: /perfume-torino-21-100ml-xerjoff-eau-de-parfum (o site leva para /perfumes-parecidos-com-torino-21)
@@ -30,3 +33,6 @@
 - /perfume-de-nicho-initio-cant-get-enough | link na descrição para produto fora do ar: /perfume-de-nicho-bdk-parfums-impadia (o site leva para /bdk-parfums-paris)
 - /perfume-importado-dolce-gabbana-light-blue-pour-homme | link na descrição para produto fora do ar: /perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum (o site leva para /afnan)
 - /perfume-importado-mugler-alien-man | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)
+
+## Resolvidos (1)
+- /body-splash-armaf-i-am-legacy-250ml | link na descrição para produto fora do ar: /perfume-de-nicho-creed-aventus-cologne (o site leva para /creed)
