@@ -225,6 +225,7 @@ FAQ = [
 FONTES = [
     ('<a href="%s" target="_blank" rel="noopener">Perfil da @LOJABIT no Google</a>: nota, total de avaliações e textos dos clientes.' % G["mapa"]),
     ('<a href="%s" target="_blank" rel="noopener">Perfil “LojaBit Perfumes Importados” no Reclame Aqui</a>: reclamações recebidas e respondidas.' % RA["url"]),
+    ('<a href="https://avaliacoeslojabit.com.br/" target="_blank" rel="noopener">Mural de avaliações da @LOJABIT</a>: trechos das avaliações do Google, por assunto, atualizado todos os dias.'),
     ('<a href="%s" target="_blank" rel="noopener">Consulta pública do domínio lojabit.com (ICANN)</a>: data de registro.' % D["dominio"]["consulta"]),
     ('<a href="https://www.instagram.com/lojabit/" target="_blank" rel="noopener">Instagram @lojabit</a> e <a href="https://www.youtube.com/@lojabit" target="_blank" rel="noopener">canal no YouTube</a>: histórico de publicações.'),
     ("Políticas da própria loja: %s, %s e %s." % (pg("trocas-devolucoes-e-garantia", "Trocas, Devoluções e Garantia"), pg("entrega-e-frete", "Entrega e Frete"), pg("politica-de-seguranca", "Política de Segurança"))),
@@ -263,7 +264,8 @@ def corpo():
         '<figure><blockquote>%s</blockquote><figcaption>%s · %s · avaliação no Google</figcaption></figure>' % (q, a, d)
         for a, d, q in D["trechos"]) + '</div>')
     A('<p class="cf-obs">Trechos curtos de avaliações públicas, com o primeiro nome e a inicial de quem escreveu. '
-      'Os textos completos, com data, estão no <a href="%s" target="_blank" rel="noopener">perfil da loja no Google</a>.</p>' % G["mapa"])
+      'Os textos completos, com data, estão no <a href="%s" target="_blank" rel="noopener">perfil da loja no Google</a>. '
+      'Mais trechos, separados por assunto, ficam no <a href="https://avaliacoeslojabit.com.br/" target="_blank" rel="noopener">mural de avaliações da @LOJABIT</a>.</p>' % G["mapa"])
 
     A('<h2 id="cf-problemas"><span class="cf-k">Sem letra miúda</span>E quando algo dá errado?</h2>')
     A('<p class="cf-sub">Loja confiável não é a que nunca tem problema. É a que resolve. Veja o que fazemos em cada caso.</p>')
@@ -316,7 +318,8 @@ def jsonld():
          "breadcrumb": {"@id": URL + "#trilha"},
          "citation": [G["mapa"].split("?")[0], RA["url"], D["dominio"]["consulta"]],
          "significantLink": [SITE + "/pagina/e-seguro-comprar-na-lojabit.html", SITE + "/pagina/trocas-devolucoes-e-garantia.html",
-                             SITE + "/pagina/sobre-nos.html", SITE + "/pagina/loja-de-perfumes-em-volta-redonda.html"]},
+                             SITE + "/pagina/sobre-nos.html", SITE + "/pagina/loja-de-perfumes-em-volta-redonda.html"],
+         "relatedLink": ["https://avaliacoeslojabit.com.br/"]},
         {"@type": "BreadcrumbList", "@id": URL + "#trilha", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Página inicial", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "A LojaBit é confiável?", "item": URL}]},

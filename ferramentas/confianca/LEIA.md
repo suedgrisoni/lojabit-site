@@ -18,4 +18,5 @@ Pedido do Nevander depois de um vídeo (@fontanadigital): ter uma página forte 
   Reclame Aqui e trechos são conferidos à mão: atualizar `dados.json`, gerar e republicar.
 - O site troca "LojaBit" por "@LOJABIT" na tela; onde o texto precisa ficar como foi escrito, usar `<span class="lbl">`.
 - Papel de cada página: esta = reputação e provas; `e-seguro-comprar-na-lojabit` = como a compra é protegida;
-  o domínio separado de avaliações (quando existir) = mural de depoimentos, com texto próprio, sem repetir esta página.
+  https://avaliacoeslojabit.com.br (repositório suedgrisoni/avaliacoes-lojabit, no ar desde 19/12/2026) = mural de trechos por assunto,
+  com texto próprio, sem repetir esta página. Os dois se ligam por links.
