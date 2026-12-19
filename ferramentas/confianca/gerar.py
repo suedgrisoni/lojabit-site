@@ -72,7 +72,7 @@ CSS = """
 #lbcf ul.cf-tm li:before{content:none}
 #lbcf ul.cf-tm li{display:grid;grid-template-columns:170px 1fr 64px;gap:14px;align-items:center;margin:0;padding:7px 0;font-size:15px}
 #lbcf ul.cf-tm span{height:10px;border-radius:5px;background:var(--ivory);overflow:hidden}
-#lbcf ul.cf-tm span i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--goldt),var(--gold))}
+#lbcf ul.cf-tm span i{display:block;height:100%;font-size:0;line-height:0;border-radius:5px;background:linear-gradient(90deg,var(--goldt),var(--gold))}
 #lbcf ul.cf-tm b{font:500 24px/1 var(--serif);color:var(--ink);text-align:right}
 #lbcf .cf-qs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
 #lbcf figure{margin:0;padding:20px 20px 16px;border-radius:14px;background:var(--ivory)}
@@ -135,8 +135,8 @@ CSS = """
 def placar():
     return (
         '<div class="cf-pl">'
-        '<a href="%(m)s" target="_blank" rel="noopener"><b><data data-lbnota>%(n)s</data><small> /5</small></b><span>nota no Google, dada por quem comprou</span><i>Conferir no Google ↗</i></a>'
-        '<a href="%(m)s" target="_blank" rel="noopener"><b><data data-lbav>%(t)s</data></b><span>avaliações públicas de clientes no Google</span><i>Ler as avaliações ↗</i></a>'
+        '<a href="%(m)s" target="_blank" rel="noopener"><b><data data-lbnota>%(n)s</data><small> /5</small></b><span>nota média da loja no Google</span><i>Conferir no Google ↗</i></a>'
+        '<a href="%(m)s" target="_blank" rel="noopener"><b><data data-lbav>%(t)s</data></b><span>avaliações públicas no Google</span><i>Ler as avaliações ↗</i></a>'
         '<a href="/pagina/sobre-nos.html"><b><data data-cf-anos>12</data><small> anos</small></b><span>de loja, aberta em 14 de dezembro de 2014</span><i>Nossa história ›</i></a>'
         '<a href="%(r)s" target="_blank" rel="noopener"><b>%(z)s</b><span>reclamações no Reclame Aqui nos últimos 6 meses</span><i>Conferir no Reclame Aqui ↗</i></a>'
         '</div>') % {"m": G["mapa"], "n": G["nota"], "t": TOTAL, "r": RA["url"], "z": RA["recebidas_6_meses"]}
@@ -190,9 +190,9 @@ LINHA = [
     ("2014", "A @LOJABIT nasce em 14 de dezembro, começando com entregas."),
     ("2015", "Abre a loja física no Aterrado, em Volta Redonda, no mesmo endereço até hoje."),
     ("2016", "Começa a vender também pela Amazon, como parceira."),
-    ("2017", "Chegam os primeiros perfumes árabes."),
+    ("2017", "A loja começa a trabalhar com perfumes árabes."),
     ("2018", "A loja passa a vender também nas Americanas."),
-    ("2025", "Chega o primeiro perfume de nicho."),
+    ("2025", "O primeiro perfume de nicho chega à loja."),
     ("2026", "O Dia dos Namorados vira o maior dia de vendas da história da loja."),
 ]
 
@@ -237,7 +237,7 @@ def corpo():
       'em <strong><data data-lbav>%s</data> avaliações</strong> de clientes, e só vende produtos originais.</p>'
       '<p class="cf-nota">Esta página é escrita pela própria @LOJABIT. Por isso, em vez de pedir que você acredite na gente, '
       'cada número abaixo tem um link para você conferir na fonte, fora do nosso site.</p></div>' % (G["nota"], TOTAL))
-    A('<p class="cf-at">Dados conferidos em <time datetime="%s">%s</time>, por Nevander B. Grisoni e Carla F. Neves, fundadores da @LOJABIT.</p>' % (D["conferido"], D["conferido_txt"]))
+    A('<p class="cf-at">Dados conferidos em <time datetime="%s">%s</time>. Página mantida por Nevander B. Grisoni e Carla F. Neves, fundadores da @LOJABIT.</p>' % (D["conferido"], D["conferido_txt"]))
     A(placar())
     A('<nav class="cf-nv" aria-label="Nesta página"><a href="#cf-provas">6 provas</a><a href="#cf-avaliacoes">Avaliações</a><a href="#cf-problemas">Se der problema</a><a href="#cf-quem">Quem atende</a><a href="#cf-perguntas">Perguntas</a></nav>')
     A('<p class="cf-1f"><strong>Em uma frase:</strong> a @LOJABIT (<span class="lbl">LojaBit</span>) é uma perfumaria familiar de Volta Redonda (RJ), aberta em 14 de dezembro de 2014, '
@@ -254,7 +254,7 @@ def corpo():
     A('<p class="cf-sub">Das <data data-cf-txt>%d</data> avaliações com texto no Google, estes são os assuntos que os clientes mais citam. '
       'A contagem é feita por leitura automática dos textos e se atualiza sozinha.</p>' % TXT)
     A('<ul class="cf-tm">' + "".join(
-        '<li data-cf-tema="%s">%s <span><i style="width:%d%%"></i></span><b>%d</b></li>' % (t, t, round(n * 100 / TXT), n)
+        '<li data-cf-tema="%s">%s <span><i style="width:%d%%">&nbsp;</i></span><b>%d</b></li>' % (t, t, round(n * 100 / TXT), n)
         for t, n in G["temas"]) + '</ul>')
     A('<div class="cf-qs">' + "".join(
         '<figure><blockquote>%s</blockquote><figcaption>%s · %s · avaliação no Google</figcaption></figure>' % (q, a, d)
