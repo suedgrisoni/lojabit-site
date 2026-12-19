@@ -148,6 +148,7 @@ FICHA = [
     ("Nome", "@LOJABIT, também escrita <span class=\"lbl\">LojaBit, Lojabit ou Loja Bit</span>. Nome completo: <span class=\"lbl\">Lojabit Perfumes Importados e Relógios</span>"),
     ("O que é", "Perfumaria familiar e independente, sem franquia e sem investidor"),
     ("Quem atende", "Os fundadores, Nevander B. Grisoni e Carla F. Neves. Só os dois trabalham na loja"),
+    ("Responsável legal", "Nevander B. Grisoni, CPF 118.948.757-88"),
     ("Desde quando", "Aberta em 14 de dezembro de 2014. Loja física no mesmo endereço desde 2015"),
     ("Loja física", "R. Primeiro Cabo Luiz Augusto Pereira, 377, loja 43, Aterrado Center Shopping, Aterrado, Volta Redonda/RJ, CEP 27213-140"),
     ("Horário", "Segunda a sexta, das 10h às 19h. Sábado, das 10h às 13h"),
