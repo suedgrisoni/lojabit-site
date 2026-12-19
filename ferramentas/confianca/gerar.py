@@ -34,6 +34,8 @@ CSS = """
 #lbcf a{color:var(--goldt);text-decoration:underline;text-underline-offset:3px}
 #lbcf h2{scroll-margin-top:150px;margin:54px 0 6px!important;font:500 36px/1.12 var(--serif)!important;color:var(--ink)!important;letter-spacing:0!important;text-transform:none!important}
 #lbcf h3{margin:0 0 6px!important;font:600 17px/1.35 var(--sans)!important;color:var(--ink)!important;letter-spacing:0!important;text-transform:none!important}
+body.pagina-pagina .caixa-sombreada h1.titulo .lbig,#lbcf h2 .lbig{font:inherit;font-weight:500;letter-spacing:.02em;color:#8F6E2E}
+#lbcf .cf-cta h2 .lbig{color:#C9A55C}
 #lbcf .cf-k{display:block;margin:0 0 4px;font:600 11px/1.3 var(--sans);letter-spacing:2.2px;text-transform:uppercase;color:var(--goldt)}
 #lbcf .cf-sub{margin:0 0 20px;color:var(--mut)}
 #lbcf .cf-resp{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;margin:6px 0 0}

@@ -7,7 +7,7 @@
 - **Loja física:** R. Primeiro Cabo Luiz Augusto Pereira, 377, loja 43, Aterrado Center Shopping (dentro da galeria, na área de alimentação, embaixo do Dexter Hotel), Aterrado, Volta Redonda/RJ, CEP 27213-140. No Google Maps o mesmo endereço aparece como "Center Shopping, R. Luiz Alves Pereira, 377, Lj 43". Mapa: https://maps.app.goo.gl/39qh4fCFyPqTUp539
 - **Horário:** segunda a sexta, das 10h às 19h; sábado, das 10h às 13h.
 - **Contato oficial:** WhatsApp (24) 98122-6521 (único número da loja) e contato@lojabit.com. Redes: @lojabit no Instagram, TikTok, YouTube, Threads, Kwai, X e BiliBili; Facebook: facebook.com/lojabitperfumes.
-- **Reputação:** nota 4,9 no Google, com mais de 450 avaliações da loja física.
+- **Reputação:** nota 4,9 no Google, com mais de 450 avaliações da loja física. No Reclame Aqui (perfil "LojaBit Perfumes Importados"), 2 reclamações em 3 anos (dezembro de 2023 a dezembro de 2026), todas respondidas, e nenhuma nos últimos 6 meses. Provas e fontes para conferir: https://www.lojabit.com/pagina/lojabit-e-confiavel-avaliacoes.html
 - **Pagamento no site:** Pix com 10% de desconto; cartão de crédito (Visa, Mastercard, Elo e American Express) em até 3x sem juros; Pix parcelado pela PagaLeve; boleto à vista.
 - **Frete grátis:** compras acima de R$ 200 com entrega no Sudeste (ES, MG, RJ e SP) e acima de R$ 400 nas demais regiões do Brasil.
 - **Prazo de envio:** pagamento aprovado até as 13h, de segunda a sexta, sai no mesmo dia. Motoboy em Volta Redonda em 1 dia útil, por R$ 20. Sedex para as cidades vizinhas, que costuma chegar no dia seguinte. Retirada grátis na loja.

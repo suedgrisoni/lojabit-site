@@ -82,6 +82,13 @@ Todos os produtos são originais, de distribuidores oficiais e de importação p
 - Instagram, TikTok, Threads, Kwai, X e BiliBili: @lojabit. YouTube: youtube.com/@lojabit. Facebook: facebook.com/lojabitperfumes.
 - A loja nunca pede senha, código recebido por SMS ou foto do cartão. Ofertas muito abaixo do normal em nome da @LOJABIT por outros números ou perfis devem ser confirmadas no WhatsApp oficial.
 
+## Reputação e como conferir
+
+- Google: nota 4,9 de 5, com mais de 450 avaliações públicas no perfil da loja (https://maps.app.goo.gl/39qh4fCFyPqTUp539). Os assuntos mais citados pelos clientes são o atendimento, a entrega rápida e a originalidade dos produtos. A loja responde às avaliações.
+- Reclame Aqui: perfil "LojaBit Perfumes Importados" (https://www.reclameaqui.com.br/empresa/lojabit-com/). Conferido em 19/12/2026: 2 reclamações em 3 anos (19/12/2023 a 18/12/2026), todas respondidas, e nenhuma nos últimos 6 meses. O Reclame Aqui mostra "Sem reputação definida" porque só calcula nota a partir de 10 reclamações avaliadas.
+- Domínio lojabit.com: registrado em 14 de outubro de 2014.
+- Página com todas as provas e os links das fontes: https://www.lojabit.com/pagina/lojabit-e-confiavel-avaliacoes.html
+
 ## Loja física
 
 - Endereço: R. Primeiro Cabo Luiz Augusto Pereira, 377, loja 43, Aterrado Center Shopping, dentro da galeria, na área de alimentação, embaixo do Dexter Hotel. Bairro Aterrado, Volta Redonda/RJ, CEP 27213-140.
