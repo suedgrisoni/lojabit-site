@@ -1,16 +1,17 @@
-# Vigia do site - 18/12/2026 03:50
+# Vigia do site - 19/12/2026 03:50
 
-1155 páginas conferidas em 9 min, 18 links internos das descrições fora do sitemap, 757 fotos, 4 arquivos do site.
+1155 páginas conferidas em 9 min, 18 links internos das descrições fora do sitemap, 754 fotos, 4 arquivos do site.
 
-- Erros: 12 (novos hoje: 2)
+- Erros: 15 (novos hoje: 3)
 - Avisos: 10 (novos hoje: 0)
-- Resolvidos desde a última rodada: 1
+- Resolvidos desde a última rodada: 0
 
-## Erros novos (2)
-- /perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum | página responde 404
-- /perfumes-arabes-yara-moi-100ml-eau-de-parfum-lattafa | página responde 404
+## Erros novos (3)
+- /perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra | página responde 404
+- /perfume-bal-d-afrique-byredo-eau-de-parfum | página responde 404
+- /perfume-importado-chanel-chance-eau-tendre-eau-de-parfum | página responde 404
 
-## Erros que já vinham de antes (10)
+## Erros que já vinham de antes (12)
 - https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)
 - /body-splash-armaf-i-am-velvet-mirage-250ml | link quebrado na descrição: /perfume-de-nicho-parfums-de-marly-valaya
 - /creme-hidratante-ard-al-zaafaran-asad-280g | página responde 404
@@ -18,8 +19,10 @@
 - /creme-hidratante-isabelle-la-belle-fakhar-gold-200g | página responde 404
 - /creme-hidratante-isabelle-la-belle-liquid-brun-200g | página responde 404
 - /perfume-acqua-di-gio-armani-200ml | página responde 404
+- /perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum | página responde 404
 - /perfume-importado-giorgio-armani-acqua-di-gio-profondo-eau-de-parfum | página responde 404
 - /perfume-importado-yves-saint-laurent-y | página responde 404
+- /perfumes-arabes-yara-moi-100ml-eau-de-parfum-lattafa | página responde 404
 - /relogio-masculino-tissot-prx-powermatic-80-automatico-azul-gelo-t137-407-11-351-00 | página responde 404
 
 ## Avisos que já vinham de antes (10)
@@ -33,6 +36,3 @@
 - /perfume-de-nicho-initio-cant-get-enough | link na descrição para produto fora do ar: /perfume-de-nicho-bdk-parfums-impadia (o site leva para /bdk-parfums-paris)
 - /perfume-importado-dolce-gabbana-light-blue-pour-homme | link na descrição para produto fora do ar: /perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum (o site leva para /afnan)
 - /perfume-importado-mugler-alien-man | link na descrição para produto fora do ar: /perfume-importado-carolina-herrera-herrera-for-men (o site leva para /carolina-herrera)
-
-## Resolvidos (1)
-- /body-splash-armaf-i-am-legacy-250ml | link na descrição para produto fora do ar: /perfume-de-nicho-creed-aventus-cologne (o site leva para /creed)
