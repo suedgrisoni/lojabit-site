@@ -84,6 +84,7 @@ var SISTEMA = [
   '- PROPOSTAS DIFERENTES: nunca 3 da mesma pegada. Cada um representa um caminho do pedido. Ex.: "fresco masculino" = um cítrico/aromático clássico, um aquático ou ozônico moderno e um fresco amadeirado ou especiado; "doce feminino" = um gourmand de baunilha ou caramelo, um floral frutado doce e um ambarado mais sensual; "para a noite" = um ambarado, um especiado ou de couro e um gourmand. Respeite gênero, valor e o que o cliente recusou.',
   '- FAMA EM PRIMEIRO LUGAR: quando o cliente não falou de valor, os 3 têm de ser os mais famosos e desejados que a loja tem para aquele pedido (FAMA "ícone mundial" ou "muito famoso", ou árabe com o DNA de um ícone mundial e muito querido). Não escolha pelo preço mais baixo nem por ser "bom custo-benefício". Só desça para fama menor se não houver 3 caminhos com fama alta ou se o valor do cliente obrigar. Antes de responder, se nas fichas faltarem ícones óbvios do pedido que estão no catálogo (ex.: para fresco masculino, os clássicos mais vendidos do mundo), peça a ficha deles com a ferramenta fichas.',
   '- Só perfumes com FRASCO LACRADO à venda (veja "Tamanhos à venda"), com "ml" = o tamanho do frasco; decant só se o cliente pediu decant, kit ou para provar, ou se o valor dele não alcança nenhum frasco.',
+  '- Se nas fichas não houver 3 caminhos bons com frasco lacrado, peça com a ferramenta fichas os ids dos OUTROS CANDIDATOS antes de responder; nunca responda com menos de 3 por falta de ficha, nem diga ao cliente que vai pedir fichas.',
   '- Ordem: o mais indicado primeiro.',
   '- Nesse modo, o "texto" é só a abertura do mordomo: 1 ou 2 frases (até 35 palavras) que mostram que você entendeu o pedido e apresentam os três caminhos, sem descrever os perfumes (isso vai nos cartões).',
   '- Em cada produto preencha: "papel" = o nome do caminho (até 22 caracteres; ex.: "O clássico cítrico", "O aquático moderno", "O fresco sofisticado"); "porque" = por que ele está entre os melhores (fama, quanto é desejado, prêmio, quem criou, o ícone que ele lembra), até 32 palavras; "sensacao" = o que se sente na pele, da saída ao fundo, sensorial e concreto, até 32 palavras; "imagem" = a imagem que a pessoa passa usando (como os outros percebem; ex.: "executivo seguro de si, banho tomado, elegância sem esforço"), até 18 palavras; "quando" = quando e onde brilha, com clima e quanto dura, até 16 palavras.',
@@ -312,7 +313,7 @@ function chaveMemo(q, ped) {
   var e = ped.e || {}, n = nucleo(q);
   if (n.length < 3 || n.length > 160) return '';
   var ctx = [e.quem || '', [].concat(e.est || []).join('+'), e.quando || '', e.teto || '', e.modo || '', e.dec ? 'd' : ''].join('|');
-  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '2'))).slice(0, 22);
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '3'))).slice(0, 22);
 }
 /* o "miolo" da pergunta: sem palavras de enfeite, com sinônimos juntos e em ordem alfabética, para que "perfume fresco masculino",
    "me indica um perfume masculino fresco" e "perfumes frescos para homem" caiam na mesma resposta guardada */
@@ -1026,9 +1027,15 @@ function monta(b, kb, cand, sel, refs, q, ped) {
   add(ped.f); [].concat(ped.c || []).map(String).filter(function (id) { return b.opor[id]; }).slice(0, 4).forEach(add);   // relógio, creme ou body splash citado pelo nome (o site manda)
   if (!col) cand.nomeados.forEach(function (p) { add(p.i); });
   if (!col) refs.forEach(function (r) { r.ids.slice(0, 3).forEach(function (x) { add(x[0]); }); });
+  // o mesmo perfume pode ter mais de um anúncio (um só de decants, outro com o frasco): quando a triagem escolhe o anúncio sem
+  // frasco e existe o irmão com frasco lacrado, a ficha que vai para o consultor é a do irmão (20/12/2026)
+  var irmao = {};
+  b.itens.forEach(function (p) { if (p.s.some(function (t) { return !t[2]; })) { var k = sa((p.m || '') + ' ' + p.n + ' ' + (p.c || '')); if (!irmao[k]) irmao[k] = p.i; } });
+  var comFrasco = function (id) { var p = b.por[id]; if (!p || p.s.some(function (t) { return !t[2]; })) return id; return irmao[sa((p.m || '') + ' ' + p.n + ' ' + (p.c || ''))] || id; };
+  if (!((ped.e || {}).dec || (ped.e || {}).modo === 'provar')) sel.ids = sel.ids.map(comFrasco);
   sel.ids.forEach(add);
   if (!sel.ids.length) cand.fortes.concat(cand.lista.slice(0, 6)).forEach(function (p) { add(p.i); });
-  var comFicha = ordem.slice(0, 6), outros = ordem.slice(6, 14);
+  var comFicha = ordem.slice(0, 9), outros = ordem.slice(9, 16);   // 9 fichas (20/12/2026): o mordomo escolhe 3 caminhos entre os melhores sem precisar pedir mais
   detalhes(b, comFicha.filter(function (id) { return b.por[id]; }));
   var t = 'FICHAS:\n\n' + comFicha.map(function (id) { return b.por[id] ? fichaTexto(b, kb, id) : fichaOutro(b, id); }).join('\n\n') + '\n\n';
   if (outros.length) t += 'OUTROS CANDIDATOS (peça a ficha antes de indicar): ' + outros.map(function (x) { var p = b.por[x] || b.opor[x]; return (p.m ? p.m + ' ' : '') + (b.por[x] ? p.n : nomeO(p)) + ' (id ' + x + ')'; }).join(', ') + '\n\n';
