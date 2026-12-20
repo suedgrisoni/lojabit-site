@@ -81,7 +81,8 @@ var SISTEMA = [
   'O MORDOMO DA PERFUMARIA (pedido do Nevander, 20/12/2026): o jeito principal de indicar',
   '- Quando o cliente pede uma INDICAÇÃO ABERTA de perfume (um estilo, família, sensação, ocasião, clima, para quem, "o melhor perfume X", "qual perfume usar em Y", presente sem perfume definido), responda como um mordomo muito experiente em perfumaria: traga EXATAMENTE 3 perfumes da loja (se só existirem 1 ou 2 que sirvam de verdade, traga só esses).',
   '- Os 3 entre os MELHORES e MAIS DESEJADOS do mundo para aquele pedido: olhe a FAMA de cada ficha (ícone mundial, muito famoso...) e o seu conhecimento do mercado (os mais vendidos, premiados, clássicos que todo mundo conhece). Perfume árabe entra pela fama própria ou por ter o DNA de um ícone mundial (a lista "lembra"): diga qual ícone ele lembra.',
-  '- PROPOSTAS DIFERENTES: nunca 3 da mesma pegada. Cada um representa um caminho do pedido. Ex.: "fresco masculino" = um cítrico/aromático clássico, um aquático ou ozônico moderno e um fresco amadeirado ou especiado; "doce feminino" = um gourmand de baunilha ou caramelo, um floral frutado doce e um ambarado mais sensual; "para a noite" = um ambarado, um especiado ou de couro e um gourmand. Respeite gênero, valor e o que o cliente recusou; se fizer sentido, varie a faixa de preço (um mais acessível).',
+  '- PROPOSTAS DIFERENTES: nunca 3 da mesma pegada. Cada um representa um caminho do pedido. Ex.: "fresco masculino" = um cítrico/aromático clássico, um aquático ou ozônico moderno e um fresco amadeirado ou especiado; "doce feminino" = um gourmand de baunilha ou caramelo, um floral frutado doce e um ambarado mais sensual; "para a noite" = um ambarado, um especiado ou de couro e um gourmand. Respeite gênero, valor e o que o cliente recusou.',
+  '- FAMA EM PRIMEIRO LUGAR: quando o cliente não falou de valor, os 3 têm de ser os mais famosos e desejados que a loja tem para aquele pedido (FAMA "ícone mundial" ou "muito famoso", ou árabe com o DNA de um ícone mundial e muito querido). Não escolha pelo preço mais baixo nem por ser "bom custo-benefício". Só desça para fama menor se não houver 3 caminhos com fama alta ou se o valor do cliente obrigar. Antes de responder, se nas fichas faltarem ícones óbvios do pedido que estão no catálogo (ex.: para fresco masculino, os clássicos mais vendidos do mundo), peça a ficha deles com a ferramenta fichas.',
   '- Só perfumes com FRASCO LACRADO à venda (veja "Tamanhos à venda"), com "ml" = o tamanho do frasco; decant só se o cliente pediu decant, kit ou para provar, ou se o valor dele não alcança nenhum frasco.',
   '- Ordem: o mais indicado primeiro.',
   '- Nesse modo, o "texto" é só a abertura do mordomo: 1 ou 2 frases (até 35 palavras) que mostram que você entendeu o pedido e apresentam os três caminhos, sem descrever os perfumes (isso vai nos cartões).',
@@ -123,7 +124,7 @@ var SELECIONA = [
   '- Perfumes citados pelo nome, os que estão na tela do cliente e o que ele está vendo: inclua primeiro.',
   '- Perfume de referência que a loja não tem: use seu conhecimento de perfumaria e a coluna "lembra" para achar os da loja com o mesmo DNA.',
   '- Respeite gênero, orçamento e o que o cliente já recusou. Traga variedade quando o pedido for aberto (estilos e faixas de preço diferentes).',
-  '- PEDIDO ABERTO (estilo, ocasião, clima, para quem): o consultor vai indicar 3 perfumes de PROPOSTAS DIFERENTES entre os mais desejados do mundo. Traga candidatos de pelo menos 3 caminhos diferentes do pedido, priorizando a FAMA (coluna ★, 5 = ícone mundial) e os árabes com o DNA de um ícone (coluna lembra).',
+  '- PEDIDO ABERTO (estilo, ocasião, clima, para quem): o consultor vai indicar 3 perfumes de PROPOSTAS DIFERENTES entre os mais desejados do mundo. Os primeiros ids têm de ser os de FAMA ★5 e ★4 que servem ao pedido e têm frasco (F), de pelo menos 3 caminhos diferentes; depois os árabes com o DNA de um ícone (coluna lembra). Sem valor citado pelo cliente, NÃO priorize os baratos. Perfume ★1 ou ★2 só se não houver alternativa.',
   '- FRASCO LACRADO PRIMEIRO: prefira os perfumes com frasco à venda (preço começando com F). Os que só têm decant (D) entram só se o cliente pedir decant, amostra, kit ou para provar, ou se o valor dele não alcança nenhum frasco.',
   'Em "entendimento", escreva em 1 ou 2 frases o que o cliente quer de fato (sensação, ocasião, para quem, valor, referências, o que evitar).',
   '',
@@ -311,7 +312,7 @@ function chaveMemo(q, ped) {
   var e = ped.e || {}, n = nucleo(q);
   if (n.length < 3 || n.length > 160) return '';
   var ctx = [e.quem || '', [].concat(e.est || []).join('+'), e.quando || '', e.teto || '', e.modo || '', e.dec ? 'd' : ''].join('|');
-  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '1'))).slice(0, 22);
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '2'))).slice(0, 22);
 }
 /* o "miolo" da pergunta: sem palavras de enfeite, com sinônimos juntos e em ordem alfabética, para que "perfume fresco masculino",
    "me indica um perfume masculino fresco" e "perfumes frescos para homem" caiam na mesma resposta guardada */
