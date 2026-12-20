@@ -169,3 +169,20 @@ Pedido do Nevander: o concierge e a busca também com relógios, cremes, body sp
 - Testado no ar: "qual relógio de mergulho você indica para usar com terno também?" → Invicta Pro Diver, Technos Skydiver, Orient
   Mako; "qual body splash dura mais e é doce para usar no verão?" → Yara Tous, Eclaire, Yara; perguntas de perfume seguem iguais.
 
+
+## 20/12/2026 — o MORDOMO (versões 23 a 29 da implantação)
+Pedido do Nevander: em pedidos abertos ("perfume fresco masculino") o concierge responde como um mordomo experiente:
+**3 perfumes de caminhos diferentes**, entre os mais famosos e desejados do mundo, só com **frasco lacrado** à venda, cada um com
+*por que ele*, *a sensação*, *a imagem que passa* e *quando brilha*, mais um *conselho do concierge* no fim.
+- **FAMA** (`fama()`): 0 a 100 pela base de conhecimento (popularidade, nº de avaliações, nota; Fragella quando falta). Vai no
+  catálogo da triagem (coluna ★1 a ★5) e na ficha ("ícone mundial", "muito famoso"...). Recalcula sozinha.
+- **Ícones garantidos** (`icones()`): em pedido aberto, até 3 perfumes de grife/nicho ★4-5 com frasco, do mesmo estilo e gênero
+  dos escolhidos pela triagem, entram nas fichas. Mistura ideal: ícones de grife + árabes famosos (só árabes se o cliente pedir).
+- **Frasco**: `confere()` descarta, no modo mordomo, perfume sem frasco lacrado (salvo decant/kit/valor). Anúncio só de decant é
+  trocado pelo "irmão" com frasco. Descartes vão para a coluna Erro da aba "perguntas".
+- **Memória** (aba "respostas" da planilha das perguntas): primeira pergunta da conversa, chave = miolo da pergunta (`nucleo()`:
+  sem palavras de enfeite, sinônimos juntos, em ordem) + escolhas dos botões. Vale 7 dias se todos os indicados seguem à venda
+  (e com frasco). Se a IA falhar ou o limite do dia acabar, serve a última boa resposta. Para zerar tudo: Propriedade MEMO_VER.
+- **323 perguntas prontas**: concierge/presets.json (gerado por ferramentas/concierge_presets.py). `aquecerPresets` roda a cada
+  10 min (gatilho criado por `instalarPresets`), até 10 por rodada, orçamento próprio PRESET_USD_DIA (padrão US$ 8/dia). Status
+  na Propriedade `pre_status`. O site sorteia 4 delas na abertura do concierge ("Perguntas que mais fazem").
