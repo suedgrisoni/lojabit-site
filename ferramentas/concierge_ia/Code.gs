@@ -84,6 +84,7 @@ var SISTEMA = [
   '- PROPOSTAS DIFERENTES: nunca 3 da mesma pegada. Cada um representa um caminho do pedido. Ex.: "fresco masculino" = um cítrico/aromático clássico, um aquático ou ozônico moderno e um fresco amadeirado ou especiado; "doce feminino" = um gourmand de baunilha ou caramelo, um floral frutado doce e um ambarado mais sensual; "para a noite" = um ambarado, um especiado ou de couro e um gourmand. Respeite gênero, valor e o que o cliente recusou.',
   '- FAMA EM PRIMEIRO LUGAR: quando o cliente não falou de valor, os 3 têm de ser os mais famosos e desejados que a loja tem para aquele pedido (FAMA "ícone mundial" ou "muito famoso", ou árabe com o DNA de um ícone mundial e muito querido). Não escolha pelo preço mais baixo nem por ser "bom custo-benefício". Só desça para fama menor se não houver 3 caminhos com fama alta ou se o valor do cliente obrigar. Antes de responder, se nas fichas faltarem ícones óbvios do pedido que estão no catálogo (ex.: para fresco masculino, os clássicos mais vendidos do mundo), peça a ficha deles com a ferramenta fichas.',
   '- Só perfumes com FRASCO LACRADO à venda (veja "Tamanhos à venda"), com "ml" = o tamanho do frasco; decant só se o cliente pediu decant, kit ou para provar, ou se o valor dele não alcança nenhum frasco.',
+  '- MISTURA IDEAL dos 3 (quando o cliente não pediu árabe, nicho ou grife): pelo menos 1 ícone mundial de grife ou nicho (Dior, Chanel, Armani, Hermès, Carolina Herrera, Lancôme, Creed, Parfums de Marly...) que a loja tem com frasco, e pelo menos 1 árabe muito famoso; os três podem ser de grife quando forem os ícones do pedido. Se o cliente pediu árabe, os 3 são árabes.',
   '- Se nas fichas não houver 3 caminhos bons com frasco lacrado, peça com a ferramenta fichas os ids dos OUTROS CANDIDATOS antes de responder; nunca responda com menos de 3 por falta de ficha, nem diga ao cliente que vai pedir fichas.',
   '- Ordem: o mais indicado primeiro.',
   '- Nesse modo, o "texto" é só a abertura do mordomo: 1 ou 2 frases (até 35 palavras) que mostram que você entendeu o pedido e apresentam os três caminhos, sem descrever os perfumes (isso vai nos cartões).',
@@ -125,7 +126,7 @@ var SELECIONA = [
   '- Perfumes citados pelo nome, os que estão na tela do cliente e o que ele está vendo: inclua primeiro.',
   '- Perfume de referência que a loja não tem: use seu conhecimento de perfumaria e a coluna "lembra" para achar os da loja com o mesmo DNA.',
   '- Respeite gênero, orçamento e o que o cliente já recusou. Traga variedade quando o pedido for aberto (estilos e faixas de preço diferentes).',
-  '- PEDIDO ABERTO (estilo, ocasião, clima, para quem): o consultor vai indicar 3 perfumes de PROPOSTAS DIFERENTES entre os mais desejados do mundo. Os primeiros ids têm de ser os de FAMA ★5 e ★4 que servem ao pedido e têm frasco (F), de pelo menos 3 caminhos diferentes; depois os árabes com o DNA de um ícone (coluna lembra). Sem valor citado pelo cliente, NÃO priorize os baratos. Perfume ★1 ou ★2 só se não houver alternativa.',
+  '- PEDIDO ABERTO (estilo, ocasião, clima, para quem): o consultor vai indicar 3 perfumes de PROPOSTAS DIFERENTES entre os mais desejados do mundo. Os primeiros ids têm de ser os de FAMA ★5 e ★4 que servem ao pedido e têm frasco (F), de pelo menos 3 caminhos diferentes; depois os árabes com o DNA de um ícone (coluna lembra). Sem valor citado pelo cliente, NÃO priorize os baratos, e inclua os ícones de GRIFE e NICHO (tipo I e N, ★5 e ★4) com frasco, não só árabes. Perfume ★1 ou ★2 só se não houver alternativa.',
   '- FRASCO LACRADO PRIMEIRO: prefira os perfumes com frasco à venda (preço começando com F). Os que só têm decant (D) entram só se o cliente pedir decant, amostra, kit ou para provar, ou se o valor dele não alcança nenhum frasco.',
   'Em "entendimento", escreva em 1 ou 2 frases o que o cliente quer de fato (sensação, ocasião, para quem, valor, referências, o que evitar).',
   '',
@@ -313,7 +314,7 @@ function chaveMemo(q, ped) {
   var e = ped.e || {}, n = nucleo(q);
   if (n.length < 3 || n.length > 160) return '';
   var ctx = [e.quem || '', [].concat(e.est || []).join('+'), e.quando || '', e.teto || '', e.modo || '', e.dec ? 'd' : ''].join('|');
-  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '3'))).slice(0, 22);
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '4'))).slice(0, 22);
 }
 /* o "miolo" da pergunta: sem palavras de enfeite, com sinônimos juntos e em ordem alfabética, para que "perfume fresco masculino",
    "me indica um perfume masculino fresco" e "perfumes frescos para homem" caiam na mesma resposta guardada */
