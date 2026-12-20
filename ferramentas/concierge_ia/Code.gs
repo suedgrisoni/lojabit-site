@@ -293,7 +293,7 @@ function doPost(e) {
       ok: true, texto: resp.texto, itens: resp.itens.map(function (x) { var o = { i: x.i, ml: x.ml, p: x.papel }; if (x.mo.pq || x.mo.se || x.mo.im) { o.pq = x.mo.pq; o.se = x.mo.se; o.im = x.mo.im; o.qd = x.mo.qd; } return o; }),
       sugestoes: resp.sugestoes, sacola: resp.sacola, perfil: resp.perfil, fecho: resp.fecho, modelo: modelo
     };
-    if (chave && fora.itens.length) { try { guardaResposta(chave, fora); } catch (e3) {} }
+    if (chave && fora.itens.length && memoValida(JSON.stringify(fora), b)) { try { guardaResposta(chave, fora); } catch (e3) {} }
     return saida(fora);
   } catch (err) {
     log.erro = String(err && err.message || err).slice(0, 200);
@@ -315,7 +315,7 @@ function chaveMemo(q, ped) {
   var e = ped.e || {}, n = nucleo(q);
   if (n.length < 3 || n.length > 160) return '';
   var ctx = [e.quem || '', [].concat(e.est || []).join('+'), e.quando || '', e.teto || '', e.modo || '', e.dec ? 'd' : ''].join('|');
-  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '5'))).slice(0, 22);
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '6'))).slice(0, 22);
 }
 /* o "miolo" da pergunta: sem palavras de enfeite, com sinônimos juntos e em ordem alfabética, para que "perfume fresco masculino",
    "me indica um perfume masculino fresco" e "perfumes frescos para homem" caiam na mesma resposta guardada */
@@ -410,6 +410,7 @@ function aquecerPresets() {
 }
 function memoValida(txt, b) {
   var r; try { r = JSON.parse(txt); } catch (e) { return false; }
+  if ((r.itens || []).some(function (x) { return x.pq || x.se; }) && r.itens.length < 3) return false;   // mordomo incompleto: refaz
   return (r.itens || []).length > 0 && r.itens.every(function (x) { var q = b.por[x.i]; if (b.opor && b.opor[x.i]) return true; if (!q || !q.s.length) return false; return x.ml < 50 || q.s.some(function (t) { return !t[2]; }); });
 }
 function instalarPresets() {
