@@ -89,8 +89,11 @@ var SISTEMA = [
   '- Ordem: o mais indicado primeiro.',
   '- Nesse modo, o "texto" é só a abertura do mordomo: 1 ou 2 frases (até 35 palavras) que mostram que você entendeu o pedido e apresentam os três caminhos, sem descrever os perfumes (isso vai nos cartões).',
   '- Em cada produto preencha: "papel" = o nome do caminho (até 22 caracteres; ex.: "O clássico cítrico", "O aquático moderno", "O fresco sofisticado"); "porque" = por que ele está entre os melhores (fama, quanto é desejado, prêmio, quem criou, o ícone que ele lembra), até 32 palavras; "sensacao" = o que se sente na pele, da saída ao fundo, sensorial e concreto, até 32 palavras; "imagem" = a imagem que a pessoa passa usando (como os outros percebem; ex.: "executivo seguro de si, banho tomado, elegância sem esforço"), até 18 palavras; "quando" = quando e onde brilha, com clima e quanto dura, até 16 palavras.',
-  '- "fecho" = 1 frase de conselho do mordomo para escolher entre os três, falando com a pessoa (ex.: "Se for para o trabalho, vá no primeiro; para a noite, o terceiro"), até 35 palavras.',
-  '- Em qualquer outra resposta (perfume específico, comparação, dúvida, combinação, kit, guarda-roupa, cartão, relógio, creme), "porque", "sensacao", "imagem", "quando" e "fecho" ficam "".',
+  '- Em cada produto, "escolha" = quando escolher ESTE e não os outros dois, falando com a pessoa (ex.: "Escolha este se quer o mais fresco e leve, para o dia e o calor"), até 24 palavras.',
+  '- "diferenca" = o que muda entre os três, comparando direto (frescor ou doçura, intensidade, fixação, ocasião, clima, a imagem), em 2 ou 3 frases, até 60 palavras.',
+  '- "fecho" = a conclusão do mordomo: qual você indicaria para a pessoa e por quê, em 1 ou 2 frases, até 40 palavras.',
+  '- SEMPRE 3: se um dos escolhidos não tem frasco lacrado, troque por outro da mesma família que tenha; peça fichas se precisar.',
+  '- Em qualquer outra resposta (perfume específico, comparação, dúvida, combinação, kit, guarda-roupa, cartão, relógio, creme), "porque", "sensacao", "imagem", "quando", "escolha", "diferenca" e "fecho" ficam "".',
   '',
   'VENDER COM ELEGÂNCIA (sem pressão e sem inventar urgência)',
   '- Sempre termine com um próximo passo claro: levar o frasco lacrado, comparar, ou colocar na sacola (decant só nos casos acima).',
@@ -142,23 +145,25 @@ var ESQ_SELECAO = {
 
 // formato da resposta (saída estruturada da API do Claude: output_config.format); todo objeto com additionalProperties:false
 var ESQUEMA = {
-  type: 'object', additionalProperties: false, required: ['texto', 'produtos', 'sugestoes', 'sacola', 'perfil', 'fecho'],
+  type: 'object', additionalProperties: false, required: ['texto', 'produtos', 'sugestoes', 'sacola', 'perfil', 'fecho', 'diferenca'],
   properties: {
     texto: { type: 'string', description: 'Resposta ao cliente, português do Brasil, sem preço exato, sem emojis.' },
     produtos: {
       type: 'array', description: 'Perfumes (ou relógios, cremes, body splash e skincare) indicados, do mais para o menos indicado (0 a 4). Só ids do catálogo completo.',
       items: {
-        type: 'object', additionalProperties: false, required: ['id', 'ml', 'papel', 'porque', 'sensacao', 'imagem', 'quando'],
+        type: 'object', additionalProperties: false, required: ['id', 'ml', 'papel', 'porque', 'sensacao', 'imagem', 'quando', 'escolha'],
         properties: { id: { type: 'string' }, ml: { type: 'integer', description: 'Tamanho sugerido, em ml, um dos tamanhos do perfume (o do frasco lacrado, salvo nos casos de decant).' }, papel: { type: 'string', description: 'Rótulo curto (até 22 caracteres) ou "".' },
           porque: { type: 'string', description: 'Modo mordomo: por que está entre os melhores (até 32 palavras); senão "".' },
           sensacao: { type: 'string', description: 'Modo mordomo: a sensação na pele (até 32 palavras); senão "".' },
           imagem: { type: 'string', description: 'Modo mordomo: a imagem que a pessoa passa (até 18 palavras); senão "".' },
-          quando: { type: 'string', description: 'Modo mordomo: quando usar, clima e duração (até 16 palavras); senão "".' } }
+          quando: { type: 'string', description: 'Modo mordomo: quando usar, clima e duração (até 16 palavras); senão "".' },
+          escolha: { type: 'string', description: 'Modo mordomo: quando escolher este e não os outros (até 24 palavras); senão "".' } }
       }
     },
     sugestoes: { type: 'array', items: { type: 'string' }, description: 'Até 3 próximas perguntas curtas para o cliente tocar.' },
     sacola: { type: 'boolean', description: 'true só se o cliente pediu para montar a compra ou colocar na sacola.' },
-    fecho: { type: 'string', description: 'Modo mordomo: 1 frase de conselho para escolher entre os três; senão "".' },
+    fecho: { type: 'string', description: 'Modo mordomo: a conclusão, qual indicaria e por quê (até 40 palavras); senão "".' },
+    diferenca: { type: 'string', description: 'Modo mordomo: o que muda entre os três (até 60 palavras); senão "".' },
     perfil: { type: 'string', description: 'O gosto do cliente até agora, até 200 caracteres, sem dados pessoais.' }
   }
 };
@@ -286,12 +291,23 @@ function doPost(e) {
     if (r.fichas) log.modelo += ' · ' + r.fichas + ' fichas extras';
     if (INTERNO) somaPreset(log.us); else soma(log.us);
     var resp = confere(b, r.saida, querDecant(q, pedido, cand));
+    // rede de segurança: o mordomo sempre entrega 3. Se algum caiu na conferência (sem frasco), pede de novo uma vez, já avisando
+    if (resp.itens.length < 3 && resp.itens.some(function (x) { return x.mo.pq || x.mo.se; }) && resp.fora.length) {
+      try {
+        var r2 = usaClaude ? chamaClaude(modelo, historico(pedido.h), conteudo + '\n\nATENÇÃO: os ids ' + resp.fora.join(', ') + ' não podem ser indicados (sem frasco lacrado à venda). Indique 3 perfumes com frasco lacrado, de caminhos diferentes, e preencha tudo de novo.', b, kb) : null;
+        if (r2) {
+          var resp2 = confere(b, r2.saida, querDecant(q, pedido, cand));
+          var ex2 = (r2.ti * pr[0] + r2.to * pr[1]) / 1e6; log.ti += r2.ti; log.to += r2.to; log.us += ex2; if (INTERNO) somaPreset(ex2); else soma(ex2); log.etapas += ' · 2ª tentativa';
+          if (resp2.itens.length > resp.itens.length) resp = resp2;
+        }
+      } catch (e5) {}
+    }
     log.nomes = resp.itens.map(function (x) { return x.nome; }).join(', ');
     if (resp.fora.length || resp.pedidos !== resp.itens.length) log.erro = (log.erro ? log.erro + ' · ' : '') + 'IA mandou ' + resp.pedidos + ', descartados: ' + (resp.fora.join(', ') || '-');
     registra(log, t0);
     var fora = {
-      ok: true, texto: resp.texto, itens: resp.itens.map(function (x) { var o = { i: x.i, ml: x.ml, p: x.papel }; if (x.mo.pq || x.mo.se || x.mo.im) { o.pq = x.mo.pq; o.se = x.mo.se; o.im = x.mo.im; o.qd = x.mo.qd; } return o; }),
-      sugestoes: resp.sugestoes, sacola: resp.sacola, perfil: resp.perfil, fecho: resp.fecho, modelo: modelo
+      ok: true, texto: resp.texto, itens: resp.itens.map(function (x) { var o = { i: x.i, ml: x.ml, p: x.papel }; if (x.mo.pq || x.mo.se || x.mo.im) { o.pq = x.mo.pq; o.se = x.mo.se; o.im = x.mo.im; o.qd = x.mo.qd; o.es = x.mo.es; } return o; }),
+      sugestoes: resp.sugestoes, sacola: resp.sacola, perfil: resp.perfil, fecho: resp.fecho, diferenca: resp.diferenca, modelo: modelo
     };
     if (chave && fora.itens.length && memoValida(JSON.stringify(fora), b)) { try { guardaResposta(chave, fora); } catch (e3) {} }
     return saida(fora);
@@ -315,7 +331,7 @@ function chaveMemo(q, ped) {
   var e = ped.e || {}, n = nucleo(q);
   if (n.length < 3 || n.length > 160) return '';
   var ctx = [e.quem || '', [].concat(e.est || []).join('+'), e.quando || '', e.teto || '', e.modo || '', e.dec ? 'd' : ''].join('|');
-  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '6'))).slice(0, 22);
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '7'))).slice(0, 22);
 }
 /* o "miolo" da pergunta: sem palavras de enfeite, com sinônimos juntos e em ordem alfabética, para que "perfume fresco masculino",
    "me indica um perfume masculino fresco" e "perfumes frescos para homem" caiam na mesma resposta guardada */
@@ -1041,6 +1057,11 @@ function monta(b, kb, cand, sel, refs, q, ped) {
   // entram sempre entre as fichas, para o mordomo poder pôr os mais desejados do mundo ao lado dos árabes (20/12/2026)
   if (!cand.nomeados.length && !refs.length && !ped.f && sel.ids.length >= 3) icones(b, kb, sel.ids).forEach(function (id) { if (ordem.indexOf(id) < 0) ordem.splice(Math.min(3, ordem.length), 0, id); });
   if (!sel.ids.length) cand.fortes.concat(cand.lista.slice(0, 6)).forEach(function (p) { add(p.i); });
+  // sem pedido de decant: perfume sem frasco lacrado à venda nem chega ao consultor (salvo o que o cliente citou ou está vendo)
+  if (!querDecant(q, ped, cand)) {
+    var citados = cand.nomeados.map(function (p) { return p.i; }).concat([String(ped.f || '')]);
+    ordem = ordem.filter(function (id) { var p = b.por[id]; return !p || citados.indexOf(id) >= 0 || p.s.some(function (t) { return !t[2]; }); });
+  }
   var comFicha = ordem.slice(0, 9), outros = ordem.slice(9, 16);   // 9 fichas (20/12/2026): o mordomo escolhe 3 caminhos entre os melhores sem precisar pedir mais
   detalhes(b, comFicha.filter(function (id) { return b.por[id]; }));
   var t = 'FICHAS:\n\n' + comFicha.map(function (id) { return b.por[id] ? fichaTexto(b, kb, id) : fichaOutro(b, id); }).join('\n\n') + '\n\n';
@@ -1162,8 +1183,8 @@ function chamaGemini(modelo, hist, conteudo, b) {
   contents.push({ role: 'user', parts: [{ text: conteudo }] });
   var esquema = {
     type: 'OBJECT', required: ['texto', 'produtos', 'sugestoes', 'sacola', 'perfil'], properties: {
-      texto: { type: 'STRING' }, fecho: { type: 'STRING' }, sacola: { type: 'BOOLEAN' }, sugestoes: { type: 'ARRAY', items: { type: 'STRING' } }, perfil: { type: 'STRING' },
-      produtos: { type: 'ARRAY', items: { type: 'OBJECT', required: ['id'], properties: { id: { type: 'STRING' }, ml: { type: 'INTEGER' }, papel: { type: 'STRING' }, porque: { type: 'STRING' }, sensacao: { type: 'STRING' }, imagem: { type: 'STRING' }, quando: { type: 'STRING' } } } }
+      texto: { type: 'STRING' }, fecho: { type: 'STRING' }, diferenca: { type: 'STRING' }, sacola: { type: 'BOOLEAN' }, sugestoes: { type: 'ARRAY', items: { type: 'STRING' } }, perfil: { type: 'STRING' },
+      produtos: { type: 'ARRAY', items: { type: 'OBJECT', required: ['id'], properties: { id: { type: 'STRING' }, ml: { type: 'INTEGER' }, papel: { type: 'STRING' }, porque: { type: 'STRING' }, sensacao: { type: 'STRING' }, imagem: { type: 'STRING' }, quando: { type: 'STRING' }, escolha: { type: 'STRING' } } } }
     }
   };
   var corpo = { systemInstruction: { parts: [{ text: SISTEMA + '\n\n' + indice(b, null) }] }, contents: contents,
@@ -1189,7 +1210,7 @@ function confere(b, s, permiteDec) {
     var id = String(x && x.id || '').replace(/\D/g, ''), p = b.por[id], o = b.opor && b.opor[id];
     if ((!p && !o) || vistos[id] || itens.length >= 4) { fora.push(id + (!p && !o ? ':fora do catálogo' : vistos[id] ? ':repetido' : ':passou de 4')); return; }
     vistos[id] = 1;
-    var mo = { pq: campo(x.porque, 260), se: campo(x.sensacao, 260), im: campo(x.imagem, 160), qd: campo(x.quando, 140) };
+    var mo = { pq: campo(x.porque, 260), se: campo(x.sensacao, 260), im: campo(x.imagem, 160), qd: campo(x.quando, 140), es: campo(x.escolha, 200) };
     if (!p) { itens.push({ i: id, ml: 0, papel: String(x.papel || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 26), nome: (o.m ? o.m + ' ' : '') + nomeO(o), mo: mo }); return; }
     if (mordomo && !permiteDec && !p.s.some(function (t) { return !t[2]; })) { delete vistos[id]; fora.push(id + ':sem frasco'); return; }
     var ml = +x.ml, tem = p.s.some(function (t) { return t[0] === ml; });
@@ -1200,8 +1221,8 @@ function confere(b, s, permiteDec) {
   if (!texto) texto = itens.length ? 'Separei estes perfumes para você:' : 'Não achei um perfume à venda que combine com isso. Pode me contar de outro jeito?';
   var sug = [].concat(s.sugestoes || []).map(function (x) { return String(x || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 60); }).filter(function (x) { return x; }).slice(0, 3);
   var perfil = limpa(String(s.perfil || '')).replace(PROIBIDAS, 'parecido').trim().slice(0, 300);
-  var fecho = itens.some(function (x) { return x.mo.pq || x.mo.se; }) ? campo(s.fecho, 300) : '';
-  return { texto: texto, itens: itens, sugestoes: sug, sacola: !!s.sacola && itens.length > 0, perfil: perfil, fecho: fecho, fora: fora, pedidos: [].concat(s.produtos || []).length };
+  var mord = itens.some(function (x) { return x.mo.pq || x.mo.se; }), fecho = mord ? campo(s.fecho, 320) : '', dif = mord ? campo(s.diferenca, 480) : '';
+  return { texto: texto, itens: itens, sugestoes: sug, sacola: !!s.sacola && itens.length > 0, perfil: perfil, fecho: fecho, diferenca: dif, fora: fora, pedidos: [].concat(s.produtos || []).length };
 }
 function campo(v, max) { return limpa(String(v || '')).replace(PROIBIDAS, 'parecido').replace(/\*\*/g, '').trim().slice(0, max); }
 

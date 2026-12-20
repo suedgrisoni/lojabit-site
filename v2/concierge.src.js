@@ -972,7 +972,7 @@
           .replace('<p class="lbcn-rb">', mordomoH(x) + '<p class="lbcn-rb">');
         else if (x.p) h = h.replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-pp">' + esc(x.p) + '</span>');
         return h;
-      }).join('') + (mord && r.fecho ? '<div class="lbcn-mdf"><span>Conselho do concierge</span><p>' + esc(r.fecho) + '</p></div>' : '') +
+      }).join('') + (mord ? conclusaoH(r, itens) : '') +
         (r.sacola && itens.length > 1 ? '<div class="lbcn-todos"><button type="button" class="lbcn-add" data-a="addtodos">Colocar os ' + itens.length + ' na sacola e finalizar</button><p class="lbcn-mi">Cada um vai no tamanho marcado no cartão. Na finalização você vê o frete e o total.</p></div>' : '');
       CONV.appendChild(b);
       itens.forEach(function (x) { if (POR[x.i]) confere(POR[x.i], b, 1); });
@@ -981,8 +981,17 @@
     var comDec = itens.filter(function (x) { return POR[x.i] && decs(POR[x.i]).length; }).map(function (x) { return x.i; });
     if (op.length || itens.length >= 2) { var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (itens.length >= 2 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + (comDec.length >= 2 ? '<button type="button" data-a="kitdesc" data-ids="' + comDec.join(',') + '">Provar ' + (comDec.length > 2 ? 'os ' + Math.min(3, comDec.length) : 'os dois') + ' em decant (kit)</button>' : '') + chips(op, 'iaq'); CONV.appendChild(o); }
   }
+  // fim do mordomo: o que muda entre os três, quando usar cada um e a conclusão (20/12/2026)
+  function conclusaoH(r, itens) {
+    var cada = itens.filter(function (x) { return POR[x.i] && (x.qd || x.es); });
+    if (!r.diferenca && !r.fecho && !cada.length) return '';
+    return '<div class="lbcn-mdf">' +
+      (r.diferenca ? '<span>A diferença entre os três</span><p class="lbcn-mdd">' + esc(r.diferenca) + '</p>' : '') +
+      (cada.length ? '<span>Quando usar cada um</span><ol class="lbcn-mdo">' + cada.map(function (x, n) { return '<li><b>' + ['I', 'II', 'III', 'IV'][n] + ' · ' + esc(POR[x.i].n) + '</b>' + esc(x.qd || x.es) + '</li>'; }).join('') + '</ol>' : '') +
+      (r.fecho ? '<span>Conclusão do concierge</span><p>' + esc(r.fecho) + '</p>' : '') + '</div>';
+  }
   function mordomoH(x) {
-    var l = [['Por que ele', x.pq], ['A sensação', x.se], ['A imagem que passa', x.im], ['Quando brilha', x.qd]].filter(function (y) { return y[1]; });
+    var l = [['Por que ele', x.pq], ['A sensação', x.se], ['A imagem que passa', x.im], ['Quando brilha', x.qd], ['Escolha este se', x.es]].filter(function (y) { return y[1]; });
     return l.length ? '<dl class="lbcn-mdl">' + l.map(function (y) { return '<dt>' + y[0] + '</dt><dd' + (y[0] === 'A imagem que passa' ? ' class="lbcn-mdim"' : '') + '>' + esc(y[1]) + '</dd>'; }).join('') + '</dl>' : '';
   }
   function addTodos(bt) {
