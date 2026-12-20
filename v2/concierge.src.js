@@ -944,14 +944,23 @@
     var itens = (r.itens || []).filter(function (x) { return (POR[x.i] && POR[x.i].s.length) || (IA_OUT && OPOR[x.i]); });
     if (r.perfil) perfil(r.perfil);
     HIST.push({ r: 'u', t: q });
-    HIST.push({ r: 'a', t: r.texto + (itens.length ? ' [indiquei: ' + itens.map(function (x) { return POR[x.i] ? nomeC(POR[x.i]) : OPOR[x.i].n; }).join(', ') + ']' : '') });
+    HIST.push({ r: 'a', t: r.texto + (r.fecho ? ' ' + r.fecho : '') + (itens.length ? ' [indiquei: ' + itens.map(function (x) { return POR[x.i] ? nomeC(POR[x.i]) : OPOR[x.i].n; }).join(', ') + ']' : '') });
     if (HIST.length > 12) HIST = HIST.slice(-12);
     if (E.cartao === 2 && r.texto && !itens.length) { mostraCartao(String(r.texto).replace(/\*\*/g, '').trim()); var opc = (r.sugestoes || []).slice(0, 3).map(function (x) { return [x, x]; }); if (opc.length) { var oc = d.createElement('div'); oc.className = 'lbcn-o'; oc.innerHTML = chips(opc, 'iaq'); CONV.appendChild(oc); } E.cartao = 2; return; }
-    diz('<div class="lbcn-ia">' + fmt(r.texto || '') + '</div>');
+    /* MORDOMO (20/12/2026): 3 caminhos diferentes entre os mais desejados, cada um com o porquê, a sensação, a imagem que passa e quando usar */
+    var mord = itens.some(function (x) { return x.pq || x.se || x.im; });
+    diz('<div class="lbcn-ia' + (mord ? ' lbcn-mdi' : '') + '">' + (mord ? '<span class="lbcn-mdk">O concierge sugere</span>' : '') + fmt(r.texto || '') + '</div>');
     if (itens.length) {
       itens.forEach(function (x) { if (x.ml) MLIA[x.i] = x.ml; });
-      var b = d.createElement('div'); b.className = 'lbcn-rl';
-      b.innerHTML = itens.map(function (x) { if (!POR[x.i]) return cartaoO(OPOR[x.i], x.p); var h = cartao(POR[x.i], 1); return x.p ? h.replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-pp">' + esc(x.p) + '</span>') : h; }).join('') +
+      var b = d.createElement('div'); b.className = 'lbcn-rl' + (mord ? ' lbcn-md' : '');
+      b.innerHTML = itens.map(function (x, n) {
+        if (!POR[x.i]) return cartaoO(OPOR[x.i], x.p);
+        var h = cartao(POR[x.i], 1);
+        if (mord) h = h.replace('<article class="lbcn-r', '<article class="lbcn-r lbcn-mdc').replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-mdn">' + ['I', 'II', 'III', 'IV'][n] + '</span>' + (x.p ? '<span class="lbcn-pp">' + esc(x.p) + '</span>' : ''))
+          .replace('<p class="lbcn-rb">', mordomoH(x) + '<p class="lbcn-rb">');
+        else if (x.p) h = h.replace('<div class="lbcn-rt">', '<div class="lbcn-rt"><span class="lbcn-pp">' + esc(x.p) + '</span>');
+        return h;
+      }).join('') + (mord && r.fecho ? '<div class="lbcn-mdf"><span>Conselho do concierge</span><p>' + esc(r.fecho) + '</p></div>' : '') +
         (r.sacola && itens.length > 1 ? '<div class="lbcn-todos"><button type="button" class="lbcn-add" data-a="addtodos">Colocar os ' + itens.length + ' na sacola e finalizar</button><p class="lbcn-mi">Cada um vai no tamanho marcado no cartão. Na finalização você vê o frete e o total.</p></div>' : '');
       CONV.appendChild(b);
       itens.forEach(function (x) { if (POR[x.i]) confere(POR[x.i], b, 1); });
@@ -959,6 +968,10 @@
     var op = (r.sugestoes || []).slice(0, 3).map(function (x) { return [x, x]; });
     var comDec = itens.filter(function (x) { return POR[x.i] && decs(POR[x.i]).length; }).map(function (x) { return x.i; });
     if (op.length || itens.length >= 2) { var o = d.createElement('div'); o.className = 'lbcn-o'; o.innerHTML = (itens.length >= 2 ? chips([['cmp', 'Comparar lado a lado']], 'cmp') : '') + (comDec.length >= 2 ? '<button type="button" data-a="kitdesc" data-ids="' + comDec.join(',') + '">Provar ' + (comDec.length > 2 ? 'os ' + Math.min(3, comDec.length) : 'os dois') + ' em decant (kit)</button>' : '') + chips(op, 'iaq'); CONV.appendChild(o); }
+  }
+  function mordomoH(x) {
+    var l = [['Por que ele', x.pq], ['A sensação', x.se], ['A imagem que passa', x.im], ['Quando brilha', x.qd]].filter(function (y) { return y[1]; });
+    return l.length ? '<dl class="lbcn-mdl">' + l.map(function (y) { return '<dt>' + y[0] + '</dt><dd' + (y[0] === 'A imagem que passa' ? ' class="lbcn-mdim"' : '') + '>' + esc(y[1]) + '</dd>'; }).join('') + '</dl>' : '';
   }
   function addTodos(bt) {
     if (bt.classList.contains('ok')) { vaiFim(); return; }
