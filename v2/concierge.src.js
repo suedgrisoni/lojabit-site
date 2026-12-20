@@ -487,7 +487,19 @@
     }
     carregaOutros();
     diz('<h2>O que você procura <em>hoje?</em></h2><p>Eu conheço os ' + (D ? D.itens.length : '') + ' perfumes à venda na loja, e também os relógios, os cremes e os body splash. Respondo em poucos toques e explico o porquê de cada indicação.</p>',
-      chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['kits', 'Kits prontos'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção'], ['relogios', 'Relógios'], ['corpo', 'Cremes e body splash']]), 'modo'));
+      chips((NATAL ? [['natal', 'Presente de Natal']] : []).concat([['mim', 'Um perfume para mim'], ['presente', 'Um presente'], ['provar', 'Provar antes do frasco'], ['kits', 'Kits prontos'], ['entender', 'Entender um perfume'], ['colecao', 'Completar minha coleção'], ['relogios', 'Relógios'], ['corpo', 'Cremes e body splash']]), 'modo'));    sugerePerguntas();
+  }
+  /* perguntas que mais fazem (20/12/2026): 4 das ~300 perguntas prontas do mordomo, sorteadas; já estão respondidas, saem na hora */
+  function sugerePerguntas() {
+    if (!iaLigada()) return;
+    fetch(BASE + 'concierge/presets.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (o) {
+      var l = (o.q || []).map(function (x) { return x[1]; }).filter(function (t) { return t.length <= 44; }), esc4 = [];
+      while (l.length && esc4.length < 4) esc4.push(l.splice(Math.floor(Math.random() * l.length), 1)[0]);
+      if (!esc4.length || !CONV || CONV.querySelectorAll('.lbcn-u, .lbcn-eu').length) return;
+      var b = d.createElement('div'); b.className = 'lbcn-o lbcn-sug';
+      b.innerHTML = '<span class="lbkt-g">Perguntas que mais fazem</span>' + chips(esc4.map(function (t) { return [t, t]; }), 'iaq');
+      CONV.appendChild(b);
+    }).catch(function () {});
   }
   function pergunta() {
     var m = E.modo;
