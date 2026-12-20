@@ -287,6 +287,7 @@ function doPost(e) {
     if (INTERNO) somaPreset(log.us); else soma(log.us);
     var resp = confere(b, r.saida, querDecant(q, pedido, cand));
     log.nomes = resp.itens.map(function (x) { return x.nome; }).join(', ');
+    if (resp.fora.length || resp.pedidos !== resp.itens.length) log.erro = (log.erro ? log.erro + ' · ' : '') + 'IA mandou ' + resp.pedidos + ', descartados: ' + (resp.fora.join(', ') || '-');
     registra(log, t0);
     var fora = {
       ok: true, texto: resp.texto, itens: resp.itens.map(function (x) { var o = { i: x.i, ml: x.ml, p: x.papel }; if (x.mo.pq || x.mo.se || x.mo.im) { o.pq = x.mo.pq; o.se = x.mo.se; o.im = x.mo.im; o.qd = x.mo.qd; } return o; }),
@@ -1180,16 +1181,16 @@ function chamaGemini(modelo, hist, conteudo, b) {
 function querDecant(q, ped, cand) { var e = ped.e || {}; return e.modo === 'provar' || !!e.dec || !!(cand && cand.teto) || /decant|amostra|\bkit\b|provar|testar|barat|ate \d|r\$/.test(sa(q)); }
 function confere(b, s, permiteDec) {
   s = s || {};
-  var itens = [], vistos = {};
+  var itens = [], vistos = {}, fora = [];
   // modo mordomo: só perfume com FRASCO LACRADO à venda (pedido do Nevander, 20/12/2026), salvo quando o cliente quer decant ou deu um valor
   var mordomo = [].concat(s.produtos || []).some(function (x) { return x && (x.porque || x.sensacao); });
   [].concat(s.produtos || []).forEach(function (x) {
     var id = String(x && x.id || '').replace(/\D/g, ''), p = b.por[id], o = b.opor && b.opor[id];
-    if ((!p && !o) || vistos[id] || itens.length >= 4) return;
+    if ((!p && !o) || vistos[id] || itens.length >= 4) { fora.push(id + (!p && !o ? ':fora do catálogo' : vistos[id] ? ':repetido' : ':passou de 4')); return; }
     vistos[id] = 1;
     var mo = { pq: campo(x.porque, 260), se: campo(x.sensacao, 260), im: campo(x.imagem, 160), qd: campo(x.quando, 140) };
     if (!p) { itens.push({ i: id, ml: 0, papel: String(x.papel || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 26), nome: (o.m ? o.m + ' ' : '') + nomeO(o), mo: mo }); return; }
-    if (mordomo && !permiteDec && !p.s.some(function (t) { return !t[2]; })) { delete vistos[id]; return; }
+    if (mordomo && !permiteDec && !p.s.some(function (t) { return !t[2]; })) { delete vistos[id]; fora.push(id + ':sem frasco'); return; }
     var ml = +x.ml, tem = p.s.some(function (t) { return t[0] === ml; });
     if (!tem) { var frs = p.s.filter(function (t) { return !t[2]; }); ml = frs.length ? frs[frs.length - 1][0] : 0; tem = !!ml; }
     itens.push({ i: id, ml: tem ? ml : 0, papel: String(x.papel || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 26), nome: (p.m ? p.m + ' ' : '') + p.n, mo: mo });
@@ -1199,7 +1200,7 @@ function confere(b, s, permiteDec) {
   var sug = [].concat(s.sugestoes || []).map(function (x) { return String(x || '').replace(PROIBIDAS, 'parecido').trim().slice(0, 60); }).filter(function (x) { return x; }).slice(0, 3);
   var perfil = limpa(String(s.perfil || '')).replace(PROIBIDAS, 'parecido').trim().slice(0, 300);
   var fecho = itens.some(function (x) { return x.mo.pq || x.mo.se; }) ? campo(s.fecho, 300) : '';
-  return { texto: texto, itens: itens, sugestoes: sug, sacola: !!s.sacola && itens.length > 0, perfil: perfil, fecho: fecho };
+  return { texto: texto, itens: itens, sugestoes: sug, sacola: !!s.sacola && itens.length > 0, perfil: perfil, fecho: fecho, fora: fora, pedidos: [].concat(s.produtos || []).length };
 }
 function campo(v, max) { return limpa(String(v || '')).replace(PROIBIDAS, 'parecido').replace(/\*\*/g, '').trim().slice(0, max); }
 
