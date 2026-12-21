@@ -568,6 +568,16 @@
       diz('<p>Com tudo isso junto eu não achei nenhum perfume à venda. Posso tirar o limite de valor ou trocar o estilo.</p>', chips([['teto', 'Tirar o limite de valor'], ['est', 'Trocar o estilo'], ['zap', 'Falar com a loja']], 'ajuste'));
       return;
     }
+    // MORDOMO também no caminho dos botões (20/12/2026): com a IA ligada, as escolhas viram um pedido ao mordomo, que traz
+    // 3 caminhos explicados; se a IA falhar, aparece a lista de sempre
+    if (iaLigada() && !modoDec() && (E.modo === 'mim' || E.modo === 'presente') && VISTOS === 0) {
+      var pedido = 'Perfume ' + resumo().replace(/ · /g, ', ');
+      perguntaIA(pedido, '', function () { listaLocal(); });
+      return;
+    }
+    listaLocal();
+  }
+  function listaLocal() {
     var bons = LISTA.filter(function (x) { return x[0] >= LISTA[0][0] * 0.6; }).length;
     diz('<p class="lbcn-res"><small>' + esc(resumo()) + '</small>Olhei os ' + D.itens.length + ' perfumes da loja e ' + (bons > 1 ? bons + ' combinam bem' : 'um combina bem') + ' com o que você pediu. ' + (bons > 3 ? 'Estes três são os que mais batem:' : 'Veja:') + '</p>');
     mais();
@@ -920,14 +930,15 @@
   function iaOff(motivo, min) { try { sessionStorage.setItem('lbcon_off', String(Date.now() + (min || 10) * 6e4)); } catch (e) {} }
   function tira(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
   function fmt(t) { return '<p>' + esc(t).replace(/\*\*([^*]{1,90})\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>') + '</p>'; }
-  function perguntaIA(t, foco) {
+  function perguntaIA(t, foco, aoFalhar) {
+    var volta = aoFalhar || livreLocal;
     uso('con_ia');
     var pensa = diz('<p class="lbcn-pensa"><i></i><i></i><i></i><span>Consultando os perfumes da loja…</span></p>');
     var rls = CONV.querySelectorAll('.lbcn-rl'), ult = rls.length ? rls[rls.length - 1] : null;
     var vis = ult ? [].map.call(ult.querySelectorAll('[data-id],[data-oid]'), function (a) { return a.getAttribute('data-id') || a.getAttribute('data-oid'); }) : [];
     var c = achaPerfume(t).map(function (p) { return p.i; }).slice(0, 4).concat(IA_OUT ? achaOutros(t) : []).concat(LISTA.slice(0, 8).map(function (x) { return x[1].i; }));
     var corpo = { q: t.slice(0, 400), h: HIST.slice(-6), e: { quem: E.quem, est: E.est, quando: E.quando, teto: E.teto, tipo: E.tipo, modo: E.modo, dec: E.dec ? 1 : 0 }, c: c, v: vis.slice(0, 6), f: foco || '', p: perfil(), s: sessao() };
-    var feito = false, tm = setTimeout(function () { if (feito) return; feito = true; tira(pensa); iaOff('lenta', 3); livreLocal(t); }, 45000);
+    var feito = false, tm = setTimeout(function () { if (feito) return; feito = true; tira(pensa); iaOff('lenta', 3); volta(t); }, 45000);
     // o consultor lê o catálogo inteiro e as fichas: mostra em que etapa está
     [[4000, 'Lendo as fichas e o que quem usa diz…'], [11000, 'Montando a melhor resposta para você…']].forEach(function (x) {
       setTimeout(function () { var sp = !feito && pensa && pensa.querySelector ? pensa.querySelector('span') : null; if (sp) sp.textContent = x[1]; }, x[0]);
@@ -940,11 +951,11 @@
           var er = (r && r.erro) || '';
           if (er === 'sessao') diz('<p>Por hoje você já fez muitas perguntas por aqui. Sigo com as indicações por toque, e a loja responde no WhatsApp.</p>');
           if (/sem_chave|limite|desligado|sessao/.test(er)) iaOff(er, 30);
-          return livreLocal(t);
+          return volta(t);
         }
         mostraIA(foco && POR[foco] ? '(sobre o ' + nomeC(POR[foco]) + ') ' + t : foco && OPOR[foco] ? '(sobre o ' + OPOR[foco].n + ') ' + t : t, r);
       })
-      .catch(function () { if (feito) return; feito = true; clearTimeout(tm); tira(pensa); iaOff('rede', 3); livreLocal(t); });
+      .catch(function () { if (feito) return; feito = true; clearTimeout(tm); tira(pensa); iaOff('rede', 3); volta(t); });
   }
   // o que a IA já entendeu do gosto do cliente (sem dados pessoais); volta para ela na próxima pergunta
   function perfil(v) {
