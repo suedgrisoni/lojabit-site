@@ -984,10 +984,10 @@
   // fim do mordomo: o que muda entre os três, quando usar cada um e a conclusão (20/12/2026)
   function conclusaoH(r, itens) {
     var cada = itens.filter(function (x) { return POR[x.i] && (x.qd || x.es); });
-    if (!r.diferenca && !r.fecho && !cada.length) return '';
+    if (!r.diferenca && !r.fecho && cada.length < 2) return '';
     return '<div class="lbcn-mdf">' +
       (r.diferenca ? '<span>A diferença entre os três</span><p class="lbcn-mdd">' + esc(r.diferenca) + '</p>' : '') +
-      (cada.length ? '<span>Quando usar cada um</span><ol class="lbcn-mdo">' + cada.map(function (x, n) { return '<li><b>' + ['I', 'II', 'III', 'IV'][n] + ' · ' + esc(POR[x.i].n) + '</b>' + esc(x.qd || x.es) + '</li>'; }).join('') + '</ol>' : '') +
+      (cada.length > 1 ? '<span>Quando usar cada um</span><ol class="lbcn-mdo">' + cada.map(function (x, n) { return '<li><b>' + ['I', 'II', 'III', 'IV'][n] + ' · ' + esc(POR[x.i].n) + '</b>' + esc(x.qd || x.es) + '</li>'; }).join('') + '</ol>' : '') +
       (r.fecho ? '<span>Conclusão do concierge</span><p>' + esc(r.fecho) + '</p>' : '') + '</div>';
   }
   function mordomoH(x) {
