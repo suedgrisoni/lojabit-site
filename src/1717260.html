@@ -80,7 +80,12 @@ var APELIDOS=[[/\bone (?=mil)/g, '1 '], [/\bcdni\b/g, 'club de nuit intense'], [
 [/\b(body ?spl?ash|bo[dr]y ?e?spl?ash|bad[yi] ?e?splash|bod[yi] ?e?spl?a[sc]h|boby ?splash|body ?splah|body ?splsh|body ?splach|bodysplas)\b/g,'body splash'],[/\bbodymist\b/g,'body mist'],
 [/\b(idratante|hidrante|hidradante|hidratente|hidatante|hidrtante|hidratanti)(s?)\b/g,'hidratante$2'],[/\b(relojo|relogo|reloggio|rellogio|relgio|reloigo|relogi|relojio)(s?)\b/g,'relogio$2'],
 [/\b(seico|seyko|saiko|seikko)\b/g,'seiko'],[/\b(tisso|tissote|tisott|tisote)\b/g,'tissot'],[/\b(citzen|citisen|sitizen|citizem)\b/g,'citizen'],[/\b(tecnos|thecnos|techinos)\b/g,'technos'],
-[/\b(isabele|izabele|izabelle|isabel) (la )?bel{1,2}e?\b/g,'isabelle la belle'],[/\bvitoria\b/g,'victoria'],[/\b(cronografo|chronografo|cronogafo|cronografu)s?\b/g,'cronografo']];
+[/\b(isabele|izabele|izabelle|isabel) (la )?bel{1,2}e?\b/g,'isabelle la belle'],[/\bvitoria\b/g,'victoria'],[/\b(cronografo|chronografo|cronogafo|cronografu)s?\b/g,'cronografo'],
+/* 21/12/2026: erros de digitação do relatório da semana 14/12 a 20/12 (e os parecidos) */
+[/\bmy self( le)?\b/g,'myslf'],[/\b(bul?b+er+[iy]|burb+er+[iy]|bur?ber+[iy]|bulgberry)\b/g,'burberry'],[/\bburberry (ri|rit+|rit+[iy][nm]|rithy?m|r[iy]t[hm]+|ryth?m)\b/g,'burberry brit rhythm'],
+[/\bchanel (n|no|numero|num)? ?19\b/g,'chanel n19'],[/\bbl(ue|u|eu) chan(e|el|nel|ell)?\b/g,'bleu de chanel'],[/^one mi?$/g,'1 million'],
+[/\bclub (the |d[aeo] )?nut\b/g,'club de nuit'],[/\bnut? (?=eli)/g,'nuit '],[/\bpacific aut[ao]?\b/g,'pacific aura'],
+[/\brose seduction( vip)? pour( fem+e?)?\b/g,'rose seduction vip'],[/\bkingdom tradiciona(l|is)(?=\d|\b)/g,'kingdom ']];
 function norm(s) {
 return String(s).toLowerCase().replace(/['’´\x60]/g, ' ').normalize('NFD')
 .replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
