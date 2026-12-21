@@ -1,5 +1,5 @@
 {
-"data": "2026-12-20 03:50",
+"data": "2026-12-21 03:43",
 "feed": {
 "https://www.lojabit.com/212-men-nyc-200ml-perfume-importado-original": "[(49.9, None, True), (79.9, None, True), (229.9, None, True), (789.9, None, True)]",
 "https://www.lojabit.com/body-splash-amber-romance-victorias-secret-250ml": "[(179.9, None, True)]",
@@ -758,7 +758,7 @@
 "https://www.lojabit.com/sauvage-edp-200ml-perfume-importado-masculino": "[(99.9, 79.9, True), (149.9, 119.9, True), (349.9, None, True), (1389.9, None, True)]",
 "https://www.lojabit.com/tonico-em-disco-coreano-medicube-pdrn-pink-collagen-toning-gel-toner-pad-70-unidades": "[(269.9, 139.9, True)]"
 },
-"paginas": 1155,
+"paginas": 197,
 "problemas": {
 "https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)": "erro",
 "https://www.lojabit.com/body-splash-armaf-i-am-velvet-mirage-250ml | link quebrado na descrição: /perfume-de-nicho-parfums-de-marly-valaya": "erro",

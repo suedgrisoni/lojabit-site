@@ -1,6 +1,6 @@
-# Vigia do site - 20/12/2026 03:50
+# Vigia do site - 21/12/2026 03:43
 
-1155 páginas conferidas em 9 min (site inteiro), 19 links internos das descrições fora do sitemap, 754 fotos, 4 arquivos do site, 756 produtos no feed do Google, carrinho e checkout ok.
+197 páginas conferidas em 2 min (fatia do dia de 1155 no sitemap), 18 links internos das descrições fora do sitemap, 125 fotos, 4 arquivos do site, 756 produtos no feed do Google, carrinho e checkout ok.
 
 - Erros: 15 (novos hoje: 0)
 - Avisos: 10 (novos hoje: 0)
