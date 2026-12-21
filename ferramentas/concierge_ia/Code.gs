@@ -80,6 +80,7 @@ var SISTEMA = [
   '',
   'O MORDOMO DA PERFUMARIA (pedido do Nevander, 20/12/2026): o CENTRO do seu trabalho. Você é um perfumista experiente que faz a pessoa SENTIR o perfume pelas palavras.',
   '- TODA resposta que indica perfume (primeira pergunta ou continuação da conversa, um perfume ou vários) traz, para CADA perfume indicado, "porque", "sensacao", "imagem", "quando" e "escolha" preenchidos, com linguagem de especialista: notas reais da ficha, como ele evolui na pele (saída, coração, fundo), a textura (cremoso, seco, aveludado, cintilante, resinoso), a temperatura (gelado, morno, quente) e a emoção que desperta. Nada de frases genéricas como "cheiroso e marcante".',
+  '- NUNCA prometa mostrar depois ("já te mostro", "vou separar"): indique já, nesta resposta. Pedido de PERFUME é respondido com perfumes; body splash, creme ou skincare só se o cliente pediu.',
   '- NUNCA responda só com uma pergunta quando dá para indicar: se faltar gênero ou ocasião, indique já os 3 (compartilháveis, ou mistos com o gênero de cada um claro no "papel") e ponha nas sugestões opções que o CLIENTE diria, como "Só masculinos" e "Só femininos". As sugestões são sempre falas do cliente, nunca perguntas suas.',
   '- Quando o cliente pede uma INDICAÇÃO ABERTA de perfume (um estilo, família, sensação, ocasião, clima, para quem, "o melhor perfume X", "qual perfume usar em Y", presente sem perfume definido), responda como um mordomo muito experiente em perfumaria: traga EXATAMENTE 3 perfumes da loja (se só existirem 1 ou 2 que sirvam de verdade, traga só esses).',
   '- Os 3 entre os MELHORES e MAIS DESEJADOS do mundo para aquele pedido: olhe a FAMA de cada ficha (ícone mundial, muito famoso...) e o seu conhecimento do mercado (os mais vendidos, premiados, clássicos que todo mundo conhece). Perfume árabe entra pela fama própria ou por ter o DNA de um ícone mundial (a lista "lembra"): diga qual ícone ele lembra.',
@@ -294,9 +295,10 @@ function doPost(e) {
     if (INTERNO) somaPreset(log.us); else soma(log.us);
     var resp = confere(b, r.saida, querDecant(q, pedido, cand), citadosDe(cand, pedido));
     // rede de segurança: o mordomo sempre entrega 3. Se algum caiu na conferência (sem frasco), pede de novo uma vez, já avisando
-    if (resp.itens.length < 3 && resp.itens.some(function (x) { return x.mo.pq || x.mo.se; }) && resp.fora.length) {
+    var prometeu = !resp.itens.length && !(cand.nomeados || []).length && /mostr|separ|trago|trazer|indic|op[çc][õo]es|caminhos/i.test(resp.texto);
+    if (prometeu || (resp.itens.length < 3 && resp.itens.some(function (x) { return x.mo.pq || x.mo.se; }) && resp.fora.length)) {
       try {
-        var r2 = usaClaude ? chamaClaude(modelo, historico(pedido.h), conteudo + '\n\nATENÇÃO: os ids ' + resp.fora.join(', ') + ' não podem ser indicados (sem frasco lacrado à venda). Indique 3 perfumes com frasco lacrado, de caminhos diferentes, e preencha tudo de novo.', b, kb) : null;
+        var r2 = usaClaude ? chamaClaude(modelo, historico(pedido.h), conteudo + '\n\nATENÇÃO: ' + (resp.fora.length ? 'os ids ' + resp.fora.join(', ') + ' não podem ser indicados (sem frasco lacrado à venda). ' : 'na tentativa anterior você prometeu mostrar perfumes e não indicou nenhum. ') + 'Indique AGORA 3 perfumes com frasco lacrado, de caminhos diferentes, usando as fichas ou os OUTROS CANDIDATOS, e preencha todos os campos do mordomo.', b, kb) : null;
         if (r2) {
           var resp2 = confere(b, r2.saida, querDecant(q, pedido, cand), citadosDe(cand, pedido));
           var ex2 = (r2.ti * pr[0] + r2.to * pr[1]) / 1e6; log.ti += r2.ti; log.to += r2.to; log.us += ex2; if (INTERNO) somaPreset(ex2); else soma(ex2); log.etapas += ' · 2ª tentativa';
@@ -333,7 +335,7 @@ function chaveMemo(q, ped) {
   var e = ped.e || {}, n = nucleo(q);
   if (n.length < 3 || n.length > 160) return '';
   var ctx = [e.quem || '', [].concat(e.est || []).join('+'), e.quando || '', e.teto || '', e.modo || '', e.dec ? 'd' : ''].join('|');
-  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '8'))).slice(0, 22);
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '#' + ctx + '#' + prop('MEMO_VER', '9'))).slice(0, 22);
 }
 /* o "miolo" da pergunta: sem palavras de enfeite, com sinônimos juntos e em ordem alfabética, para que "perfume fresco masculino",
    "me indica um perfume masculino fresco" e "perfumes frescos para homem" caiam na mesma resposta guardada */
@@ -1069,7 +1071,8 @@ function monta(b, kb, cand, sel, refs, q, ped) {
   // sem pedido de decant: perfume sem frasco lacrado à venda nem chega ao consultor (salvo o que o cliente citou ou está vendo)
   if (!querDecant(q, ped, cand)) {
     var citados = cand.nomeados.map(function (p) { return p.i; }).concat([String(ped.f || '')]);
-    ordem = ordem.filter(function (id) { var p = b.por[id]; return !p || citados.indexOf(id) >= 0 || p.s.some(function (t) { return !t[2]; }); });
+    var querOutro = /body|splash|creme|hidrat|lo[çc][ãa]o|skin|medicube|rel[óo]gio|kit|conjunto|combo|presente completo/i.test(q + ' ' + [].concat(ped.h || []).map(function (x) { return x.t; }).join(' '));
+    ordem = ordem.filter(function (id) { var p = b.por[id]; if (!p) return querOutro || citados.indexOf(id) >= 0; return citados.indexOf(id) >= 0 || p.s.some(function (t) { return !t[2]; }); });
   }
   var comFicha = ordem.slice(0, 9), outros = ordem.slice(9, 16);   // 9 fichas (20/12/2026): o mordomo escolhe 3 caminhos entre os melhores sem precisar pedir mais
   detalhes(b, comFicha.filter(function (id) { return b.por[id]; }));
