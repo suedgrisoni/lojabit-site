@@ -167,13 +167,6 @@
     "pagina": "/perfume-arabe-armaf-club-de-nuit-intense-man-eau-de-parfum"
    },
    {
-    "posicao": 3,
-    "perfume": "Marrom French Avenue Liquid Brun Eau de Parfum",
-    "genero": "masculino",
-    "grupo": "A7MQUXH5W",
-    "pagina": "/perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
-   },
-   {
     "posicao": 5,
     "perfume": "Lattafa Asad Elixir Eau de Parfum",
     "genero": "masculino",
@@ -221,6 +214,13 @@
     "genero": "masculino",
     "grupo": "PHASJ243Q",
     "pagina": "/perfume-arabe-pacific-pour-homme-aura-rayhaan-eau-de-parfum"
+   },
+   {
+    "posicao": 18,
+    "perfume": "Lattafa Opulent Dubai Eau de Parfum",
+    "genero": "masculino",
+    "grupo": "Q7FAEAA8D",
+    "pagina": "/perfume-arabe-opulent-dubai-100ml-lattafa-eau-de-parfum"
    }
   ],
   "maisvendido-arabe-feminino": [
