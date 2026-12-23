@@ -864,21 +864,6 @@
    "no_feed_antigo": true
   },
   {
-   "id": "AEK9BQHZA-loja",
-   "titulo": "Creme Hidratante Maison Alhambra So Candid Pour Homme 110g",
-   "categoria": "hidratante",
-   "tipos_do_site": [
-    "Hidratantes",
-    "Hidratantes > Maison Alhambra"
-   ],
-   "preco": 189.9,
-   "estoque": "in stock",
-   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/401028429/creme-hidratante-maison-alhambra-so-candid-pour-homme-110g-4f23e52d-h987zqjt1w.jpg",
-   "grupo_do_site": "",
-   "tamanho_do_site": "",
-   "no_feed_antigo": true
-  },
-  {
    "id": "AmberRomance236ml-loja",
    "titulo": "Creme Hidratante Victoria's Secret Amber Romance 236ml",
    "categoria": "hidratante",
@@ -1604,7 +1589,7 @@
    "categoria": "skincare",
    "tipos_do_site": [
     "Hidratantes",
-    "Hidratantes > Skincare Coreano"
+    "Hidratantes > Skincare Coreano > Medicube"
    ],
    "preco": 269.9,
    "estoque": "in stock",
