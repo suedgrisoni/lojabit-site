@@ -1,5 +1,5 @@
 {
-"data": "2026-12-22 03:43",
+"data": "2026-12-23 03:43",
 "feed": {
 "https://www.lojabit.com/212-men-nyc-200ml-perfume-importado-original": "[(49.9, None, True), (79.9, None, True), (229.9, None, True), (789.9, None, True)]",
 "https://www.lojabit.com/body-splash-amber-romance-victorias-secret-250ml": "[(179.9, None, True)]",
@@ -56,7 +56,6 @@
 "https://www.lojabit.com/creme-hidratante-victorias-secret-bare-vanilla-236ml": "[(179.9, None, True)]",
 "https://www.lojabit.com/creme-hidratante-victorias-secret-coconut-passion-shimmer-236ml": "[(179.9, None, True)]",
 "https://www.lojabit.com/creme-hidratante-victorias-secret-midnight-bloom-236ml": "[(179.9, None, True)]",
-"https://www.lojabit.com/creme-hidratante-victorias-secret-pear-glace-236ml": "[(179.9, None, True)]",
 "https://www.lojabit.com/creme-hidratante-victorias-secret-strawberries-and-champagne-236ml": "[(179.9, None, True)]",
 "https://www.lojabit.com/creme-hidratante-victorias-secret-temptation-236ml": "[(179.9, None, True)]",
 "https://www.lojabit.com/gilles-cantuel-arsenal-black-eau-de-toilette-masulino-100ml": "[(59.9, 39.9, True), (79.9, 59.9, True), (169.9, 159.9, True), (389.9, None, True)]",
@@ -394,7 +393,6 @@
 "https://www.lojabit.com/perfume-arabes-oud-for-glory-badee-al-oud-100ml-eau-de-parfum-lattafa": "[(39.9, None, True), (59.9, None, True), (169.9, None, True), (439.9, 389.9, True)]",
 "https://www.lojabit.com/perfume-arabes-qaed-al-fursan-100ml-eau-de-parfum-lattafa": "[(49.9, 39.9, True), (79.9, 59.9, True), (149.9, None, True), (339.9, 289.9, True)]",
 "https://www.lojabit.com/perfume-arabes-souvenir-desert-rose-100ml-eau-de-parfum-afnan": "[(49.9, None, True), (79.9, None, True), (219.9, None, True), (539.9, 489.9, True)]",
-"https://www.lojabit.com/perfume-arabians-tonka-montale-paris-eau-de-parfum": "[(79.9, None, True), (159.9, None, True), (479.9, None, True)]",
 "https://www.lojabit.com/perfume-ardent-100ml-boadicea-the-victorious-eau-de-parfum": "[(1889.9, None, True)]",
 "https://www.lojabit.com/perfume-atomic-rose-90ml-initio-parfums-prive-eau-de-parfum": "[(149.9, 129.9, True), (279.9, 259.9, True), (839.9, 779.9, True)]",
 "https://www.lojabit.com/perfume-azzaro-the-most-wanted-100ml-azzaro-eau-de-parfum-intense": "[(79.9, 69.9, True), (119.9, 109.9, True), (309.9, None, True), (789.9, None, True)]",
@@ -609,7 +607,7 @@
 "https://www.lojabit.com/perfume-importado-paco-rabanne-black-xs-for-her": "[(89.9, 69.9, True), (139.9, 109.9, True), (319.9, 289.9, True), (589.9, None, True)]",
 "https://www.lojabit.com/perfume-importado-paco-rabanne-calandre": "[(489.9, None, True)]",
 "https://www.lojabit.com/perfume-importado-paco-rabanne-invictus-victory-elixir": "[(99.9, 49.9, True), (149.9, 79.9, True), (229.9, None, True), (889.9, None, True)]",
-"https://www.lojabit.com/perfume-importado-paco-rabanne-olympea": "[(99.9, 69.9, True), (149.9, 109.9, True), (369.9, 319.9, True), (689.9, None, True)]",
+"https://www.lojabit.com/perfume-importado-paco-rabanne-olympea": "[(689.9, None, True)]",
 "https://www.lojabit.com/perfume-importado-paco-rabanne-olympea-blossom": "[(89.9, 69.9, True), (139.9, 109.9, True), (319.9, None, True)]",
 "https://www.lojabit.com/perfume-importado-paco-rabanne-pure-xs-night": "[(69.9, 49.9, True), (109.9, 79.9, True), (269.9, 209.9, True)]",
 "https://www.lojabit.com/perfume-importado-ralph-lauren-polo-blue-eau-de-parfum": "[(69.9, 39.9, True), (109.9, 59.9, True), (219.9, 169.9, True)]",
@@ -758,7 +756,7 @@
 "https://www.lojabit.com/sauvage-edp-200ml-perfume-importado-masculino": "[(99.9, 79.9, True), (149.9, 119.9, True), (349.9, None, True), (1389.9, None, True)]",
 "https://www.lojabit.com/tonico-em-disco-coreano-medicube-pdrn-pink-collagen-toning-gel-toner-pad-70-unidades": "[(269.9, 139.9, True)]"
 },
-"paginas": 185,
+"paginas": 175,
 "problemas": {
 "https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)": "erro",
 "https://www.lojabit.com/body-splash-armaf-i-am-lyna-250ml | link quebrado na descrição: /perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra": "erro",
@@ -1857,6 +1855,7 @@
 "https://www.lojabit.com/perfumes-parecidos-com-ultra-male",
 "https://www.lojabit.com/perfumes-parecidos-com-versace-eros",
 "https://www.lojabit.com/perfumes-parecidos-com-vibrato",
+"https://www.lojabit.com/perfumes-parecidos-com-vision",
 "https://www.lojabit.com/perfumes-parecidos-com-vulcan-feu",
 "https://www.lojabit.com/perfumes-parecidos-com-yara",
 "https://www.lojabit.com/perfumes-terrosos",
