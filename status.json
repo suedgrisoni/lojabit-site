@@ -1,5 +1,5 @@
 {
- "quando": "2026-12-24 01:15 UTC",
+ "quando": "2026-12-24 07:31 UTC",
  "perfumes": 660,
  "itens_no_feed": 2415,
  "decants": 1858,
@@ -15,7 +15,7 @@
   "skincare": 7
  },
  "fora_do_feed": 0,
- "fotos_geradas_agora": 9,
+ "fotos_geradas_agora": 0,
  "sem_foto_ainda": 0,
  "mais_vendidos": {
   "maisvendido-arabe-feminino": 10,
@@ -24,6 +24,6 @@
   "maisvendido-grife-masculino": 10,
   "maisvendido-nicho": 20
  },
- "mais_vendidos_lido_em": "2026-12-23",
+ "mais_vendidos_lido_em": "2026-12-24",
  "erros": []
 }
