@@ -1,10 +1,13 @@
-# Vigia do site - 23/12/2026 03:43
+# Vigia do site - 24/12/2026 03:43
 
-175 páginas conferidas em 2 min (fatia do dia de 1148 no sitemap), 12 links internos das descrições fora do sitemap, 121 fotos, 4 arquivos do site, 754 produtos no feed do Google, carrinho e checkout ok.
+169 páginas conferidas em 2 min (fatia do dia de 1146 no sitemap), 13 links internos das descrições fora do sitemap, 115 fotos, 4 arquivos do site, 753 produtos no feed do Google, carrinho e checkout ok.
 
-- Erros: 4 (novos hoje: 0)
+- Erros: 5 (novos hoje: 1)
 - Avisos: 10 (novos hoje: 0)
 - Resolvidos desde a última rodada: 0
+
+## Erros novos (1)
+- /creme-hidratante-maison-alhambra-so-candid-pour-homme-110g | página responde 404
 
 ## Erros que já vinham de antes (4)
 - https://cdn.jsdelivr.net/gh/suedgrisoni/lojabit-site@ | arquivo do site não abre (400)
