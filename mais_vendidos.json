@@ -339,13 +339,6 @@
     "pagina": "/perfume-english-pear-freesia-cologne-100ml-jo-malone-london-eau-de-toilette"
    },
    {
-    "posicao": 7,
-    "perfume": "Fragrance Du Bois Lucius Parfum",
-    "genero": "masculino",
-    "grupo": "4BHX9DPSD",
-    "pagina": "/perfume-de-nicho-fragrance-du-bois-lucius"
-   },
-   {
     "posicao": 8,
     "perfume": "Nishane Hundred Silent Ways Extrait de Parfum",
     "genero": "feminino",
@@ -435,6 +428,13 @@
     "genero": "unissex",
     "grupo": "GRN992000P",
     "pagina": "/perfume-de-nicho-granado-yes-nos-temos-banana-parfum"
+   },
+   {
+    "posicao": 21,
+    "perfume": "Granado Rosa Sublime Parfum",
+    "genero": "feminino",
+    "grupo": "GRN983565P",
+    "pagina": "/perfume-de-nicho-granado-rosa-sublime-parfum"
    }
   ]
  },

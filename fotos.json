@@ -783,6 +783,13 @@
    "foto": "perfume-de-nicho-xerjoff-erba-pura-decant-5ml.jpg",
    "h": "91d669099a",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/3NZJAEMVH/frasco-100ml.jpg",
+   "etq": "ERBA PURA",
+   "h": "6f0e8fba51",
+   "origem": "gerada",
+   "quando": "2026-12-24"
   }
  },
  "3RPCWG55A": {
@@ -10237,6 +10244,36 @@
    "quando": "2026-12-11"
   }
  },
+ "LQT6KBFCQ": {
+  "decant-10": {
+   "arq": "img/LQT6KBFCQ/decant-10ml.jpg",
+   "etq": "ANI",
+   "h": "b41edea732",
+   "origem": "gerada",
+   "quando": "2026-12-24"
+  },
+  "decant-30": {
+   "arq": "img/LQT6KBFCQ/decant-30ml.jpg",
+   "etq": "ANI",
+   "h": "5e8bc11bbe",
+   "origem": "gerada",
+   "quando": "2026-12-24"
+  },
+  "decant-5": {
+   "arq": "img/LQT6KBFCQ/decant-5ml.jpg",
+   "etq": "ANI",
+   "h": "aa4c38d88e",
+   "origem": "gerada",
+   "quando": "2026-12-24"
+  },
+  "frasco-100": {
+   "arq": "img/LQT6KBFCQ/frasco-100ml.jpg",
+   "etq": "ANI",
+   "h": "640aafd1d6",
+   "origem": "gerada",
+   "quando": "2026-12-24"
+  }
+ },
  "LRKQBNK7R": {
   "decant-10": {
    "arq": "img/LRKQBNK7R/decant-10ml.jpg",
@@ -13095,6 +13132,36 @@
    "h": "89a32b092e",
    "origem": "gerada",
    "quando": "2026-12-11"
+  }
+ },
+ "S55JVMS3V": {
+  "decant-10": {
+   "arq": "img/S55JVMS3V/decant-10ml.jpg",
+   "etq": "KAJAL III",
+   "h": "46a093b77f",
+   "origem": "gerada",
+   "quando": "2026-12-24"
+  },
+  "decant-30": {
+   "arq": "img/S55JVMS3V/decant-30ml.jpg",
+   "etq": "KAJAL III",
+   "h": "1939faa229",
+   "origem": "gerada",
+   "quando": "2026-12-24"
+  },
+  "decant-5": {
+   "arq": "img/S55JVMS3V/decant-5ml.jpg",
+   "etq": "KAJAL III",
+   "h": "08e1c87ef7",
+   "origem": "gerada",
+   "quando": "2026-12-24"
+  },
+  "frasco-100": {
+   "arq": "img/S55JVMS3V/frasco-100ml.jpg",
+   "etq": "KAJAL III",
+   "h": "610a4cdf94",
+   "origem": "gerada",
+   "quando": "2026-12-24"
   }
  },
  "S5LU24CXA": {
