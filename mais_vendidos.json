@@ -346,13 +346,6 @@
     "pagina": "/perfume-hundred-silent-ways-100ml-nishane-extrait-de-parfum"
    },
    {
-    "posicao": 8,
-    "perfume": "Nishane Hacivat Extrait de Parfum",
-    "genero": "masculino",
-    "grupo": "WRWPLKF6R",
-    "pagina": "/perfume-de-nicho-nishane-hacivat"
-   },
-   {
     "posicao": 9,
     "perfume": "Granado Patchouli Eau de Toilette",
     "genero": "unissex",
@@ -435,6 +428,13 @@
     "genero": "feminino",
     "grupo": "GRN983565P",
     "pagina": "/perfume-de-nicho-granado-rosa-sublime-parfum"
+   },
+   {
+    "posicao": 21,
+    "perfume": "Granado Neroli Eau de Toilette",
+    "genero": "unissex",
+    "grupo": "GRN985927E",
+    "pagina": "/perfume-de-nicho-granado-neroli-eau-de-toilette"
    }
   ]
  },
