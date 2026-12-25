@@ -1,7 +1,7 @@
 Concierge — base de conhecimento
-perfumes à venda na base: 657 (árabes 307, nicho 132, importados 218)
-com pirâmide: 657 · com acordes medidos: 657 · com fixação: 533 · com projeção: 534 · com ocasião/clima: 657
-notas diferentes citadas nas pirâmides: 660
-tamanho do índice: 307 KB
+perfumes à venda na base: 655 (árabes 307, nicho 131, importados 217)
+com pirâmide: 655 · com acordes medidos: 655 · com fixação: 532 · com projeção: 533 · com ocasião/clima: 655
+notas diferentes citadas nas pirâmides: 656
+tamanho do índice: 306 KB
 
 avisos (0):
