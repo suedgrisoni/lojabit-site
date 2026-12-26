@@ -209,6 +209,2989 @@
      "situacao_sem_estoque": 0
     }
    }
+  },
+  "34229085": {
+   "nome": "Perfume Importado Chanel Allure Homme Sport Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-allure-homme-sport-chanel-150ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17203539",
+    "/api/v1/categoria/24474616",
+    "/api/v1/categoria/24474618",
+    "/api/v1/categoria/24474621",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24474628",
+    "/api/v1/categoria/24484379",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484481",
+    "/api/v1/categoria/24484492",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486793",
+    "/api/v1/categoria/977287",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "34229085": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401339661": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401339657": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401339655": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401339651": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "284741288": {
+   "nome": "Perfume Árabe Lattafa Yara Moi Eau de Parfum",
+   "url": "https://www.lojabit.com/perfumes-arabes-yara-moi-100ml-eau-de-parfum-lattafa",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/22896367",
+    "/api/v1/categoria/22896393",
+    "/api/v1/categoria/23006612",
+    "/api/v1/categoria/24474614",
+    "/api/v1/categoria/24474618",
+    "/api/v1/categoria/24474620",
+    "/api/v1/categoria/24474622",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24474627",
+    "/api/v1/categoria/24484482",
+    "/api/v1/categoria/24484483",
+    "/api/v1/categoria/24484485",
+    "/api/v1/categoria/24484486",
+    "/api/v1/categoria/24484493",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24484496",
+    "/api/v1/categoria/24486842",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "284741288": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401334161": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401334160": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401334158": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401334157": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "401545856": {
+   "nome": "Perfume de Nicho Montale Arabians Tonka Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-arabians-tonka-montale-paris-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24380970",
+    "/api/v1/categoria/24474615",
+    "/api/v1/categoria/24474618",
+    "/api/v1/categoria/24474619",
+    "/api/v1/categoria/24474621",
+    "/api/v1/categoria/24474622",
+    "/api/v1/categoria/24474624",
+    "/api/v1/categoria/24474626",
+    "/api/v1/categoria/24484482",
+    "/api/v1/categoria/24484485",
+    "/api/v1/categoria/24484496",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486797",
+    "/api/v1/categoria/24486817",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "401545856": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401545909": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401545906": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401545903": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401545900": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "37951907": {
+   "nome": "Perfume Importado Chanel Bleu de Chanel Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-importado-chanel-bleu-de-chanel-eau-de-toilette",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17203539",
+    "/api/v1/categoria/24474620",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474627",
+    "/api/v1/categoria/24474628",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484481",
+    "/api/v1/categoria/24484482",
+    "/api/v1/categoria/24484485",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24484496",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486793",
+    "/api/v1/categoria/977287",
+    "/api/v1/categoria/24486795"
+   ],
+   "estoque": {
+    "37951907": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401426279": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401426230": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401426222": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401426178": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "400988442": {
+   "nome": "Perfume de Nicho Fragrance Du Bois Lucius Parfum",
+   "url": "https://www.lojabit.com/perfume-de-nicho-fragrance-du-bois-lucius",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24354619",
+    "/api/v1/categoria/24474615",
+    "/api/v1/categoria/24474620",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474627",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484482",
+    "/api/v1/categoria/24484485",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24484496",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486796",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "400988442": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401121106": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401121100": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401121095": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401121079": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "284750516": {
+   "nome": "Perfume Árabe Maison Alhambra Delilah Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/22896367",
+    "/api/v1/categoria/22896393",
+    "/api/v1/categoria/23048821",
+    "/api/v1/categoria/24474614",
+    "/api/v1/categoria/24474622",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24484483",
+    "/api/v1/categoria/24484487",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486841",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "284750516": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401308936": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401308933": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401308931": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401308930": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "32835812": {
+   "nome": "Perfume Importado Giorgio Armani Acqua di Giò Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-acqua-di-gio-armani-200ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17672753",
+    "/api/v1/categoria/24474616",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24474631",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484481",
+    "/api/v1/categoria/24484492",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24486801",
+    "/api/v1/categoria/24486858",
+    "/api/v1/categoria/24486864",
+    "/api/v1/categoria/977287",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "32835812": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401335392": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401335388": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401335386": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401335383": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "404533434": {
+   "nome": "Creme Hidratante Ard Al Zaafaran Safeer Al Ward 450g",
+   "url": "https://www.lojabit.com/creme-hidratante-ard-al-zaafaran-safeer-al-ward-450g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406384"
+   ],
+   "estoque": {
+    "404533434": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "148889120": {
+   "nome": "Perfume Importado Chanel Chance Eau Tendre Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-importado-chanel-chance-eau-tendre-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/977544",
+    "/api/v1/categoria/17203539",
+    "/api/v1/categoria/24474618",
+    "/api/v1/categoria/24474622",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24474628",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484483",
+    "/api/v1/categoria/24484486",
+    "/api/v1/categoria/24484487",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/977288",
+    "/api/v1/categoria/24486804"
+   ],
+   "estoque": {
+    "148889120": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401340948": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401340947": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401340945": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401340944": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "399445131": {
+   "nome": "Perfume de Nicho Nishane Hacivat Extrait de Parfum",
+   "url": "https://www.lojabit.com/perfume-de-nicho-nishane-hacivat",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24169178",
+    "/api/v1/categoria/24474615",
+    "/api/v1/categoria/24474618",
+    "/api/v1/categoria/24474620",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474624",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24474627",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484483",
+    "/api/v1/categoria/24484493",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486829",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "399445131": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401116202": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401116189": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401116177": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401116167": {
+     "gerenciado": true,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "402347992": {
+   "nome": "Relógio Masculino Citizen Garrison Eco-Drive Estilo Militar 37mm Mostrador Preto BM8180-03E",
+   "url": "https://www.lojabit.com/relogio-masculino-citizen-eco-drive-field-watch-bm8180-03e",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410309",
+    "/api/v1/categoria/24498597"
+   ],
+   "estoque": {
+    "402347992": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "403783410": {
+   "nome": "Perfume Árabe French Avenue Noble Cedar Extrait de Parfum",
+   "url": "https://www.lojabit.com/perfume-arabe-noble-cedar-french-avenue-extrait-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/22896367",
+    "/api/v1/categoria/22896392",
+    "/api/v1/categoria/22896393",
+    "/api/v1/categoria/23211301",
+    "/api/v1/categoria/24474614",
+    "/api/v1/categoria/24474620",
+    "/api/v1/categoria/24474622",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24484486",
+    "/api/v1/categoria/24484487",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24486873",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "403783410": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "403783454": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "403783447": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "403783441": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "403783418": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "403408978": {
+   "nome": "Relógio Masculino Seiko Presage Cocktail Time Old Clock Automático 38,5mm Mostrador Azul SRPE43J1",
+   "url": "https://www.lojabit.com/relogio-masculino-seiko-presage-cocktail-time-manhattan-srpe43j1",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410278",
+    "/api/v1/categoria/24498593",
+    "/api/v1/categoria/24498594",
+    "/api/v1/categoria/24498597"
+   ],
+   "estoque": {
+    "403408978": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "402515032": {
+   "nome": "Relógio Masculino Citizen Mechanical Automático 40mm Mostrador Azul Claro NJ0191-83L",
+   "url": "https://www.lojabit.com/relogio-masculino-citizen-automatico-mostrador-azul-nj0191-83l",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410309",
+    "/api/v1/categoria/24484379",
+    "/api/v1/categoria/24498593",
+    "/api/v1/categoria/24498594",
+    "/api/v1/categoria/24498595",
+    "/api/v1/categoria/24498597",
+    "/api/v1/categoria/24498598"
+   ],
+   "estoque": {
+    "402515032": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "401028429": {
+   "nome": "Creme Hidratante Maison Alhambra So Candid Pour Homme 110g",
+   "url": "https://www.lojabit.com/creme-hidratante-maison-alhambra-so-candid-pour-homme-110g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24359880"
+   ],
+   "estoque": {
+    "401028429": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "402524636": {
+   "nome": "Relógio Masculino Mathey-Tissot Mathy Vintage GMT Sprite Quartzo 42mm Mostrador Preto H903ANV",
+   "url": "https://www.lojabit.com/relogio-masculino-mathey-tissot-mathy-vintage-gmt-sprite-h903anv",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410353"
+   ],
+   "estoque": {
+    "402524636": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "404719727": {
+   "nome": "Perfume Importado Yves Saint Laurent Y Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-importado-yves-saint-laurent-y",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/24474616",
+    "/api/v1/categoria/24474620",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24474637",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484481",
+    "/api/v1/categoria/24484482",
+    "/api/v1/categoria/24484485",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "404719727": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "404719730": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "404719729": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "404719728": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "402356628": {
+   "nome": "Relógio Masculino Seiko 5 Sports SKX Automático Mostrador Azul SRPK97K1",
+   "url": "https://www.lojabit.com/relogio-masculino-seiko-5-sports-automatic-srpk97k1",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410278"
+   ],
+   "estoque": {
+    "402356628": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "403412952": {
+   "nome": "Relógio Masculino Mathey-Tissot Mathy Vintage GMT Batman Quartzo 42mm Mostrador Preto H903ANB",
+   "url": "https://www.lojabit.com/relogio-masculino-mathey-tissot-mathy-vintage-gmt-mostrador-preto-e-bisel-batman",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410353"
+   ],
+   "estoque": {
+    "403412952": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "398760700": {
+   "nome": "Creme Hidratante Isabelle La Belle Liquid Brun 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-liquid-brun-200g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "398760700": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "404533429": {
+   "nome": "Creme Hidratante Ard Al Zaafaran Asad 280g",
+   "url": "https://www.lojabit.com/creme-hidratante-ard-al-zaafaran-asad-280g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406384"
+   ],
+   "estoque": {
+    "404533429": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "244813532": {
+   "nome": "Creme Hidratante Victoria's Secret Pear Glacé 236ml",
+   "url": "https://www.lojabit.com/creme-hidratante-victorias-secret-pear-glace-236ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/17943947"
+   ],
+   "estoque": {
+    "244813532": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "404620686": {
+   "nome": "Relógio Masculino Tissot PRX Powermatic 80 Automático 40mm Mostrador Azul-Gelo T137.407.11.351.00",
+   "url": "https://www.lojabit.com/relogio-masculino-tissot-prx-powermatic-80-automatico-azul-gelo-t137-407-11-351-00",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410303",
+    "/api/v1/categoria/24498593",
+    "/api/v1/categoria/24498594"
+   ],
+   "estoque": {
+    "404620686": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "371038030": {
+   "nome": "Perfume Importado Giorgio Armani Acqua di Giò Profondo Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-importado-giorgio-armani-acqua-di-gio-profondo-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17672753",
+    "/api/v1/categoria/24474616",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24474627",
+    "/api/v1/categoria/24474631",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484481",
+    "/api/v1/categoria/24484492",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "371038030": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401341503": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401341502": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401341500": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401341498": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "398759836": {
+   "nome": "Creme Hidratante Isabelle La Belle Fakhar Gold 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-fakhar-gold-200g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "398759836": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "403413241": {
+   "nome": "Relógio Masculino Seiko Presage Cocktail Time Mockingbird Automático 40,5mm SRPD37J1",
+   "url": "https://www.lojabit.com/relogio-masculino-seiko-presage-cocktail-time-mockingbird",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410278",
+    "/api/v1/categoria/24498593",
+    "/api/v1/categoria/24498594",
+    "/api/v1/categoria/24498597"
+   ],
+   "estoque": {
+    "403413241": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "402354884": {
+   "nome": "Relógio Masculino Seiko 5 Automático 39mm Mostrador Azul SNKE51K1",
+   "url": "https://www.lojabit.com/relogio-masculino-seiko-5-automatico-blue-dial-snke51k1",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410278",
+    "/api/v1/categoria/24484379",
+    "/api/v1/categoria/24498593",
+    "/api/v1/categoria/24498594",
+    "/api/v1/categoria/24498595",
+    "/api/v1/categoria/24498597",
+    "/api/v1/categoria/24498598"
+   ],
+   "estoque": {
+    "402354884": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "365489047": {
+   "nome": "Creme Hidratante Isabelle La Belle Angel 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-angel-isabelle-la-belle-200gr-alta-consistencia-pomada",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/23049517",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "365489047": {
+     "gerenciado": false,
+     "quantidade": 8,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   },
+   "erro": "página 404, estado \"?\""
+  },
+  "285026145": {
+   "nome": "Perfume Árabe Armaf Club de Nuit Untold Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-arabe-club-de-nuit-untold-eau-de-parfum-105ml-armaf",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/22896367",
+    "/api/v1/categoria/22896392",
+    "/api/v1/categoria/22896393",
+    "/api/v1/categoria/23450660",
+    "/api/v1/categoria/24474614",
+    "/api/v1/categoria/24474620",
+    "/api/v1/categoria/24474624",
+    "/api/v1/categoria/24474626",
+    "/api/v1/categoria/24474627",
+    "/api/v1/categoria/24484482",
+    "/api/v1/categoria/24484485",
+    "/api/v1/categoria/24484491",
+    "/api/v1/categoria/24484496",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486797",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "285026145": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401435059": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401435003": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401434981": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401434958": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "371725926": {
+   "nome": "Perfume de Nicho Condé Parfum L'Eau de Fruits Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-leau-de-fruits-50ml-conde-parfum-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24474469",
+    "/api/v1/categoria/24474615",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24484483",
+    "/api/v1/categoria/24484489",
+    "/api/v1/categoria/24484492",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24486839",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "371725926": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "404589615": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "404589585": {
+     "gerenciado": true,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "402497975": {
+   "nome": "Relógio Masculino Seiko 5 Automático Mostrador Preto SNKE53K1",
+   "url": "https://www.lojabit.com/relogio-masculino-seiko-5-automatico-mostrador-preto-snke53k1",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410278"
+   ],
+   "estoque": {
+    "402497975": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "401047948": {
+   "nome": "Kit Perfume Árabe Lattafa Yara Collection 4x5ml Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-arabe-kit-miniatura-yara-collection-4x25ml-lattafa-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24474613",
+    "/api/v1/categoria/22896367",
+    "/api/v1/categoria/23006612",
+    "/api/v1/categoria/24474784"
+   ],
+   "estoque": {
+    "401047948": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "403411718": {
+   "nome": "Relógio Masculino Tissot Le Locle Powermatic 80 Automático Mostrador Prateado T006.407.11.033.00",
+   "url": "https://www.lojabit.com/relogio-masculino-tissot-le-locle-automatico-mostrador-prateado",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410303"
+   ],
+   "estoque": {
+    "403411718": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "404533425": {
+   "nome": "Creme Hidratante Maison Alhambra Delilah 110g",
+   "url": "https://www.lojabit.com/creme-hidratante-maison-alhambra-delilah-110g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24359880"
+   ],
+   "estoque": {
+    "404533425": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "402525336": {
+   "nome": "Relógio Masculino Orient Sport Quartzo Mostrador Verde MBSS1154A E2SX",
+   "url": "https://www.lojabit.com/relogio-masculino-orient-quartzo-classico-mostrador-verde-mbss1154a",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410296"
+   ],
+   "estoque": {
+    "402525336": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "403407613": {
+   "nome": "Relógio Masculino Invicta Pro Diver Date 40mm Automático Mostrador Champagne 47395",
+   "url": "https://www.lojabit.com/relogio-masculino-invicta-pro-diver-date-automatico-mostrador-champagne-47395",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410295"
+   ],
+   "estoque": {
+    "403407613": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "353378493": {
+   "nome": "Body Splash Victoria's Secret Love Spell Shimmer 250ml",
+   "url": "https://www.lojabit.com/body-splash-victorias-secret-love-spell-shimmer-250ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24404681",
+    "/api/v1/categoria/24404726"
+   ],
+   "estoque": {
+    "353378493": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "404740275": {
+   "nome": "Relógio Masculino Bulova Lunar Pilot Cronógrafo Quartzo 262 kHz Mostrador Branco e Azul 43,5 mm 98K112",
+   "url": "https://www.lojabit.com/relogio-masculino-bulova-lunar-pilot-cronografo-quartzo-262-khz-branco-azul-43-5-mm-98k112",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277"
+   ],
+   "estoque": {
+    "404740275": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "404620662": {
+   "nome": "Relógio Masculino Seiko Prospex Alpinist Automático Mostrador Verde SPB155J1",
+   "url": "https://www.lojabit.com/relogio-masculino-seiko-prospex-alpinist-automatico-verde-spb155j1",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24410277",
+    "/api/v1/categoria/24410278"
+   ],
+   "estoque": {
+    "404620662": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "404600482": {
+   "nome": "Kit Perfume Árabe Afnan Supremacy Not Only Intense 100ml Extrait de Parfum com Pós-Barba e Gel de Banho",
+   "url": "https://www.lojabit.com/kit-perfume-arabe-afnan-supremacy-not-only-intense-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24474613",
+    "/api/v1/categoria/23048658",
+    "/api/v1/categoria/24477007",
+    "/api/v1/categoria/24484379"
+   ],
+   "estoque": {
+    "404600482": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "404533430": {
+   "nome": "Creme Hidratante Ard Al Zaafaran Khamrah 300g",
+   "url": "https://www.lojabit.com/creme-hidratante-ard-al-zaafaran-khamrah-300g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406384"
+   ],
+   "estoque": {
+    "404533430": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "398760775": {
+   "nome": "Creme Hidratante Isabelle La Belle Club de Nuit Iconic 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-club-de-nuit-iconic-200g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "398760775": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "398758219": {
+   "nome": "Creme Hidratante Isabelle La Belle Pure Exclusive 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-pure-exclusive-200g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "398758219": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "398758092": {
+   "nome": "Creme Hidratante Isabelle La Belle Yara Elixir 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-yara-elixir-200g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "398758092": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "398757967": {
+   "nome": "Creme Hidratante Isabelle La Belle Como Moiselle 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-como-moiselle-200g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "398757967": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "365490293": {
+   "nome": "Creme Hidratante Isabelle La Belle Club de Nuit Intense 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-club-de-nuit-intense-200g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/23049517",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "365490293": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "326422442": {
+   "nome": "Creme Hidratante Isabelle La Belle Asad 200g",
+   "url": "https://www.lojabit.com/creme-hidratante-isabelle-la-belle-asad-200g",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/23049517",
+    "/api/v1/categoria/24406386"
+   ],
+   "estoque": {
+    "326422442": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "244705504": {
+   "nome": "Creme Hidratante Victoria's Secret Love Spell 236ml",
+   "url": "https://www.lojabit.com/creme-hidratante-victorias-secret-love-spell-236ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/17943947"
+   ],
+   "estoque": {
+    "244705504": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "8623372": {
+   "nome": "Perfume Importado Paco Rabanne 1 Million Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_1_million_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/979707",
+    "/api/v1/categoria/3218308"
+   ],
+   "estoque": {
+    "8623372": {
+     "gerenciado": false,
+     "quantidade": 9,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "34227804": {
+   "nome": "Perfume Importado Carolina Herrera 212 VIP Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume_importado_212_vip_125ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218310"
+   ],
+   "estoque": {
+    "34227804": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "8623549": {
+   "nome": "Perfume Importado Paco Rabanne Lady Million Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume_importado_lady_million_80ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218308"
+   ],
+   "estoque": {
+    "8623549": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "67490739": {
+   "nome": "Perfume Importado Yves Saint Laurent Black Opium Eau de Parfum",
+   "url": "https://www.lojabit.com/black-opium-edp-90ml-perfume-importado-original-feminino",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "67490739": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "167974793": {
+   "nome": "Perfume Importado Yves Saint Laurent Libre Intense Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/perfume-libre-intense-edp-30ml-yves-saint-laurent-perfume-original.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/3218329"
+   ],
+   "estoque": {
+    "167974793": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "21588935": {
+   "nome": "Perfume Importado Yves Saint Laurent La Nuit de L'Homme Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-la-nuit-yves-saint-laurent-100-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "21588935": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "19255893": {
+   "nome": "Perfume Importado Dior Fahrenheit Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_fahrenheit_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "19255893": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "21589376": {
+   "nome": "Perfume Importado Dior Homme Intense Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume_importado_dior_homme_intense_edp_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "21589376": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15161894": {
+   "nome": "Perfume Importado Dior Homme Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_dior_homme_tradicional_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "15161894": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "34669504": {
+   "nome": "Perfume Importado Jean Paul Gaultier Ultra Male Eau de Toilette Intense",
+   "url": "https://www.lojabit.com/perfume_importado_ultra_male_125ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218311"
+   ],
+   "estoque": {
+    "34669504": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "87100701": {
+   "nome": "Perfume Importado Jean Paul Gaultier Le Beau Eau de Toilette",
+   "url": "https://www.lojabit.com/le-beau-edt-125ml-jean-paul-gaultier-perfume-importado-original-masculino",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218311"
+   ],
+   "estoque": {
+    "87100701": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "8624214": {
+   "nome": "Perfume Importado Tommy Hilfiger Tommy Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-tommy-Hilfiger-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "8624214": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "148890545": {
+   "nome": "Perfume Importado Prada Candy Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/perfume-prada-candy-edp-80ml-perfume-original-importado.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17259174"
+   ],
+   "estoque": {
+    "148890545": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "148850688": {
+   "nome": "Perfume Importado Nina Ricci Nina Eau de Toilette",
+   "url": "https://www.lojabit.com/produto/perfume-nina-edt-80ml-nina-ricci-eau-de-toilette-perfume-importado-original.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17675119"
+   ],
+   "estoque": {
+    "148850688": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15743645": {
+   "nome": "Perfume Importado Hugo Boss Bottled Night Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-bottled-night-hugo-boss-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218314"
+   ],
+   "estoque": {
+    "15743645": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "21589857": {
+   "nome": "Perfume Importado Giorgio Armani Acqua di Giò Profumo Parfum",
+   "url": "https://www.lojabit.com/perfume-acqua-di-gio-profumo-giorgio-armani-125-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "21589857": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "155030960": {
+   "nome": "Perfume Importado Montblanc Explorer Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/perfume-montblanc-explorer-edp-100ml-perfume-original-importado.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/3218322",
+    "/api/v1/categoria/17279431"
+   ],
+   "estoque": {
+    "155030960": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "148904659": {
+   "nome": "Perfume Importado Carolina Herrera Good Girl Supreme Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/perfume-good-girl-supreme-edp-80ml-carolina-herrera-perfume-importado-original.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/3218310"
+   ],
+   "estoque": {
+    "148904659": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "216630174": {
+   "nome": "Perfume Importado Chanel Coco Mademoiselle Intense Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-chanel-coco-mademoseille-intense-200ml-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17203539"
+   ],
+   "estoque": {
+    "216630174": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "18485493": {
+   "nome": "Perfume Importado Versace Bright Crystal Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-bright-crystal-versace-90ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18485493": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18485115": {
+   "nome": "Perfume Importado DKNY Be Delicious Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-dkny-be-delicious-donna-karan-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17263575"
+   ],
+   "estoque": {
+    "18485115": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18484526": {
+   "nome": "Perfume Importado Elie Saab Le Parfum Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-elie-saab-le-parfum-elie-saab-90ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18484526": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "12787898": {
+   "nome": "Perfume Importado Lancôme Miracle Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume_importado_miracle_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "12787898": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "37886997": {
+   "nome": "Perfume Importado Paco Rabanne Pure XS Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_pure_xs_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "37886997": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "148849559": {
+   "nome": "Perfume Importado Dior J'adore Infinissime Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/jadore-infinissime-dior-perfume-feminino-edp-100ml.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/3218305"
+   ],
+   "estoque": {
+    "148849559": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18473391": {
+   "nome": "Perfume Importado Kenzo Pour Homme Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-kenzo-pour-homme-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18473391": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "12588865": {
+   "nome": "Perfume Importado Mugler A*Men Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_angel_masculino_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "12588865": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "42251075": {
+   "nome": "Perfume Importado Diesel Only The Brave Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-importado-diesel-only-the-brave-edt-125ml-diesel-masculino",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "42251075": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "94554278": {
+   "nome": "Perfume Importado Givenchy L'Interdit Intense Eau de Parfum",
+   "url": "https://www.lojabit.com/linterdit-intense-edp-80ml-givenchy-perfume-importado-original-feminino",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "94554278": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "93769231": {
+   "nome": "Perfume Importado Hugo Boss Bottled Infinite Eau de Parfum",
+   "url": "https://www.lojabit.com/hugo-boss-bottled-infinite-edt-200ml-perfume-importado-original-masculino",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "93769231": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "87098606": {
+   "nome": "Perfume Importado Paco Rabanne Invictus Aqua Eau de Toilette",
+   "url": "https://www.lojabit.com/invictus-aqua-edt-50ml-paco-rabanne-perfume-importado-original-masculino",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "87098606": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "42252291": {
+   "nome": "Perfume Importado Paco Rabanne Invictus Legend Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-importado-invictus-legend-edp-100ml-paco-rabanne-masculino",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "42252291": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "21596309": {
+   "nome": "Perfume Importado Tom Ford Black Orchid Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-black-orchid-tom-ford-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "21596309": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "67740680": {
+   "nome": "Perfume Importado Marc Jacobs Daisy Eau de Toilette",
+   "url": "https://www.lojabit.com/daisy-edt-100ml-perfume-importado-original-feminino",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "67740680": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "37937069": {
+   "nome": "Perfume Importado Dior Joy Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume_importado_dior_joy_90ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "37937069": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "149078515": {
+   "nome": "Perfume Importado Jean Paul Gaultier La Belle Le Parfum Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/la-belle-le-parfum-edp-100ml-jean-paul-gaultier-perfume-importado-original-feminino.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/3218311"
+   ],
+   "estoque": {
+    "149078515": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "149077111": {
+   "nome": "Perfume Importado Jean Paul Gaultier So Scandal! Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/so-scandal-perfume-feminino-edp-80ml-jean-paul-gaultier.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218311"
+   ],
+   "estoque": {
+    "149077111": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15723617": {
+   "nome": "Perfume Importado Azzaro Chrome Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-azzaro-chrome-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "15723617": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15749528": {
+   "nome": "Perfume Importado Bvlgari Omnia Améthyste Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-omnia-amethyste-65ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "15749528": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18472435": {
+   "nome": "Perfume Importado Bvlgari Pour Homme Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-pour-homme-bvlgari-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18472435": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "34016094": {
+   "nome": "Perfume Importado Guy Laroche Drakkar Noir Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_drakkar_noir_200ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17786777"
+   ],
+   "estoque": {
+    "34016094": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "21594642": {
+   "nome": "Perfume Importado Paco Rabanne Pour Homme Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-paco-rabanne-pour-homme-100-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "21594642": {
+     "gerenciado": false,
+     "quantidade": 5,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15750245": {
+   "nome": "Perfume Importado Davidoff Cool Water Woman Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-cool-water-davidoff-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17937874",
+    "/api/v1/categoria/17937875"
+   ],
+   "estoque": {
+    "15750245": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15160685": {
+   "nome": "Perfume Importado Hugo Boss Hugo Red Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-hugo-boss-red-125ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "15160685": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "31680638": {
+   "nome": "Perfume Importado Dolce & Gabbana The One for Men Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-the-one-masculino-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "31680638": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "12789642": {
+   "nome": "Perfume Importado Dolce & Gabbana The One Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-the-one-dolce-gabbana-75ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "12789642": {
+     "gerenciado": false,
+     "quantidade": -1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18472793": {
+   "nome": "Perfume Importado Dolce & Gabbana Pour Homme Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-pour-homme-dolce-gabbana-125ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18472793": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "13212133": {
+   "nome": "Perfume Importado Scuderia Ferrari Red Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-ferrari-red-125ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "13212133": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18474743": {
+   "nome": "Perfume Importado Calvin Klein Escape for Men Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-escape-for-men-calvin-klein-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18474743": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18475159": {
+   "nome": "Perfume Importado Calvin Klein Escape Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-escape-calvin-klein-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18475159": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "26213129": {
+   "nome": "Perfume Importado Calvin Klein Obsession Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-obsession-calvin-klein-100-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "26213129": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "26213503": {
+   "nome": "Perfume Importado Calvin Klein Obsession for Men Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-obsession-for-men-calvin-klein-125-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "26213503": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "14912743": {
+   "nome": "Perfume Importado Calvin Klein Euphoria Men Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-euphoria-men-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "14912743": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15162386": {
+   "nome": "Perfume Importado Bvlgari Black Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-bvlgari-black-75ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "15162386": {
+     "gerenciado": false,
+     "quantidade": -1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "14911576": {
+   "nome": "Perfume Importado Bvlgari BLV Pour Homme Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_bvlgari_blv_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17203427"
+   ],
+   "estoque": {
+    "14911576": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "148854277": {
+   "nome": "Perfume Importado Givenchy Organza Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/perfume-organza-edp-100ml-givenchy-perfume-importado-original.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/17787606"
+   ],
+   "estoque": {
+    "148854277": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "14250603": {
+   "nome": "Perfume Importado Paloma Picasso Minotaure Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-minotaure-paloma-picasso-75ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "14250603": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "19256140": {
+   "nome": "Perfume Importado Paco Rabanne Invictus Intense Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-invictus-intense-paco-rabanne-100-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "19256140": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18484943": {
+   "nome": "Perfume Importado Bvlgari Omnia Coral Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-omnia-coral-bvlgari-65ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18484943": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18484384": {
+   "nome": "Perfume Importado Elizabeth Arden 5th Avenue Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-5th-avenue-elizabeth-arden-125ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18484384": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15723049": {
+   "nome": "Perfume Importado Ted Lapidus Pour Homme Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-ted-lapidus-pour-homme-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "15723049": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "13212990": {
+   "nome": "Perfume Importado Carolina Herrera CH Men Privé Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_ch_men_prive_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "13212990": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "8623158": {
+   "nome": "Perfume Importado Marina de Bourbon Rouge Royal Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume_importado_rouge_royal_100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218426"
+   ],
+   "estoque": {
+    "8623158": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "401218666": {
+   "nome": "Perfume de Nicho Creed Himalaya Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-himalaya-creed-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24355300"
+   ],
+   "estoque": {
+    "401218666": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401218739": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401218688": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401218682": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401218678": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "401727626": {
+   "nome": "Perfume de Nicho Parfums de Marly Layton Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-layton-parfums-de-marly-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24222288"
+   ],
+   "estoque": {
+    "401727626": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401727676": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401727666": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401727655": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401727646": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "401878393": {
+   "nome": "Perfume de Nicho Louis Vuitton Imagination Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-imagination-louis-vuitton-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173"
+   ],
+   "estoque": {
+    "401878393": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401878446": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401878440": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401878435": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401878422": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "399583077": {
+   "nome": "Perfume de Nicho Acqua di Parma Fico di Amalfi Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-acqua-di-parma-blu-mediterraneo-180ml-fico-di-amalfi-eau-de-toilette",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24222341"
+   ],
+   "estoque": {
+    "399583077": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401119994": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401119943": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401119921": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401119883": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "168175809": {
+   "nome": "Perfume Importado Narciso Rodriguez Narciso Rouge Eau de Parfum",
+   "url": "https://www.lojabit.com/produto/perfume-narciso-eau-de-parfum-rouge-90ml-narciso-rodrigues-perfume-original.html",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/17943838"
+   ],
+   "estoque": {
+    "168175809": {
+     "gerenciado": false,
+     "quantidade": 8,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "400019194": {
+   "nome": "Perfume de Nicho Xerjoff Accento Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-accento-100ml-xerjoff-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24169175"
+   ],
+   "estoque": {
+    "400019194": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401122227": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401122222": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401122154": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401122148": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "356122385": {
+   "nome": "Perfume Árabe Armaf Club de Nuit Milestone Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-arabe-club-de-nuit-milestone-105ml-armaf-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/22896367",
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/23450660"
+   ],
+   "estoque": {
+    "356122385": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401307287": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401307286": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401307285": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401307284": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "400985449": {
+   "nome": "Perfume de Nicho Creed Green Irish Tweed Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-creed-green-irish-100ml-creed-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24355300"
+   ],
+   "estoque": {
+    "400985449": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401120965": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401120959": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401120944": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401120938": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "401545966": {
+   "nome": "Perfume de Nicho Montale Roses Musk Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-roses-musk-montale-paris-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24380970"
+   ],
+   "estoque": {
+    "401545966": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401545976": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401545971": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401545970": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401545968": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
+  },
+  "294068460": {
+   "nome": "Perfume Árabe Lattafa Badee Al Oud Honor & Glory Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-badee-al-oud-honor-glory-100ml-lattafa-eau-de-parfum",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/22896367",
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "294068460": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15749024": {
+   "nome": "Perfume Importado Bvlgari Aqva Amara Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-aqva-amara-bvlgari-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "15749024": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "13214238": {
+   "nome": "Perfume Importado Paco Rabanne 1 Million Privé Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-1-million-prive-50ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "13214238": {
+     "gerenciado": false,
+     "quantidade": -1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "13214081": {
+   "nome": "Perfume Importado Paco Rabanne Lady Million Eau My Gold Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-lady-million-eau-my-gold-80ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "13214081": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "8623231": {
+   "nome": "Perfume Importado Montblanc Legend Pour Femme Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-legend-75ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "8623231": {
+     "gerenciado": false,
+     "quantidade": -1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "8623197": {
+   "nome": "Perfume Importado Montblanc Starwalker Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-starwalker-75ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218322"
+   ],
+   "estoque": {
+    "8623197": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18473638": {
+   "nome": "Perfume Importado Montblanc Individuel Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-individuel-montblanc-75ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18473638": {
+     "gerenciado": false,
+     "quantidade": 10,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "26212197": {
+   "nome": "Perfume Importado Carolina Herrera Chic for Men Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-chic-for-men-carolina-herrera-100-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "26212197": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "8623325": {
+   "nome": "Perfume Importado Nina Ricci Ricci Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-nina-ricci-ricci-80ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "8623325": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "8623129": {
+   "nome": "Perfume Importado Lolita Lempicka Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-lolita-lempicka-50ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "8623129": {
+     "gerenciado": false,
+     "quantidade": -1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "26205361": {
+   "nome": "Perfume Importado Burberry London Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-london-burberry-100-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "26205361": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "14834635": {
+   "nome": "Perfume Importado Versace Crystal Noir Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-crystal-noir-edp-90ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "14834635": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "14833790": {
+   "nome": "Perfume Importado Bvlgari Pour Homme Extrême Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-bvlgari-extreme-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "14833790": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "18475669": {
+   "nome": "Perfume Importado Issey Miyake L'Eau d'Issey Pour Homme Intense Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-leau-dissey-pour-homme-intense-125ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "18475669": {
+     "gerenciado": false,
+     "quantidade": -3,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "19258523": {
+   "nome": "Perfume Importado Issey Miyake Nuit d'Issey Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume-nuit-dissey-issey-miyake-125-ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "19258523": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "15751083": {
+   "nome": "Perfume Importado Ralph Lauren Romance Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-romance-100ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378"
+   ],
+   "estoque": {
+    "15751083": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
+  },
+  "8624307": {
+   "nome": "Perfume Importado Versace Blue Jeans Eau de Toilette",
+   "url": "https://www.lojabit.com/perfume_importado_blue_jeans_75ml",
+   "desde": "2026-12-26",
+   "categorias": [
+    "/api/v1/categoria/977378",
+    "/api/v1/categoria/3218325"
+   ],
+   "estoque": {
+    "8624307": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    }
+   }
   }
  },
  "a_venda": [
@@ -976,6 +3959,13 @@
   "98952305"
  ],
  "pendentes": [],
- "nao_mexer": [],
+ "nao_mexer": [
+  244834889,
+  371717899,
+  372795061,
+  397472644,
+  401028321,
+  402259911
+ ],
  "atualizado": "2026-12-26"
 }

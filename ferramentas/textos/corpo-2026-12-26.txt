@@ -1,0 +1,180 @@
+#244835840|S|Victoria's Secret|Aqua Kiss|250|floral aquática, fresca e limpa|quem gosta de cheiro de banho tomado, leve e refrescante
+h: freesia, margarida e gotas de chuva
+i: tem o cheiro mais fresco da linha clássica: flores ainda molhadas, com um toque marinho.
+s: É janela aberta depois da chuva. A margarida e a freesia chegam claras, a camomila acalma, e as notas marinhas deixam a pele com sensação de roupa limpa secando no vento. Leve, alegre e sem peso nenhum.
+n: margarida, freesia, aloe vera, camomila, flor de ameixeira e notas marinhas
+u: Borrife depois do banho no colo, nos braços e nas pernas, a uns 20 cm da pele. No calor, leve na bolsa e reaplique quando quiser um refresco. Também fica bom na roupa de cama e no pijama.
+c: Para durar mais, passe antes o <a href="https://www.lojabit.com/creme-hidratante-victorias-secret-aqua-kiss-236ml">creme hidratante Aqua Kiss</a>, da mesma fragrância, e finalize com o splash.
+f: O Aqua Kiss é doce?|Quase nada. Ele é floral aquático, fresco e limpo, um dos menos doces da linha.
+f: Dá para usar todo dia?|Dá. É leve, discreto e combina com trabalho, escola e academia.
+f: Quanto tempo o cheiro fica?|É uma névoa leve, feita para reaplicar. Com o creme da mesma fragrância por baixo, o cheiro acompanha por mais tempo.
+#244827696|S|Victoria's Secret|Coconut Passion|250|gourmand tropical, de coco e baunilha|quem ama cheiro de verão, coco e baunilha
+h: coco e baunilha com cara de verão
+i: é a versão praia da casa: coco cremoso, baunilha e flores claras num borrifo só.
+s: Espreguiçadeira, óleo de bronzear e um drinque de coco na mão. A baunilha deixa o coco macio, quase sobremesa, e as flores claras não deixam ficar pesado. Doce, solar e confortável.
+n: coco, baunilha, lírio-do-vale e flores claras
+u: Borrife no corpo todo depois do banho, com capricho no colo e nos ombros. Fica gostoso no cabelo, borrifado na escova e a distância. Reaplique ao longo do dia.
+c: Combine com o <a href="https://www.lojabit.com/creme-hidratante-victorias-secret-coconut-passion-shimmer-236ml">creme Coconut Passion Shimmer</a>, que acrescenta brilho à pele bronzeada.
+f: Ele tem cheiro de protetor solar?|Lembra o lado bom da praia: coco cremoso com baunilha, doce e macio.
+f: Só serve para o verão?|Ele combina com calor e também aquece no frio, porque a baunilha é bem aconchegante.
+f: Posso misturar com perfume?|Pode. Ele fica ótimo por baixo de perfumes de baunilha, coco e flores brancas.
+#353380747|S|Victoria's Secret|Velvet Petals Shimmer|250|floral cremosa, de flores e amêndoa açucarada|quem gosta de floral doce e de um brilho delicado na pele
+h: pétalas, amêndoa açucarada e brilho na pele
+i: junta o floral cremoso do Velvet Petals com partículas de brilho bem fininhas, para perfumar e iluminar.
+s: É cetim cor-de-rosa com um fio de luz. As flores são macias, a amêndoa açucarada lembra confeito fino, e o brilho aparece quando a luz bate no colo e nos ombros. Feminino, doce na medida e com clima de festa.
+n: flores aveludadas e amêndoa açucarada
+u: Agite antes de usar, para o brilho se espalhar por igual. Borrife no colo, nos ombros e nos braços, a uns 20 cm, e espere secar antes de vestir. Em roupa escura, prefira aplicar antes de se vestir.
+c: Para mais brilho e mais cheiro, use junto o creme Velvet Petals Shimmer, da mesma fragrância.
+f: O brilho é muito forte?|É sutil: aparece com a luz, em partículas bem finas, sem efeito de glitter grosso.
+f: O brilho mancha a roupa?|Ele pode deixar partículas no tecido. Espere secar bem antes de se vestir, principalmente com roupa escura.
+f: Qual a diferença para o Velvet Petals comum?|A fragrância é a mesma linha de flores com amêndoa. O Shimmer acrescenta o brilho.
+#353379796|S|Victoria's Secret|Bare Vanilla Shimmer|250|gourmand de baunilha batida e cashmere|quem ama baunilha e quer um brilho delicado na pele
+h: baunilha batida, cashmere e luz na pele
+i: leva a baunilha mais querida da casa para uma névoa com brilho fininho, que perfuma e ilumina.
+s: Chantilly de baunilha, manta macia e luz de velas. O cheiro fica bem junto da pele, quente e calmo, e o brilho dá um acabamento de noite especial. Aconchego arrumado para sair.
+n: baunilha batida, algodão-doce, orquídea branca e cashmere macio
+u: Agite, borrife no colo, nos ombros e nas pernas a uns 20 cm e espere secar antes de vestir a roupa. Reaplique o perfume quando quiser; o brilho costuma aparecer mais na segunda camada.
+c: A dupla perfeita é o <a href="https://www.lojabit.com/creme-hidratante-victorias-secret-bare-vanilla-236ml">creme hidratante Bare Vanilla</a> no banho e o splash com brilho para finalizar.
+f: É a mesma baunilha do Bare Vanilla comum?|É a mesma família de baunilha com cashmere. A diferença está no brilho, que deixa a pele iluminada.
+f: Fica com cara de glitter?|O brilho é fininho e delicado, visto principalmente quando a luz bate na pele.
+f: Pode usar no dia a dia?|Pode. De dia, um borrifo no colo já basta; à noite, dá para caprichar nos ombros e nas pernas.
+#353379045|S|Victoria's Secret|Pure Seduction Shimmer|250|frutal floral, de ameixa e freesia|quem gosta de cheiro frutado, marcante e com brilho
+h: ameixa suculenta, freesia e brilho
+i: é o Pure Seduction, um dos mais vendidos da casa, em versão que também ilumina a pele.
+s: A ameixa vermelha chega suculenta e doce. A freesia deixa tudo mais leve e feminino, e o brilho acende o colo na hora da foto. Bom para a noite que começa com música no carro.
+n: ameixa vermelha e freesia
+u: Agite antes de usar e borrife a uns 20 cm, no colo, nos ombros e nos braços. Espere secar para o brilho ficar na pele, e não na roupa.
+c: Para reforçar o cheiro, passe antes o creme hidratante Pure Seduction, da mesma fragrância.
+f: O Pure Seduction Shimmer é doce?|É frutado e doce na medida: a ameixa manda, e a freesia traz leveza.
+f: Qual a diferença para o Pure Seduction comum?|O cheiro segue a mesma ameixa com freesia. O Shimmer acrescenta partículas finas de brilho.
+f: Combina com qual ocasião?|Festas, encontros e fotos, porque o brilho aparece com a luz. De dia, use um borrifo só.
+#244827032|S|Victoria's Secret|Pure Seduction|250|frutal floral, de ameixa e freesia|quem gosta de cheiro frutado, alegre e feminino
+h: ameixa vermelha e freesia, o frutado favorito
+i: é daqueles cheiros que muita gente reconhece no elevador: ameixa vermelha suculenta com freesia.
+s: É fruta madura com risada. A ameixa abre doce e brilhante, a freesia dá um ar florido, e o resultado é alegre, jovem e fácil de amar. Um borrifo e o humor melhora.
+n: ameixa vermelha e freesia
+u: Borrife no corpo todo depois do banho e reaplique quando quiser. Cabelo, roupa e lençol também recebem bem o cheiro, sempre a uma boa distância.
+c: Use com o creme hidratante Pure Seduction para o frutado durar mais na pele.
+f: Pure Seduction tem cheiro de quê?|De ameixa vermelha com freesia: frutado, doce e floral.
+f: É muito adolescente?|Ele é jovem e alegre, e agrada mulheres de várias idades que gostam de perfume frutado.
+f: Dá para usar no calor?|Dá. É uma névoa leve, que refresca a pele e pode ser reaplicada à vontade.
+#244814595|S|Victoria's Secret|Temptation|250|frutal floral, de maçã e flor de cacto|quem gosta de fruta fresca com um toque de mel
+h: maçã crocante e flor de cacto
+i: traz maçã crocante e flor de cacto, um frutado fresco com um pinguinho de mel.
+s: Morder uma maçã gelada num dia quente: é essa a primeira impressão. A flor de cacto dá uma doçura de mel, e o buquê de flores deixa o fim suave. Fresco, simpático e um pouco provocante.
+n: maçã verde crocante, flor de cacto com doçura de mel e um buquê de flores
+u: Borrife depois do banho no colo, nos pulsos e atrás dos joelhos. Leve na bolsa para retocar no fim da tarde.
+c: Combine com o <a href="https://www.lojabit.com/creme-hidratante-victorias-secret-temptation-236ml">creme hidratante Temptation</a>, da mesma fragrância, para o cheiro acompanhar por mais tempo.
+f: O Temptation é mais doce ou mais fresco?|Mais fresco. A maçã verde manda, e a flor de cacto traz só um toque de mel.
+f: Combina com trabalho?|Combina. É leve, alegre e some com discrição, sem incomodar quem está perto.
+f: Posso usar junto com perfume?|Pode. Ele fica bem por baixo de perfumes frutados e florais frescos.
+#244815050|S|Victoria's Secret|Love Spell|250|frutal floral, de flor de cerejeira e pêssego|quem gosta de cheiro romântico, frutado e delicado
+h: flor de cerejeira e pêssego, o feitiço mais famoso
+i: é um dos cheiros mais lembrados da casa: flor de cerejeira com pêssego fresco, romântico e brincalhão.
+s: Primavera, blusa leve e um bilhete no bolso. O pêssego é suculento, a flor de cerejeira é delicada, e juntos deixam um doce claro, que faz a gente sorrir. Um clássico que muita mulher tem desde a adolescência.
+n: flor de cerejeira e pêssego fresco
+u: Borrife no corpo depois do banho e reaplique ao longo do dia. No cabelo, passe na escova antes de pentear.
+c: Para prolongar, passe antes um creme hidratante Love Spell, da mesma fragrância, e finalize com o splash.
+f: Love Spell tem cheiro de quê?|De pêssego fresco com flor de cerejeira: frutado, floral e romântico.
+f: É um bom presente?|É dos mais certeiros. É um cheiro conhecido, delicado e fácil de agradar.
+f: Ele dura muito?|É uma névoa leve. Com o creme da mesma linha e um retoque à tarde, o cheiro acompanha o dia.
+#244813327|C|Victoria's Secret|Pure Seduction|236|frutal floral, de ameixa e freesia|quem quer pele macia com cheiro frutado e feminino
+h: ameixa e freesia em creme para o corpo
+i: hidrata enquanto deixa a pele com o cheiro de ameixa vermelha e freesia que fez a fama do Pure Seduction.
+s: O creme desliza e some, e fica só a fruta. A ameixa é doce e brilhante, a freesia é leve, e a pele macia segura o cheiro bem pertinho. É o tipo de cuidado que vira ritual.
+n: ameixa vermelha e freesia
+u: Espalhe depois do banho, com a pele limpa e seca, e massageie até absorver. Capriche em joelhos, cotovelos, colo e pernas.
+c: Finalize com o body splash Pure Seduction, da mesma fragrância, ou com um perfume frutado de que você goste.
+f: O creme deixa a pele pegajosa?|A textura é de loção: espalha fácil e absorve com a massagem.
+f: O cheiro é forte?|É presente e agradável na hora de passar, e depois fica perto da pele.
+f: Dá para usar todo dia?|Dá. Ele foi feito para o cuidado diário depois do banho.
+#380454693|C|Victoria's Secret|Pure Seduction Shimmer|236|frutal floral, de ameixa e freesia|quem quer pele macia, perfumada e com brilho
+h: ameixa, freesia e um véu de brilho
+i: hidrata, perfuma com ameixa e freesia e ainda deixa um véu de brilho na pele.
+s: É o creme do dia de festa. Enquanto ele absorve, a ameixa perfuma, e quando a luz bate, as pernas e o colo ganham um reflexo delicado. Bonito com vestido, com regata e com pele bronzeada.
+n: ameixa vermelha e freesia
+u: Massageie na pele limpa e seca, com foco em ombros, colo, braços e pernas. Espere absorver antes de vestir a roupa.
+c: Para reforçar o efeito, finalize com o body splash Pure Seduction Shimmer, da mesma fragrância.
+f: O brilho aparece muito?|É um brilho fino, que aparece com a luz do sol ou da festa.
+f: Mancha a roupa?|Pode deixar partículas no tecido se a roupa for vestida logo em seguida. Espere o creme absorver.
+f: Serve para hidratar mesmo?|Serve. É uma loção corporal com perfume e brilho, para usar depois do banho.
+#351289768|C|Victoria's Secret|Bare Vanilla Shimmer|236|gourmand de baunilha batida e cashmere|quem ama baunilha e quer pele iluminada
+h: baunilha, cashmere e pele iluminada
+i: tem a baunilha macia do Bare Vanilla e partículas finas de brilho, para uma pele cheirosa e com luz.
+s: É um abraço de baunilha antes de sair de casa. O creme aquece nas mãos, o cheiro de chantilly aparece, e a pele fica com um brilho de fim de tarde. Conforto com cara de ocasião especial.
+n: baunilha batida, algodão-doce, orquídea branca e cashmere macio
+u: Passe depois do banho e massageie até absorver, com carinho nos ombros, no colo e nas pernas. Uma segunda camada fina aumenta o brilho.
+c: Combine com o <a href="https://www.lojabit.com/body-splash-victorias-secret-bare-vanilla-250ml">body splash Bare Vanilla</a> para reforçar a baunilha ao longo do dia.
+f: Qual a diferença para o creme Bare Vanilla comum?|O cheiro é da mesma família. O Shimmer acrescenta o brilho na pele.
+f: É muito doce?|É uma baunilha macia, de sobremesa leve, com o cashmere deixando tudo suave.
+f: Pode usar no rosto?|Ele é feito para o corpo. No rosto, prefira um produto próprio.
+#351288457|C|Victoria's Secret|Velvet Petals Shimmer|236|floral cremosa, de flores e amêndoa açucarada|quem gosta de floral doce e quer pele com brilho
+h: flores, amêndoa e brilho de cetim
+i: perfuma com flores aveludadas e amêndoa açucarada, hidrata e deixa um brilho de cetim.
+s: Pense em pétalas macias polvilhadas de açúcar. O creme deixa a pele lisa, a amêndoa adoça de leve, e o brilho aparece quando você se mexe. Delicado e muito feminino.
+n: flores aveludadas e amêndoa açucarada
+u: Espalhe na pele limpa e seca depois do banho e massageie até absorver. Colo, ombros e pernas são onde o brilho fica mais bonito.
+c: Para completar, use o body splash Velvet Petals Shimmer, da mesma fragrância.
+f: Velvet Petals tem cheiro de quê?|De flores macias com amêndoa açucarada: floral, cremoso e doce na medida.
+f: O brilho sai no banho?|Sai com água e sabonete, normalmente.
+f: Serve para o dia a dia?|Serve. O brilho é discreto e fica bonito também de dia.
+#37958264|C|Victoria's Secret|Coconut Passion|236|gourmand tropical, de coco e baunilha|quem ama coco, baunilha e pele de verão
+h: coco cremoso e baunilha para o corpo
+i: leva o cheiro de coco com baunilha da casa para uma loção que deixa a pele macia.
+s: O coco é cremoso, a baunilha é quente, e a pele fica com jeito de férias. É aquele cheiro de quem passou o dia no sol, tomou banho e está pronta para jantar na areia.
+n: coco, baunilha, lírio-do-vale e flores claras
+u: Depois do banho, massageie no corpo todo até absorver. No verão, use à noite, depois da praia, para confortar a pele.
+c: Finalize com o body splash Coconut Passion ou com um perfume de baunilha de que você goste.
+f: O coco é muito doce?|É um coco cremoso, equilibrado por baunilha e flores claras. Se preferir mais leve, use pouca quantidade.
+f: Pode passar antes de tomar sol?|Prefira passar depois. Antes do sol, use o seu protetor solar.
+f: Qual a diferença para o Coconut Passion Shimmer?|O cheiro é da mesma família. O Shimmer tem partículas de brilho, e este não tem.
+#168181325|C|Victoria's Secret|Coconut Passion Noir|236|gourmand de coco, em versão noturna|quem ama coco e quer algo mais intenso
+h: o coco da casa vestido de preto
+i: é a edição Noir do Coconut Passion: a mesma ideia de coco com baunilha, num tubo preto com folhas douradas.
+s: Se o Coconut Passion é a tarde na praia, o Noir é o jantar depois dela. O coco com baunilha fica mais quente e envolvente, e a pele sai macia e perfumada para a noite.
+n: coco e baunilha, em leitura mais noturna
+u: Passe depois do banho, à noite, no colo, nos braços e nas pernas, e massageie até absorver.
+c: Ele combina com perfumes de baunilha e com os árabes de coco. Se preferir com brilho, veja o <a href="https://www.lojabit.com/creme-hidratante-victorias-secret-coconut-passion-shimmer-236ml">creme Coconut Passion Shimmer</a>.
+f: É fácil de achar?|Ele aparece bem menos que o Coconut Passion clássico. Deixe seu e-mail no avise-me desta página para saber se voltar.
+f: Tem brilho?|O brilho fica na versão Shimmer. O Noir muda o clima e a embalagem.
+f: Serve para o dia?|Serve, com pouca quantidade. À noite ele aparece melhor.
+#398760532|C|Isabelle La Belle|Asad Bourbon|200|a mesma linha do perfume Asad Bourbon, quente, com baunilha e especiarias|quem usa o Asad Bourbon e quer o cheiro também na pele hidratada
+h: o cheiro do árabe famoso em pomada para o corpo
+i: é um hidratante denso, em pote de 200 g, que acompanha o perfume Asad Bourbon.
+s: A textura é de pomada: rica, encorpada, derrete com o calor das mãos. O cheiro quente de baunilha com especiarias fica bem junto da pele e serve de base para o perfume. Cuidado de homem e de mulher que gosta de árabe.
+n: baunilha, especiarias e madeiras, na linha do Asad Bourbon
+u: Pegue uma porção pequena, aqueça entre as mãos e massageie em braços, pernas, cotovelos e joelhos. Passe antes do perfume, nos pontos onde você borrifa.
+c: Use por baixo do perfume Asad Bourbon, da Lattafa, para reforçar a presença dele.
+f: Ele ajuda o perfume a durar mais?|Pele hidratada segura melhor o perfume, e o cheiro na mesma linha reforça o conjunto.
+f: É gorduroso?|A textura é densa. Use pouca quantidade e massageie bem até absorver.
+f: É masculino?|Homens e mulheres usam. O cheiro é quente e abaunilhado.
+#153138772|C|Lancôme|La Vie Est Belle|200|floral gourmand, de íris, flores brancas e baunilha|quem usa o La Vie Est Belle e quer o ritual completo
+h: íris, baunilha e pele de seda
+i: é o leite corporal do La Vie Est Belle, para vestir a pele com a íris e a baunilha do perfume.
+s: A loção é leve e sedosa. A íris chega macia, a flor de laranjeira ilumina, e a baunilha fica na pele como lembrança boa. Sozinho, é delicado; com o perfume, a assinatura fica completa.
+n: íris, jasmim, flor de laranjeira, baunilha e patchouli
+u: Depois do banho, espalhe no corpo todo e massageie até absorver. Espere um minuto e borrife o perfume no pescoço e nos pulsos.
+c: Combine com o perfume La Vie Est Belle, que também está na @LOJABIT, para mais presença e duração.
+f: O hidratante tem o mesmo cheiro do perfume?|Ele segue a mesma fragrância, em intensidade mais suave.
+f: Posso usar sem o perfume?|Pode. Fica um cheiro discreto e elegante, bom para trabalho e para dormir.
+f: É um bom presente?|Muito. Para quem já usa o perfume, é o complemento que faltava.
+#234031828|C|Yves Saint Laurent|Libre|200|floral aromática, de lavanda, flor de laranjeira e baunilha|quem usa o Libre e quer a pele com a mesma assinatura
+h: lavanda, flor de laranjeira e baunilha na pele
+i: é o hidratante corporal do Libre, com a lavanda e a flor de laranjeira que fizeram a fama do perfume.
+s: Primeiro vem a maciez, depois a lavanda limpa e quente. A flor de laranjeira brilha, e a baunilha deixa um fim cremoso. É a versão de pele do perfume mais livre da casa.
+n: lavanda, flor de laranjeira e baunilha
+u: Passe na pele limpa e seca, no colo, nos braços e nas pernas, e massageie até absorver. Finalize com o perfume.
+c: Combine com o Libre Eau de Parfum, que também está na @LOJABIT, para reforçar a duração.
+f: Ele substitui o perfume?|Ele perfuma de leve. Para presença e duração, use os dois juntos.
+f: O cheiro é o do Libre Eau de Parfum?|Ele segue a fragrância do Libre, com lavanda, flor de laranjeira e baunilha, em intensidade mais suave.
+f: Serve para pele seca?|Serve como cuidado diário. Em regiões mais secas, como cotovelos e joelhos, reaplique.
+#217625814|C|Mugler|Alien|200|floral ambarada, de jasmim-sambac e âmbar|quem usa o Alien e quer pele hidratada com a mesma aura
+h: jasmim solar e âmbar branco em leite corporal
+i: é o leite corporal do Alien, com jasmim-sambac e âmbar branco, num frasco roxo que parece um cristal.
+s: O jasmim é luminoso e enorme, como no perfume, só que mais perto da pele. O âmbar aquece, a loção amacia, e o conjunto fica misterioso e feminino. Para quem gosta de deixar rastro com elegância.
+n: jasmim-sambac, madeira de caxemira e âmbar branco
+u: Use depois do banho, em pequena quantidade, nos braços, nas pernas e no colo. Como o cheiro é marcante, comece com pouco.
+c: Combine com o perfume Alien, da Mugler, para uma assinatura completa.
+f: O cheiro é forte?|É marcante, como o do perfume. Uma porção pequena já perfuma.
+f: Pode usar com outro perfume?|Pode, de preferência com jasmim, âmbar ou baunilha, para os cheiros conversarem.
+f: Ajuda o Alien a durar mais?|Ajuda. Com a pele hidratada e o mesmo cheiro por baixo, o perfume rende mais.

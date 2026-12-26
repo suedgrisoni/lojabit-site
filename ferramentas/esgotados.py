@@ -32,7 +32,7 @@ from guias_produtos import _api
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
-ARQ, FILA = os.path.join(AQUI, 'esgotados.json'), os.path.join(AQUI, 'esgotados_fila.json')
+ARQ, FILA = os.environ.get('ESG_ARQ') or os.path.join(AQUI, 'esgotados.json'), os.path.join(AQUI, 'esgotados_fila.json')
 LOJA = 'https://www.lojabit.com'
 UA = 'Mozilla/5.0 (LOJABIT vigia; +https://www.lojabit.com)'
 INI, FIM = '<!-- lb-esgotado -->', '<!-- /lb-esgotado -->'
@@ -157,12 +157,18 @@ class Parecidos:
         fa = re.findall(r'href="(?:https://www\.lojabit\.com)?(/[^"]+)"', est.group(1)) if est else []
         n = p['nome']
         t = 'A' if re.match(r'Perfume [ÁA]rabe', n, re.I) else 'N' if re.match(r'Perfume de Nicho', n, re.I) else 'I'
-        direto = self.comparado(d)
+        # "Com que perfume o X parece?": os links de lá já foram escolhidos por quem escreveu; só vira "parecido direto" se a frase disser que parece
+        sec = ' '.join(re.findall(r'<h3>Com que perfume [^<]*parece\?</h3>\s*<p>([\s\S]*?)</p>', d))
+        ligados = {u.replace('https://www.lojabit.com', '').rstrip('/') for u in re.findall(r'href="([^"]+)"', sec)}
+        txt = d
+        for f in re.split(r'(?<=\.)\s+(?=[A-ZÀ-Ý])', sec) if sec else []:
+            if not re.search(r'lembra|parecid[oa] com o|inspir|mesma família|primo|parente', f, re.I): txt = txt.replace(f, ' ')
+        direto = self.comparado(txt)
         grupo = set()
         for pg in self.paginas:
             if str(p['id']) in pg['produtos'] or str(p['id']) in pg.get('original', []):
                 grupo |= set(map(str, pg['produtos'][:12])) | set(map(str, pg.get('original', [])))
-        return {'i': str(p['id']), 'nt': nt, 'ac': ac, 'g': g, 'fa': fa, 't': t, 'pr': preco, 'direto': direto, 'grupo': grupo, 'nome': junta(self.nome(p)), 'marca': self.marca(p)}
+        return {'i': str(p['id']), 'nt': nt, 'ac': ac, 'g': g, 'fa': fa, 't': t, 'pr': preco, 'direto': direto, 'ligados': ligados, 'grupo': grupo, 'nome': junta(self.nome(p)), 'marca': self.marca(p)}
 
     @staticmethod
     def _mesma(a, b):
@@ -206,14 +212,15 @@ class Parecidos:
             nome = junta(q['n'])
             direto = self._cita(f['direto'], nome, q['m']) or self._cita(q['lembra'], f['nome'], f['marca'])
             if direto: s += 60
+            elif q['u'].rstrip('/') in f.get('ligados', ()): s += 50
             elif q['i'] in f['grupo']: s += 20
-            L.append((s, q, 'direto' if direto else 'estilo'))
+            L.append((s, q, 'direto' if direto else 'casa' if sa(q['m']) == sa(f['marca']) else 'estilo'))
         L.sort(key=lambda x: -x[0])
         out, marcas, nomes = [], {}, set()
         for s, q, tipo in L:
             if s < 22 or len(out) >= n:
                 break
-            if marcas.get(q['m'], 0) >= 2 and tipo == 'estilo':      # não deixa a mesma marca tomar o bloco
+            if marcas.get(q['m'], 0) >= 2 and tipo != 'direto':      # não deixa a mesma marca tomar o bloco
                 continue
             if sa(q['n']) in nomes:                                 # mesmo perfume em outra concentração: um só
                 continue
@@ -248,10 +255,80 @@ def bloco(PR, p, esc):
         return ''
     li = []
     for q, tipo, com in esc:
-        pq = ('parecido direto' if tipo == 'direto' else 'mesmo estilo') + ((', com ' + lista(com)) if com else '')
+        pq = {'direto': 'parecido direto', 'casa': 'da mesma casa'}.get(tipo, 'mesmo estilo') + ((', com ' + lista(com)) if com else '')
         li.append('<li><a href="%s%s">%s</a> (%s): %s.</li>' % (LOJA, q['u'], html.escape(rotulo(q, PR.nome(p)), quote=False), html.escape(q['m'], quote=False), html.escape(pq, quote=False)))
     return ('%s\n<h3>%s esgotou: o que levar no lugar</h3>\n<p><strong>%s</strong> está sem estoque no momento. Estes estão à venda agora na @LOJABIT e têm a mesma pegada:</p>\n<ul>\n%s\n</ul>\n'
             '<p>Prefere esperar? Deixe seu e-mail no "avise-me" desta página e avisamos quando ele voltar.</p>\n%s\n\n' % (INI, n, n, '\n'.join(li), FIM))
+
+
+class Outros:
+    """Relógio, creme, splash e kit: escolhe parecidos À VENDA entre os que não são perfume (concierge/outros.json)
+    e, no creme e no splash, também o perfume de mesmo cheiro."""
+    COR = re.compile(r'mostrador ([a-zç\- ]+?)(?: [\w.]*\d|$| bisel| e )', re.I)
+
+    def __init__(self, ativos, PR):
+        self.PR = PR
+        self.itens = [x for x in json.load(open(os.path.join(RAIZ, 'concierge', 'outros.json'), encoding='utf-8'))['itens'] if x.get('disp') and x['i'] in ativos]
+
+    @staticmethod
+    def tipo(n):
+        return 'relogio' if re.match('Rel', n) else 'body' if re.search('Splash', n, re.I) and not re.match('Kit', n) else 'kit' if re.match('Kit', n) else 'creme' if re.search('creme|hidratante|lo[çc][ãa]o', n, re.I) else ''
+
+    def tracos(self, n):
+        a = sa(n); c = self.COR.search(sa(n))
+        mov = 'solar' if re.search('solar|eco-drive', a) else 'automático' if 'automatico' in a else 'quartzo' if 'quartz' in a else ''
+        return {'mov': mov, 'cor': (c.group(1).strip() if c else ''), 'extra': {w for w in ('cronografo', 'gmt', 'panda', 'pepsi', 'dourado', 'militar', 'field', 'presage', 'prospex', 'seiko 5', 'pro diver', 'prx') if w in a}}
+
+    CH = {'creme', 'hidratante', 'body', 'splash', 'pomada', 'locao', 'corporal', 'kit', 'perfumado', 'perfumada', 'pour', 'homme', 'mais', 'la', 'belle', 'isabelle', 'maison', 'alhambra', 'ard', 'al', 'zaafaran',
+          'victorias', 'secret', 'lattafa', 'armaf', 'de', 'com', 'e', 'i', 'am', 'shimmer', 'mugler', 'loreal', 'noir'}
+
+    def cheiro(self, n):
+        return set(re.findall(r'[a-z]{3,}', sa(n).replace("'", ''))) - self.CH
+
+    def escolher(self, p, preco, n=4):
+        t, ms = self.tipo(p['nome']), []
+        if not t:
+            return []
+        eu, ch = self.tracos(p['nome']), self.cheiro(p['nome'])
+        for x in self.itens:
+            pq, pt = [], 0
+            mesma = sa(x['m']).replace("'", '') in sa(p['nome']).replace("'", '').replace('mathey-tissot', 'mathey')
+            if t == 'relogio':
+                if x['t'] != 'relogio': continue
+                ele = self.tracos(x['n'])
+                if mesma: pt += 3; pq.append('mesma marca')
+                if eu['mov'] and eu['mov'] == ele['mov']: pt += 2; pq.append(eu['mov'])
+                if eu['cor'] and eu['cor'] == ele['cor']: pt += 1.5; pq.append('mostrador ' + eu['cor'])
+                ig = eu['extra'] & ele['extra']
+                if ig: pt += 2 * len(ig); pq += [{'cronografo': 'cronógrafo', 'gmt': 'GMT', 'field': 'estilo militar', 'pro diver': 'linha Pro Diver', 'presage': 'linha Presage', 'prospex': 'linha Prospex', 'seiko 5': 'linha Seiko 5', 'prx': 'linha PRX'}.get(w, w) for w in sorted(ig) if w != 'panda']
+                if preco and x.get('p'):
+                    q = max(preco, x['p']) / max(1, min(preco, x['p']))
+                    if q <= 1.4: pt += 2; pq.append('preço próximo')
+                    elif q <= 2: pt += 1
+                    elif q > 4: pt -= 2
+            else:
+                if x['t'] not in ('creme', 'body'): continue
+                ig = ch & self.cheiro(x['n'])
+                if ig: pt += 4 * len(ig) / max(1, len(ch)); pq.append('mesma fragrância' if mesma else 'mesmo nome') if len(ig) >= len(ch) * .6 else None
+                if mesma: pt += 2; pq.append('mesma marca')
+                if x['t'] == t or t == 'kit': pt += 1.5
+                if ig and len(ig) < len(ch) * .6 and not mesma: pt -= 2
+            if pt >= 3 and pq: ms.append((pt, x['n'], x['u'], x['m'], pq[:3]))
+        ms.sort(key=lambda a: -a[0]); out = ms[:n]
+        if t in ('creme', 'body', 'kit') and ch:
+            ig = [q for q in self.PR.itens if self.cheiro(q['n']) and self.cheiro(q['n']) == ch]
+            if t == 'kit' and not ig: ig = [q for q in self.PR.itens if self.cheiro(q['n']) & ch and sa(q['m']) in sa(p['nome'])]; out = [(9, 'Perfume ' + q['n'], q['u'], q['m'], ['da mesma linha']) for q in ig[:n]] + out[:max(0, n - len(ig))]
+            elif ig: q = ig[0]; out = [(9, 'Perfume ' + q['n'], q['u'], q['m'], ['perfume de mesmo nome'])] + out[:n - 1]
+        return out
+
+
+def bloco_outros(PR, p, esc):
+    if not esc:
+        return ''
+    n = html.escape(PR.nome(p), quote=False)
+    li = ['<li><a href="%s%s">%s</a>%s: %s.</li>' % (LOJA, u, html.escape(nm, quote=False), '' if sa(m) in sa(nm) else ' (%s)' % html.escape(m, quote=False), lista(pq)) for _, nm, u, m, pq in esc]
+    return ('%s\n<h3>%s esgotou: o que levar no lugar</h3>\n<p><strong>%s</strong> está sem estoque no momento. Estes estão à venda agora na @LOJABIT e seguem a mesma linha:</p>\n<ul>\n%s\n</ul>\n'
+            '<p>Prefere esperar? Deixe seu e-mail no "avise-me" desta página e avisamos quando voltar.</p>\n%s\n\n' % (INI, n, n, '\n'.join(li), FIM))
 
 
 def bloco_simples(L, PR, p, categorias):
@@ -281,15 +358,20 @@ def indicados(desc):
 
 
 # ---------------------------------------------------------------- estado
+NAO_PERFUME = re.compile(r'^(?!Perfume )(?:Rel[óo]gio|Creme|Body|Hidratante|Lo[çc][ãa]o|M[áa]scara|Medicube|Kit|.*\b(?:Creme|Hidratante|Desodorante|Esfoliante|Roll-On)\b)', re.I)
+
+
 def no_padrao(p):
+    """O que falta para a página ficar igual às que estão à venda hoje (conferido nas 762 páginas ativas em 26/12/2026).
+    Perfume = tudo o que não é relógio, creme, splash ou kit, mesmo que o nome antigo não comece por "Perfume"."""
     d = p.get('descricao_completa') or ''
     falta = []
-    if re.match(r'Perfume|Kit Perfume', p['nome'], re.I):
+    if not NAO_PERFUME.search(p['nome']):
         if 'Em resumo' not in d: falta.append('Em resumo')
-        if not re.search(r'Perguntas frequentes|respostas-rapidas', d): falta.append('perguntas frequentes')
         if 'Estilo olfativo' not in d: falta.append('estilo olfativo')
-    elif len(d) < 1500:
-        falta.append('descrição completa')
+    if not re.search(r'Perguntas frequentes', d): falta.append('perguntas frequentes')
+    if not re.search(r'Ficha t[ée]cnica', d): falta.append('ficha técnica')
+    if 'Por que comprar' not in d: falta.append('por que comprar')
     return falta
 
 
@@ -324,9 +406,10 @@ def esgotar(L, PR, base, pid, gravar):
     for f in fs or [pid]:
         pr = L.get('/produto_preco/%s' % f)
         preco = max(preco, float(pr.get('promocional') or 0) or float(pr.get('cheio') or 0))
-    esc = PR.escolher(PR.perfil(p, preco)) if re.match('Perfume', p['nome'], re.I) else []
-    b = bloco(PR, p, esc) or bloco_simples(L, PR, p, p.get('categorias') or [])
-    quem = lista([q['n'] for q, _, _ in esc]) if esc else 'a página da marca e do tipo' if b else 'nada (sem dado seguro)'
+    esc = PR.escolher(PR.perfil(p, preco)) if not NAO_PERFUME.search(p['nome']) else []
+    out = [] if esc else Outros(L.ativos(), PR).escolher(p, preco)
+    b = bloco(PR, p, esc) or bloco_outros(PR, p, out) or bloco_simples(L, PR, p, p.get('categorias') or [])
+    quem = lista([q['n'] for q, _, _ in esc]) if esc else lista([o[1] for o in out]) if out else 'a página da marca e do tipo' if b else 'nada (sem dado seguro)'
     if not gravar:
         return 'ficaria esgotado; indicaria: ' + quem
     guarda = {'nome': p['nome'], 'url': p['url'], 'desde': HOJE, 'categorias': p.get('categorias') or [],
@@ -371,7 +454,7 @@ def rodada(L, PR, base, gravar):
     at = L.ativos()
     if len(at) < 300:
         sys.exit('a API devolveu só %d produtos ativos: nada foi feito' % len(at))
-    esg = base['esgotados']
+    esg = base['esgotados']; OU = None
     # 1. voltou
     for pid in list(esg):
         p = L.get('/produto/%s' % pid)
@@ -387,9 +470,12 @@ def rodada(L, PR, base, gravar):
             continue
         # 3. algum indicado saiu de venda?
         ind = indicados(p.get('descricao_completa'))
-        vivos = {q['u'] for q in PR.itens}
-        if re.match('Perfume', p['nome'], re.I) and (not ind or any(u not in vivos for u in ind)):
-            b = bloco(PR, p, PR.escolher(PR.perfil(p)))
+        OU = OU or Outros(at, PR)
+        vivos = {q['u'] for q in PR.itens} | {x['u'] for x in OU.itens}
+        if not ind or any(u not in vivos for u in ind):
+            if NAO_PERFUME.search(p['nome']):
+                pr = L.get('/produto_preco/%s' % fs[0]); b = bloco_outros(PR, p, OU.escolher(p, float(pr.get('promocional') or 0) or float(pr.get('cheio') or 0)))
+            else: b = bloco(PR, p, PR.escolher(PR.perfil(p)))
             nova = com_bloco(p.get('descricao_completa'), b)
             if b and nova != p.get('descricao_completa'):
                 print('TROCA de parecidos: %s' % p['nome'])
@@ -459,6 +545,19 @@ def main():
         for i in ids: print(i, esgotar(L, PR, base, i, gravar))
     elif a[0] == '--voltou':
         for i in ids: print(i, voltou(L, base, i, gravar))
+    elif a[0] == '--reindicar':                                                # escolhe de novo os parecidos de quem já está esgotado
+        at = L.ativos(); OU = Outros(at, PR); n = 0
+        for i in ids or list(base['esgotados']):
+            p = L.get('/produto/%s' % i)
+            if p.get('removido') or not p.get('ativo'): continue
+            if NAO_PERFUME.search(p['nome']):
+                fs = L.filhos(p) or [i]; pr = L.get('/produto_preco/%s' % fs[0]); b = bloco_outros(PR, p, OU.escolher(p, float(pr.get('promocional') or 0) or float(pr.get('cheio') or 0)))
+            else: b = bloco(PR, p, PR.escolher(PR.perfil(p)))
+            nova = com_bloco(p.get('descricao_completa'), b) if b else p.get('descricao_completa')
+            if nova == p.get('descricao_completa'): continue
+            n += 1; print(i, p['nome'], '->', ', '.join(re.sub('<[^>]+>', '', x) for x in re.findall(r'<li>(<a [^>]+>[^<]+</a>)', b)), flush=True)
+            if gravar: L.put('/produto/%s' % i, {'descricao_completa': nova})
+        print('%d trocados' % n)
     elif a[0] == '--rodada':
         rodada(L, PR, base, gravar)
     else:

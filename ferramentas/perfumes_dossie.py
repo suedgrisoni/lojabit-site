@@ -64,7 +64,7 @@ def dados(pid):
     """Tudo o que o dossiê tem para o perfume: {curto, art, hist, perf: [(nome, dados)], casa: (nome, dados), vs}."""
     pid = str(pid)
     d = PERFUMES['produtos'].get(pid)
-    if not d or not (d.get('hist') or (pid in OUTROS and d.get('vs'))):
+    if not d or not (d.get('hist') or d.get('so_casa') or (pid in OUTROS and d.get('vs'))):   # so_casa = página refeita (26/12/2026) que ainda espera a história própria
         return None
     p = BASE.get(pid) or OUTROS.get(pid) or {}
     casa = d.get('casa') or p.get('m') or ''
@@ -98,8 +98,9 @@ def secoes(pid):
         partes = []
         for n, x in D['perf']:
             partes.append('<p>%s</p>' % E(x['quem']))
-            if x.get('obras'):
-                partes.append('<p>Outras criações de %s: %s.</p>' % (E(n), E(_lista(x['obras'][:5]))))
+            ob = [o for o in x.get('obras') or [] if not re.match(re.escape(D['curto']) + r'(?:,| \()', o)]   # o próprio perfume não é "outra criação"
+            if ob:
+                partes.append('<p>Outras criações de %s: %s.</p>' % (E(n), E(_lista(ob[:5]))))
         quem = 'Quem criou a %s' if D['art'] == 'a' else 'Quem criou o %s'
         S[quem % D['curto']] = '\r\n'.join(partes)
     if D['casa']:
@@ -185,7 +186,7 @@ def conferir():
         if not x.get('quem') or not x.get('fontes'):
             erros.append('perfumista %s sem quem/fontes' % n)
     for pid, d in PERFUMES['produtos'].items():
-        if d.get('pular') and not d.get('hist'):
+        if (d.get('pular') or d.get('so_casa')) and not d.get('hist'):
             continue
         if not (d.get('hist') or pid in OUTROS) or not d.get('vs') or not d.get('fontes'):
             erros.append('perfume %s sem hist/vs/fontes' % pid)
