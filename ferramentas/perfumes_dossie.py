@@ -19,6 +19,9 @@ Uso:
   python3 ferramentas/perfumes_dossie.py --gravar ID [ID...]   grava pela API (token em ~/.lb/li_token), guardando a descrição antiga
   python3 ferramentas/perfumes_dossie.py --fila N              os próximos N perfumes à venda sem dossiê (novos primeiro) + casas e
                                                                perfumistas que faltam
+  python3 ferramentas/perfumes_dossie.py --sem-historia N      páginas refeitas sem história própria ("so_casa"): os N mais vistos no
+                                                               Google primeiro. Pesquise, escreva hist/vs/fontes no
+                                                               perfumes_dossie_perfumes.json, apague o "so_casa" e rode --gravar ID
   python3 ferramentas/perfumes_dossie.py --conferir            confere os 3 arquivos (campos, tamanhos, palavras proibidas)
   python3 ferramentas/perfumes_dossie.py --fila-outros N       cremes, body splash e skincare sem dossiê (seções da marca e
                                                                "Você sabia?"; o item entra em perfumes_dossie_perfumes.json só com vs)
@@ -249,6 +252,14 @@ def main():
         casas = sorted({p['m'] for p in F} - set(CASAS))
         if casas:
             print('casas que faltam:', ', '.join(casas))
+    elif a[0] == '--sem-historia':
+        cl = {str(x['id']): x for x in carrega('esgotados_fila.json', {}).get('fila', [])}
+        cl.update({str(x['id']): x for x in carrega('esgotados_fila.json', {}).get('feitos', [])})
+        L = [i for i, v in PERFUMES['produtos'].items() if v.get('so_casa') and not v.get('hist') and i not in OUTROS and v.get('perf') is not None and not v.get('corpo')]
+        L.sort(key=lambda i: (-(cl.get(i) or {}).get('cliques', 0), -(cl.get(i) or {}).get('impressoes', 0)))
+        print('páginas sem história própria: %d' % len(L))
+        for i in L[:int(a[1]) if len(a) > 1 else 5]:
+            v = PERFUMES['produtos'][i]; print('%s\t%s\t%s' % (i, v.get('casa', ''), v.get('curto', '')))
     elif a[0] == '--fila-outros':                        # cremes, body splash e skincare sem dossiê (marca e "Você sabia?")
         falta = [x for i, x in OUTROS.items() if not (PERFUMES['produtos'].get(i) or {}).get('vs') and not (PERFUMES['produtos'].get(i) or {}).get('pular')]
         falta.sort(key=lambda x: -int(x['i']))

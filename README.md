@@ -444,6 +444,14 @@ Pedidos do Nevander (as 10 melhorias depois do vídeo "uma página por dúvida")
   que ainda precisam de texto). Só entra quem está no padrão atual (Em resumo +
   Estilo olfativo + Perguntas frequentes). Nunca exclui produto. Na página, a barra do celular (src/1717533) mostra "Esgotou por
   enquanto / Ver" e o bloco "Na mesma pegada" (v2/concierge) começa pelos indicados na descrição.
+  `--reindicar` escolhe de novo os parecidos de todos (perfumes citados no "Com que perfume parece" têm prioridade).
+- **Página antiga refeita** (`ferramentas/refazer.py` para perfumes, `ferramentas/refazer_outros.py` para relógios, cremes e body
+  splash, 26/12/2026): o texto fica num arquivo curto em `ferramentas/textos/` (um bloco por produto) e a ferramenta monta a página
+  completa no padrão, com nome, SEO, dúvidas com as guias e dossiê da casa e do perfumista. `--conferir`, `--mostrar ID`, `--gravar`.
+  `--religar --gravar` renova os links do parágrafo "Com que perfume parece" (à venda, esgotados com página e "parecidos com").
+  `--completar ID` só acrescenta "Em resumo", dúvidas e dossiê numa página que já tem o corpo no padrão. Sem história pesquisada, o
+  dossiê entra como `so_casa`; `perfumes_dossie.py --sem-historia N` lista essas páginas para a rotina da noite completar com fonte.
+  Cópia do produto antigo em `~/backup-refazer/` (some com a sessão; a cópia que fica está no PC, em Projetos Claude/notas).
 
 ## Arquivos para IAs (llms.txt, agents.md) — 09/12/2026
 

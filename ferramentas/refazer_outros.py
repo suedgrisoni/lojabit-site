@@ -66,7 +66,7 @@ def monta(x):
         d += H('Ficha técnica') + UL([B('Marca', E('%s (%s)' % (x['m'], PAIS[x['m']]))), B('Tipo', tipo), B('Volume', '%s %s' % (x['ml'], 'g' if x['m'] == 'Isabelle La Belle' else 'ml')), B('Fragrância', E(x['fr'])), B('Para quem', E(x['pq']))])
         d += faq(x) + H('Por que comprar na @LOJABIT') + UL(['Produto original, de distribuidores oficiais.'] + PQ)
         if x['m'] in PD.CASAS:
-            PD.PERFUMES['produtos'].setdefault(pid, {}).update({'curto': x['n'], 'art': 'o', 'casa': x['m'], 'perf': [], 'vs': PD.PERFUMES['produtos'].get(pid, {}).get('vs', []), 'so_casa': time.strftime('%Y-%m-%d')})
+            PD.PERFUMES['produtos'].setdefault(pid, {}).update({'curto': x['n'], 'art': 'o', 'casa': x['m'], 'corpo': True, 'perf': [], 'vs': PD.PERFUMES['produtos'].get(pid, {}).get('vs', []), 'so_casa': time.strftime('%Y-%m-%d')})
             S = PD.secoes(pid)
             if S: d = PD.aplica(d, S)
         return d
