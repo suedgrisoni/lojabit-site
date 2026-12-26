@@ -235,7 +235,7 @@ p: Quem gosta de fruta tropical cremosa pode comparar com os perfumes parecidos 
 q: Passeios, festas, dias quentes e noites leves.
 f: Watani é parecido com o Yara?|Os dois são frutados e doces. O Yara é mais cremoso, com orquídea e baunilha; o Watani é mais tropical e suculento.
 x: canelado, dourado e âmbar, com tampa trabalhada e medalhão com o nome em árabe
-@13213521|Animale|Black|Eau de Toilette|2010||M|100|Especiados,Amadeirados,Terrosos|4|3|f|n
+@13213521|Animale|Animale Black|Eau de Toilette|2010||M|100|Especiados,Amadeirados,Terrosos|4|3|f|n
 F: Amadeirado Especiado; especiado, amadeirado, patchouli, lavanda e canela
 T: gengibre e lavanda
 C: jasmim, canela e mogno

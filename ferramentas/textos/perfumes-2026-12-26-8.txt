@@ -76,7 +76,7 @@ p: O King of Seduction é mais frutado e leve. Outra opção da casa é o Seduct
 q: Trabalho, jantares, meia-estação. O frasco de 200 ml rende bastante.
 f: Qual a diferença do King of Seduction para o Absolute?|O primeiro é fresco e frutado. O Absolute tem couro, vetiver e absinto, com mais corpo.
 x: retangular, azul-claro, com placa dourada e tampa azul
-@8623027|Lacoste|Live|Eau de Toilette|2014|Jean-Michel Duriez|M|100|Aquáticos,Verdes,Amadeirados|2|2|c|d
+@8623027|Lacoste|Lacoste Live|Eau de Toilette|2014|Jean-Michel Duriez|M|100|Aquáticos,Verdes,Amadeirados|2|2|c|d
 F: Aromático Aquático; verde, amadeirado, cítrico, aquático e anisado
 T: lima
 C: notas aquáticas e verdes
