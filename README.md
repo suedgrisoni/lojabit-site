@@ -432,6 +432,9 @@ Pedidos do Nevander (as 10 melhorias depois do vídeo "uma página por dúvida")
   site, todas as páginas do sitemap, os links internos das descrições, as fotos principais e os arquivos do jsDelivr;
   guarda o estado em `ferramentas/vigia/` e só avisa o que é novo. Não pesa para o cliente (nada é acrescentado ao site).
   Texto velho a procurar: lista `VELHOS` no começo do arquivo.
+- **Links que voltam** (`ferramentas/links_voltam.py`, 26/12/2026): `ferramentas/links/retirados.json` guarda cada trecho que perdeu o
+  link porque o perfume saiu do ar (como está e como volta). Sem opção só mostra; `--gravar` devolve os trechos dos perfumes que
+  voltaram à venda (precisa do token em `~/.lb/li_token`). Trecho mexido depois não é tocado, só avisado. Ainda sem tarefa agendada.
 
 ## Arquivos para IAs (llms.txt, agents.md) — 09/12/2026
 

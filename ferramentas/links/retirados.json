@@ -1,0 +1,1021 @@
+{
+ "perfumes": {
+  "kit-perfume-arabe-afnan-supremacy-not-only-intense-100ml": {
+   "id": 404600482,
+   "nome": "Kit Perfume Árabe Afnan Supremacy Not Only Intense 100ml Extrait de Parfum com Pós-Barba e Gel de Banho"
+  },
+  "perfume-acqua-di-gio-armani-200ml": {
+   "id": 32835812,
+   "nome": "Perfume Importado Giorgio Armani Acqua di Giò Eau de Toilette"
+  },
+  "perfume-arabe-armaf-club-de-nuit-intense-man-limited-edition-parfum": {
+   "id": 404715557,
+   "nome": "Perfume Árabe Armaf Club de Nuit Intense Man Limited Edition Parfum"
+  },
+  "perfume-arabe-club-de-nuit-precieux-55ml-armaf-extrait-de-parfum": {
+   "id": 297520488,
+   "nome": "Perfume Árabe Armaf Club de Nuit Precieux I Extrait de Parfum"
+  },
+  "perfume-arabe-club-de-nuit-untold-eau-de-parfum-105ml-armaf": {
+   "id": 285026145,
+   "nome": "Perfume Árabe Armaf Club de Nuit Untold Eau de Parfum"
+  },
+  "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum": {
+   "id": 367697879,
+   "nome": "Perfume Árabe Marrom French Avenue Liquid Brun Eau de Parfum"
+  },
+  "perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum": {
+   "id": 367636657,
+   "nome": "Perfume Árabe Afnan Turathi Electric Eau de Parfum"
+  },
+  "perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra": {
+   "id": 284750516,
+   "nome": "Perfume Árabe Maison Alhambra Delilah Eau de Parfum"
+  },
+  "perfume-arabians-tonka-montale-paris-eau-de-parfum": {
+   "id": 401545856,
+   "nome": "Perfume de Nicho Montale Arabians Tonka Eau de Parfum"
+  },
+  "perfume-bal-d-afrique-byredo-eau-de-parfum": {
+   "id": 404491557,
+   "nome": "Perfume de Nicho Byredo Bal d'Afrique Eau de Parfum"
+  },
+  "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum": {
+   "id": 399445062,
+   "nome": "Perfume de Nicho Giardini di Toscana Bianco Latte Eau de Parfum"
+  },
+  "perfume-blu-mediterraneo-buongiorno-acqua-di-parma-eau-de-toilette": {
+   "id": 403183412,
+   "nome": "Perfume de Nicho Acqua di Parma Buongiorno Eau de Parfum"
+  },
+  "perfume-cardamom-body-oud-abdul-samad-al-qurashi-extrait-de-parfum": {
+   "id": 401660655,
+   "nome": "Perfume de Nicho Abdul Samad Al Qurashi Cardamom Body Oud Extrait de Parfum"
+  },
+  "perfume-contralto-sospiro-eau-de-parfum": {
+   "id": 401539739,
+   "nome": "Perfume de Nicho Sospiro Contralto Eau de Parfum"
+  },
+  "perfume-de-nicho-bdk-parfums-impadia": {
+   "id": 403182897,
+   "nome": "Perfume de Nicho BDK Parfums Impadia Eau de Parfum"
+  },
+  "perfume-de-nicho-fragrance-du-bois-lucius": {
+   "id": 400988442,
+   "nome": "Perfume de Nicho Fragrance Du Bois Lucius Parfum"
+  },
+  "perfume-de-nicho-nishane-hacivat": {
+   "id": 399445131,
+   "nome": "Perfume de Nicho Nishane Hacivat Extrait de Parfum"
+  },
+  "perfume-de-nicho-parfums-de-marly-valaya": {
+   "id": 404740156,
+   "nome": "Perfume de Nicho Parfums de Marly Valaya Eau de Parfum"
+  },
+  "perfume-delina-75ml-parfums-de-marly-eau-de-parfum": {
+   "id": 399905027,
+   "nome": "Perfume de Nicho Parfums de Marly Delina Eau de Parfum"
+  },
+  "perfume-dolce-gabbana-light-blue-intense-100ml-eau-de-parfum": {
+   "id": 256078455,
+   "nome": "Perfume Importado Dolce & Gabbana Light Blue Eau Intense Eau de Parfum"
+  },
+  "perfume-energizer-boadicea-the-victorious-eau-de-parfum": {
+   "id": 403184417,
+   "nome": "Perfume de Nicho Boadicea the Victorious Energizer Eau de Parfum"
+  },
+  "perfume-importado-carolina-herrera-herrera-for-men": {
+   "id": 404716608,
+   "nome": "Perfume Importado Carolina Herrera Herrera for Men Eau de Toilette"
+  },
+  "perfume-importado-chanel-bleu-de-chanel-eau-de-toilette": {
+   "id": 37951907,
+   "nome": "Perfume Importado Chanel Bleu de Chanel Eau de Toilette"
+  },
+  "perfume-importado-chanel-chance-eau-tendre-eau-de-parfum": {
+   "id": 148889120,
+   "nome": "Perfume Importado Chanel Chance Eau Tendre Eau de Parfum"
+  },
+  "perfume-importado-hugo-boss-bottled-eau-de-toilette": {
+   "id": 404715465,
+   "nome": "Perfume Importado Hugo Boss Bottled Eau de Toilette"
+  },
+  "perfume-importado-yves-saint-laurent-y": {
+   "id": 404719727,
+   "nome": "Perfume Importado Yves Saint Laurent Y Eau de Toilette"
+  },
+  "perfume-lhomme-prada-eau-de-toilette": {
+   "id": 401976976,
+   "nome": "Perfume Importado Prada L'Homme Eau de Toilette"
+  },
+  "perfume-pas-ce-soir-extrait-bdk-parfums-paris-extrait-de-parfum": {
+   "id": 401728055,
+   "nome": "Perfume de Nicho BDK Parfums Paris Pas Ce Soir Extrait de Parfum"
+  },
+  "perfume-pomelo-assoluto-gritti-extrait-de-parfum": {
+   "id": 402169439,
+   "nome": "Perfume de Nicho Gritti Pomelo Assoluto Extrait de Parfum"
+  },
+  "perfume-sunset-hour-goldfield-banks-australia-eau-de-parfum": {
+   "id": 401144397,
+   "nome": "Perfume de Nicho Goldfield & Banks Sunset Hour Eau de Parfum"
+  },
+  "perfume-torino-21-100ml-xerjoff-eau-de-parfum": {
+   "id": 399444981,
+   "nome": "Perfume de Nicho Xerjoff Torino21 Eau de Parfum"
+  }
+ },
+ "trechos": [
+  {
+   "onde": "produto/401339548",
+   "nome": "Perfume Árabe Ameer Al Arab Imperium EDP – Príncipe da Arábia Azul",
+   "esperando": [
+    "perfume-importado-yves-saint-laurent-y"
+   ],
+   "sem": "\r\n\r\n<p>Muitos o comparam ao <strong>Y</strong>, da Yves Saint Laurent, pelo mesmo clima fresco, aromático e limpo. Também lembra o <strong>212</strong>, da Carolina Herrera, e o Invictus, da Rabanne. Entre os árabes, aparece ao lado do Fakhar Black e do Yeah Man, da Lattafa. O Fakhar Black, o 212 e o Invictus também estão na @LOJABIT. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Ameer Al Arab Imperium são o <strong>Invictus Aqua</strong> (Paco Rabanne) e o Y Eau de Toilette (Yves Saint Laurent). Veja todos os <a href=\"/perfumes-parecidos-com-invictus\">perfumes parecidos com o Invictus</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>Muitos o comparam ao <strong>Y</strong>, da Yves Saint Laurent, pelo mesmo clima fresco, aromático e limpo. Também lembra o <strong>212</strong>, da Carolina Herrera, e o Invictus, da Rabanne. Entre os árabes, aparece ao lado do Fakhar Black e do Yeah Man, da Lattafa. O Fakhar Black, o 212 e o Invictus também estão na @LOJABIT. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Ameer Al Arab Imperium são o <strong>Invictus Aqua</strong> (Paco Rabanne) e o <a href=\"https://www.lojabit.com/perfume-importado-yves-saint-laurent-y\">Y Eau de Toilette</a> (Yves Saint Laurent), que você encontra na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-invictus\">perfumes parecidos com o Invictus</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/405743550",
+   "nome": "Perfume Árabe Maison Asrar Belgravia Eau de Parfum",
+   "esperando": [
+    "perfume-bal-d-afrique-byredo-eau-de-parfum"
+   ],
+   "sem": "\n<p>A comparação mais citada é com o Bal d'Afrique, da Byredo: os dois são amadeirados luminosos, com bergamota e limão na saída e um fundo limpo de almíscar, vetiver e cedro. O Belgravia acrescenta o cassis e um toque floral de lírio-do-vale e frésia.</p>",
+   "com": "\n<p>A comparação mais citada é com o <a href=\"https://www.lojabit.com/perfume-bal-d-afrique-byredo-eau-de-parfum\">Bal d'Afrique</a>, da Byredo, que você encontra na @LOJABIT: os dois são amadeirados luminosos, com bergamota e limão na saída e um fundo limpo de almíscar, vetiver e cedro. O Belgravia acrescenta o cassis e um toque floral de lírio-do-vale e frésia.</p>",
+   "vezes": 2
+  },
+  {
+   "onde": "produto/404719808",
+   "nome": "Perfume Árabe Riiffs Zenith Extrait de Parfum",
+   "esperando": [
+    "perfume-sunset-hour-goldfield-banks-australia-eau-de-parfum"
+   ],
+   "sem": "\n<p>Ele é muito comparado ao Queening, da Mind Games. Os dois são cremosos e de baunilha, mas o Zenith mantém o coco com rum do começo ao fim, enquanto o Queening vai ficando mais doce com o tempo. Há também quem lembre do 1 Million Parfum, da Paco Rabanne, que também está na @LOJABIT. Na própria Riiffs, o Zenith fica entre o Momento, doce amadeirado que também está na @LOJABIT, e o Freeze, que é cítrico e gelado. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Zenith são o Sunset Hour (Goldfield &amp; Banks Australia), e o <a href=\"https://www.lojabit.com/perfume-arabe-queen-of-arabia-lattafa-pride-eau-de-parfum\">Queen Of Arabia</a> (Lattafa Pride), que você encontra na @LOJABIT.</p>",
+   "com": "\n<p>Ele é muito comparado ao Queening, da Mind Games. Os dois são cremosos e de baunilha, mas o Zenith mantém o coco com rum do começo ao fim, enquanto o Queening vai ficando mais doce com o tempo. Há também quem lembre do 1 Million Parfum, da Paco Rabanne, que também está na @LOJABIT. Na própria Riiffs, o Zenith fica entre o Momento, doce amadeirado que também está na @LOJABIT, e o Freeze, que é cítrico e gelado. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Zenith são o <a href=\"https://www.lojabit.com/perfume-sunset-hour-goldfield-banks-australia-eau-de-parfum\">Sunset Hour</a> (Goldfield &amp; Banks Australia), que você encontra na @LOJABIT, e o <a href=\"https://www.lojabit.com/perfume-arabe-queen-of-arabia-lattafa-pride-eau-de-parfum\">Queen Of Arabia</a> (Lattafa Pride), que você encontra na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/301808182",
+   "nome": "Perfume Árabe Lattafa Pride Shaheen Silver Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-armaf-club-de-nuit-intense-man-limited-edition-parfum"
+   ],
+   "sem": "\r\n\r\n<p>O Shaheen Silver é muito citado como uma alternativa de estilo <strong>Aventus</strong>, da Creed, só que mais verde e musgoso, com menos fruta. Também é comparado ao <strong>Club de Nuit Intense Man</strong>, da Armaf, e ao <strong>Supremacy Not Only Intense</strong>, da Afnan. O Club de Nuit Intense Man e o Absolu Aventus 2023, da Creed, também estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Shaheen Silver é o Club de Nuit Intense Man Limited Edition Parfum (Armaf). Veja todos os <a href=\"/perfumes-parecidos-com-aventus\">perfumes parecidos com o Aventus</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>O Shaheen Silver é muito citado como uma alternativa de estilo <strong>Aventus</strong>, da Creed, só que mais verde e musgoso, com menos fruta. Também é comparado ao <strong>Club de Nuit Intense Man</strong>, da Armaf, e ao <strong>Supremacy Not Only Intense</strong>, da Afnan. O Club de Nuit Intense Man e o Absolu Aventus 2023, da Creed, também estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Shaheen Silver é o <a href=\"https://www.lojabit.com/perfume-arabe-armaf-club-de-nuit-intense-man-limited-edition-parfum\">Club de Nuit Intense Man Limited Edition Parfum</a> (Armaf), que você encontra na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-aventus\">perfumes parecidos com o Aventus</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/403336099",
+   "nome": "Perfume Importado Carolina Herrera Cedar Chic Eau de Parfum",
+   "esperando": [
+    "perfume-contralto-sospiro-eau-de-parfum",
+    "perfume-de-nicho-parfums-de-marly-valaya"
+   ],
+   "sem": "\r\n\r\n<p>Pela combinação de aldeídos, flor de laranjeira e almíscar branco, ele costuma ser colocado ao lado do <strong>Valaya</strong>, da Parfums de Marly, e de almiscarados limpos como o <strong>Narciso Rodriguez For Her Pure Musc</strong>. Para quem conhece a Carolina Herrera pelo Good Girl, também na @LOJABIT, é outro lado da grife: aqui o foco é frescor e textura de tecido, não doçura. Na comunidade internacional, outro perfume muito apontado como parecido com o Cedar Chic é o Contralto (Sospiro). Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-cedar-chic\">perfumes parecidos com o Cedar Chic</a>.</p>",
+   "com": "\r\n\r\n<p>Pela combinação de aldeídos, flor de laranjeira e almíscar branco, ele costuma ser colocado ao lado do <strong>Valaya</strong>, da Parfums de Marly, e de almiscarados limpos como o <strong>Narciso Rodriguez For Her Pure Musc</strong>. Para quem conhece a Carolina Herrera pelo Good Girl, também na @LOJABIT, é outro lado da grife: aqui o foco é frescor e textura de tecido, não doçura. Na comunidade internacional, outro perfume muito apontado como parecido com o Cedar Chic é o <a href=\"https://www.lojabit.com/perfume-contralto-sospiro-eau-de-parfum\">Contralto</a> (Sospiro), que você encontra na @LOJABIT. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-cedar-chic\">perfumes parecidos com o Cedar Chic</a>.</p>"
+  },
+  {
+   "onde": "produto/404740120",
+   "nome": "Perfume de Nicho Initio Can't Get Enough Eau de Parfum",
+   "esperando": [
+    "perfume-de-nicho-bdk-parfums-impadia"
+   ],
+   "sem": "\r\n\r\n<p>Ele é muito comparado ao Atomic Rose, da própria Initio, que também está na @LOJABIT. A rosa é parente, mas o Can't Get Enough ganha uma base de caramelo e baunilha, ficando mais doce e redondo, enquanto o Atomic Rose é mais verde e focado na flor. Ele fica no meio do caminho entre o Atomic Rose e o Side Effect. Entre os árabes, quem gosta desse estilo de rosa gourmand costuma citar o Noble Blush, da Lattafa, como um perfume da mesma família. Na comunidade internacional, outro perfume muito apontado como parecido com o Can't Get Enough é o Impadia (BDK Parfums).</p>",
+   "com": "\r\n\r\n<p>Ele é muito comparado ao Atomic Rose, da própria Initio, que também está na @LOJABIT. A rosa é parente, mas o Can't Get Enough ganha uma base de caramelo e baunilha, ficando mais doce e redondo, enquanto o Atomic Rose é mais verde e focado na flor. Ele fica no meio do caminho entre o Atomic Rose e o Side Effect. Entre os árabes, quem gosta desse estilo de rosa gourmand costuma citar o Noble Blush, da Lattafa, como um perfume da mesma família. Na comunidade internacional, outro perfume muito apontado como parecido com o Can't Get Enough é o <a href=\"https://www.lojabit.com/perfume-de-nicho-bdk-parfums-impadia\">Impadia</a> (BDK Parfums), que você encontra na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/404715512",
+   "nome": "Perfume Importado Mugler Alien Man Eau de Toilette",
+   "esperando": [
+    "perfume-importado-carolina-herrera-herrera-for-men"
+   ],
+   "sem": "\r\n\r\n<p>Há quem compare a abertura do Alien Man com o Dior Sauvage e o Armani Code, dois clássicos que também estão na @LOJABIT. A semelhança é de estilo: o Sauvage é mais fresco e apimentado, o Armani Code divide com ele o anis, mas é mais adocicado, e o Alien Man segue para o couro e a madeira defumada. Já o Alien feminino, também na @LOJABIT, compartilha o âmbar branco e o cashmeran do fundo, mas é um floral de jasmim intenso. Juntos, formam um belo par para casais. Na comunidade internacional, outro perfume muito apontado como parecido com o Alien Man é o Herrera For Men (Carolina Herrera).</p>",
+   "com": "\r\n\r\n<p>Há quem compare a abertura do Alien Man com o Dior Sauvage e o Armani Code, dois clássicos que também estão na @LOJABIT. A semelhança é de estilo: o Sauvage é mais fresco e apimentado, o Armani Code divide com ele o anis, mas é mais adocicado, e o Alien Man segue para o couro e a madeira defumada. Já o Alien feminino, também na @LOJABIT, compartilha o âmbar branco e o cashmeran do fundo, mas é um floral de jasmim intenso. Juntos, formam um belo par para casais. Na comunidade internacional, outro perfume muito apontado como parecido com o Alien Man é o <a href=\"https://www.lojabit.com/perfume-importado-carolina-herrera-herrera-for-men\">Herrera For Men</a> (Carolina Herrera), que você encontra na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401004784",
+   "nome": "Perfume Árabe Rasasi Hawas Verde Eau de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n<p>O Hawas Verde é muito comparado ao Torino 21, da Xerjoff, pelo mesmo clima verde, cítrico e gelado na abertura. Quem conhece os dois costuma ver o Hawas Verde como uma alternativa bem mais acessível e fácil de usar no dia a dia.</p>",
+   "com": "\n<p>O Hawas Verde é muito comparado ao Torino 21, da Xerjoff, que também está na @LOJABIT, pelo mesmo clima verde, cítrico e gelado na abertura. Quem conhece os dois costuma ver o Hawas Verde como uma alternativa bem mais acessível e fácil de usar no dia a dia.</p>"
+  },
+  {
+   "onde": "produto/401004784",
+   "nome": "Perfume Árabe Rasasi Hawas Verde Eau de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n<p>O Hawas Verde é muito comparado ao <strong>Torino 21</strong>, da Xerjoff, pelo mesmo clima verde, cítrico e gelado na abertura. Quem conhece os dois costuma ver o Hawas Verde como uma alternativa bem mais acessível e fácil de usar no dia a dia. Dentro da própria linha, o Hawas Black e o Hawas for Him também estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Hawas Verde é o Torino21 (Xerjoff). Veja todos os <a href=\"/perfumes-parecidos-com-torino-21\">perfumes parecidos com o Torino 21</a> na @LOJABIT.</p>",
+   "com": "\n<p>O Hawas Verde é muito comparado ao <strong>Torino 21</strong>, da Xerjoff, que também está na @LOJABIT, pelo mesmo clima verde, cítrico e gelado na abertura. Quem conhece os dois costuma ver o Hawas Verde como uma alternativa bem mais acessível e fácil de usar no dia a dia. Dentro da própria linha, o Hawas Black e o Hawas for Him também estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Hawas Verde é o <a href=\"https://www.lojabit.com/perfume-torino-21-100ml-xerjoff-eau-de-parfum\">Torino21</a> (Xerjoff), que você encontra na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-torino-21\">perfumes parecidos com o Torino 21</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/400442336",
+   "nome": "Perfume de Nicho Creed Absolu Aventus 2023 Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-club-de-nuit-precieux-55ml-armaf-extrait-de-parfum",
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>A comparação mais citada é com o <strong>Dior Sauvage Elixir</strong>, que também está na @LOJABIT: os dois têm o mesmo clima especiado, quente e intenso, embora cada um tenha identidade própria. Em relação ao <strong>Aventus</strong> original, muitos o descrevem como mais cítrico, mais especiado e menos doce. Também aparecem comparações com o Hacivat, da Nishane, pelo musgo de carvalho. Quem gosta desse estilo costuma apreciar ainda o Naxos, da Xerjoff, que você encontra na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Absolu Aventus é o Club de Nuit Precieux I (Armaf). Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-aventus\">perfumes parecidos com o Aventus</a>.</p>",
+   "com": "\r\n\r\n<p>A comparação mais citada é com o <strong>Dior Sauvage Elixir</strong>, que também está na @LOJABIT: os dois têm o mesmo clima especiado, quente e intenso, embora cada um tenha identidade própria. Em relação ao <strong>Aventus</strong> original, muitos o descrevem como mais cítrico, mais especiado e menos doce. Também aparecem comparações com o Hacivat, da Nishane, pelo musgo de carvalho. Quem gosta desse estilo costuma apreciar ainda o Naxos e o Torino 21, da Xerjoff, que você encontra na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Absolu Aventus é o <a href=\"https://www.lojabit.com/perfume-arabe-club-de-nuit-precieux-55ml-armaf-extrait-de-parfum\">Club de Nuit Precieux I</a> (Armaf), que você encontra na @LOJABIT. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-aventus\">perfumes parecidos com o Aventus</a>.</p>"
+  },
+  {
+   "onde": "produto/404978895",
+   "nome": "Body Splash Armaf I Am Lyna 250ml",
+   "esperando": [
+    "perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra"
+   ],
+   "sem": "\r\n\r\n<p>O I Am Lyna é apontado por lojas especializadas como inspirado no <strong>Delina</strong>, da Parfums de Marly, criado por Quentin Bisch e lançado em 2017. O Delina virou um dos florais mais desejados do nicho, com a rosa turca como estrela, cercada de lichia, ruibarbo e bergamota, peônia no coração e um fundo de baunilha, cashmeran e almíscar. A pirâmide do Lyna segue esse mesmo roteiro numa névoa leve, com assinatura própria da Armaf, e até o nome lembra o original. Entre os árabes da @LOJABIT, os mais comparados ao Delina são o <a href=\"https://www.lojabit.com/perfume-souvenir-floral-bouquet-100ml-afnan-eau-de-parfum\">Afnan Souvenir Floral Bouquet</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-mayar-100ml-lattafa-eau-de-parfum\">Lattafa Mayar</a>, mais frutado. <a href=\"https://www.lojabit.com/perfumes-parecidos-com-delina\">Veja todos os perfumes parecidos com o Delina na @LOJABIT</a>.</p>",
+   "com": "\r\n\r\n<p>O I Am Lyna é apontado por lojas especializadas como inspirado no <strong>Delina</strong>, da Parfums de Marly, criado por Quentin Bisch e lançado em 2017. O Delina virou um dos florais mais desejados do nicho, com a rosa turca como estrela, cercada de lichia, ruibarbo e bergamota, peônia no coração e um fundo de baunilha, cashmeran e almíscar. A pirâmide do Lyna segue esse mesmo roteiro numa névoa leve, com assinatura própria da Armaf, e até o nome lembra o original. Entre os árabes da @LOJABIT, os mais comparados ao Delina são o <a href=\"https://www.lojabit.com/perfume-souvenir-floral-bouquet-100ml-afnan-eau-de-parfum\">Afnan Souvenir Floral Bouquet</a>, o <a href=\"https://www.lojabit.com/perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra\">Maison Alhambra Delilah</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-mayar-100ml-lattafa-eau-de-parfum\">Lattafa Mayar</a>, mais frutado. <a href=\"https://www.lojabit.com/perfumes-parecidos-com-delina\">Veja todos os perfumes parecidos com o Delina na @LOJABIT</a>.</p>"
+  },
+  {
+   "onde": "produto/404978923",
+   "nome": "Body Splash Armaf I Am Velvet Mirage 250ml",
+   "esperando": [
+    "perfume-de-nicho-parfums-de-marly-valaya"
+   ],
+   "sem": "\r\n\r\n<p>O I Am Velvet Mirage é vendido por lojas especializadas como inspirado no <strong>Valaya</strong>, da Parfums de Marly, e as pirâmides confirmam: aldeídos, pêssego branco, bergamota e mandarina na saída, flor de laranjeira e lírio-do-vale no coração e almíscar branco, ambroxan e baunilha no fundo. O Valaya é o almíscar luminoso da Parfums de Marly, com sensação de pele limpa e macia, e o Velvet Mirage leva esse clima para uma névoa leve, com assinatura própria da Armaf. Entre os árabes, o mais comparado ao Valaya é o <a href=\"https://www.lojabit.com/perfume-arabe-delilah-blanc-100ml-maison-alhambra-eau-de-parfum\">Maison Alhambra Delilah Blanc</a>, com o mesmo almíscar branco e pêssego.</p>",
+   "com": "\r\n\r\n<p>O I Am Velvet Mirage é vendido por lojas especializadas como inspirado no <strong>Valaya</strong>, da Parfums de Marly, e as pirâmides confirmam: aldeídos, pêssego branco, bergamota e mandarina na saída, flor de laranjeira e lírio-do-vale no coração e almíscar branco, ambroxan e baunilha no fundo. O Valaya é o almíscar luminoso da Parfums de Marly, com sensação de pele limpa e macia, e o Velvet Mirage leva esse clima para uma névoa leve, com assinatura própria da Armaf. O <a href=\"https://www.lojabit.com/perfume-de-nicho-parfums-de-marly-valaya\">Valaya</a> original está na @LOJABIT. Entre os árabes, o mais comparado a ele é o <a href=\"https://www.lojabit.com/perfume-arabe-delilah-blanc-100ml-maison-alhambra-eau-de-parfum\">Maison Alhambra Delilah Blanc</a>, com o mesmo almíscar branco e pêssego.</p>"
+  },
+  {
+   "onde": "produto/404978840",
+   "nome": "Body Splash Lattafa Eclaire 250ml",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>O perfume <a href=\"https://www.lojabit.com/perfume-arabe-eclaire-100ml-lattafa-eau-de-parfum\">Lattafa Eclaire</a>, lançado em 2024, é muito comparado ao <strong>Bianco Latte</strong>, da Giardini di Toscana, um dos gourmands de nicho mais comentados do mundo, com caramelo, mel, cumarina, baunilha e almíscar branco. O Eclaire segue essa mesma linha de doce de leite, com assinatura própria da Lattafa, e o body splash leva a fragrância para uma névoa leve. Na @LOJABIT você encontra outros árabes desse estilo: o <a href=\"https://www.lojabit.com/perfume-arabe-tiramisu-caramel-100ml-zimaya-eau-de-parfum\">Zimaya Tiramisu Caramel</a>, o <a href=\"https://www.lojabit.com/perfume-arabe-vanilla-voyage-maison-asrar-eau-de-parfum\">Maison Asrar Vanilla Voyage</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-nebras-100ml-lattafa-pride-eau-de-parfum\">Lattafa Pride Nebras</a>. Na linha Armaf, o <a href=\"https://www.lojabit.com/body-splash-armaf-i-am-frozen-blossom-250ml\">body splash I Am Frozen Blossom</a> também é comparado ao Bianco Latte. <a href=\"https://www.lojabit.com/perfumes-parecidos-com-eclaire\">Veja todos os perfumes parecidos com o Eclaire na @LOJABIT</a>.</p>",
+   "com": "\r\n\r\n<p>O perfume <a href=\"https://www.lojabit.com/perfume-arabe-eclaire-100ml-lattafa-eau-de-parfum\">Lattafa Eclaire</a>, lançado em 2024, é muito comparado ao <strong>Bianco Latte</strong>, da Giardini di Toscana, um dos gourmands de nicho mais comentados do mundo, com caramelo, mel, cumarina, baunilha e almíscar branco. O Eclaire segue essa mesma linha de doce de leite, com assinatura própria da Lattafa, e o body splash leva a fragrância para uma névoa leve. O <a href=\"https://www.lojabit.com/perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum\">Bianco Latte</a> original está na @LOJABIT, assim como outros árabes desse estilo: o <a href=\"https://www.lojabit.com/perfume-arabe-tiramisu-caramel-100ml-zimaya-eau-de-parfum\">Zimaya Tiramisu Caramel</a>, o <a href=\"https://www.lojabit.com/perfume-arabe-vanilla-voyage-maison-asrar-eau-de-parfum\">Maison Asrar Vanilla Voyage</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-nebras-100ml-lattafa-pride-eau-de-parfum\">Lattafa Pride Nebras</a>. Na linha Armaf, o <a href=\"https://www.lojabit.com/body-splash-armaf-i-am-frozen-blossom-250ml\">body splash I Am Frozen Blossom</a> também é comparado ao Bianco Latte. <a href=\"https://www.lojabit.com/perfumes-parecidos-com-eclaire\">Veja todos os perfumes parecidos com o Eclaire na @LOJABIT</a>.</p>"
+  },
+  {
+   "onde": "produto/402169265",
+   "nome": "Perfume de Nicho Parfums de Marly Althaïr Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>A comparação mais citada é com o <strong>Liquid Brun</strong>, da French Avenue: muita gente o considera uma alternativa muito próxima, com o mesmo clima de baunilha quente. Também aparecem o Stronger With You Intensely, da Emporio Armani, o Ani, da Nishane, e o Naxos, da Xerjoff, todos na @LOJABIT, além do Angels' Share, da By Kilian, e do Ferrari Black, que você também encontra na loja. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-altha-r\">perfumes parecidos com o Althaïr</a>.</p>",
+   "com": "\r\n\r\n<p>A comparação mais citada é com o <strong>Liquid Brun</strong>, da French Avenue, que também está na @LOJABIT: muita gente o considera uma alternativa muito próxima, com o mesmo clima de baunilha quente. Também aparecem o Stronger With You Intensely, da Emporio Armani, o Ani, da Nishane, e o Naxos, da Xerjoff, todos na @LOJABIT, além do Angels' Share, da By Kilian, e do Ferrari Black, que você também encontra na loja. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-altha-r\">perfumes parecidos com o Althaïr</a>.</p>"
+  },
+  {
+   "onde": "produto/402169265",
+   "nome": "Perfume de Nicho Parfums de Marly Althaïr Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p><strong>Existe perfume árabe parecido com o Althaïr?</strong><br />\r\nSim. Entre os perfumes árabes da @LOJABIT, o <a href=\"https://www.lojabit.com/perfume-arabe-habibi-king-bidaya-parfums-eau-de-parfum\">Bidaya Parfums Habibi King Eau de Parfum</a> é o mais comparado ao Althaïr. É um perfume original de outra casa, com a mesma linha olfativa. Veja todos os <a href=\"/perfumes-parecidos-com-altha-r\">perfumes parecidos com o Althaïr</a>.</p>",
+   "com": "\r\n\r\n<p><strong>Existe perfume árabe parecido com o Althaïr?</strong><br />\r\nSim. Entre os perfumes árabes da @LOJABIT, o <a href=\"https://www.lojabit.com/perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum\">French Avenue Liquid Brun Eau de Parfum</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-habibi-king-bidaya-parfums-eau-de-parfum\">Bidaya Parfums Habibi King Eau de Parfum</a> são os mais comparados ao Althaïr. São perfumes originais de outras casas, com a mesma linha olfativa. Veja todos os <a href=\"/perfumes-parecidos-com-altha-r\">perfumes parecidos com o Althaïr</a>.</p>"
+  },
+  {
+   "onde": "produto/403189893",
+   "nome": "Perfume de Nicho Sospiro Viola Eau de Parfum",
+   "esperando": [
+    "perfume-de-nicho-fragrance-du-bois-lucius"
+   ],
+   "sem": "\r\n<p>A comparação mais citada é com o <strong>Town &amp; Country</strong>, da Clive Christian: o mesmo clima de cítrico, especiarias e âmbar, com o Viola mais cítrico e definido. Quem gosta do Viola costuma gostar também do Bleu Chanel Eau de Parfum e do Sauvage Elixir, da Dior, além do Vibrato, da própria Sospiro. Os três estão na @LOJABIT. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Viola são o <strong>Town &amp; Country</strong> (Clive Christian) e o Lucius (Fragrance Du Bois). Na @LOJABIT você encontra a versão mais intensa dele, o <a href=\"https://www.lojabit.com/perfume-lucius-maximus-fragrance-du-bois-parfum\">Lucius Maximus</a>. Veja todos os <a href=\"/perfumes-parecidos-com-terre-d-herm-s\">perfumes parecidos com o Terre d'Hermès</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>A comparação mais citada é com o <strong>Town &amp; Country</strong>, da Clive Christian: o mesmo clima de cítrico, especiarias e âmbar, com o Viola mais cítrico e definido. Quem gosta do Viola costuma gostar também do Bleu Chanel Eau de Parfum e do Sauvage Elixir, da Dior, além do Vibrato, da própria Sospiro. Os três estão na @LOJABIT. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Viola são o <strong>Town &amp; Country</strong> (Clive Christian) e o <a href=\"https://www.lojabit.com/perfume-de-nicho-fragrance-du-bois-lucius\">Lucius</a> (Fragrance Du Bois), que você encontra na @LOJABIT, assim como a versão mais intensa dele, o <a href=\"https://www.lojabit.com/perfume-lucius-maximus-fragrance-du-bois-parfum\">Lucius Maximus</a>. Veja todos os <a href=\"/perfumes-parecidos-com-terre-d-herm-s\">perfumes parecidos com o Terre d'Hermès</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/404978874",
+   "nome": "Body Splash Armaf I Am Frozen Blossom 250ml",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Lojas especializadas apontam o <strong>Bianco Latte</strong>, da Giardini di Toscana, como a referência olfativa do Frozen Blossom. O Bianco Latte é um dos gourmands de nicho mais comentados do mundo, com cara de doce de leite: caramelo, mel, cumarina, baunilha e almíscar branco. No Frozen Blossom, a abertura cítrica e floral é mais fresca, e o fundo almiscarado com toque gourmand é o que conversa com o Bianco Latte, com assinatura própria da Armaf. Entre os árabes, os mais comparados ao Bianco Latte são o <a href=\"https://www.lojabit.com/perfume-arabe-eclaire-100ml-lattafa-eau-de-parfum\">Lattafa Eclaire</a>, que também tem o seu <a href=\"https://www.lojabit.com/body-splash-lattafa-eclaire-250ml\">body splash</a>, o <a href=\"https://www.lojabit.com/perfume-arabe-tiramisu-caramel-100ml-zimaya-eau-de-parfum\">Zimaya Tiramisu Caramel</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-vanilla-voyage-maison-asrar-eau-de-parfum\">Maison Asrar Vanilla Voyage</a>. <a href=\"https://www.lojabit.com/perfumes-parecidos-com-bianco-latte\">Veja todos os perfumes parecidos com o Bianco Latte na @LOJABIT</a>.</p>",
+   "com": "\r\n\r\n<p>Lojas especializadas apontam o <strong>Bianco Latte</strong>, da Giardini di Toscana, como a referência olfativa do Frozen Blossom. O Bianco Latte é um dos gourmands de nicho mais comentados do mundo, com cara de doce de leite: caramelo, mel, cumarina, baunilha e almíscar branco. No Frozen Blossom, a abertura cítrica e floral é mais fresca, e o fundo almiscarado com toque gourmand é o que conversa com o Bianco Latte, com assinatura própria da Armaf. O <a href=\"https://www.lojabit.com/perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum\">Bianco Latte</a> original está na @LOJABIT. Entre os árabes, os mais comparados a ele são o <a href=\"https://www.lojabit.com/perfume-arabe-eclaire-100ml-lattafa-eau-de-parfum\">Lattafa Eclaire</a>, que também tem o seu <a href=\"https://www.lojabit.com/body-splash-lattafa-eclaire-250ml\">body splash</a>, o <a href=\"https://www.lojabit.com/perfume-arabe-tiramisu-caramel-100ml-zimaya-eau-de-parfum\">Zimaya Tiramisu Caramel</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-vanilla-voyage-maison-asrar-eau-de-parfum\">Maison Asrar Vanilla Voyage</a>. <a href=\"https://www.lojabit.com/perfumes-parecidos-com-bianco-latte\">Veja todos os perfumes parecidos com o Bianco Latte na @LOJABIT</a>.</p>"
+  },
+  {
+   "onde": "produto/404942751",
+   "nome": "Perfume Árabe Rayhaan Vanilla Vibe Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n<p>Ele é apontado como inspirado no Vanille Antique, da Byredo, aquela baunilha escura e amadeirada da linha de luxo da marca sueca. O Vanilla Vibe segue a mesma ideia de baunilha com madeiras e âmbar, com a ameixa dando um toque frutado na saída. Na secagem, há quem sinta um ar do Althaïr, da Parfums de Marly, que também está na @LOJABIT, e do Liquid Brun, da French Avenue.</p>",
+   "com": "\n<p>Ele é apontado como inspirado no Vanille Antique, da Byredo, aquela baunilha escura e amadeirada da linha de luxo da marca sueca. O Vanilla Vibe segue a mesma ideia de baunilha com madeiras e âmbar, com a ameixa dando um toque frutado na saída. Na secagem, há quem sinta um ar do Althaïr, da Parfums de Marly, e do Liquid Brun, da French Avenue, que também estão na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/404925541",
+   "nome": "Perfume Árabe Maison Asrar Vanilla Aura Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Ele costuma ser comparado ao Vanilla 28, da Kayali, pela baunilha cremosa no centro, numa versão mais direta e linear. Também lembra o Khamrah, da Lattafa, que também está na @LOJABIT, só que mais doce e sem as especiarias e o oud. Quem gosta do Liquid Brun, da French Avenue, costuma se sentir em casa com ele.</p>",
+   "com": "\r\n\r\n<p>Ele costuma ser comparado ao Vanilla 28, da Kayali, pela baunilha cremosa no centro, numa versão mais direta e linear. Também lembra o Khamrah, da Lattafa, que também está na @LOJABIT, só que mais doce e sem as especiarias e o oud. Quem gosta do Liquid Brun, da French Avenue, que também está na @LOJABIT, costuma se sentir em casa com ele.</p>"
+  },
+  {
+   "onde": "produto/404600382",
+   "nome": "Perfume Árabe French Avenue Amber Empire Extrait de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n<p>O <strong>Perfume Árabe French Avenue Amber Empire Extrait de Parfum</strong> é da French Avenue, marca da Fragrance World, casa dos Emirados Árabes Unidos, e chegou ao mercado em 2025. O perfumista não foi divulgado pela marca. A fórmula reúne fava de baunilha, licor, âmbar, cana-de-açúcar, fava tonka e láudano, num perfume denso e envolvente. O frasco é preto facetado, com detalhe vermelho e tampa dourada octogonal. É para quem gosta de perfume doce, quente e com cara de luxo. Da mesma casa, a @LOJABIT tem sucessos como Royal Blend Sequoia, Vulcan Feu e Spectre Ghost.</p>",
+   "com": "\n<p>O <strong>Perfume Árabe French Avenue Amber Empire Extrait de Parfum</strong> é da French Avenue, marca da Fragrance World, casa dos Emirados Árabes Unidos, e chegou ao mercado em 2025. O perfumista não foi divulgado pela marca. A fórmula reúne fava de baunilha, licor, âmbar, cana-de-açúcar, fava tonka e láudano, num perfume denso e envolvente. O frasco é preto facetado, com detalhe vermelho e tampa dourada octogonal. É para quem gosta de perfume doce, quente e com cara de luxo. Da mesma casa, a @LOJABIT tem sucessos como Liquid Brun, Royal Blend Sequoia, Vulcan Feu e Spectre Ghost.</p>"
+  },
+  {
+   "onde": "produto/404512467",
+   "nome": "Perfume Árabe Maison Asrar Vanilla Voyage Eau de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Muitos o comparam ao <strong>Bianco Latte</strong>, da Giardini di Toscana, perfume italiano de leite, caramelo e baunilha: o Vanilla Voyage é uma versão árabe bem próxima, com um toque de manteiga e mais cremosidade. Também é lembrado ao lado do Eclaire, da Lattafa, numa versão mais macia e redonda. O Eclaire também está na @LOJABIT, assim como o Eclaire Pistache e o Eclaire Banoffi. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Vanilla Voyage são o <a href=\"https://www.lojabit.com/perfume-baccarat-rouge-540-maison-francis-kurkdjian-extrait-de-parfum\">Baccarat Rouge 540 Extrait de Parfum</a> (Maison Francis Kurkdjian), que você encontra na @LOJABIT, e o <strong>Vanille Absolu</strong> (Montale). Veja todos os <a href=\"/perfumes-parecidos-com-cream-velvet\">perfumes parecidos com o Cream Velvet</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-bianco-latte\">perfumes parecidos com o Bianco Latte</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>Muitos o comparam ao <strong>Bianco Latte</strong>, da Giardini di Toscana, perfume italiano de leite, caramelo e baunilha: o Vanilla Voyage é uma versão árabe bem próxima, com um toque de manteiga e mais cremosidade. Também é lembrado ao lado do Eclaire, da Lattafa, numa versão mais macia e redonda. O Bianco Latte e o Eclaire também estão na @LOJABIT, assim como o Eclaire Pistache e o Eclaire Banoffi. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Vanilla Voyage são o <a href=\"https://www.lojabit.com/perfume-baccarat-rouge-540-maison-francis-kurkdjian-extrait-de-parfum\">Baccarat Rouge 540 Extrait de Parfum</a> (Maison Francis Kurkdjian), que você encontra na @LOJABIT, e o <strong>Vanille Absolu</strong> (Montale). Veja todos os <a href=\"/perfumes-parecidos-com-cream-velvet\">perfumes parecidos com o Cream Velvet</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-bianco-latte\">perfumes parecidos com o Bianco Latte</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/404511996",
+   "nome": "Perfume Árabe French Avenue Irida Extrait de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>Muitos o comparam ao <strong>Electric Cherry</strong>, da Tom Ford, pela cereja brilhante e suculenta. Também lembra florais limpos como o Libre, da YSL, e o Irresistible, da Givenchy, e os dois estão na @LOJABIT. Quem gosta do Irida costuma se identificar também com Yara e Her Confession, que você encontra aqui, e com o Liquid Brun. Na comunidade internacional, outro perfume muito apontado como parecido com o Irida é o <a href=\"https://www.lojabit.com/perfume-carolina-herrera-la-bomba-80ml-eau-de-parfum\">La Bomba</a> (Carolina Herrera), que você encontra na @LOJABIT.</p>",
+   "com": "\r\n<p>Muitos o comparam ao <strong>Electric Cherry</strong>, da Tom Ford, pela cereja brilhante e suculenta. Também lembra florais limpos como o Libre, da YSL, e o Irresistible, da Givenchy, e os dois estão na @LOJABIT. Quem gosta do Irida costuma se identificar também com Yara, Her Confession e Liquid Brun, que você encontra aqui. Na comunidade internacional, outro perfume muito apontado como parecido com o Irida é o <a href=\"https://www.lojabit.com/perfume-carolina-herrera-la-bomba-80ml-eau-de-parfum\">La Bomba</a> (Carolina Herrera), que você encontra na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/404508524",
+   "nome": "Perfume de Nicho Byredo Mojave Ghost Eau de Parfum",
+   "esperando": [
+    "perfume-bal-d-afrique-byredo-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Muitos o chamam de <strong>\"primo rico\" do Chanel Chance Eau Tendre</strong>, que também está na @LOJABIT. Aparecem ainda o Daisy, da Marc Jacobs, o California Dream, da Louis Vuitton, pela pera com almíscar, e o 724, da Maison Francis Kurkdjian, pelo frescor limpo. Dentro da própria casa, o Bal d'Afrique segue o mesmo estilo de floral macio e elegante.</p>",
+   "com": "\r\n\r\n<p>Muitos o chamam de <strong>\"primo rico\" do Chanel Chance Eau Tendre</strong>, que também está na @LOJABIT. Aparecem ainda o Daisy, da Marc Jacobs, o California Dream, da Louis Vuitton, pela pera com almíscar, e o 724, da Maison Francis Kurkdjian, pelo frescor limpo. Dentro da própria casa, o Bal d'Afrique, também na @LOJABIT, segue o mesmo estilo de floral macio e elegante.</p>"
+  },
+  {
+   "onde": "produto/403879230",
+   "nome": "Perfume de Nicho Unique'e Luxury Chicelle Extrait de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>É para quem ama doces cremosos com alma floral: o morango com baunilha dá alegria, e a peônia e a rosa trazem delicadeza. O estilo conversa com o Hundred Silent Ways, da Nishane, que também está na @LOJABIT, e com o Bianco Latte, da Giardini di Toscana. Combina com mulheres que gostam de perfumes doces, charmosos e fáceis de usar no dia a dia.</p>",
+   "com": "\r\n<p>É para quem ama doces cremosos com alma floral: o morango com baunilha dá alegria, e a peônia e a rosa trazem delicadeza. O estilo conversa com o Bianco Latte, da Giardini di Toscana, e com o Hundred Silent Ways, da Nishane, que também estão na @LOJABIT. Combina com mulheres que gostam de perfumes doces, charmosos e fáceis de usar no dia a dia.</p>"
+  },
+  {
+   "onde": "produto/403386416",
+   "nome": "Perfume de Nicho Xerjoff Decas Eau de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>A comparação mais frequente é com o <strong>Naxos</strong>, da mesma coleção XJ 1861: o Naxos tem mais mel, canela e tabaco, e o Decas tem mais mandarina, tuberosa cremosa e baunilha com toque atalcado. Os dois estão na @LOJABIT. O Torino21 é outro Xerjoff citado junto. Muitos fãs do Decas também gostam do <strong>Layton</strong>, da Parfums de Marly, do <strong>Grand Soir</strong>, da Maison Francis Kurkdjian, e do <strong>Ani</strong>, da Nishane, que também está na loja. Pelo clima de âmbar e resinas, aparece ainda o Ambre Narguilé, da Hermès. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Decas são o <strong>Sospiro Anniversary</strong> (Sospiro Perfumes) e o <strong>Une Nuit a Doha</strong> (Stéphane Humbert Lucas 777). Veja todos os <a href=\"/perfumes-parecidos-com-naxos\">perfumes parecidos com o Naxos</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-nishane-ani\">perfumes parecidos com o Nishane Ani</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>A comparação mais frequente é com o <strong>Naxos</strong>, da mesma coleção XJ 1861: o Naxos tem mais mel, canela e tabaco, e o Decas tem mais mandarina, tuberosa cremosa e baunilha com toque atalcado. Os dois estão na @LOJABIT, assim como o Torino21, outro Xerjoff citado junto. Muitos fãs do Decas também gostam do <strong>Layton</strong>, da Parfums de Marly, do <strong>Grand Soir</strong>, da Maison Francis Kurkdjian, e do <strong>Ani</strong>, da Nishane, que também está na loja. Pelo clima de âmbar e resinas, aparece ainda o Ambre Narguilé, da Hermès. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Decas são o <strong>Sospiro Anniversary</strong> (Sospiro Perfumes) e o <strong>Une Nuit a Doha</strong> (Stéphane Humbert Lucas 777). Veja todos os <a href=\"/perfumes-parecidos-com-naxos\">perfumes parecidos com o Naxos</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-nishane-ani\">perfumes parecidos com o Nishane Ani</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/403114854",
+   "nome": "Perfume Árabe Al Wataniah Sabah Al Ward Delilah Eau de Parfum",
+   "esperando": [
+    "perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra"
+   ],
+   "sem": "\r\n\r\n<p><strong>O Sabah Al Ward Delilah é o mesmo que o Delilah da Maison Alhambra?</strong><br />\r\nNão. São perfumes de marcas diferentes.</p>",
+   "com": "\r\n\r\n<p><strong>O Sabah Al Ward Delilah é o mesmo que o Delilah da Maison Alhambra?</strong><br />\r\nNão. São perfumes de marcas diferentes. O Delilah da Maison Alhambra também está na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/403188219",
+   "nome": "Perfume de Nicho Maison Francis Kurkdjian Baccarat Rouge 540 Extrait de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>Por ser tão desejado, virou referência para outros perfumes. O <strong>Instant Crush</strong>, da Mancera Paris, é citado como alternativa mais acessível, e o <strong>Naxos</strong>, da Xerjoff, e o <strong>Bianco Latte</strong>, da Giardini di Toscana, aparecem entre os de clima parecido. O Instant Crush e o Naxos estão na @LOJABIT. Também são lembrados o Cloud, da Ariana Grande, e o Amber Rouge, da Orientica. Em relação ao Eau de Parfum original, muitos acham o Extrait mais denso, rico e aveludado, enquanto o EDP é mais arejado. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-baccarat-rouge-540\">perfumes parecidos com o Baccarat Rouge 540</a>. Veja todos os <a href=\"/perfumes-parecidos-com-instant-crush\">perfumes parecidos com o Instant Crush</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>Por ser tão desejado, virou referência para outros perfumes. O <strong>Instant Crush</strong>, da Mancera Paris, é citado como alternativa mais acessível, e o <strong>Naxos</strong>, da Xerjoff, e o <strong>Bianco Latte</strong>, da Giardini di Toscana, aparecem entre os de clima parecido. Os três estão na @LOJABIT. Também são lembrados o Cloud, da Ariana Grande, e o Amber Rouge, da Orientica. Em relação ao Eau de Parfum original, muitos acham o Extrait mais denso, rico e aveludado, enquanto o EDP é mais arejado. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-baccarat-rouge-540\">perfumes parecidos com o Baccarat Rouge 540</a>. Veja todos os <a href=\"/perfumes-parecidos-com-instant-crush\">perfumes parecidos com o Instant Crush</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401976864",
+   "nome": "Kit Perfume Árabe Lattafa Pride 5x20ml Nebras, Art of Universe, Ansaam Gold e mais",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>O Nebras é muito comparado ao <strong>Eilish</strong>, da Billie Eilish, e fica ao lado do Eclaire e do Bianco Latte. O Art of Wood lembra o Perseus, da Parfums de Marly. O Art of Universe aparece com o Blue Talisman, da Ex Nihilo, e o Ansaam Gold com o Oriana, da Parfums de Marly. O Kashan tem o clima macio de perfumes de cashmere e sândalo, como o Santal 33. O Eclaire também está na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>O Nebras é muito comparado ao <strong>Eilish</strong>, da Billie Eilish, e fica ao lado do Eclaire e do Bianco Latte. O Art of Wood lembra o Perseus, da Parfums de Marly. O Art of Universe aparece com o Blue Talisman, da Ex Nihilo, e o Ansaam Gold com o Oriana, da Parfums de Marly. O Kashan tem o clima macio de perfumes de cashmere e sândalo, como o Santal 33. Eclaire e Bianco Latte também estão na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401970447",
+   "nome": "Perfume de Nicho Regalien Hammam Extrait de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Para quem gosta de perfumes limpos, cítricos e discretos, que passam cuidado e sofisticação sem pesar. Quem aprecia o frescor luminoso do Vibrato, da Sospiro, que está na @LOJABIT, e do Torino21, da Xerjoff, costuma se identificar com o Hammam. Funciona em homens e mulheres e combina com quem trabalha em ambientes formais ou fechados e prefere ser lembrado pela classe, não pelo volume.</p>",
+   "com": "\r\n\r\n<p>Para quem gosta de perfumes limpos, cítricos e discretos, que passam cuidado e sofisticação sem pesar. Quem aprecia o frescor luminoso do Vibrato, da Sospiro, e do Torino21, da Xerjoff, que estão na @LOJABIT, costuma se identificar com o Hammam. Funciona em homens e mulheres e combina com quem trabalha em ambientes formais ou fechados e prefere ser lembrado pela classe, não pelo volume.</p>"
+  },
+  {
+   "onde": "produto/401850062",
+   "nome": "Perfume de Nicho Narcotica Narco Oasis Extrait de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum",
+    "perfume-delina-75ml-parfums-de-marly-eau-de-parfum"
+   ],
+   "sem": "\n<p>A comparação mais citada é com o <strong>Erba Pura</strong>, da Xerjoff, pelo lado frutado e doce, com um fundo mais cremoso e almiscarado. Muitos também lembram o Power of You, da Armani, pela dupla de maracujá com baunilha. Entre os da própria Narcotica, o Dulce Diablo é o irmão mais escuro e noturno. Também aparecem como perfumes de estilo próximo o Delina, da Parfums de Marly, o Bianco Latte, da Giardini di Toscana, e o Naxos, da Xerjoff. Erba Pura, Dulce Diablo e Naxos estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-erba-pura\">perfumes parecidos com o Erba Pura</a> na @LOJABIT.</p>",
+   "com": "\n<p>A comparação mais citada é com o <strong>Erba Pura</strong>, da Xerjoff, pelo lado frutado e doce, com um fundo mais cremoso e almiscarado. Muitos também lembram o Power of You, da Armani, pela dupla de maracujá com baunilha. Entre os da própria Narcotica, o Dulce Diablo é o irmão mais escuro e noturno. Também aparecem como perfumes de estilo próximo o Delina, da Parfums de Marly, o Bianco Latte, da Giardini di Toscana, e o Naxos, da Xerjoff. Erba Pura, Dulce Diablo, Delina, Bianco Latte e Naxos estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-erba-pura\">perfumes parecidos com o Erba Pura</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401849870",
+   "nome": "Perfume de Nicho Narcotica Dulce Diablo Extrait de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Para quem ama gourmands de luxo e perfumes que lembram sobremesa. Quem gosta do Angels' Share, da By Kilian, ou do Tobacco Vanille, da Tom Ford, costuma se identificar com a mistura de licor, baunilha e especiarias doces. Dentro da própria Narcotica, o Narco Oasis é o irmão frutado e solar, enquanto o Dulce Diablo é o mais escuro e <a href=\"https://www.lojabit.com/perfumes-para-a-noite\">noturno</a>. Naxos e Ani, de estilo próximo, e o Narco Oasis também estão na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>Para quem ama gourmands de luxo e perfumes que lembram sobremesa. Quem gosta do Angels' Share, da By Kilian, ou do Tobacco Vanille, da Tom Ford, costuma se identificar com a mistura de licor, baunilha e especiarias doces. Dentro da própria Narcotica, o Narco Oasis é o irmão frutado e solar, enquanto o Dulce Diablo é o mais escuro e <a href=\"https://www.lojabit.com/perfumes-para-a-noite\">noturno</a>. Naxos, Ani e Bianco Latte, de estilo próximo, e o Narco Oasis também estão na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401726665",
+   "nome": "Perfume de Nicho Mancera Coco Vanille Eau de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Muitos o comparam ao <strong>Coconut Passion</strong>, da Victoria's Secret, pelo clima de coco com baunilha. O Coco Vanille se destaca pelo pêssego-branco, pelas flores brancas e por uma baunilha bem cremosa. Quem gosta dele costuma gostar também do <strong>Hypnotic Poison</strong>, da Dior, do <strong>Bianco Latte</strong>, da Giardini di Toscana, e do Roses Vanille, da própria Mancera. O Hypnotic Poison e o Roses Vanille estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-hypnotic-poison\">perfumes parecidos com o Hypnotic Poison</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-bianco-latte\">perfumes parecidos com o Bianco Latte</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>Muitos o comparam ao <strong>Coconut Passion</strong>, da Victoria's Secret, pelo clima de coco com baunilha. O Coco Vanille se destaca pelo pêssego-branco, pelas flores brancas e por uma baunilha bem cremosa. Quem gosta dele costuma gostar também do <strong>Hypnotic Poison</strong>, da Dior, do <strong>Bianco Latte</strong>, da Giardini di Toscana, e do Roses Vanille, da própria Mancera. Os três estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-hypnotic-poison\">perfumes parecidos com o Hypnotic Poison</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-bianco-latte\">perfumes parecidos com o Bianco Latte</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401725316",
+   "nome": "Perfume Árabe French Avenue Liquid Brun Limited Edition Extrait de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Ele é irmão do <strong>Liquid Brun</strong> original, com a mesma assinatura de baunilha, e costuma ser comparado ao <strong>Althaïr</strong>, da Parfums de Marly. O Althaïr também está na @LOJABIT. Pela construção da baunilha aparecem ainda o <strong>Le Male Le Parfum</strong>, da Jean Paul Gaultier, e, pelo fundo amadeirado e almiscarado, o <strong>Hawas Black</strong>, da Rasasi, os dois na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-altha-r\">perfumes parecidos com o Althaïr</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>Ele é irmão do <strong>Liquid Brun</strong> original, com a mesma assinatura de baunilha, e costuma ser comparado ao <strong>Althaïr</strong>, da Parfums de Marly. Liquid Brun e Althaïr também estão na @LOJABIT. Pela construção da baunilha aparecem ainda o <strong>Le Male Le Parfum</strong>, da Jean Paul Gaultier, e, pelo fundo amadeirado e almiscarado, o <strong>Hawas Black</strong>, da Rasasi, os dois na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-altha-r\">perfumes parecidos com o Althaïr</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401724022",
+   "nome": "Perfume Árabe Bidaya Parfums Habibi King Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n<p>Muitos o comparam ao <strong>Liquid Brun</strong>, da French Avenue, pelo mesmo clima doce, quente e cremoso. Também lembram do <strong>Althaïr</strong>, da Parfums de Marly, de quem tem o DNA aconchegante de baunilha e canela, numa versão com um toque mais fresco. O Althaïr também está na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Habibi King é o <strong>Boss Bottled Intense</strong> (Hugo Boss). Veja todos os <a href=\"/perfumes-parecidos-com-altha-r\">perfumes parecidos com o Althaïr</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-boss-bottled\">perfumes parecidos com o Boss Bottled</a> na @LOJABIT.</p>",
+   "com": "\n<p>Muitos o comparam ao <strong>Liquid Brun</strong>, da French Avenue, pelo mesmo clima doce, quente e cremoso. Também lembram do <strong>Althaïr</strong>, da Parfums de Marly, de quem tem o DNA aconchegante de baunilha e canela, numa versão com um toque mais fresco. Liquid Brun e Althaïr também estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Habibi King é o <strong>Boss Bottled Intense</strong> (Hugo Boss). Veja todos os <a href=\"/perfumes-parecidos-com-altha-r\">perfumes parecidos com o Althaïr</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-boss-bottled\">perfumes parecidos com o Boss Bottled</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401653266",
+   "nome": "Perfume Árabe Rayhaan Pacific Aura Pour Homme Eau de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>A comparação mais citada é com o <strong>Pacific Chill</strong>, da Louis Vuitton, pelo clima fresco e cítrico de verão. Muitos também o aproximam do <strong>Rare Reef</strong>, da Afnan, que é um pouco mais doce, e do <strong>Torino 21</strong>, da Xerjoff. O Rare Reef também está na @LOJABIT. Cada um tem sua personalidade, e o Pacific Aura se destaca pelo toque de hortelã e tangerina. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-pacific-aura\">perfumes parecidos com o Pacific Aura</a>. Veja todos os <a href=\"/perfumes-parecidos-com-torino-21\">perfumes parecidos com o Torino 21</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>A comparação mais citada é com o <strong>Pacific Chill</strong>, da Louis Vuitton, pelo clima fresco e cítrico de verão. Muitos também o aproximam do <strong>Rare Reef</strong>, da Afnan, que é um pouco mais doce, e do <strong>Torino 21</strong>, da Xerjoff. Rare Reef e Torino 21 também estão na @LOJABIT. Cada um tem sua personalidade, e o Pacific Aura se destaca pelo toque de hortelã e tangerina. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-pacific-aura\">perfumes parecidos com o Pacific Aura</a>. Veja todos os <a href=\"/perfumes-parecidos-com-torino-21\">perfumes parecidos com o Torino 21</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401144143",
+   "nome": "Perfume de Nicho Goldfield & Banks Pacific Rock Moss Eau de Parfum",
+   "esperando": [
+    "perfume-bal-d-afrique-byredo-eau-de-parfum",
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Muitos o comparam ao <strong>Pacific Chill</strong>, da Louis Vuitton, e ao <strong>Wood Sage & Sea Salt</strong>, da Jo Malone: o mesmo clima de sálvia, sal e frescor de litoral. Light Blue, da Dolce & Gabbana, Torino21, da Xerjoff, e Bal d'Afrique, da Byredo, também aparecem nas comparações, e o Light Blue está na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Pacific Rock Moss é o <a href=\"https://www.lojabit.com/perfume-arabe-ravine-ice-french-avenue-extrait-de-parfum\">Ravine Ice</a> (French Avenue), que você encontra na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-pacific-chill\">perfumes parecidos com o Pacific Chill</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>Muitos o comparam ao <strong>Pacific Chill</strong>, da Louis Vuitton, e ao <strong>Wood Sage & Sea Salt</strong>, da Jo Malone: o mesmo clima de sálvia, sal e frescor de litoral. Light Blue, da Dolce & Gabbana, Torino21, da Xerjoff, e Bal d'Afrique, da Byredo, também aparecem nas comparações, e os três estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Pacific Rock Moss é o <a href=\"https://www.lojabit.com/perfume-arabe-ravine-ice-french-avenue-extrait-de-parfum\">Ravine Ice</a> (French Avenue), que você encontra na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-pacific-chill\">perfumes parecidos com o Pacific Chill</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401143206",
+   "nome": "Perfume de Nicho Goldfield & Banks Pacific Rock Flower Eau de Parfum",
+   "esperando": [
+    "perfume-sunset-hour-goldfield-banks-australia-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>A comparação mais citada é com o <strong>Pacific Rock Moss</strong>, da própria casa: a mesma ideia de mar e frescor, com mais flores e mais cremosidade. Alguns também lembram o Light Blue, da Dolce & Gabbana. Já o Sunset Hour, outro perfume da Goldfield & Banks, tem personalidade própria, mais frutada e quente. Pacific Rock Moss e Light Blue também estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Pacific Rock Flower é o <strong>Eternity Summer 2017</strong> (Calvin Klein).</p>",
+   "com": "\r\n\r\n<p>A comparação mais citada é com o <strong>Pacific Rock Moss</strong>, da própria casa: a mesma ideia de mar e frescor, com mais flores e mais cremosidade. Alguns também lembram o Light Blue, da Dolce & Gabbana. Já o Sunset Hour, outro perfume da Goldfield & Banks, tem personalidade própria, mais frutada e quente. Pacific Rock Moss, Sunset Hour e Light Blue também estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Pacific Rock Flower é o <strong>Eternity Summer 2017</strong> (Calvin Klein).</p>"
+  },
+  {
+   "onde": "produto/401034219",
+   "nome": "Perfume de Nicho Sospiro Prima Donna Eau de Parfum",
+   "esperando": [
+    "perfume-contralto-sospiro-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>Pelo couro elegante, ele é comparado ao <strong>Ombré Leather</strong> e ao Tuscan Leather, da Tom Ford. Quem gosta do Prima Donna costuma gostar também do Baccarat Rouge 540 Extrait, da Maison Francis Kurkdjian, e do Dolce Melodia e do Vibrato, da própria Sospiro, todos na @LOJABIT. O Contralto, outro Sospiro, é mais leve e floral. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Prima Donna são o <strong>Falkar</strong> (Bvlgari) e o <strong>Cuir Impertinent</strong> (Mugler). Veja todos os <a href=\"/perfumes-parecidos-com-ombre-leather\">perfumes parecidos com o Ombré Leather</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>Pelo couro elegante, ele é comparado ao <strong>Ombré Leather</strong> e ao Tuscan Leather, da Tom Ford. Quem gosta do Prima Donna costuma gostar também do Baccarat Rouge 540 Extrait, da Maison Francis Kurkdjian, e do Dolce Melodia e do Vibrato, da própria Sospiro, todos na @LOJABIT. O Contralto, outro Sospiro da loja, é mais leve e floral. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Prima Donna são o <strong>Falkar</strong> (Bvlgari) e o <strong>Cuir Impertinent</strong> (Mugler). Veja todos os <a href=\"/perfumes-parecidos-com-ombre-leather\">perfumes parecidos com o Ombré Leather</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401034219",
+   "nome": "Perfume de Nicho Sospiro Prima Donna Eau de Parfum",
+   "esperando": [
+    "perfume-contralto-sospiro-eau-de-parfum"
+   ],
+   "sem": "\r\n<p><strong>Qual a diferença entre Prima Donna e Contralto?</strong><br>Os dois são da Sospiro. O Contralto é mais leve e floral. O Prima Donna é mais escuro e noturno, com couro, cereja e chocolate amargo.</p>",
+   "com": "\r\n<p><strong>Qual a diferença entre Prima Donna e Contralto?</strong><br>Os dois são da Sospiro e estão na @LOJABIT. O Contralto é mais leve e floral. O Prima Donna é mais escuro e noturno, com couro, cereja e chocolate amargo.</p>"
+  },
+  {
+   "onde": "produto/401033775",
+   "nome": "Perfume de Nicho Mancera Amore Caffè Eau de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Muitos o aproximam do <strong>Lattafa Khamrah</strong> pelo doce aconchegante, sem a canela, e o <strong>Khamrah Qahwa</strong> traz ainda mais café. O <strong>Bianco Latte</strong>, da Giardini di Toscana, é mais leitoso, com menos café, e o <strong>Lattafa Éclaire</strong> aparece pelo fundo cremoso. Os três da Lattafa estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-bianco-latte\">perfumes parecidos com o Bianco Latte</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-eclaire\">perfumes parecidos com o Eclaire</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>Muitos o aproximam do <strong>Lattafa Khamrah</strong> pelo doce aconchegante, sem a canela, e o <strong>Khamrah Qahwa</strong> traz ainda mais café. O <strong>Bianco Latte</strong>, da Giardini di Toscana, é mais leitoso, com menos café, e o <strong>Lattafa Éclaire</strong> aparece pelo fundo cremoso. Todos estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-bianco-latte\">perfumes parecidos com o Bianco Latte</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-eclaire\">perfumes parecidos com o Eclaire</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/401027338",
+   "nome": "Perfume Árabe Lattafa Maahir Honor Eau de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n<p>A comparação mais citada é com o <strong>Torino 21</strong>, da Xerjoff: muitos o veem como uma interpretação fiel e acessível desse estilo de hortelã gelada, com personalidade própria. Também aparece ao lado do <strong>Hawas Verde</strong>, da Rasasi, pela mesma vibe fresca e verde. O Hawas Verde também está na @LOJABIT, assim como o Maahir Legacy, outro aromático da mesma linha. Na comunidade internacional, outro perfume muito apontado como parecido com o Maahir Honor é o Torino21 (Xerjoff). Veja todos os <a href=\"/perfumes-parecidos-com-torino-21\">perfumes parecidos com o Torino 21</a> na @LOJABIT.</p>",
+   "com": "\n<p>A comparação mais citada é com o <strong>Torino 21</strong>, da Xerjoff: muitos o veem como uma interpretação fiel e acessível desse estilo de hortelã gelada, com personalidade própria. Também aparece ao lado do <strong>Hawas Verde</strong>, da Rasasi, pela mesma vibe fresca e verde. Torino 21 e Hawas Verde também estão na @LOJABIT, assim como o Maahir Legacy, outro aromático da mesma linha. Na comunidade internacional, outro perfume muito apontado como parecido com o Maahir Honor é o <a href=\"https://www.lojabit.com/perfume-torino-21-100ml-xerjoff-eau-de-parfum\">Torino21</a> (Xerjoff), que você encontra na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-torino-21\">perfumes parecidos com o Torino 21</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/399808992",
+   "nome": "Perfume de Nicho Xerjoff Naxos Eau de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>O <strong>Perfume de Nicho Xerjoff Naxos Eau de Parfum</strong>, conhecido no Fragrantica como XJ 1861 Naxos, é um dos perfumes de nicho mais amados e comentados. Lançado em 2015 na coleção XJ 1861 da <a href=\"https://www.lojabit.com/xerjoff\">Xerjoff</a>, casa italiana de Turim fundada em 2007 por Sergio Momo, ele une lavanda, bergamota e limão a mel, canela, cashmeran e jasmim-sambac, sobre folha de tabaco, <a href=\"https://www.lojabit.com/perfumes-de-baunilha\">baunilha</a> e fava tonka. O resultado é um cítrico gourmand sofisticado, quente e sedutor, compartilhável e perfeito para o frio. A Xerjoff também é a casa do Erba Pura, que também está na @LOJABIT, e do Torino21.</p>",
+   "com": "\r\n<p>O <strong>Perfume de Nicho Xerjoff Naxos Eau de Parfum</strong>, conhecido no Fragrantica como XJ 1861 Naxos, é um dos perfumes de nicho mais amados e comentados. Lançado em 2015 na coleção XJ 1861 da <a href=\"https://www.lojabit.com/xerjoff\">Xerjoff</a>, casa italiana de Turim fundada em 2007 por Sergio Momo, ele une lavanda, bergamota e limão a mel, canela, cashmeran e jasmim-sambac, sobre folha de tabaco, <a href=\"https://www.lojabit.com/perfumes-de-baunilha\">baunilha</a> e fava tonka. O resultado é um cítrico gourmand sofisticado, quente e sedutor, compartilhável e perfeito para o frio. A Xerjoff também é a casa do Erba Pura e do Torino21, ambos na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/399808724",
+   "nome": "Perfume de Nicho Goldfield & Banks Ingenious Ginger Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum"
+   ],
+   "sem": "\n<p>A comparação mais citada é com o <strong>Vibrato</strong>, da Sospiro, que também está na @LOJABIT: muita gente vê o mesmo DNA cítrico e especiado, com mais baunilha no Ingenious Ginger. Também aparecem o Tygar, da Bvlgari, e o Imagination, da Louis Vuitton, na mesma família. Pela baunilha cremosa na secagem, lembra o Ani, da Nishane, que você encontra na loja. Entre os árabes, o Turathi Electric, da Afnan, é citado como alternativa. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Ingenious Ginger são o <a href=\"https://www.lojabit.com/perfume-arabe-ravine-ginger-french-avenue-extrait-de-parfum\">Ravine Ginger</a> (French Avenue), que você encontra na @LOJABIT, e o <strong>Tiger</strong> (Boadicea the Victorious). Veja todos os <a href=\"/perfumes-parecidos-com-vibrato\">perfumes parecidos com o Vibrato</a> na @LOJABIT.</p>",
+   "com": "\n<p>A comparação mais citada é com o <strong>Vibrato</strong>, da Sospiro, que também está na @LOJABIT: muita gente vê o mesmo DNA cítrico e especiado, com mais baunilha no Ingenious Ginger. Também aparecem o Tygar, da Bvlgari, e o Imagination, da Louis Vuitton, na mesma família. Pela baunilha cremosa na secagem, lembra o Ani, da Nishane, que você encontra na loja. Entre os árabes, o Turathi Electric, da Afnan, é citado como alternativa e também está na @LOJABIT. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Ingenious Ginger são o <a href=\"https://www.lojabit.com/perfume-arabe-ravine-ginger-french-avenue-extrait-de-parfum\">Ravine Ginger</a> (French Avenue), que você encontra na @LOJABIT, e o <strong>Tiger</strong> (Boadicea the Victorious). Veja todos os <a href=\"/perfumes-parecidos-com-vibrato\">perfumes parecidos com o Vibrato</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/395178275",
+   "nome": "Perfume Árabe French Avenue Aether Extrait de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>Muitos apontam o Aether como uma alternativa muito próxima do <strong>Greenley</strong>, da Parfums de Marly, pela mesma vibe de maçã verde, madeira cremosa e frescor. Da mesma casa, o Atlantis também está na @LOJABIT, para quem quer explorar outros estilos da French Avenue. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Aether são o <strong>Kaff</strong> (Tiziana Terenzi) e o <strong>Mr. Burberry Eau de Parfum</strong> (Burberry).</p>",
+   "com": "\r\n<p>Muitos apontam o Aether como uma alternativa muito próxima do <strong>Greenley</strong>, da Parfums de Marly, pela mesma vibe de maçã verde, madeira cremosa e frescor. Da mesma casa, o Atlantis e o Liquid Brun também estão na @LOJABIT, para quem quer explorar outros estilos da French Avenue. Na comunidade internacional, os dois perfumes mais apontados como parecidos com o Aether são o <strong>Kaff</strong> (Tiziana Terenzi) e o <strong>Mr. Burberry Eau de Parfum</strong> (Burberry).</p>"
+  },
+  {
+   "onde": "produto/382013253",
+   "nome": "Perfume Árabe Zimaya Tiramisu Caramel Eau de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>A comparação mais citada é com o <strong>Bianco Latte</strong>, da Giardini di Toscana. Quem conhece os dois costuma dizer que o Tiramisu Caramel é um irmão mais velho do Bianco Latte, com um coração mais maduro e caramelado. Também aparecem o Eclaire, da Lattafa, e o Vanilla Voyage, da Maison Asrar, dois gourmands que você encontra na @LOJABIT, além do Coffee Duo, do Boticário. Veja todos os <a href=\"/perfumes-parecidos-com-bianco-latte\">perfumes parecidos com o Bianco Latte</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-cream-velvet\">perfumes parecidos com o Cream Velvet</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>A comparação mais citada é com o <strong>Bianco Latte</strong>, da Giardini di Toscana, que também está na @LOJABIT. Quem conhece os dois costuma dizer que o Tiramisu Caramel é um irmão mais velho do Bianco Latte, com um coração mais maduro e caramelado. Também aparecem o Eclaire, da Lattafa, e o Vanilla Voyage, da Maison Asrar, dois gourmands que você encontra na @LOJABIT, além do Coffee Duo, do Boticário. Veja todos os <a href=\"/perfumes-parecidos-com-bianco-latte\">perfumes parecidos com o Bianco Latte</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-cream-velvet\">perfumes parecidos com o Cream Velvet</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/382007760",
+   "nome": "Perfume Árabe Zimaya Fatima Extrait de Parfum",
+   "esperando": [
+    "perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra",
+    "perfume-delina-75ml-parfums-de-marly-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>O Fatima é muito comparado ao <strong>Delina</strong>, da Parfums de Marly: a base de lichia, ruibarbo, rosa e peônia segue a mesma linha olfativa, e muita gente o escolhe como alternativa mais acessível. Há quem note no Fatima um frescor cítrico a mais. Também aparecem o Delina La Rosée e o Delilah, da Maison Alhambra. Veja todos os <a href=\"/perfumes-parecidos-com-delina\">perfumes parecidos com o Delina</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>O Fatima é muito comparado ao <strong>Delina</strong>, da Parfums de Marly: a base de lichia, ruibarbo, rosa e peônia segue a mesma linha olfativa, e muita gente o escolhe como alternativa mais acessível. Há quem note no Fatima um frescor cítrico a mais. Também aparecem o Delina La Rosée e o Delilah, da Maison Alhambra. O Delina e o Delilah também estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-delina\">perfumes parecidos com o Delina</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/371725150",
+   "nome": "Perfume de Nicho Condé Parfum Caipi d'Argent Eau de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n<p>Muitos o comparam ao Allure Homme Édition Blanche, da Chanel, pelo limão com fundo limpo e amadeirado. Também aparecem Dior Homme Cologne, Guerlain Homme, Creed Virgin Island Water e Xerjoff Torino 21. Quem gosta do Sospiro Vibrato, outro cítrico elegante da @LOJABIT, costuma se identificar.</p>",
+   "com": "\n<p>Muitos o comparam ao Allure Homme Édition Blanche, da Chanel, pelo limão com fundo limpo e amadeirado. Também aparecem Dior Homme Cologne, Guerlain Homme, Creed Virgin Island Water e Xerjoff Torino 21, que também está na @LOJABIT. Quem gosta do Sospiro Vibrato, outro cítrico elegante da @LOJABIT, costuma se identificar.</p>"
+  },
+  {
+   "onde": "produto/371725150",
+   "nome": "Perfume de Nicho Condé Parfum Caipi d'Argent Eau de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n<p>Muitos o comparam ao <strong>Allure Homme Édition Blanche</strong>, da Chanel, pelo limão com fundo limpo e amadeirado. Também aparecem Dior Homme Cologne, Guerlain Homme, Creed Virgin Island Water e Xerjoff Torino 21. Quem gosta do Sospiro Vibrato, outro cítrico elegante da @LOJABIT, costuma se identificar. Na própria casa, o Cologne Bleue e o Bois d'Orange seguem a linha fresca, com menos hortelã e ervas. Veja todos os <a href=\"/perfumes-parecidos-com-allure-homme--dition-blanche\">perfumes parecidos com o Allure Homme Édition Blanche</a> na @LOJABIT.</p>",
+   "com": "\n<p>Muitos o comparam ao <strong>Allure Homme Édition Blanche</strong>, da Chanel, pelo limão com fundo limpo e amadeirado. Também aparecem Dior Homme Cologne, Guerlain Homme, Creed Virgin Island Water e Xerjoff Torino 21, que também está na @LOJABIT. Quem gosta do Sospiro Vibrato, outro cítrico elegante da @LOJABIT, costuma se identificar. Na própria casa, o Cologne Bleue e o Bois d'Orange seguem a linha fresca, com menos hortelã e ervas. Veja todos os <a href=\"/perfumes-parecidos-com-allure-homme--dition-blanche\">perfumes parecidos com o Allure Homme Édition Blanche</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/367637113",
+   "nome": "Perfume Árabe Maison Alhambra Delilah Blanc Eau de Parfum",
+   "esperando": [
+    "perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra"
+   ],
+   "sem": "\r\n<p>O <strong>Perfume Árabe Maison Alhambra Delilah Blanc Eau de Parfum</strong> foi lançado em 2024 pela <a href=\"https://www.lojabit.com/maison-alhambra\">Maison Alhambra</a>, casa do grupo Lattafa, dos Emirados Árabes Unidos. Bergamota, pêssego-branco e mandarina se encontram com flor de laranjeira, vetiver, almíscar e baunilha num <a href=\"https://www.lojabit.com/perfumes-florais\">floral</a> frutado leve, limpo e muito agradável. O nome lembra o Delilah, mas aqui o clima é outro: em vez da rosa, o destaque é a pele limpa e o almíscar macio.</p>",
+   "com": "\r\n<p>O <strong>Perfume Árabe Maison Alhambra Delilah Blanc Eau de Parfum</strong> foi lançado em 2024 pela <a href=\"https://www.lojabit.com/maison-alhambra\">Maison Alhambra</a>, casa do grupo Lattafa, dos Emirados Árabes Unidos. Bergamota, pêssego-branco e mandarina se encontram com flor de laranjeira, vetiver, almíscar e baunilha num <a href=\"https://www.lojabit.com/perfumes-florais\">floral</a> frutado leve, limpo e muito agradável. O nome lembra o Delilah, que também está na @LOJABIT, mas aqui o clima é outro: em vez da rosa, o destaque é a pele limpa e o almíscar macio.</p>"
+  },
+  {
+   "onde": "produto/365948511",
+   "nome": "Perfume Árabe French Avenue Vulcan Feu Extrait de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>O Vulcan Feu é muito comparado ao <strong>God of Fire</strong>, da Stéphane Humbert Lucas 777, que também está na @LOJABIT. Vários usuários o chamam de alternativa muito próxima, e outros preferem o Vulcan Feu por ser mais cítrico e versátil. Também aparece ao lado do Mango Loco, da Maison Viegas, pelo mesmo clima de manga. Dentro da French Avenue, o Liquid Brun é um parente próximo e o Tropical Kiss é outra manga, mais cremosa e floral, que está na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Vulcan Feu é o <a href=\"https://www.lojabit.com/perfume-arabe-opulent-dubai-100ml-lattafa-eau-de-parfum\">Opulent Dubai</a> (Lattafa), que você encontra na @LOJABIT. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-vulcan-feu\">perfumes parecidos com o Vulcan Feu</a>. Veja todos os <a href=\"/perfumes-parecidos-com-god-of-fire\">perfumes parecidos com o God of Fire</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>O Vulcan Feu é muito comparado ao <strong>God of Fire</strong>, da Stéphane Humbert Lucas 777, que também está na @LOJABIT. Vários usuários o chamam de alternativa muito próxima, e outros preferem o Vulcan Feu por ser mais cítrico e versátil. Também aparece ao lado do Mango Loco, da Maison Viegas, pelo mesmo clima de manga. Dentro da French Avenue, o Liquid Brun é um parente próximo e o Tropical Kiss é outra manga, mais cremosa e floral; os dois estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Vulcan Feu é o <a href=\"https://www.lojabit.com/perfume-arabe-opulent-dubai-100ml-lattafa-eau-de-parfum\">Opulent Dubai</a> (Lattafa), que você encontra na @LOJABIT. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-vulcan-feu\">perfumes parecidos com o Vulcan Feu</a>. Veja todos os <a href=\"/perfumes-parecidos-com-god-of-fire\">perfumes parecidos com o God of Fire</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/351987406",
+   "nome": "Perfume Árabe Lattafa Eclaire Eau de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>A comparação mais citada é com o <strong>Bianco Latte</strong>, da Giardini di Toscana: muita gente o considera uma alternativa bem próxima, no clima de leite, caramelo e baunilha. Também aparecem o Vanilla Voyage, da Maison Asrar, e o Nebras, da Lattafa Pride. O Vanilla Voyage e o Nebras também estão na @LOJABIT, assim como o Eclaire Pistache, com pistache e cacau, e o Eclaire Banoffi, com banana e doce de leite, que levam a mesma ideia para outros sabores. Na comunidade internacional, outro perfume muito apontado como parecido com o Eclaire é o <a href=\"https://www.lojabit.com/perfume-arabe-tiramisu-caramel-100ml-zimaya-eau-de-parfum\">Tiramisu Caramel</a> (Zimaya, linha da Afnan), que você encontra na @LOJABIT. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-eclaire\">perfumes parecidos com o Eclaire</a>. Veja todos os <a href=\"/perfumes-parecidos-com-cream-velvet\">perfumes parecidos com o Cream Velvet</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>A comparação mais citada é com o <strong>Bianco Latte</strong>, da Giardini di Toscana: muita gente o considera uma alternativa bem próxima, no clima de leite, caramelo e baunilha. Também aparecem o Vanilla Voyage, da Maison Asrar, e o Nebras, da Lattafa Pride. O Bianco Latte, o Vanilla Voyage e o Nebras também estão na @LOJABIT, assim como o Eclaire Pistache, com pistache e cacau, e o Eclaire Banoffi, com banana e doce de leite, que levam a mesma ideia para outros sabores. Na comunidade internacional, outro perfume muito apontado como parecido com o Eclaire é o <a href=\"https://www.lojabit.com/perfume-arabe-tiramisu-caramel-100ml-zimaya-eau-de-parfum\">Tiramisu Caramel</a> (Zimaya, linha da Afnan), que você encontra na @LOJABIT. Quer conhecer alternativas? Veja os <a href=\"/perfumes-parecidos-com-eclaire\">perfumes parecidos com o Eclaire</a>. Veja todos os <a href=\"/perfumes-parecidos-com-cream-velvet\">perfumes parecidos com o Cream Velvet</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/334121425",
+   "nome": "Perfume Árabe French Avenue Spectre Ghost Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>Muitos o comparam ao <strong>Ani</strong>, da Nishane, que também está na @LOJABIT: o clima quente de gengibre e baunilha é parecido, e o Spectre Ghost fica mais baunilhado e oriental. Também aparecem comparações com o Liquid Brun, da mesma casa, e com o Cedrat Boise, da Mancera, que está na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-nishane-ani\">perfumes parecidos com o Nishane Ani</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>Muitos o comparam ao <strong>Ani</strong>, da Nishane, que também está na @LOJABIT: o clima quente de gengibre e baunilha é parecido, e o Spectre Ghost fica mais baunilhado e oriental. Também aparecem comparações com o Liquid Brun, da mesma casa, e com o Cedrat Boise, da Mancera, e os dois estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-nishane-ani\">perfumes parecidos com o Nishane Ani</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/333630525",
+   "nome": "Perfume Árabe Lattafa The Kingdom Eau de Parfum",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n<p>Muitos o comparam ao <strong>Le Male Elixir</strong>, da Jean Paul Gaultier: é a referência de longe mais citada, e quem conhece os dois costuma dizer que o The Kingdom é bem próximo, com menos mel e um doce mais leve. Também aparecem Le Male Le Parfum, 1 Million, Le Beau, Asad Bourbon e Liquid Brun. Os quatro primeiros também estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-le-male\">perfumes parecidos com o Le Male</a> na @LOJABIT.</p>",
+   "com": "\n<p>Muitos o comparam ao <strong>Le Male Elixir</strong>, da Jean Paul Gaultier: é a referência de longe mais citada, e quem conhece os dois costuma dizer que o The Kingdom é bem próximo, com menos mel e um doce mais leve. Também aparecem Le Male Le Parfum, 1 Million, Le Beau, Asad Bourbon e Liquid Brun. Todos eles também estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-le-male\">perfumes parecidos com o Le Male</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/301666155",
+   "nome": "Perfume Árabe Lattafa Sehr Eau de Parfum",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\r\n<p>A comparação mais citada é com o <strong>Khamrah</strong>, da própria Lattafa: os dois são gourmands especiados e aconchegantes, e no Sehr a amêndoa aparece mais e a canela é mais discreta. Também é comparado ao <strong>Vanilla Sex</strong>, da Tom Ford, como uma alternativa acessível, e lembra a família de baunilha e amêndoa do Hypnotic Poison, da Dior, e do Bianco Latte, da Giardini di Toscana. Khamrah e Hypnotic Poison também estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-khamrah\">perfumes parecidos com o Khamrah</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>A comparação mais citada é com o <strong>Khamrah</strong>, da própria Lattafa: os dois são gourmands especiados e aconchegantes, e no Sehr a amêndoa aparece mais e a canela é mais discreta. Também é comparado ao <strong>Vanilla Sex</strong>, da Tom Ford, como uma alternativa acessível, e lembra a família de baunilha e amêndoa do Hypnotic Poison, da Dior, e do Bianco Latte, da Giardini di Toscana. Khamrah, Hypnotic Poison e Bianco Latte também estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-khamrah\">perfumes parecidos com o Khamrah</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/284767608",
+   "nome": "Perfume Árabe Lattafa Maahir Legacy Eau de Parfum",
+   "esperando": [
+    "perfume-importado-carolina-herrera-herrera-for-men"
+   ],
+   "sem": "\r\n<p>Muitos o comparam ao <strong>Sedley</strong>, da Parfums de Marly, que tem a mesma estrutura de citrinos, hortelã e lavanda sobre madeiras limpas. No fundo, aparecem referências ao <strong>Y Eau de Parfum</strong>, da Yves Saint Laurent. Dentro da própria Lattafa, o <strong>Fakhar Black</strong> tem um clima próximo, e ele e o Maahir Honor estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Maahir Legacy é o Herrera For Men (Carolina Herrera). Veja todos os <a href=\"/perfumes-parecidos-com-fakhar-black\">perfumes parecidos com o Fakhar Black</a> na @LOJABIT.</p>",
+   "com": "\r\n<p>Muitos o comparam ao <strong>Sedley</strong>, da Parfums de Marly, que tem a mesma estrutura de citrinos, hortelã e lavanda sobre madeiras limpas. No fundo, aparecem referências ao <strong>Y Eau de Parfum</strong>, da Yves Saint Laurent. Dentro da própria Lattafa, o <strong>Fakhar Black</strong> tem um clima próximo, e ele e o Maahir Honor estão na @LOJABIT. Na comunidade internacional, outro perfume muito apontado como parecido com o Maahir Legacy é o <a href=\"https://www.lojabit.com/perfume-importado-carolina-herrera-herrera-for-men\">Herrera For Men</a> (Carolina Herrera), que você encontra na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-fakhar-black\">perfumes parecidos com o Fakhar Black</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "produto/92155136",
+   "nome": "Perfume Importado Dolce & Gabbana Light Blue Pour Homme Eau de Toilette",
+   "esperando": [
+    "perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum"
+   ],
+   "sem": "\n<p><strong>Existe perfume árabe parecido com o Light Blue Pour Homme?</strong><br />\nSim. Entre os perfumes árabes da @LOJABIT, o <a href=\"https://www.lojabit.com/perfume-arabe-delilah-blanc-100ml-maison-alhambra-eau-de-parfum\">Maison Alhambra Delilah Blanc Eau de Parfum</a> é o mais comparado ao Light Blue. É um perfume original de outra casa, com a mesma linha olfativa. Veja todos os <a href=\"/perfumes-parecidos-com-light-blue\">perfumes parecidos com o Light Blue</a>.</p>",
+   "com": "\n<p><strong>Existe perfume árabe parecido com o Light Blue Pour Homme?</strong><br />\nSim. Entre os perfumes árabes da @LOJABIT, o <a href=\"https://www.lojabit.com/perfume-arabe-delilah-blanc-100ml-maison-alhambra-eau-de-parfum\">Maison Alhambra Delilah Blanc Eau de Parfum</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum\">Afnan Turathi Electric Eau de Parfum</a> são os mais comparados ao Light Blue. São perfumes originais de outras casas, com a mesma linha olfativa. Veja todos os <a href=\"/perfumes-parecidos-com-light-blue\">perfumes parecidos com o Light Blue</a>.</p>"
+  },
+  {
+   "onde": "produto/37919710",
+   "nome": "Perfume Importado Dolce & Gabbana Light Blue Eau de Toilette",
+   "esperando": [
+    "perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum"
+   ],
+   "sem": "\n<p><strong>Existe perfume árabe parecido com o Light Blue?</strong><br />\nSim. Entre os perfumes árabes da @LOJABIT, o <a href=\"https://www.lojabit.com/perfume-arabe-delilah-blanc-100ml-maison-alhambra-eau-de-parfum\">Maison Alhambra Delilah Blanc Eau de Parfum</a> é o mais comparado ao Light Blue. É um perfume original de outra casa, com a mesma linha olfativa. Veja todos os <a href=\"/perfumes-parecidos-com-light-blue\">perfumes parecidos com o Light Blue</a>.</p>",
+   "com": "\n<p><strong>Existe perfume árabe parecido com o Light Blue?</strong><br />\nSim. Entre os perfumes árabes da @LOJABIT, o <a href=\"https://www.lojabit.com/perfume-arabe-delilah-blanc-100ml-maison-alhambra-eau-de-parfum\">Maison Alhambra Delilah Blanc Eau de Parfum</a> e o <a href=\"https://www.lojabit.com/perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum\">Afnan Turathi Electric Eau de Parfum</a> são os mais comparados ao Light Blue. São perfumes originais de outras casas, com a mesma linha olfativa. Veja todos os <a href=\"/perfumes-parecidos-com-light-blue\">perfumes parecidos com o Light Blue</a>.</p>"
+  },
+  {
+   "onde": "produto/301662369",
+   "nome": "Perfume Árabe Verde Orientica Azure Fantasy Extrait de Parfum",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\r\n\r\n<p>Muita gente o compara ao <strong>Imagination</strong>, da Louis Vuitton, pelo mesmo clima cítrico, fresco e sofisticado. O Azure Fantasy tem hortelã e gengibre mais vivos e um lado de sabonete fino que é só dele. Também aparecem comparações com o <strong>Vibrato</strong>, da Sospiro, e com o <strong>Art of Arabia I</strong>, da Lattafa. Quem gosta desse estilo costuma curtir ainda o Torino 21 e o Naxos, da Xerjoff. O Vibrato, o Art of Arabia I e o Naxos também estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-imagination\">perfumes parecidos com o Imagination</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-vibrato\">perfumes parecidos com o Vibrato</a> na @LOJABIT.</p>",
+   "com": "\r\n\r\n<p>Muita gente o compara ao <strong>Imagination</strong>, da Louis Vuitton, pelo mesmo clima cítrico, fresco e sofisticado. O Azure Fantasy tem hortelã e gengibre mais vivos e um lado de sabonete fino que é só dele. Também aparecem comparações com o <strong>Vibrato</strong>, da Sospiro, e com o <strong>Art of Arabia I</strong>, da Lattafa. Quem gosta desse estilo costuma curtir ainda o Torino 21 e o Naxos, da Xerjoff. Todos eles também estão na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-imagination\">perfumes parecidos com o Imagination</a> na @LOJABIT. Veja todos os <a href=\"/perfumes-parecidos-com-vibrato\">perfumes parecidos com o Vibrato</a> na @LOJABIT.</p>"
+  },
+  {
+   "onde": "categoria/24486828",
+   "nome": "Perfumes Parecidos com Bianco Latte",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\n<p>O Bianco Latte é um dos perfumes mais conhecidos da Giardini di Toscana, casa italiana de nicho. Ele tem cara de doce de leite: caramelo na saída, mel e cumarina no meio e um fundo de baunilha e almíscar branco. É cremoso, macio e aconchegante, um dos gourmands mais comentados entre os perfumes de nicho. Confira os doces que mais se aproximam dele, todos originais.</p>",
+   "com": "\n<p>O Bianco Latte é um dos perfumes mais conhecidos da Giardini di Toscana, casa italiana de nicho. Ele tem cara de doce de leite: caramelo na saída, mel e cumarina no meio e um fundo de baunilha e almíscar branco. É cremoso, macio e aconchegante, um dos gourmands mais comentados entre os perfumes de nicho. Confira o original e os doces que mais se aproximam dele, todos originais.</p>\n<h2>O original na @LOJABIT</h2>\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum\">Giardini di Toscana Bianco Latte Eau de Parfum</a>: caramelo, mel e baunilha, com fixação longa.</li>\n</ul>"
+  },
+  {
+   "onde": "categoria/24486828",
+   "nome": "Perfumes Parecidos com Bianco Latte",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\n\n<p>O Bianco Latte é um perfume <a href=\"/perfumes-de-baunilha\">de baunilha</a>, <a href=\"/perfumes-doces\">doce</a> e <a href=\"/perfumes-atalcados\">atalcado</a>. Ele combina com quem procura perfumes <a href=\"/perfumes-para-o-frio\">para o frio</a>, <a href=\"/perfumes-de-longa-duracao\">de longa duração</a> e <a href=\"/perfumes-marcantes\">marcantes</a>. Clique no estilo para ver outros perfumes com a mesma pegada, além dos parecidos desta página.</p>",
+   "com": "\n\n<p>O Bianco Latte é um perfume <a href=\"/perfumes-de-baunilha\">de baunilha</a>, <a href=\"/perfumes-doces\">doce</a> e <a href=\"/perfumes-atalcados\">atalcado</a>. Na <strong>@LOJABIT</strong>, ele está entre os perfumes <a href=\"/perfumes-para-o-frio\">para o frio</a>, <a href=\"/perfumes-de-longa-duracao\">de longa duração</a> e <a href=\"/perfumes-marcantes\">marcantes</a>. Clique no estilo para ver outros perfumes com a mesma pegada, além dos parecidos desta página.</p>"
+  },
+  {
+   "onde": "categoria/24486837",
+   "nome": "Perfumes Parecidos com Torino 21",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n<p>O Torino21 é da Xerjoff, casa de nicho de Turim, na Itália, e foi lançado em 2021. É um verde aromático muito refrescante: hortelã, limão, manjericão e tomilho na saída, lavanda, alecrim e jasmim no coração e um fundo leve de almíscar. Tem cheiro de ervas frescas recém-colhidas, limpo e elegante, e virou um dos perfumes de verão mais desejados do nicho. Esta página reúne os verdes aromáticos mais comparados a ele, todos originais.</p>",
+   "com": "\n<p>O Torino21 é da Xerjoff, casa de nicho de Turim, na Itália, e foi lançado em 2021. É um verde aromático muito refrescante: hortelã, limão, manjericão e tomilho na saída, lavanda, alecrim e jasmim no coração e um fundo leve de almíscar. Tem cheiro de ervas frescas recém-colhidas, limpo e elegante, e virou um dos perfumes de verão mais desejados do nicho. Esta página reúne o original e os verdes aromáticos mais comparados a ele, todos originais.</p>\n<h2>O original na @LOJABIT</h2>\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-torino-21-100ml-xerjoff-eau-de-parfum\">Xerjoff Torino21 Eau de Parfum</a>: hortelã, manjericão e limão sobre almíscar, com fixação longa.</li>\n</ul>"
+  },
+  {
+   "onde": "categoria/24486837",
+   "nome": "Perfumes Parecidos com Torino 21",
+   "esperando": [
+    "perfume-blu-mediterraneo-buongiorno-acqua-di-parma-eau-de-toilette",
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n<ul>\n<li>Acqua di Parma Buongiorno Eau de Parfum: de nicho, com hortelã, manjericão, limão e alecrim sobre lavanda e almíscar branco; a nossa equipe compara direto ao Torino21.</li>",
+   "com": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-blu-mediterraneo-buongiorno-acqua-di-parma-eau-de-toilette\">Acqua di Parma Buongiorno Eau de Parfum</a>: de nicho, com hortelã, manjericão, limão e alecrim sobre lavanda e almíscar branco; a nossa equipe compara direto ao Torino21.</li>"
+  },
+  {
+   "onde": "categoria/24486837",
+   "nome": "Perfumes Parecidos com Torino 21",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n\n<p>O Torino 21 é um perfume <a href=\"/perfumes-aromaticos\">aromático</a>, <a href=\"/perfumes-especiados\">especiado</a> e <a href=\"/perfumes-verdes\">verde</a>. Ele combina com quem procura perfumes <a href=\"/perfumes-para-o-dia-a-dia\">para o dia a dia</a>, <a href=\"/perfumes-para-o-calor\">para o calor</a> e <a href=\"/perfumes-de-longa-duracao\">de longa duração</a>. Clique no estilo para ver outros perfumes com a mesma pegada, além dos parecidos desta página.</p>",
+   "com": "\n\n<p>O Torino 21 é um perfume <a href=\"/perfumes-aromaticos\">aromático</a>, <a href=\"/perfumes-especiados\">especiado</a> e <a href=\"/perfumes-verdes\">verde</a>. Na <strong>@LOJABIT</strong>, ele está entre os perfumes <a href=\"/perfumes-para-o-dia-a-dia\">para o dia a dia</a>, <a href=\"/perfumes-para-o-calor\">para o calor</a> e <a href=\"/perfumes-de-longa-duracao\">de longa duração</a>. Clique no estilo para ver outros perfumes com a mesma pegada, além dos parecidos desta página.</p>"
+  },
+  {
+   "onde": "categoria/24486793",
+   "nome": "Perfumes Parecidos com Bleu de Chanel",
+   "esperando": [
+    "perfume-importado-chanel-bleu-de-chanel-eau-de-toilette"
+   ],
+   "sem": "\r\n\r\n<ul>\r\n\t<li><a href=\"https://www.lojabit.com/perfume-bleu-edp-100ml\">Chanel Bleu de Chanel Eau de Parfum</a>: de 2014, mais redonda, com âmbar e sândalo.</li>",
+   "com": "\r\n\r\n<ul>\r\n\t<li><a href=\"https://www.lojabit.com/perfume-importado-chanel-bleu-de-chanel-eau-de-toilette\">Chanel Bleu de Chanel Eau de Toilette</a>: a versão mais fresca e cítrica, de 2010.</li>\r\n\t<li><a href=\"https://www.lojabit.com/perfume-bleu-edp-100ml\">Chanel Bleu de Chanel Eau de Parfum</a>: de 2014, mais redonda, com âmbar e sândalo.</li>"
+  },
+  {
+   "onde": "categoria/24486795",
+   "nome": "Perfumes Parecidos com Sauvage",
+   "esperando": [
+    "perfume-importado-chanel-bleu-de-chanel-eau-de-toilette"
+   ],
+   "sem": "\n<li>Bleu de Chanel (<a href=\"https://www.lojabit.com/perfume-bleu-edp-100ml\">Eau de Parfum</a> e <a href=\"https://www.lojabit.com/perfume-importado-chanel-bleu-de-chanel-parfum\">Parfum</a>): o grande rival, mais cítrico e amadeirado.</li>",
+   "com": "\n<li>Bleu de Chanel (<a href=\"https://www.lojabit.com/perfume-importado-chanel-bleu-de-chanel-eau-de-toilette\">Eau de Toilette</a>, <a href=\"https://www.lojabit.com/perfume-bleu-edp-100ml\">Eau de Parfum</a> e <a href=\"https://www.lojabit.com/perfume-importado-chanel-bleu-de-chanel-parfum\">Parfum</a>): o grande rival, mais cítrico e amadeirado.</li>"
+  },
+  {
+   "onde": "categoria/24486796",
+   "nome": "Perfumes Parecidos com Aventus",
+   "esperando": [
+    "perfume-arabe-armaf-club-de-nuit-intense-man-limited-edition-parfum"
+   ],
+   "sem": "\n<ul>\n<li>Armaf Club de Nuit Intense Man (<a href=\"https://www.lojabit.com/perfume-arabe-armaf-club-de-nuit-intense-man-eau-de-toilette\">Eau de Toilette</a>, <a href=\"https://www.lojabit.com/perfume-arabe-armaf-club-de-nuit-intense-man-eau-de-parfum\">Eau de Parfum</a> e <a href=\"https://www.lojabit.com/perfume-arabe-club-de-nuit-intense-man-70ml-armaf-extrait-de-parfum\">Extrait de Parfum</a>): o árabe mais famoso quando o assunto é Aventus, com limão, abacaxi e bétula defumada.</li>",
+   "com": "\n<ul>\n<li>Armaf Club de Nuit Intense Man (<a href=\"https://www.lojabit.com/perfume-arabe-armaf-club-de-nuit-intense-man-eau-de-toilette\">Eau de Toilette</a>, <a href=\"https://www.lojabit.com/perfume-arabe-armaf-club-de-nuit-intense-man-eau-de-parfum\">Eau de Parfum</a>, <a href=\"https://www.lojabit.com/perfume-arabe-club-de-nuit-intense-man-70ml-armaf-extrait-de-parfum\">Extrait de Parfum</a> e <a href=\"https://www.lojabit.com/perfume-arabe-armaf-club-de-nuit-intense-man-limited-edition-parfum\">Limited Edition</a>): o árabe mais famoso quando o assunto é Aventus, com limão, abacaxi e bétula defumada.</li>"
+  },
+  {
+   "onde": "categoria/24486796",
+   "nome": "Perfumes Parecidos com Aventus",
+   "esperando": [
+    "perfume-arabe-club-de-nuit-precieux-55ml-armaf-extrait-de-parfum",
+    "perfume-de-nicho-fragrance-du-bois-lucius"
+   ],
+   "sem": "\n<li>Fragrance Du Bois Lucius Parfum: cítrico, amadeirado e ambarado, de nicho.</li>\n<li>Armaf Club de Nuit Precieux I Extrait de Parfum: versão mais doce e envolvente da mesma família.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-de-nicho-fragrance-du-bois-lucius\">Fragrance Du Bois Lucius Parfum</a>: cítrico, amadeirado e ambarado, de nicho.</li>\n<li><a href=\"https://www.lojabit.com/perfume-arabe-club-de-nuit-precieux-55ml-armaf-extrait-de-parfum\">Armaf Club de Nuit Precieux I Extrait de Parfum</a>: versão mais doce e envolvente da mesma família.</li>"
+  },
+  {
+   "onde": "categoria/24486797",
+   "nome": "Perfumes Parecidos com Baccarat Rouge 540",
+   "esperando": [
+    "perfume-arabe-club-de-nuit-untold-eau-de-parfum-105ml-armaf"
+   ],
+   "sem": "\n<li>Armaf Club de Nuit Untold Eau de Parfum: o árabe mais citado quando o assunto é Baccarat Rouge, amadeirado e ambarado.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-arabe-club-de-nuit-untold-eau-de-parfum-105ml-armaf\">Armaf Club de Nuit Untold Eau de Parfum</a>: o árabe mais citado quando o assunto é Baccarat Rouge, amadeirado e ambarado.</li>"
+  },
+  {
+   "onde": "categoria/24486797",
+   "nome": "Perfumes Parecidos com Baccarat Rouge 540",
+   "esperando": [
+    "perfume-arabians-tonka-montale-paris-eau-de-parfum"
+   ],
+   "sem": "\n<li>Montale Arabians Tonka Eau de Parfum: versão mais doce e quente, com tonka, baunilha e oud.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-arabians-tonka-montale-paris-eau-de-parfum\">Montale Arabians Tonka Eau de Parfum</a>: versão mais doce e quente, com tonka, baunilha e oud.</li>"
+  },
+  {
+   "onde": "categoria/24486801",
+   "nome": "Perfumes Parecidos com CK One",
+   "esperando": [
+    "perfume-acqua-di-gio-armani-200ml"
+   ],
+   "sem": "\n<li>Giorgio Armani Acqua di Giò Eau de Toilette: cítrico e aromático, com mais acento marinho.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-acqua-di-gio-armani-200ml\">Giorgio Armani Acqua di Giò Eau de Toilette</a>: cítrico e aromático, com mais acento marinho.</li>"
+  },
+  {
+   "onde": "categoria/24486804",
+   "nome": "Perfumes Parecidos com Chance",
+   "esperando": [
+    "perfume-importado-chanel-chance-eau-tendre-eau-de-parfum"
+   ],
+   "sem": "\n<li><a href=\"https://www.lojabit.com/perfume-importado-chanel-chance-eau-tendre-eau-de-toilette\">Chanel Chance Eau Tendre Eau de Toilette</a>: de 2010, frutada, floral e cítrica.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-importado-chanel-chance-eau-tendre-eau-de-toilette\">Chanel Chance Eau Tendre Eau de Toilette</a>: de 2010, frutada, floral e cítrica.</li>\n<li><a href=\"https://www.lojabit.com/perfume-importado-chanel-chance-eau-tendre-eau-de-parfum\">Chanel Chance Eau Tendre Eau de Parfum</a>: de 2019, com a rosa em destaque e almíscar.</li>"
+  },
+  {
+   "onde": "categoria/24486808",
+   "nome": "Perfumes Parecidos com Blue Talisman",
+   "esperando": [
+    "perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum"
+   ],
+   "sem": "\n<ul>\n<li>Afnan Turathi Electric Eau de Parfum: comparado ao Blue Talisman pela nossa equipe e pela comunidade internacional, cítrico, frutado, doce e almiscarado.</li>",
+   "com": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum\">Afnan Turathi Electric Eau de Parfum</a>: comparado ao Blue Talisman pela nossa equipe e pela comunidade internacional, cítrico, frutado, doce e almiscarado.</li>"
+  },
+  {
+   "onde": "categoria/24486808",
+   "nome": "Perfumes Parecidos com Blue Talisman",
+   "esperando": [
+    "perfume-pomelo-assoluto-gritti-extrait-de-parfum"
+   ],
+   "sem": "\n<li>Gritti Pomelo Assoluto Extrait de Parfum: nicho italiano cítrico e aromático, com um ar marinho.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-pomelo-assoluto-gritti-extrait-de-parfum\">Gritti Pomelo Assoluto Extrait de Parfum</a>: nicho italiano cítrico e aromático, com um ar marinho.</li>"
+  },
+  {
+   "onde": "categoria/24486808",
+   "nome": "Perfumes Parecidos com Blue Talisman",
+   "esperando": [
+    "perfume-arabe-turathi-electric-90ml-afnan-eau-de-parfum"
+   ],
+   "sem": "\n<p><strong>Qual perfume é mais parecido com o Blue Talisman?</strong><br />\nO Turathi Electric, da Afnan, e o Lucius Maximus, da Fragrance Du Bois, são os mais apontados como parecidos.</p>",
+   "com": "\n<p><strong>Qual perfume é mais parecido com o Blue Talisman?</strong><br />\nNa @LOJABIT, o Turathi Electric, da Afnan, e o Lucius Maximus, da Fragrance Du Bois, são os mais apontados como parecidos.</p>"
+  },
+  {
+   "onde": "categoria/24484379",
+   "nome": "Presentes de Natal",
+   "esperando": [
+    "kit-perfume-arabe-afnan-supremacy-not-only-intense-100ml",
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n\n<p>Nesta seleção estão os perfumes mais procurados da <strong>@LOJABIT</strong>, os kits prontos para presente, os body splash e alguns relógios, todos originais. Você paga com <strong>10% de desconto no Pix</strong> ou em até 3x sem juros, recebe em todo o Brasil ou retira na nossa loja em Volta Redonda. Logo abaixo estão as nossas dicas para acertar no perfume, mesmo sem saber qual a pessoa usa.</p>\n\n<h2>Como acertar no perfume de presente</h2>\n\n<ul>\n\t<li><strong>Sabe qual perfume a pessoa usa?</strong> É a aposta mais segura: procure pelo nome na busca do site. Se ela já tem o frasco, um decant de 10 ou 30 ml do mesmo perfume é ótimo para levar na bolsa.</li>\n\t<li><strong>Sabe só o estilo?</strong> Escolha pela família: <a href=\"/perfumes-doces\">doces</a>, <a href=\"/perfumes-de-baunilha\">de baunilha</a>, <a href=\"/perfumes-florais\">florais</a>, <a href=\"/perfumes-amadeirados\">amadeirados</a>, <a href=\"/perfumes-frescos-e-citricos\">frescos e cítricos</a> ou <a href=\"/perfumes-para-a-noite\">para a noite</a>.</li>\n\t<li><strong>Não faz ideia?</strong> Dê decants: três decants de 5 ml de perfumes diferentes custam bem menos que um frasco, e a pessoa descobre qual combina com a pele dela. Os <a href=\"/kits-de-perfumes\">kits de miniaturas</a> seguem a mesma ideia.</li>\n\t<li><strong>Vai dar um frasco lacrado e tem medo de errar?</strong> A seu pedido, enviamos grátis um decant de 3 ml do mesmo perfume, para a pessoa testar na pele antes de abrir o lacre. E, se o frasco não for aberto, dá para trocar em até 30 dias.</li>\n</ul>\n\n<p>Em cada perfume desta seleção você encontra o bloco \"Nossa impressão\", com o que nós, Nevander e Carla, achamos de cada um depois de usar.</p>\n\n<h2 id=\"natal-valor\">Ideias de presente por valor</h2>\n\n<ul>\n\t<li><strong>Até R$ 100:</strong> <a href=\"/decants\">decants</a> de 5 e 10 ml, a partir de R$ 39,90.</li>\n\t<li><strong>De R$ 100 a R$ 200:</strong> <a href=\"/body-splash\">body splash</a> da Lattafa e da Victoria's Secret e decants de 30 ml de perfumes árabes, como o <a href=\"/perfume-arabes-fakhar-100ml-eau-de-parfum-lattafa\">Fakhar Rose</a>.</li>\n\t<li><strong>De R$ 200 a R$ 600:</strong> os <a href=\"/kits-de-perfumes\">kits</a> e frascos de <a href=\"/perfumes-arabes\">perfume árabe</a>, como o próprio Fakhar Rose de 100 ml.</li>\n\t<li><strong>Para um presente especial:</strong> <a href=\"/perfumes-de-nicho-alta-perfumaria\">perfumes de nicho</a>, <a href=\"/perfumes-importados\">importados das grandes grifes</a> e <a href=\"/relogios-originais\">relógios originais</a>.</li>\n</ul>\n\n<p>Valores no cartão. No Pix, sai 10% mais barato.</p>\n\n<h2 id=\"natal-ele-ela\">Para ele, para ela ou para os dois</h2>\n\n<p><strong>Para ele:</strong> entre os árabes, <a href=\"/perfume-arabe-asad-eau-de-parfum-100ml-lattafa\">Asad</a>, <a href=\"/perfume-arabe-fakhar-brack-100ml-lattafa-eau-de-parfum\">Fakhar Black</a> e <a href=\"/perfume-arabe-hawas-ice-100ml-rasasi-eau-de-parfum\">Hawas Ice</a>; entre os importados, <a href=\"/produto/perfume-masculino-wanted-eau-de-toilette-150ml.html\">Azzaro Wanted</a> e <a href=\"/perfume-azzaro-the-most-wanted-100ml-azzaro-eau-de-parfum-intense\">The Most Wanted</a>. Veja todos os <a href=\"/perfumes-arabes-masculinos\">perfumes árabes masculinos</a> e os <a href=\"/perfume_importado_masculino\">importados masculinos</a>. Para um presente que dura anos, veja os <a href=\"/relogios-originais\">relógios originais</a>, como o Seiko 5 e o Citizen automático.</p>\n\n<p><strong>Para ela:</strong> entre os árabes, <a href=\"/perfume-arabes-fakhar-100ml-eau-de-parfum-lattafa\">Fakhar Rose</a>, <a href=\"/perfumes-arabe-lattafa-yara-100ml-eau-de-parfum\">Yara</a> e <a href=\"/perfume-ameerat-al-arab-prive-rose-100ml-asdaaf-eau-de-parfum\">Ameerat Al Arab Privé Rose</a>; entre os importados, <a href=\"/jean-paul-gaultier-scandal-le-parfum-80ml\">Scandal Le Parfum</a>, <a href=\"/perfume-carolina-herrera-good-girl-blush-80ml-eau-de-parfum\">Good Girl Blush</a> e <a href=\"https://www.lojabit.com/perfume-chanel-chance-eau-de-parfum-100ml\">Chanel Chance</a>. Veja todos os <a href=\"/perfumes-arabes-femininos\">perfumes árabes femininos</a> e os <a href=\"/perfume_importado_feminino\">importados femininos</a>.</p>\n\n<p><strong>Para os dois:</strong> perfumes compartilháveis, que ficam bem em homens e em mulheres, como <a href=\"/perfume-arabe-khamrah-100ml-lattafa-eau-de-parfum\">Khamrah Qahwa</a>, <a href=\"/perfume-arabe-chateau-ottoman-100ml-maison-alhambra-eau-de-parfum\">Chateau Ottoman</a>, <a href=\"/perfume-arabe-azure-fantasy-100ml-orientica-extrait-de-parfum\">Azure Fantasy</a> e <a href=\"/perfume-cedar-chic-carolina-herrera-eau-de-parfum\">Cedar Chic</a>.</p>\n\n<h2 id=\"natal-kits\">Kits prontos para presente</h2>\n\n<p>Os <a href=\"/kits-de-perfumes\">kits</a> já vêm montados. Os da <a href=\"/kit-perfume-lattafa-pride\">Lattafa Pride</a> trazem cinco perfumes de 20 ml, em quatro combinações. O Badee Al Oud Collection tem versão em miniaturas de 5 ml e em frascos de 25 ml. O Orientica Luxury Collection reúne cinco perfumes de 7,5 ml, e o French Avenue Aromatix, cinco de 30 ml. Para ele, há kits com frasco, pós-barba e gel de banho, como o <a href=\"/kit-perfume-importado-dolce-gabbana-k-eau-de-parfum-100ml-com-pos-barba-e-gel-de-banho\">Dolce & Gabbana K</a>.</p>\n\n<h2 id=\"natal-prazos\">Prazos de entrega para o Natal</h2>\n\n<ul>\n\t<li><strong>Para chegar antes do Natal:</strong> o ideal é fazer o pedido até 20/12, cinco dias antes do Natal, e escolher o frete mais rápido, como o SEDEX. Perto do Natal, o volume de encomendas cresce muito e as entregas atrasam em todo o Brasil.</li>\n\t<li><strong>Envio no mesmo dia:</strong> pagamento aprovado até as 13h, de segunda a sexta, sai no mesmo dia. No Pix, a aprovação é na hora; no boleto, leva de 1 a 3 dias úteis. Para o Natal, prefira Pix ou cartão.</li>\n\t<li><strong>Para todo o Brasil:</strong> Correios, J&T e transportadoras parceiras. O prazo e o valor aparecem no carrinho, pelo seu CEP. Frete grátis acima de R$ 200 para o Sudeste (ES, MG, RJ e SP) e acima de R$ 400 para as demais regiões. Veja <a href=\"/pagina/entrega-e-frete.html\">Entrega e Frete</a>.</li>\n\t<li><strong>Volta Redonda e região:</strong> em Volta Redonda, o motoboy entrega em 1 dia útil. Para <a href=\"/pagina/perfume-arabe-e-lattafa-em-barra-mansa-envio-no-mesmo-dia.html\">Barra Mansa</a>, <a href=\"/pagina/perfume-arabe-e-importado-em-resende-envio-no-mesmo-dia.html\">Resende</a>, <a href=\"/pagina/perfume-arabe-e-importado-em-itatiaia-e-penedo-envio-no-mesmo-dia.html\">Itatiaia e Penedo</a> e as outras cidades vizinhas, o pedido vai pelos Correios, por Sedex: postamos no mesmo dia e ele costuma chegar no dia seguinte.</li>\n\t<li><strong>Retire grátis na loja:</strong> compre pelo site, escolha \"Retirar na loja\" no carrinho e busque o pedido na <a href=\"/pagina/loja-de-perfumes-em-volta-redonda.html\">nossa loja no Aterrado Center Shopping</a>.</li>\n\t<li><strong>Quer mandar direto para quem vai ganhar?</strong> É só colocar o endereço da pessoa na entrega. O valor do produto não vai dentro da caixa.</li>\n</ul>\n\n<h2 id=\"natal-duvidas\">Dúvidas sobre presentes</h2>\n\n<h3>E se a pessoa não gostar do perfume?</h3>\n\n<p>Antes de abrir o frasco lacrado, ela pode testar: a seu pedido, enviamos grátis um decant de 3 ml do mesmo perfume. Se o frasco não for aberto, fazemos a troca em até 30 dias a partir do recebimento: é só falar com a gente pelo WhatsApp (24) 98122-6521. Perfume aberto não tem troca por gosto. Nas compras pelo site, você também tem 7 dias, a partir do recebimento, para desistir da compra, com todo o valor de volta. Veja a <a href=\"/pagina/trocas-devolucoes-e-garantia.html\">política de trocas</a>.</p>\n\n<h3>Os perfumes são originais?</h3>\n\n<p>Sim, todos. Os perfumes de grife vêm de distribuidores oficiais do Brasil, com o selo ADIPEC. Os árabes e os de nicho vêm de distribuidores oficiais ou de importação própria. O código de lote impresso na caixa é o mesmo gravado no fundo do frasco. Veja <a href=\"/pagina/e-seguro-comprar-na-lojabit.html\">como garantimos</a>.</p>\n\n<h3>Dá para mandar um cartão junto com o presente?</h3>\n\n<p>Sim, é só pedir. Fale com a gente pelo WhatsApp (24) 98122-6521, com o número do pedido, e colocamos um cartão junto com o presente.</p>\n\n<h3>Quem vai separar o meu pedido?</h3>\n\n<p>Nós mesmos. A @LOJABIT é de um casal, Nevander e Carla, que criou a loja em 2014 e até hoje escolhe os perfumes, atende e embala os pedidos. Conheça a <a href=\"/pagina/sobre-nos.html\">nossa história</a>.</p>\n<p><strong>Na dúvida sobre o presente?</strong> Veja <a href=\"/pagina/guia-perfume-de-presente.html\">como escolher perfume de presente sem errar</a>.</p>",
+   "com": "\r\n\r\n<p>Nesta seleção estão os perfumes mais procurados da <strong>@LOJABIT</strong>, os kits prontos para presente, os body splash e alguns relógios, todos originais. Você paga com <strong>10% de desconto no Pix</strong> ou em até 3x sem juros, recebe em todo o Brasil ou retira na nossa loja em Volta Redonda. Logo abaixo estão as nossas dicas para acertar no perfume, mesmo sem saber qual a pessoa usa.</p>\r\n\r\n<h2>Como acertar no perfume de presente</h2>\r\n\r\n<ul>\r\n\t<li><strong>Sabe qual perfume a pessoa usa?</strong> É a aposta mais segura: procure pelo nome na busca do site. Se ela já tem o frasco, um decant de 10 ou 30 ml do mesmo perfume é ótimo para levar na bolsa.</li>\r\n\t<li><strong>Sabe só o estilo?</strong> Escolha pela família: <a href=\"/perfumes-doces\">doces</a>, <a href=\"/perfumes-de-baunilha\">de baunilha</a>, <a href=\"/perfumes-florais\">florais</a>, <a href=\"/perfumes-amadeirados\">amadeirados</a>, <a href=\"/perfumes-frescos-e-citricos\">frescos e cítricos</a> ou <a href=\"/perfumes-para-a-noite\">para a noite</a>.</li>\r\n\t<li><strong>Não faz ideia?</strong> Dê decants: três decants de 5 ml de perfumes diferentes custam bem menos que um frasco, e a pessoa descobre qual combina com a pele dela. Os <a href=\"/kits-de-perfumes\">kits de miniaturas</a> seguem a mesma ideia.</li>\r\n\t<li><strong>Vai dar um frasco lacrado e tem medo de errar?</strong> A seu pedido, enviamos grátis um decant de 3 ml do mesmo perfume, para a pessoa testar na pele antes de abrir o lacre. E, se o frasco não for aberto, dá para trocar em até 30 dias.</li>\r\n</ul>\r\n\r\n<p>Em cada perfume desta seleção você encontra o bloco \"Nossa impressão\", com o que nós, Nevander e Carla, achamos de cada um depois de usar.</p>\r\n\r\n<h2 id=\"natal-valor\">Ideias de presente por valor</h2>\r\n\r\n<ul>\r\n\t<li><strong>Até R$ 100:</strong> <a href=\"/decants\">decants</a> de 5 e 10 ml, a partir de R$ 39,90.</li>\r\n\t<li><strong>De R$ 100 a R$ 200:</strong> <a href=\"/body-splash\">body splash</a> da Lattafa e da Victoria's Secret e decants de 30 ml de perfumes árabes, como o <a href=\"/perfume-arabes-fakhar-100ml-eau-de-parfum-lattafa\">Fakhar Rose</a>.</li>\r\n\t<li><strong>De R$ 200 a R$ 600:</strong> os <a href=\"/kits-de-perfumes\">kits</a> e frascos de <a href=\"/perfumes-arabes\">perfume árabe</a>, como o próprio Fakhar Rose de 100 ml.</li>\r\n\t<li><strong>Para um presente especial:</strong> <a href=\"/perfumes-de-nicho-alta-perfumaria\">perfumes de nicho</a>, <a href=\"/perfumes-importados\">importados das grandes grifes</a> e <a href=\"/relogios-originais\">relógios originais</a>.</li>\r\n</ul>\r\n\r\n<p>Valores no cartão. No Pix, sai 10% mais barato.</p>\r\n\r\n<h2 id=\"natal-ele-ela\">Para ele, para ela ou para os dois</h2>\r\n\r\n<p><strong>Para ele:</strong> entre os árabes, <a href=\"/perfume-arabe-asad-eau-de-parfum-100ml-lattafa\">Asad</a>, <a href=\"/perfume-arabe-fakhar-brack-100ml-lattafa-eau-de-parfum\">Fakhar Black</a>, <a href=\"/perfume-arabe-hawas-ice-100ml-rasasi-eau-de-parfum\">Hawas Ice</a> e <a href=\"/perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum\">Liquid Brun</a>; entre os importados, <a href=\"/produto/perfume-masculino-wanted-eau-de-toilette-150ml.html\">Azzaro Wanted</a> e <a href=\"/perfume-azzaro-the-most-wanted-100ml-azzaro-eau-de-parfum-intense\">The Most Wanted</a>. Veja todos os <a href=\"/perfumes-arabes-masculinos\">perfumes árabes masculinos</a> e os <a href=\"/perfume_importado_masculino\">importados masculinos</a>. Para um presente que dura anos, veja os <a href=\"/relogios-originais\">relógios originais</a>, como o Seiko 5 e o Citizen automático.</p>\r\n\r\n<p><strong>Para ela:</strong> entre os árabes, <a href=\"/perfume-arabes-fakhar-100ml-eau-de-parfum-lattafa\">Fakhar Rose</a>, <a href=\"/perfumes-arabe-lattafa-yara-100ml-eau-de-parfum\">Yara</a> e <a href=\"/perfume-ameerat-al-arab-prive-rose-100ml-asdaaf-eau-de-parfum\">Ameerat Al Arab Privé Rose</a>; entre os importados, <a href=\"/jean-paul-gaultier-scandal-le-parfum-80ml\">Scandal Le Parfum</a>, <a href=\"/perfume-carolina-herrera-good-girl-blush-80ml-eau-de-parfum\">Good Girl Blush</a> e <a href=\"/perfume_importado_chanel_chance_edp_100ml\">Chanel Chance</a>. Veja todos os <a href=\"/perfumes-arabes-femininos\">perfumes árabes femininos</a> e os <a href=\"/perfume_importado_feminino\">importados femininos</a>.</p>\r\n\r\n<p><strong>Para os dois:</strong> perfumes compartilháveis, que ficam bem em homens e em mulheres, como <a href=\"/perfume-arabe-khamrah-100ml-lattafa-eau-de-parfum\">Khamrah Qahwa</a>, <a href=\"/perfume-arabe-chateau-ottoman-100ml-maison-alhambra-eau-de-parfum\">Chateau Ottoman</a>, <a href=\"/perfume-arabe-azure-fantasy-100ml-orientica-extrait-de-parfum\">Azure Fantasy</a> e <a href=\"/perfume-cedar-chic-carolina-herrera-eau-de-parfum\">Cedar Chic</a>.</p>\r\n\r\n<h2 id=\"natal-kits\">Kits prontos para presente</h2>\r\n\r\n<p>Os <a href=\"/kits-de-perfumes\">kits</a> já vêm montados. Os da <a href=\"/kit-perfume-lattafa-pride\">Lattafa Pride</a> trazem cinco perfumes de 20 ml, em quatro combinações. O Badee Al Oud Collection tem versão em miniaturas de 5 ml e em frascos de 25 ml. O Orientica Luxury Collection reúne cinco perfumes de 7,5 ml, e o French Avenue Aromatix, cinco de 30 ml. Para ele, há kits com frasco, pós-barba e gel de banho, como o <a href=\"/kit-perfume-arabe-afnan-supremacy-not-only-intense-100ml\">Afnan Supremacy Not Only Intense</a> e o <a href=\"/kit-perfume-importado-dolce-gabbana-k-eau-de-parfum-100ml-com-pos-barba-e-gel-de-banho\">Dolce & Gabbana K</a>.</p>\r\n\r\n<h2 id=\"natal-prazos\">Prazos de entrega para o Natal</h2>\r\n\r\n<ul>\r\n\t<li><strong>Para chegar antes do Natal:</strong> o ideal é fazer o pedido até 20/12, cinco dias antes do Natal, e escolher o frete mais rápido, como o SEDEX. Perto do Natal, o volume de encomendas cresce muito e as entregas atrasam em todo o Brasil.</li>\r\n\t<li><strong>Envio no mesmo dia:</strong> pagamento aprovado até as 13h, de segunda a sexta, sai no mesmo dia. No Pix, a aprovação é na hora; no boleto, leva de 1 a 3 dias úteis. Para o Natal, prefira Pix ou cartão.</li>\r\n\t<li><strong>Para todo o Brasil:</strong> Correios, J&T e transportadoras parceiras. O prazo e o valor aparecem no carrinho, pelo seu CEP. Frete grátis acima de R$ 200 para o Sudeste (ES, MG, RJ e SP) e acima de R$ 400 para as demais regiões. Veja <a href=\"/pagina/fast-delivery.html\">Entrega e Frete</a>.</li>\r\n\t<li><strong>Volta Redonda e região:</strong> entregamos por motoboy em Volta Redonda, Barra Mansa, Pinheiral, Resende, Porto Real e Quatis. Em <a href=\"/pagina/perfumes-em-barra-mansa.html\">Barra Mansa</a> e em <a href=\"/pagina/perfumes-em-resende.html\">Resende</a>, a entrega leva 1 dia útil.</li>\r\n\t<li><strong>Retire grátis na loja:</strong> compre pelo site, escolha \"Retirar na loja\" no carrinho e busque o pedido na <a href=\"/pagina/loja-de-perfumes-em-volta-redonda.html\">nossa loja no Aterrado Center Shopping</a>.</li>\r\n\t<li><strong>Quer mandar direto para quem vai ganhar?</strong> É só colocar o endereço da pessoa na entrega. O valor do produto não vai dentro da caixa.</li>\r\n</ul>\r\n\r\n<h2 id=\"natal-duvidas\">Dúvidas sobre presentes</h2>\r\n\r\n<h3>E se a pessoa não gostar do perfume?</h3>\r\n\r\n<p>Antes de abrir o frasco lacrado, ela pode testar: a seu pedido, enviamos grátis um decant de 3 ml do mesmo perfume. Se o frasco não for aberto, fazemos a troca em até 30 dias a partir do recebimento: é só falar com a gente pelo WhatsApp (24) 98122-6521. Perfume aberto não tem troca por gosto. Nas compras pelo site, você também tem 7 dias, a partir do recebimento, para desistir da compra, com todo o valor de volta. Veja a <a href=\"/pagina/trocas-devolucoes-e-garantia.html\">política de trocas</a>.</p>\r\n\r\n<h3>Os perfumes são originais?</h3>\r\n\r\n<p>Sim, todos. Os perfumes de grife vêm de distribuidores oficiais do Brasil, com o selo ADIPEC. Os árabes e os de nicho vêm de distribuidores oficiais ou de importação própria. O código de lote impresso na caixa é o mesmo gravado no fundo do frasco. Veja <a href=\"/pagina/e-seguro-comprar-na-lojabit.html\">como garantimos</a>.</p>\r\n\r\n<h3>Dá para mandar um cartão junto com o presente?</h3>\r\n\r\n<p>Sim, é só pedir. Fale com a gente pelo WhatsApp (24) 98122-6521, com o número do pedido, e colocamos um cartão junto com o presente.</p>\r\n\r\n<h3>Quem vai separar o meu pedido?</h3>\r\n\r\n<p>Nós mesmos. A @LOJABIT é de um casal, Nevander e Carla, que criou a loja em 2014 e até hoje escolhe os perfumes, atende e embala os pedidos. Conheça a <a href=\"/pagina/sobre-nos.html\">nossa história</a>.</p>\r\n<p><strong>Na dúvida sobre o presente?</strong> Veja <a href=\"/pagina/guia-perfume-de-presente.html\">como escolher perfume de presente sem errar</a>.</p>"
+  },
+  {
+   "onde": "categoria/24486942",
+   "nome": "Perfumes Parecidos com Oud for Greatness",
+   "esperando": [
+    "perfume-cardamom-body-oud-abdul-samad-al-qurashi-extrait-de-parfum"
+   ],
+   "sem": "\n<li>Abdul Samad Al Qurashi Cardamom Body Oud Extrait de Parfum: o oud fica mais cremoso, cercado de cardamomo, especiarias, âmbar e almíscar.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-cardamom-body-oud-abdul-samad-al-qurashi-extrait-de-parfum\">Abdul Samad Al Qurashi Cardamom Body Oud Extrait de Parfum</a>: o oud fica mais cremoso, cercado de cardamomo, especiarias, âmbar e almíscar.</li>"
+  },
+  {
+   "onde": "categoria/24486817",
+   "nome": "Perfumes Parecidos com Instant Crush",
+   "esperando": [
+    "perfume-arabians-tonka-montale-paris-eau-de-parfum"
+   ],
+   "sem": "\n<li>Montale Arabians Tonka Eau de Parfum: da Montale, também criada por Pierre Montale, doce, com baunilha, âmbar e oud.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-arabians-tonka-montale-paris-eau-de-parfum\">Montale Arabians Tonka Eau de Parfum</a>: da Montale, também criada por Pierre Montale, doce, com baunilha, âmbar e oud.</li>"
+  },
+  {
+   "onde": "categoria/24486820",
+   "nome": "Perfumes Parecidos com La Vie Est Belle",
+   "esperando": [
+    "perfume-pas-ce-soir-extrait-bdk-parfums-paris-extrait-de-parfum"
+   ],
+   "sem": "\n<li>BDK Parfums Paris Pas Ce Soir Extrait de Parfum: de nicho, frutado e ambarado, com pera, pêssego, patchouli e baunilha.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-pas-ce-soir-extrait-bdk-parfums-paris-extrait-de-parfum\">BDK Parfums Paris Pas Ce Soir Extrait de Parfum</a>: de nicho, frutado e ambarado, com pera, pêssego, patchouli e baunilha.</li>"
+  },
+  {
+   "onde": "categoria/24486824",
+   "nome": "Perfumes Parecidos com Pacific Chill",
+   "esperando": [
+    "perfume-torino-21-100ml-xerjoff-eau-de-parfum"
+   ],
+   "sem": "\n<li>Xerjoff Torino21 Eau de Parfum: o nicho italiano da lista, verde e aromático, com hortelã, limão, manjericão e lavanda.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-torino-21-100ml-xerjoff-eau-de-parfum\">Xerjoff Torino21 Eau de Parfum</a>: o nicho italiano da lista, verde e aromático, com hortelã, limão, manjericão e lavanda.</li>"
+  },
+  {
+   "onde": "categoria/24486825",
+   "nome": "Perfumes Parecidos com Boss Bottled",
+   "esperando": [
+    "perfume-importado-hugo-boss-bottled-eau-de-toilette"
+   ],
+   "sem": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-hugo-boss-bottled-night-100ml-eau-de-toilette\">Hugo Boss Bottled Eau de Parfum</a>: mais especiado, com pimenta-preta, cardamomo e canela.</li>",
+   "com": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-importado-hugo-boss-bottled-eau-de-toilette\">Hugo Boss Bottled Eau de Toilette</a>: o clássico de 1998, com maçã, canela e baunilha.</li>\n<li><a href=\"https://www.lojabit.com/perfume-hugo-boss-bottled-night-100ml-eau-de-toilette\">Hugo Boss Bottled Eau de Parfum</a>: mais especiado, com pimenta-preta, cardamomo e canela.</li>"
+  },
+  {
+   "onde": "categoria/24486829",
+   "nome": "Perfumes Parecidos com Hacivat",
+   "esperando": [
+    "perfume-de-nicho-nishane-hacivat"
+   ],
+   "sem": "\n<p>Lançado em 2017 pela Nishane, casa de nicho de Istambul, e criado por Jorge Lee, o Hacivat é um chipre frutado moderno. Abacaxi, toranja e bergamota abrem o perfume, jasmim, patchouli e cedro formam o coração e o fundo é seco, com musgo de carvalho e madeiras. É fresco, elegante e um dos frutados amadeirados mais admirados do nicho. A seguir, os frutados mais comparados a ele, todos originais.</p>",
+   "com": "\n<p>Lançado em 2017 pela Nishane, casa de nicho de Istambul, e criado por Jorge Lee, o Hacivat é um chipre frutado moderno. Abacaxi, toranja e bergamota abrem o perfume, jasmim, patchouli e cedro formam o coração e o fundo é seco, com musgo de carvalho e madeiras. É fresco, elegante e um dos frutados amadeirados mais admirados do nicho. A seguir, o original e os frutados mais comparados a ele, todos originais.</p>\n<h2>O original na @LOJABIT</h2>\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-de-nicho-nishane-hacivat\">Nishane Hacivat Extrait de Parfum</a>: o clássico, com abacaxi, toranja e musgo de carvalho e fixação muito longa.</li>\n</ul>"
+  },
+  {
+   "onde": "categoria/24486835",
+   "nome": "Perfumes Parecidos com Cream Velvet",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\n<ul>\n<li>Giardini di Toscana Bianco Latte Eau de Parfum: o mais próximo nos acordes, um nicho italiano com caramelo, mel, cumarina e baunilha.</li>",
+   "com": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum\">Giardini di Toscana Bianco Latte Eau de Parfum</a>: o mais próximo nos acordes, um nicho italiano com caramelo, mel, cumarina e baunilha.</li>"
+  },
+  {
+   "onde": "categoria/24486839",
+   "nome": "Perfumes Parecidos com Light Blue",
+   "esperando": [
+    "perfume-dolce-gabbana-light-blue-intense-100ml-eau-de-parfum"
+   ],
+   "sem": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-importado-dolce-gabbana-light-blue\">Dolce &amp; Gabbana Light Blue Eau de Toilette</a>: a versão de 2001, cítrica e frutada, com maçã e rosa-branca.</li>",
+   "com": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-importado-dolce-gabbana-light-blue\">Dolce &amp; Gabbana Light Blue Eau de Toilette</a>: a versão de 2001, cítrica e frutada, com maçã e rosa-branca.</li>\n<li><a href=\"https://www.lojabit.com/perfume-dolce-gabbana-light-blue-intense-100ml-eau-de-parfum\">Dolce &amp; Gabbana Light Blue Eau Intense Eau de Parfum</a>: de 2017, mais concentrada, com limão, maçã e jasmim.</li>"
+  },
+  {
+   "onde": "categoria/24486839",
+   "nome": "Perfumes Parecidos com Light Blue",
+   "esperando": [
+    "perfume-energizer-boadicea-the-victorious-eau-de-parfum"
+   ],
+   "sem": "\n<li>Boadicea the Victorious Energizer Eau de Parfum: toranja, lima e bergamota com vetiver, perto da pegada do Pour Homme.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-energizer-boadicea-the-victorious-eau-de-parfum\">Boadicea the Victorious Energizer Eau de Parfum</a>: toranja, lima e bergamota com vetiver, perto da pegada do Pour Homme.</li>"
+  },
+  {
+   "onde": "categoria/24486839",
+   "nome": "Perfumes Parecidos com Light Blue",
+   "esperando": [
+    "perfume-energizer-boadicea-the-victorious-eau-de-parfum"
+   ],
+   "sem": "\n<p><strong>Qual perfume é mais parecido com o Light Blue?</strong><br />\nO Blu Mediterraneo Bergamotto di Calabria, da Acqua di Parma, e o Energizer, da Boadicea the Victorious, são os mais próximos nos acordes. O Acqua di Gioia e o Chance Eau Fraîche lembram mais o Light Blue clássico.</p>",
+   "com": "\n<p><strong>Qual perfume é mais parecido com o Light Blue?</strong><br />\nNa @LOJABIT, o Blu Mediterraneo Bergamotto di Calabria, da Acqua di Parma, e o Energizer, da Boadicea the Victorious, são os mais próximos nos acordes. O Acqua di Gioia e o Chance Eau Fraîche lembram mais o Light Blue clássico.</p>"
+  },
+  {
+   "onde": "categoria/24486841",
+   "nome": "Perfumes Parecidos com Delina",
+   "esperando": [
+    "perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra"
+   ],
+   "sem": "\n<li>Maison Alhambra Delilah Eau de Parfum: ruibarbo, lichia e rosa-turca com cashmeran e baunilha, quase o mesmo roteiro do Delina.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra\">Maison Alhambra Delilah Eau de Parfum</a>: ruibarbo, lichia e rosa-turca com cashmeran e baunilha, quase o mesmo roteiro do Delina.</li>"
+  },
+  {
+   "onde": "categoria/24486841",
+   "nome": "Perfumes Parecidos com Delina",
+   "esperando": [
+    "perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra"
+   ],
+   "sem": "\n<p><strong>Qual perfume é mais parecido com o Delina?</strong><br />\nO Delilah, da Maison Alhambra, e o Souvenir Floral Bouquet, da Afnan, são os mais apontados como parecidos, com a mesma combinação de lichia, ruibarbo e rosa.</p>",
+   "com": "\n<p><strong>Qual perfume é mais parecido com o Delina?</strong><br />\nNa @LOJABIT, o Delilah, da Maison Alhambra, e o Souvenir Floral Bouquet, da Afnan, são os mais apontados como parecidos, com a mesma combinação de lichia, ruibarbo e rosa.</p>"
+  },
+  {
+   "onde": "categoria/24486845",
+   "nome": "Perfumes Parecidos com Asad Bourbon",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n<li>French Avenue Liquid Brun Eau de Parfum: canela, cardamomo e baunilha-bourbon com pralinê, mais quente e cremoso.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum\">French Avenue Liquid Brun Eau de Parfum</a>: canela, cardamomo e baunilha-bourbon com pralinê, mais quente e cremoso.</li>"
+  },
+  {
+   "onde": "categoria/24486847",
+   "nome": "Perfumes Parecidos com Althaïr",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n<ul>\n<li>French Avenue Liquid Brun Eau de Parfum: o mais parecido. Canela, flor de laranjeira, cardamomo, baunilha-bourbon e pralinê no mesmo desenho.</li>",
+   "com": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum\">French Avenue Liquid Brun Eau de Parfum</a>: o mais parecido. Canela, flor de laranjeira, cardamomo, baunilha-bourbon e pralinê no mesmo desenho.</li>"
+  },
+  {
+   "onde": "categoria/24486847",
+   "nome": "Perfumes Parecidos com Althaïr",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n<p>Para chegar o mais perto do Althaïr, comece pelo Liquid Brun ou pelo Habibi King. Quem quer mais intensidade vai bem com o Liquid Brun Limited Edition. Se a ideia é um gourmand com rosa, o Momento e o Prodigy trazem esse toque floral. Um <a href=\"/decants\">decant de 5 ml</a> do Habibi King mostra rapidinho se ele combina com você.</p>",
+   "com": "\n<p>Para chegar o mais perto do Althaïr, comece pelo Liquid Brun ou pelo Habibi King. Quem quer mais intensidade vai bem com o Liquid Brun Limited Edition. Se a ideia é um gourmand com rosa, o Momento e o Prodigy trazem esse toque floral. Um <a href=\"/decants\">decant de 5 ml</a> do Liquid Brun e outro do Habibi King mostram rapidinho qual combina mais com você.</p>"
+  },
+  {
+   "onde": "categoria/24486847",
+   "nome": "Perfumes Parecidos com Althaïr",
+   "esperando": [
+    "perfume-arabe-liquid-brun-100ml-french-avenue-eau-de-parfum"
+   ],
+   "sem": "\n<p><strong>Qual perfume é mais parecido com o Althaïr?</strong><br />\nO Liquid Brun, da French Avenue, e o Habibi King, da Bidaya Parfums, são os mais parecidos, com canela, baunilha-bourbon e pralinê.</p>",
+   "com": "\n<p><strong>Qual perfume é mais parecido com o Althaïr?</strong><br />\nNa @LOJABIT, o Liquid Brun, da French Avenue, e o Habibi King, da Bidaya Parfums, são os mais parecidos, com canela, baunilha-bourbon e pralinê.</p>"
+  },
+  {
+   "onde": "categoria/24486858",
+   "nome": "Perfumes Parecidos com Acqua di Giò",
+   "esperando": [
+    "perfume-acqua-di-gio-armani-200ml"
+   ],
+   "sem": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-importado-giorgio-armani-acqua-di-gio-eau-de-parfum\">Giorgio Armani Acqua di Giò Eau de Parfum</a>: mais mineral e aromático, com sálvia, lavanda, vetiver e patchouli.</li>",
+   "com": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-acqua-di-gio-armani-200ml\">Giorgio Armani Acqua di Giò Eau de Toilette</a>: o clássico de 1996, o mais cítrico e leve da linha.</li>\n<li><a href=\"https://www.lojabit.com/perfume-importado-giorgio-armani-acqua-di-gio-eau-de-parfum\">Giorgio Armani Acqua di Giò Eau de Parfum</a>: mais mineral e aromático, com sálvia, lavanda, vetiver e patchouli.</li>"
+  },
+  {
+   "onde": "categoria/24486862",
+   "nome": "Perfumes Parecidos com Eclaire",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\n<ul>\n<li>Giardini di Toscana Bianco Latte Eau de Parfum: o nicho mais comparado ao Eclaire, com baunilha, caramelo e um fundo atalcado.</li>",
+   "com": "\n<ul>\n<li><a href=\"https://www.lojabit.com/perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum\">Giardini di Toscana Bianco Latte Eau de Parfum</a>: o nicho mais comparado ao Eclaire, com baunilha, caramelo e um fundo atalcado.</li>"
+  },
+  {
+   "onde": "categoria/24486862",
+   "nome": "Perfumes Parecidos com Eclaire",
+   "esperando": [
+    "perfume-bianco-latte-100ml-giardini-di-toscana-eau-de-parfum"
+   ],
+   "sem": "\n<p><strong>Qual perfume é mais parecido com o Eclaire?</strong><br />\nO Bianco Latte, da Giardini di Toscana, é o mais próximo nos acordes e o mais comparado ao Eclaire. O Tiramisu Caramel, da Zimaya, vem logo em seguida.</p>",
+   "com": "\n<p><strong>Qual perfume é mais parecido com o Eclaire?</strong><br />\nNa @LOJABIT, o Bianco Latte, da Giardini di Toscana, é o mais próximo nos acordes e o mais comparado ao Eclaire. O Tiramisu Caramel, da Zimaya, vem logo em seguida.</p>"
+  },
+  {
+   "onde": "categoria/24486864",
+   "nome": "Perfumes Parecidos com L'Eau d'Issey",
+   "esperando": [
+    "perfume-acqua-di-gio-armani-200ml"
+   ],
+   "sem": "\n<li>Giorgio Armani Acqua di Giò Eau de Toilette: o clássico aquático da Giorgio Armani, cítrico, aromático e marinho.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-acqua-di-gio-armani-200ml\">Giorgio Armani Acqua di Giò Eau de Toilette</a>: o clássico aquático da Giorgio Armani, cítrico, aromático e marinho.</li>"
+  },
+  {
+   "onde": "categoria/24486864",
+   "nome": "Perfumes Parecidos com L'Eau d'Issey",
+   "esperando": [
+    "perfume-acqua-di-gio-armani-200ml"
+   ],
+   "sem": "\n<p><strong>Qual perfume é mais parecido com o L'Eau d'Issey?</strong><br />\nO Tommy Girl e o Acqua di Giò Eau de Toilette são os mais próximos nos acordes. O CK One também aparece sempre nas comparações com o Pour Homme.</p>",
+   "com": "\n<p><strong>Qual perfume é mais parecido com o L'Eau d'Issey?</strong><br />\nNa @LOJABIT, o Tommy Girl e o Acqua di Giò Eau de Toilette são os mais próximos nos acordes. O CK One também aparece sempre nas comparações com o Pour Homme.</p>"
+  },
+  {
+   "onde": "categoria/24486869",
+   "nome": "Perfumes Parecidos com Dior Homme",
+   "esperando": [
+    "perfume-lhomme-prada-eau-de-toilette"
+   ],
+   "sem": "\n<li>Prada L'Homme Eau de Toilette: íris e violeta com fundo amadeirado, mais limpo e fresco.</li>",
+   "com": "\n<li><a href=\"https://www.lojabit.com/perfume-lhomme-prada-eau-de-toilette\">Prada L'Homme Eau de Toilette</a>: íris e violeta com fundo amadeirado, mais limpo e fresco.</li>"
+  },
+  {
+   "onde": "categoria/24486873",
+   "nome": "Perfumes Parecidos com Cedar Chic",
+   "esperando": [
+    "perfume-de-nicho-parfums-de-marly-valaya"
+   ],
+   "sem": "\n<p>Não são parecidos diretos, mas agradam quem gosta do estilo: o Parfums de Marly Valaya Eau de Parfum, com almíscar, flor de laranjeira e pêssego branco; o <a href=\"https://www.lojabit.com/perfume-cologne-bleue-50ml-conde-parfum-eau-de-parfum\">Condé Parfum Cologne Bleue Eau de Parfum</a>, cítrico e aldeídico, com efeito de sabonete fino; e o <a href=\"https://www.lojabit.com/perfume-chanel-chance-eau-fraiche-100ml-eau-de-parfum\">Chanel Chance Eau Fraîche Eau de Parfum</a>, com cidra, aldeídos e jasmim.</p>",
+   "com": "\n<p>Não são parecidos diretos, mas agradam quem gosta do estilo: o <a href=\"https://www.lojabit.com/perfume-de-nicho-parfums-de-marly-valaya\">Parfums de Marly Valaya Eau de Parfum</a>, com almíscar, flor de laranjeira e pêssego branco; o <a href=\"https://www.lojabit.com/perfume-cologne-bleue-50ml-conde-parfum-eau-de-parfum\">Condé Parfum Cologne Bleue Eau de Parfum</a>, cítrico e aldeídico, com efeito de sabonete fino; e o <a href=\"https://www.lojabit.com/perfume-chanel-chance-eau-fraiche-100ml-eau-de-parfum\">Chanel Chance Eau Fraîche Eau de Parfum</a>, com cidra, aldeídos e jasmim.</p>"
+  }
+ ]
+}
