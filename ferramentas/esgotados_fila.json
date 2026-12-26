@@ -1,6 +1,6 @@
 {
  "gerado": "2026-12-26",
- "criterio": "antigos que faltam texto: os que já trouxeram gente do Google primeiro, depois os outros únicos; \"feitos\" = já no ar como esgotados; \"repetidos\" = esperando o ok do Nevander para excluir; \"fora\" = itens que a loja não trabalha mais (não trazer)",
+ "criterio": "antigos que faltam texto: os que já trouxeram gente do Google primeiro, depois os outros únicos; \"feitos\" = já no ar como esgotados; \"repetidos\" = esperando o ok do Nevander para excluir; \"na_lixeira\" = repetidos já mandados para a lixeira do painel (26/12/2026); \"fora\" = itens que a loja não trabalha mais (não trazer)",
  "fila": [
   {
    "id": 401656186,
@@ -2532,7 +2532,33 @@
    "impressoes_28d": 0
   }
  ],
- "repetidos": [
+ "repetidos": [],
+ "fora": [
+  217625109,
+  37954513,
+  37954668,
+  217625399,
+  217624581,
+  217624292,
+  220268955,
+  244937231,
+  351750897,
+  244939225,
+  244938887,
+  244938530,
+  244938325,
+  244936790,
+  244932534,
+  15751161,
+  216591453,
+  398390512,
+  15905339,
+  155681982
+ ],
+ "sem_foto": [
+  404533430
+ ],
+ "na_lixeira": [
   26211971,
   87094693,
   217447687,
@@ -2588,30 +2614,5 @@
   297523225,
   216589309,
   301812348
- ],
- "fora": [
-  217625109,
-  37954513,
-  37954668,
-  217625399,
-  217624581,
-  217624292,
-  220268955,
-  244937231,
-  351750897,
-  244939225,
-  244938887,
-  244938530,
-  244938325,
-  244936790,
-  244932534,
-  15751161,
-  216591453,
-  398390512,
-  15905339,
-  155681982
- ],
- "sem_foto": [
-  404533430
  ]
 }
