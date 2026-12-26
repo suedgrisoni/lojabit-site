@@ -488,5 +488,10 @@
   "id": 1799016,
   "nome": "Preço de hoje na linha \"Na @LOJABIT:\" do \"Em resumo\" do produto (só no repositório, 10/12/2026) — ?lbpreco=0 desliga",
   "grupo": "rod"
+ },
+ {
+  "id": 1799018,
+  "nome": "Preço cheio (sem o Pix) no microdado que o Google lê; TESTE em 5 produtos (só no repositório, 25/12/2026) — ?lbcheio=0 desliga",
+  "grupo": "rod"
  }
 ]

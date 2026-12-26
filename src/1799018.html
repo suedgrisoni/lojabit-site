@@ -1,0 +1,33 @@
+<script>/* LOJABIT - Preço cheio nos dados que o Google lê (só no repositório, 25/12/2026). TESTE EM POUCOS PRODUTOS.
+   Pedido do Nevander (05/12 e 23/12/2026): no Google, o preço anunciado é o cheio, sem os 10% do Pix.
+   A Loja Integrada põe o preço do Pix no microdado de cada tamanho (meta itemprop="price"); o Merchant Center lê isso e
+   troca sozinho o preço que o arquivo de produtos mandou certo. Aqui o microdado passa a ter o preço da etiqueta
+   (data-sell-price do quadro de compra do mesmo tamanho). O que o cliente vê na página não muda.
+   - Só mexe se o valor marcado for exatamente o preço cheio menos 10%; qualquer outra conta fica como está.
+   - Tem de vir DEPOIS do 1799016 (ele lê o microdado como preço do Pix).
+   - Só nos produtos da lista SKUS; para valer em todos, trocar por SKUS = null, se o teste no Merchant Center der certo.
+   ?lbcheio=0 desliga (só para teste). */
+(function () {
+  "use strict";
+  var SKUS = ["B000P20TAY", "P88TGM7FA", "PL237MLEDT2", "QEGRAB9K6", "SEIKO-SPB515J1"];
+  try { if (/[?&]lbcheio=0(&|$)/.test(location.search)) return; } catch (e) {}
+  var cod = document.querySelector('.codigo-produto [itemprop="sku"]');
+  cod = cod ? cod.textContent.trim() : "";
+  if (!cod || (SKUS && SKUS.indexOf(cod) < 0)) return;
+  var ac = {}, l = document.querySelectorAll(".acoes-produto[data-produto-id]"), i, m;
+  for (i = 0; i < l.length; i++) {
+    m = /(?:^|\s)SKU-(\S+)/.exec(l[i].className);
+    var s = l[i].querySelector("[data-sell-price]"), v = s ? parseFloat(s.getAttribute("data-sell-price")) : 0;
+    if (m && v > 0) ac[m[1]] = v;
+  }
+  l = document.querySelectorAll('[itemprop="offers"]');
+  for (i = 0; i < l.length; i++) {
+    var k = l[i].querySelector('meta[itemprop="sku"]'), p = l[i].querySelector('meta[itemprop="price"]');
+    if (!p) continue;
+    /* produto sem tamanhos (relógio, creme) não traz o sku no microdado: usa o código da página; vitrines ficam de fora */
+    k = k ? k.getAttribute("content") : (l[i].closest(".info-produto") ? "" : cod);
+    var cheio = ac[k], pix = parseFloat(p.getAttribute("content"));
+    if (cheio > 0 && Math.abs(Math.round(cheio * 90) / 100 - pix) < 0.011) p.setAttribute("content", cheio.toFixed(2));
+  }
+})();
+</script>

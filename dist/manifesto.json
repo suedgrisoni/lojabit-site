@@ -43,10 +43,10 @@
    "fonte": "4fc461232ac9ca5a"
   },
   "rod.js": {
-   "bytes": 420950,
-   "sha256": "e784ea490dc719b4892abf171c560a28b09944319a8c084f162935fc70593ae1",
+   "bytes": 422005,
+   "sha256": "425f6996b34de56b50ded926d781334907230a1c3f0fe4f480a8e64ecb23f151",
    "minificado": true,
-   "fonte": "c241230ad35d0e0f"
+   "fonte": "1ee6de906a7c7892"
   }
  },
  "codigos": [
@@ -538,6 +538,11 @@
   {
    "id": 1799016,
    "nome": "Preço de hoje na linha \"Na @LOJABIT:\" do \"Em resumo\" do produto (só no repositório, 10/12/2026) — ?lbpreco=0 desliga",
+   "grupo": "rod"
+  },
+  {
+   "id": 1799018,
+   "nome": "Preço cheio (sem o Pix) no microdado que o Google lê; TESTE em 5 produtos (só no repositório, 25/12/2026) — ?lbcheio=0 desliga",
    "grupo": "rod"
   }
  ],
