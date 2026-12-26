@@ -1,5 +1,5 @@
 <script type="text/javascript" charset="utf-8">
-      /*LB busca v1.8*/
+      /*LB busca v1.9*/
 (function () {
 var PUBLICADO=true;
 var ROBO='https://script.google.com/macros/s/AKfycbz38mCpIBq9a1tlmwBAZG3LdmhTaKQRKDDAAbz5DCAU3Jw-7HpZZJkssxODPcK8zUBi/exec?arquivo=produtos';
@@ -343,23 +343,23 @@ var r=s;
 tira.forEach(function (t) { r = r.slice(0, t[0]) + ' ' + r.slice(t[1]); });
 return { lo: lo, hi: hi, tam: tam, ord: ord, resto: r };
 }
-var BASE=null, BASEt = null, pediuBase = 0;
+var BASE=null, BASEt = null, MKS = null, pediuBase = 0;
 function baseFiltros() {
 var t=lsGet('lbFil1t');
 if (BASE && BASEt === t) return BASE;
 var j=lsGet('lbFil1'), mp = {};
 if (!j) return BASE;
-try { (JSON.parse(j).p || []).forEach(function (r) { mp[r[1]] = r; }); BASE = mp; BASEt = t; } catch (e) {}
+try { var o=JSON.parse(j); (o.p || []).forEach(function (r) { mp[r[1]] = r; }); BASE = mp; BASEt = t; MKS = o.mk || null; } catch (e) {}
 return BASE;
 }
 function pedirBase() {
 if (pediuBase) return;
 pediuBase = 1;
-function volta() { if (atual && faixa(atual)) mostrar(atual); }
+function volta() { if (atual) mostrar(atual); }
 if (!window.__lbfM || !window.__lbfM.dados) { pediuBase = 2; return; }
 try {
 window.__lbfM.dados().then(function (d) {
-if (!BASE && d && d.p) { var mp={}; d.p.forEach(function (r) { mp[r[1]] = r; }); BASE = mp; BASEt = lsGet('lbFil1t'); }
+if (!BASE && d && d.p) { var mp={}; d.p.forEach(function (r) { mp[r[1]] = r; }); BASE = mp; BASEt = lsGet('lbFil1t'); MKS = d.mk || null; }
 if (!BASE) pediuBase = 2;
 volta();
 }, function () { pediuBase = 2; volta(); });
@@ -503,23 +503,139 @@ if (aviso) { out.aviso = aviso; out.semExato = 1; }
 if (P.fora.length) out.parcial = P.fora;
 return out;
 }
+/* 25/12/2026 (pedido do Nevander): BUSCA AMPLA MOSTRA OS MAIS FAMOSOS PRIMEIRO.
+   "Fama" de cada produto: 1º a lista FAMA (pedaço do nome, do mais famoso para o menos; é só editar aqui), 2º os votos do perfume
+   na base dos filtros, 3º a ordem da loja. Vale só para desempatar: o nome exato e o que combina melhor continuam na frente. */
+var FAMA=('lattafa asad preto|good girl edp|khamrah edp|sauvage eau de toilette|la vie est belle edp|yara rosa|club de nuit intense man eau de toilette|212 vip men|212 vip rose|1 million parfum|libre eau de parfum|invictus edt|' +
+'fakhar black|bleu de chanel eau de parfum|coco mademoiselle eau de parfum|afnan 9 pm eau de parfum|sabah al ward eau de parfum|baccarat rouge 540|le male elixir|scandal edp|light blue eau de toilette|hawas for him|' +
+'acqua di gio eau de parfum|stronger with you intensely|eros eau de toilette|j adore|olympea edp|eclaire eau de parfum|musamam white|ck one eau de toilette|erba pura eau|royal amber extrait|amber oud gold|1 million elixir|' +
+'sauvage elixir|fame edp|le male edt|idole|bad boy edt|phantom edt|asad bourbon|fakhar rose|oud for glory|club de nuit woman|khamrah qahwa|212 vip black|miss dior|liquid brun|chance eau tendre|my way|asad elixir|' +
+'supremacy not only|club de nuit intense man eau de parfum|naxos|vulcan feu|the most wanted edp|azzaro wanted|hypnotic poison|mugler angel|mugler alien eau|paradoxe eau|salvo eau|hawas ice|9 am dive|ameerat al arab edp|' +
+'qaed al fursan edp|al noble safeer|attar al wesal|mandarin sky|the kingdom eau|boss bottled|hugo man|polo blue eau de toilette|acqua di gio profondo|212 men nyc|212 nyc|silver scent intense|ferrari black|animale for men|' +
+'azzaro pour homme|britney spears fantasy|sospiro vibrato|althair|oud for greatness|cedrat boise|nishane ani extrait|hacivat extrait|hacivat x|aventus|god of fire|delilah|jean lowe azure|sun gria|granado bossa|body splash lattafa yara|creme hidratante isabelle la belle yara|' +
+'tissot prx|seiko 5|invicta pro diver|seiko presage|citizen').split('|');
+var AMPLA=6, famaDe = null;
+var GERAL=' melhor melhores famoso famosos famosa famosas mais vendido vendidos vendida vendidas top tops conhecido conhecidos procurado procurados bom bons cheiroso cheirosos presente presentes presentear original originais ';
+var ATR_PAL='masculino feminino unissex amadeirado baunilha floral frutado citrico fresco aromatico especiado verao inverno noite famosos melhores vendidos presente'.split(' ');
+/* assunto que não é produto: não faz sentido mostrar perfume */
+var NAO_PROD=/\b(rastre\w*|pedidos?|entregas?|fretes?|troca|trocas|devoluc\w*|contato|telefone|whatsapp|enderecos?|cupom|cupons|login|senha|https?|www|loto\w*|jogos?)\b/;
+function fama() {
+var B=baseFiltros();
+if (!itens || (famaDe && famaDe.i === itens && famaDe.b === B)) return;
+famaDe = { i: itens, b: B };
+itens.forEach(function (it, i) {
+var n=' ' + it.t.join(' ') + ' ', r = B && B['/' + it.x[1]], v = +(r && r[23]) || 0, k = 0;
+while (k < FAMA.length && n.indexOf(' ' + FAMA[k] + ' ') < 0) k++;
+it.fm = (k < FAMA.length ? 1e6 - k * 1e3 : v) - i / 1e3;
+/* miolo do nome: sem apelido depois do travessão, concentração, tamanho e marca ("Dior Sauvage Eau de Toilette" = sauvage) */
+var c=norm(it.nome.split(' – ')[0]), m = B && MKS && r && MKS[r[5]] ? norm(MKS[r[5]][1]) : '';
+if (m && c.indexOf(m + ' ') === 0) c = c.slice(m.length + 1);
+it.mi = c.split(' ').filter(function (w) { return w && !/^(edp|edt|eau|de|parfum|toilette|cologne|extrait|the|for|\d+ml|\d+g)$/.test(w); });
+it.vivo = !r || !(r[7] || []).length || r[7].some(function (v) { return v[3] && !v[6]; });
+});
+}
+/* o que foi digitado é o nome inteiro do produto (sem marca nem concentração)? */
+function exato(it, ws) {
+return it.mi.length > 0 && it.mi.every(function (c) { var k=sk(c); return ws.some(function (w) { return w === c || sk(w) === k; }); });
+}
+/* não repete o mesmo perfume (Eau de Parfum e Extrait do mesmo nome) enquanto houver outros para mostrar */
+function variados(l, n) {
+var v={}, a = [], b = [];
+l.forEach(function (it) { var k=it.tp + it.mi.join(' '); if (v[k] && it.mi.length) b.push(it); else { v[k] = 1; a.push(it); } });
+return a.concat(b).slice(0, n);
+}
+function porFama(a, b) { return b.fm - a.fm; }
+function ehPerfume(it) { return /^Perfume /.test(it.x[0]); }
+function geral(w) { return GERAL.indexOf(' ' + w + ' ') > -1; }
+function atributo(w) { if (w !== 'aquatica') for (var k=0; k < ATR.length; k++) if (ATR[k][0].test(w)) return ATR[k]; return null; }
+/* busca por gênero, família, ocasião ou "os melhores", com ou sem marca ("perfume masculino", "lattafa feminino", "doce", "noite",
+   "mais vendidos"): os perfumes que combinam, do mais famoso para o menos. null = não é esse tipo de busca */
+function ampla(q) {
+if (CTX.rel || CTX.corpo || CTX.pele || /\b(kits?|decants?)\b/.test(norm(q))) return null;
+var ts=termos(q), ult = !/\s$/.test(q), atr = [], ws = [], fora = [], g = 0;
+ts.forEach(function (w, i) {
+if (ult && i === ts.length - 1 && w.length > 3 && !atributo(w) && !geral(w)) {
+var c=ATR_PAL.filter(function (x) { return x.indexOf(w) === 0; })[0];
+if (c && (/^(masc|femi)/.test(w) || !itens.some(function (it) { return ehPerfume(it) && it.t.some(function (x) { return x.indexOf(w) === 0; }); }))) w = c;
+}
+var a=atributo(w);
+if (a) atr.push(a); else if (geral(w)) { if (!/^origina/.test(w)) g = 1; } else if (!opcional(w)) ws.push(w);
+});
+if (!atr.length && !g) return null;
+/* as palavras são o nome de um produto ("victoria secret bare vanilla", "rayhaan aquatica"): segue a busca normal */
+var nm=ts.filter(function (w) { return !opcional(w) && !geral(w); });
+if (ws.length && atr.length && itens.some(function (it) { return nm.every(function (w) { return nota(w, sk(w), it, 0, 1) >= 9; }); })) return null;
+var B=baseFiltros();
+if (atr.length && !B) { pedirBase(); if (pediuBase !== 2) { var esp=[]; esp.carregando = true; return esp; } return null; }
+fama();
+var perf=itens.filter(function (it) { return ehPerfume(it) && it.vivo; }), ult2 = ult && ws.length && ws[ws.length - 1] === ts[ts.length - 1];
+ws.forEach(function (w, i) {
+var s2=sk(w), u = ult2 && i === ws.length - 1 ? 2 : 0, ps = perf.filter(function (it) { return nota(w, s2, it, u, 1) >= 7; });
+if (!ps.length && w.length > 4) ps = perf.filter(function (it) { return nota(w, s2, it, 0) >= 5; });
+if (ps.length) perf = ps; else fora.push(w);
+});
+var res=[];
+perf.forEach(function (it) {
+var r=B && B['/' + it.x[1]], p = 0;
+for (var k=0; k < atr.length; k++) {
+var A=atr[k], f = String(r && r[A[1]] || ''), pos = -1;
+A[2].split('').forEach(function (c) { var j=f.indexOf(c); if (j > -1 && (pos < 0 || j < pos)) pos = j; });
+if (pos < 0) return;
+/* o que é "de verdade" vem antes do que também serve: feminino antes de unissex, noite antes de dia e noite, doce entre os 2 acordes principais */
+if (A[1] === 11 ? pos > 1 : A[1] === 14 ? f.length > 1 : f !== A[2].charAt(0)) p++;
+}
+res.push({ it: it, p: p });
+});
+if (!res.length) return null;
+res.sort(function (a, b) { return a.p - b.p || porFama(a.it, b.it); });
+var out=variados(res.map(function (r) { return r.it; }), AMPLA);
+out.fama = out.length > 1 ? 1 : 0;
+if (fora.length) out.parcial = fora;
+return out;
+}
+/* nada parecido na loja ("tom ford", "kilian"): diz que não achou e mostra os mais famosos (continua indo para o relatório) */
+function nadaFamosos(q) {
+var n=norm(q), out = [];
+if (n.length < 3 || /^\d+$/.test(n) || NAO_PROD.test(n)) return out;
+fama();
+var L=itens.filter(function (it) { return it.vivo && (CTX.rel ? it.tp === 'rel' : CTX.corpo ? it.tp === 'corpo' : CTX.pele ? it.tp === 'pele' : ehPerfume(it)); });
+out = variados(L.sort(porFama), 4);
+out.nada = 1;
+return out;
+}
 function buscar(q) {
+var r=buscar0(q);
+if (r.length || r.faixa || r.carregando || !itens || soDecant(q)) return r;
+return nadaFamosos(q);
+}
+function buscar0(q) {
 if (soDecant(q)) return decantsTop();
 var fx=itens && faixa(q);
 if (fx) return porPreco(fx);
-var ts=termos(q), obrig = ts.filter(function (w) { return !opcional(w); });
+var ts=termos(q), obrig = ts.filter(function (w) { return !opcional(w) && !geral(w); });
 if (!obrig.length) obrig = ts;
 if (!obrig.length || !itens) return [];
 var querSec=/creme|hidrat|body|splash|kit|locao/.test(norm(q));
 ctxDe(q);
 var fam=famosoRel(q);
 if (fam) return fam;
+var am=ampla(q);
+if (am) return am;
+fama();
 var n=obrig.length, ult = !/\s$/.test(q);
 function u(k) { return k === n - 1 && ult ? (n > 1 ? 2 : 1) : 0; }
 function lista(res, nk) {
-res.sort(function (a, b) { return b.v - a.v; });
-var piso=res.length ? res[0].v - 4 * nk : 0;
-return res.filter(function (r) { return r.v >= piso; }).slice(0, MAX).map(function (r) { return r.it; });
+/* 25/12/2026: empate = nome exato, depois o mais famoso (antes: o nome mais curto) */
+res.forEach(function (r) { r.e = exato(r.it, obrig) ? 1 : 0; });
+/* digitou a concentração ("bleu de chanel parfum")? a exata vem antes da mais famosa */
+var con=/\b(parfum|toilette|cologne|extrait|edp|edt)\b/.test(norm(q));
+res.sort(function (a, b) { return b.s - a.s || b.e - a.e || (con ? a.it.nome.length - b.it.nome.length : 0) || porFama(a.it, b.it); });
+var piso=res.length ? res[0].s - 4 * nk : 0;
+res = res.filter(function (r) { return r.s >= piso; });
+var am=res.length >= AMPLA && !res[0].e && res[AMPLA - 1].s === res[0].s;
+var o=am ? variados(res.filter(function (r) { return r.s === res[0].s; }).map(function (r) { return r.it; }), AMPLA) : res.slice(0, MAX).map(function (r) { return r.it; });
+if (am) o.fama = 1;
+return o;
 }
 var res=[];
 itens.forEach(function (it) {
@@ -530,7 +646,7 @@ if (!v) return;
 soma += v;
 }
 if (it.sec && !querSec) soma -= 3;
-res.push({ it: it, v: soma - it.nome.length / 60 });
+res.push({ it: it, s: soma });
 });
 if (res.length || n < 2 || n > 6) return lista(res, n);
 /* 01/12/2026: busca parcial. Nada tem TODAS as palavras (ex.: "club de nuit milestone", "polo 67", "lacoste rose"):
@@ -559,7 +675,7 @@ if (v < 7 || (v === 7 && !(u(k2) && w2.length > 3 && it.t.some(function (x) { re
 soma += v;
 }
 if (it.sec && !querSec) soma -= 3;
-r.push({ it: it, v: soma - it.nome.length / 60 });
+r.push({ it: it, s: soma });
 });
 if (r.length) melhor = { pts: pts, r: lista(r, ks.length), fora: fora };
 }
@@ -591,7 +707,7 @@ try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, 1); } cat
 try { fetch(ROBO.replace('produtos', 'registro') + '&t=' + t + '&q=' + encodeURIComponent(n), { mode: 'no-cors', keepalive: true }); } catch (e) {}
 }
 /* busca parcial também é anotada: o relatório semanal continua vendo o que a loja não tem (ex.: "milestone") */
-function semNada(q) { if (!itens) return false; var r=buscar(q); return !!r.parcial || !!r.semExato || (!r.length && !r.carregando && (!!r.faixa || !buscarCats(q).length)); }
+function semNada(q) { if (!itens) return false; var r=buscar(q); return !!r.parcial || !!r.semExato || (!!r.nada && !buscarCats(q).length) || (!r.length && !r.carregando && (!!r.faixa || !buscarCats(q).length)); }
 var cats=null;
 function categorias() {
 if (cats) return cats;
@@ -747,20 +863,24 @@ return mostrarPreco(q, ps);
 }
 lst = null;
 var cs=buscarCats(q), h = '';
-if ((!ps.length && !cs.length) || ps.parcial || ps.famoso) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
+var nada=(!ps.length || ps.nada) && !cs.length && !ps.carregando;
+if (nada || ps.parcial || ps.famoso) nota2s = setTimeout(function () { anotar(q, 's'); }, 2000);
 if (cs.length) h += '<div class="lbC">' + cs.map(function (c) { return '<a href="' + c.h + '">' + esc(c.nome) + '</a>'; }).join('') + '</div>';
 if (ps.famoso) h += '<div class="lbHd" style="padding:10px 14px 2px;font:400 12.5px/1.35 Jost,Arial,sans-serif;color:#8F6E2E">' + esc(ps.famoso) + '</div>';
 if (ps.parcial && ps.length && !ps.digitando) h +='<div class="lbHd" style="padding:10px 14px 2px;font:400 12.5px/1.35 Jost,Arial,sans-serif;color:#8a8178">Não achamos “' + esc(ps.parcial.join(' ')) + '”. Veja os mais próximos:</div>';
 var dec=soDecant(q) && ps.length;
+if (ps.nada) h += '<div class="lbHd" style="padding:10px 14px 2px;font:400 12.5px/1.35 Jost,Arial,sans-serif;color:#8a8178">' + (cs.length ? '' : 'Não achamos “' + esc(q.trim()) + '”. ') + 'Veja os mais famosos da loja:</div>';
+if (ps.fama && !ps.parcial) h += '<div class="lbHd" style="padding:9px 12px 3px;font:600 10.5px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8F6E2E">Mais famosos</div>';
 if (dec) h += '<div class="lbHd" style="padding:9px 12px 3px;font:600 10.5px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8F6E2E">Decants mais vendidos</div>';
 h += ps.map(function (it) {
 var x=it.x, preco = x[3] ? (x[5] ? '<s>R$ ' + x[5] + '</s>' : '') + (x[4] ? 'a partir de ' : '') + '<b>R$ ' + x[3] + '</b>' : '';
 return '<a role="option" href="/' + esc(x[1]) + '"><img src="' + esc(foto(x)) + '" alt="" loading="lazy"><span><span class="lbN">' + esc(it.nome) +
 '</span><span class="lbR">' + esc(it.rot) + (it.rot && preco ? ' · ' : '') + preco + '</span></span></a>';
 }).join('');
-if (!ps.length && !cs.length) h += '<div class="lbV">Nenhuma sugestão para “' + esc(q.trim()) + '”.</div>';
+if (ps.carregando) h += '<div class="lbV">Procurando…</div>';
+else if (!ps.length && !cs.length) h += '<div class="lbV">Nenhuma sugestão para “' + esc(q.trim()) + '”.</div>';
 /* 01/12/2026: o que a loja não tem vira conversa no WhatsApp (1 toque, mensagem pronta com o que a pessoa buscou) */
-if ((!ps.length && !cs.length) || (ps.parcial && !ps.digitando) || ps.famoso) h += '<a class="lbT" href="https://wa.me/5524981226521?text=' +
+if (nada || (ps.parcial && !ps.digitando) || ps.famoso) h += '<a class="lbT" href="https://wa.me/5524981226521?text=' +
 encodeURIComponent('Olá! Procurei "' + q.trim() + '" no site da @LOJABIT e não achei. Vocês têm ou conseguem encomendar?') +
 '" target="_blank" rel="noopener" style="color:#1f7a4d">Não achou? Pergunte no WhatsApp</a>';
 h += dec ? '<a class="lbT" href="/decants">Ver todos os decants</a>' : '<a class="lbT" href="#" data-todos="1">Ver todos os resultados para “' + esc(q.trim()) + '”</a>';
@@ -931,6 +1051,27 @@ anotar(q0, 'r');
 });
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', famPag); else famPag();
+/* 25/12/2026: Enter numa busca ampla ("lattafa", "perfume masculino", "noite") ou sem resultado: faixa com os mais famosos no alto */
+var ampPag=function () {
+var q1='';
+try { q1 = decodeURIComponent(pq.replace(/\+/g, ' ')).trim(); } catch (e) { return; }
+Promise.resolve(carregar()).then(function () {
+var t1=Date.now();
+(function tenta() {
+if (!itens || document.getElementById('lbFamPg')) return;
+var r=buscar(q1), alvo = document.querySelector('#corpo .conteudo') || document.getElementById('corpo');
+if ((r.carregando || (/\blbmob\b/.test(document.documentElement.className) && !document.getElementById('lbxBusR'))) && Date.now() - t1 < 6000) { setTimeout(tenta, 300); return; }
+if (!alvo || r.length < 2 || r.famoso || !(r.fama || r.nada)) return;
+var b=document.createElement('section'); b.id = 'lbFamPg';
+b.style.cssText = 'margin:0 0 18px;padding:14px 0 14px 14px;border:1px solid rgba(64,58,52,.14);border-radius:14px;background:#fff;overflow:hidden';
+b.innerHTML = '<p style="margin:0 0 10px;font:600 11px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8F6E2E">' + (r.nada ? 'Os mais famosos da loja' : 'Mais famosos') + '</p><div style="display:flex;gap:12px;overflow-x:auto;padding:0 14px 4px 0;-webkit-overflow-scrolling:touch">' +
+r.map(function (it) { return '<a href="/' + esc(it.x[1]) + '" style="flex:0 0 132px;display:flex;flex-direction:column;gap:5px;text-decoration:none;color:#141414"><img src="' + esc(foto(it.x).replace('/120x120/', '/300x300/')) + '" alt="" loading="lazy" style="width:132px;height:132px;object-fit:contain;background:#F4F1EB;border-radius:10px"><span style="font:500 12.5px/1.3 Jost,Arial,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(it.nome) + '</span><span style="font:400 12px/1.2 Jost,Arial,sans-serif;color:#8a8178">' + (it.x[4] ? 'a partir de ' : '') + '<b style="font-weight:600;color:#141414">R$ ' + esc(it.x[3]) + '</b></span></a>'; }).join('') + '</div>';
+var tit=document.getElementById('lbxBusR');
+if (tit && tit.parentNode) tit.parentNode.insertBefore(b, tit.nextSibling); else alvo.insertBefore(b, alvo.firstChild);
+})();
+});
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ampPag); else ampPag();
 var semRes=function () { try { if (!document.querySelector('.listagem-item')) anotar(decodeURIComponent(pq.replace(/\+/g, ' ')), 'r'); } catch (e) {} };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', semRes); else semRes();
 }
