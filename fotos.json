@@ -3012,6 +3012,36 @@
    "origem": "pc"
   }
  },
+ "9CJSAZ5KZ": {
+  "decant-10": {
+   "arq": "img/9CJSAZ5KZ/decant-10ml.jpg",
+   "etq": "ALPINE HOMME SPORT",
+   "h": "3c293fd317",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-30": {
+   "arq": "img/9CJSAZ5KZ/decant-30ml.jpg",
+   "etq": "ALPINE HOMME SPORT",
+   "h": "d9de1eeb0a",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-5": {
+   "arq": "img/9CJSAZ5KZ/decant-5ml.jpg",
+   "etq": "ALPINE HOMME SPORT",
+   "h": "4643fe1f63",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "frasco-100": {
+   "arq": "img/9CJSAZ5KZ/frasco-100ml.jpg",
+   "etq": "ALPINE HOMME SPORT",
+   "h": "9e0868249c",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  }
+ },
  "9DXRLQGDZ": {
   "decant-10": {
    "arq": "img/9DXRLQGDZ/decant-10ml.jpg",
@@ -10147,6 +10177,36 @@
    "origem": "pc"
   }
  },
+ "LATTAFA-MUSAMAM-BLACK-INTENSE": {
+  "decant-10": {
+   "arq": "img/LATTAFA-MUSAMAM-BLACK-INTENSE/decant-10ml.jpg",
+   "etq": "MUSAMAM BLACK INTENSE EDP – PERFUME DA COBRA",
+   "h": "3af2f5cd9f",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-30": {
+   "arq": "img/LATTAFA-MUSAMAM-BLACK-INTENSE/decant-30ml.jpg",
+   "etq": "MUSAMAM BLACK INTENSE EDP – PERFUME DA COBRA",
+   "h": "57815b8d62",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-5": {
+   "arq": "img/LATTAFA-MUSAMAM-BLACK-INTENSE/decant-5ml.jpg",
+   "etq": "MUSAMAM BLACK INTENSE EDP – PERFUME DA COBRA",
+   "h": "4850ff849e",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "frasco-100": {
+   "arq": "img/LATTAFA-MUSAMAM-BLACK-INTENSE/frasco-100ml.jpg",
+   "etq": "MUSAMAM BLACK INTENSE EDP – PERFUME DA COBRA",
+   "h": "217562bebc",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  }
+ },
  "LC2FYRR9G": {
   "decant-10": {
    "arq": "img/LC2FYRR9G/decant-10ml.jpg",
@@ -10630,6 +10690,36 @@
    "foto": "perfume-arabe-maison-alhambra-velvet-pink-secret-chic-decant-5ml.jpg",
    "h": "bfd894dda2",
    "origem": "pc"
+  }
+ },
+ "MAISONALHAMBRA-JORGE-AQUA": {
+  "decant-10": {
+   "arq": "img/MAISONALHAMBRA-JORGE-AQUA/decant-10ml.jpg",
+   "etq": "JORGE DI PROFUMO AQUA",
+   "h": "3250775fa6",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-30": {
+   "arq": "img/MAISONALHAMBRA-JORGE-AQUA/decant-30ml.jpg",
+   "etq": "JORGE DI PROFUMO AQUA",
+   "h": "1d349c3f5e",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-5": {
+   "arq": "img/MAISONALHAMBRA-JORGE-AQUA/decant-5ml.jpg",
+   "etq": "JORGE DI PROFUMO AQUA",
+   "h": "dd3d49ce0d",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "frasco-100": {
+   "arq": "img/MAISONALHAMBRA-JORGE-AQUA/frasco-100ml.jpg",
+   "etq": "JORGE DI PROFUMO AQUA",
+   "h": "ff38bcc9d9",
+   "origem": "gerada",
+   "quando": "2026-12-26"
   }
  },
  "MAISONASRAR-BELGRAVIA": {
@@ -12720,6 +12810,66 @@
    "quando": "2026-12-11"
   }
  },
+ "RAYHAAN-NAVA-SOL": {
+  "decant-10": {
+   "arq": "img/RAYHAAN-NAVA-SOL/decant-10ml.jpg",
+   "etq": "NAVA SOL",
+   "h": "89bd4516bd",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-30": {
+   "arq": "img/RAYHAAN-NAVA-SOL/decant-30ml.jpg",
+   "etq": "NAVA SOL",
+   "h": "30de3347c8",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-5": {
+   "arq": "img/RAYHAAN-NAVA-SOL/decant-5ml.jpg",
+   "etq": "NAVA SOL",
+   "h": "ff7e8be826",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "frasco-100": {
+   "arq": "img/RAYHAAN-NAVA-SOL/frasco-100ml.jpg",
+   "etq": "NAVA SOL",
+   "h": "c1eb3c0ca8",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  }
+ },
+ "RAYHAAN-OBSIDIAN": {
+  "decant-10": {
+   "arq": "img/RAYHAAN-OBSIDIAN/decant-10ml.jpg",
+   "etq": "OBSIDIAN",
+   "h": "8f5a9215f2",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-30": {
+   "arq": "img/RAYHAAN-OBSIDIAN/decant-30ml.jpg",
+   "etq": "OBSIDIAN",
+   "h": "a949d861d8",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-5": {
+   "arq": "img/RAYHAAN-OBSIDIAN/decant-5ml.jpg",
+   "etq": "OBSIDIAN",
+   "h": "fa919c549a",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "frasco-100": {
+   "arq": "img/RAYHAAN-OBSIDIAN/frasco-100ml.jpg",
+   "etq": "OBSIDIAN",
+   "h": "95071f7ddf",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  }
+ },
  "RBUUMVNLH": {
   "decant-10": {
    "arq": "img/RBUUMVNLH/decant-10ml.jpg",
@@ -12986,6 +13136,66 @@
    "h": "3650bf8199",
    "origem": "gerada",
    "quando": "2026-12-12"
+  }
+ },
+ "RIIFFS-SEASONS-RISE": {
+  "decant-10": {
+   "arq": "img/RIIFFS-SEASONS-RISE/decant-10ml.jpg",
+   "etq": "SEASONS RISE",
+   "h": "6d13fa9274",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-30": {
+   "arq": "img/RIIFFS-SEASONS-RISE/decant-30ml.jpg",
+   "etq": "SEASONS RISE",
+   "h": "9e37e428d7",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-5": {
+   "arq": "img/RIIFFS-SEASONS-RISE/decant-5ml.jpg",
+   "etq": "SEASONS RISE",
+   "h": "a061b03d2e",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "frasco-100": {
+   "arq": "img/RIIFFS-SEASONS-RISE/frasco-100ml.jpg",
+   "etq": "SEASONS RISE",
+   "h": "e903cac13c",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  }
+ },
+ "RIIFFS-TAIF": {
+  "decant-10": {
+   "arq": "img/RIIFFS-TAIF/decant-10ml.jpg",
+   "etq": "TAIF",
+   "h": "5ae4c120ab",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-30": {
+   "arq": "img/RIIFFS-TAIF/decant-30ml.jpg",
+   "etq": "TAIF",
+   "h": "a1943ecc93",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "decant-5": {
+   "arq": "img/RIIFFS-TAIF/decant-5ml.jpg",
+   "etq": "TAIF",
+   "h": "6457831c92",
+   "origem": "gerada",
+   "quando": "2026-12-26"
+  },
+  "frasco-100": {
+   "arq": "img/RIIFFS-TAIF/frasco-100ml.jpg",
+   "etq": "TAIF",
+   "h": "6409c7a986",
+   "origem": "gerada",
+   "quando": "2026-12-26"
   }
  },
  "RIIFFS-ZENITH": {

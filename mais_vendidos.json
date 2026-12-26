@@ -1,6 +1,6 @@
 {
  "fonte": "ordem \"mais vendidos\" das páginas de categoria do site (o site não informa o período)",
- "lido_em": "2026-12-25",
+ "lido_em": "2026-12-26",
  "paginas": {
   "grife": "https://www.lojabit.com/perfumes-importados",
   "arabe": "https://www.lojabit.com/perfumes-arabes",
@@ -174,6 +174,13 @@
     "pagina": "/perfume-arabe-asad-elixir-100ml-lattafa-eau-de-parfum"
    },
    {
+    "posicao": 5,
+    "perfume": "Rayhaan Cedrus Blanc Eau de Parfum",
+    "genero": "masculino",
+    "grupo": "GYHYSEMHL",
+    "pagina": "/perfume-arabe-cedrus-blanc-rayhaan-eau-de-parfum"
+   },
+   {
     "posicao": 7,
     "perfume": "Maison Alhambra Jean Lowe Fantasme Eau de Parfum",
     "genero": "masculino",
@@ -214,13 +221,6 @@
     "genero": "masculino",
     "grupo": "PHASJ243Q",
     "pagina": "/perfume-arabe-pacific-pour-homme-aura-rayhaan-eau-de-parfum"
-   },
-   {
-    "posicao": 17,
-    "perfume": "Lattafa Opulent Dubai Eau de Parfum",
-    "genero": "masculino",
-    "grupo": "Q7FAEAA8D",
-    "pagina": "/perfume-arabe-opulent-dubai-100ml-lattafa-eau-de-parfum"
    }
   ],
   "maisvendido-arabe-feminino": [
@@ -230,13 +230,6 @@
     "genero": "feminino",
     "grupo": "4TT3X46J2",
     "pagina": "/perfume-arabe-club-de-nuit-woman-armaf-eau-de-parfum"
-   },
-   {
-    "posicao": 5,
-    "perfume": "Rayhaan Cedrus Blanc Eau de Parfum",
-    "genero": "feminino",
-    "grupo": "GYHYSEMHL",
-    "pagina": "/perfume-arabe-cedrus-blanc-rayhaan-eau-de-parfum"
    },
    {
     "posicao": 8,
@@ -293,6 +286,13 @@
     "genero": "feminino",
     "grupo": "PFS2X4VBR",
     "pagina": "/perfume-arabe-club-de-nuit-woman-armaf-extrait-de-parfum"
+   },
+   {
+    "posicao": 46,
+    "perfume": "Armaf Infinity Gold Eau de Parfum",
+    "genero": "feminino",
+    "grupo": "V8BYNPJAR",
+    "pagina": "/perfume-arabe-infinity-armaf-eau-de-parfum"
    }
   ],
   "maisvendido-nicho": [
@@ -747,6 +747,12 @@
    "/perfume-arabes-como-moiselle-100ml-eau-de-parfum-maison-alhambra",
    "/perfume-arabes-fakhar-100ml-eau-de-parfum-lattafa",
    "/perfume-arabe-salvo-eau-de-parfum-100ml-maison-alhambra",
+   "/perfume-arabe-lattafa-musamam-black-intense-edp-perfume-da-cobra",
+   "/perfume-arabe-riiffs-seasons-rise-eau-de-parfum",
+   "/perfume-arabe-riiffs-taif-extrait-de-parfum",
+   "/perfume-arabe-maison-alhambra-jorge-di-profumo-aqua-eau-de-parfum",
+   "/perfume-arabe-rayhaan-obsidian-eau-de-parfum",
+   "/perfume-arabe-rayhaan-nava-sol-eau-de-parfum",
    "/perfume-arabe-maison-asrar-belgravia-eau-de-parfum",
    "/perfume-arabe-arabiyat-prestige-al-noor-eau-de-parfum",
    "/perfume-arabe-orientica-royal-collection-noble-eau-de-parfum",
@@ -893,13 +899,7 @@
    "/perfume-arabe-galactic-men-elixir-100ml-maison-alhambra-eau-de-parfum",
    "/perfume-arabe-la-vivacite-100ml-maison-alhambra-eau-de-parfum",
    "/perfume-arabe-aether-extrait-100ml-french-avenue-extrait-de-parfum",
-   "/perfume-arabe-dania-exclusive-80ml-orientica-extrait-de-parfum",
-   "/perfume-arabe-la-vivacite-intensa-100ml-maison-alhambra-eau-de-parfum",
-   "/perfume-arabe-jorge-di-profumo-100ml-maison-alhambra-eau-de-parfum",
-   "/perfume-arabe-galactic-men-intense-100ml-maison-alhambra-eau-de-parfum",
-   "/perfume-arabe-eclaire-pistache-100ml-lattafa-eau-de-parfum",
-   "/perfume-arabe-eclaire-banoffi-100ml-lattafa-eau-de-parfum",
-   "/perfume-arabe-al-haramain-amber-oud-aqua-dubai"
+   "/perfume-arabe-dania-exclusive-80ml-orientica-extrait-de-parfum"
   ],
   "nicho": [
    "/perfume-vibrato-100ml-sospiro-eau-de-parfum",

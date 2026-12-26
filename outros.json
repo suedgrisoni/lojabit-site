@@ -989,7 +989,7 @@
    "categoria": "kit",
    "tipos_do_site": [
     "Kits de Perfumes",
-    "Kits de Perfumes > Dolce & Gabbana"
+    "Perfumes Importados"
    ],
    "preco": 589.9,
    "estoque": "in stock",
@@ -1019,7 +1019,7 @@
    "categoria": "kit",
    "tipos_do_site": [
     "Kits de Perfumes",
-    "Kits de Perfumes > Lattafa"
+    "Perfumes Árabes"
    ],
    "preco": 339.9,
    "estoque": "in stock",
@@ -1049,7 +1049,7 @@
    "categoria": "kit",
    "tipos_do_site": [
     "Kits de Perfumes",
-    "Perfumes Árabes > Lattafa Pride"
+    "Perfumes Árabes"
    ],
    "preco": 319.9,
    "estoque": "in stock",
@@ -1064,7 +1064,7 @@
    "categoria": "kit",
    "tipos_do_site": [
     "Kits de Perfumes",
-    "Perfumes Árabes > Lattafa Pride"
+    "Perfumes Árabes"
    ],
    "preco": 319.9,
    "estoque": "in stock",
@@ -1079,7 +1079,7 @@
    "categoria": "kit",
    "tipos_do_site": [
     "Kits de Perfumes",
-    "Perfumes Árabes > Lattafa Pride"
+    "Perfumes Árabes"
    ],
    "preco": 319.9,
    "estoque": "in stock",
@@ -1094,7 +1094,7 @@
    "categoria": "kit",
    "tipos_do_site": [
     "Kits de Perfumes",
-    "Perfumes Árabes > Lattafa Pride"
+    "Perfumes Árabes"
    ],
    "preco": 319.9,
    "estoque": "in stock",
@@ -1109,7 +1109,7 @@
    "categoria": "kit",
    "tipos_do_site": [
     "Kits de Perfumes",
-    "Encontre seu Perfume > Presentes de Natal"
+    "Perfumes Árabes > Orientica"
    ],
    "preco": 419.9,
    "estoque": "in stock",
@@ -1494,6 +1494,36 @@
    "no_feed_antigo": true
   },
   {
+   "id": "MEDICUBE-VITAC-CAPSULE-55G-loja",
+   "titulo": "Medicube Deep Vita C Capsule Cream 55g - Creme Facial Coreano em Cápsulas com Vitamina C",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 299.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/406148407/creme-coreano-medicube-deep-vita-c-capsule-cream-025efa9f-v73v31flkz.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-HYALURONIC-CAPSULE-55G-loja",
+   "titulo": "Medicube Hyaluronic Moisturizing Capsule Cream 55g - Creme Facial Coreano em Cápsulas com Ácido Hialurônico",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 289.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/406148408/creme-coreano-medicube-hyaluronic-moisturizing-capsule-cream-aa1dde9b-i0n8bdnpef.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
    "id": "MEDICUBE-KOJIC-GEL-MASK-4UN-loja",
    "titulo": "Medicube Kojic Acid Turmeric Brightening Gel Mask 4 Unidades - Máscara Facial Coreana em Gel com Ácido Kójico",
    "categoria": "skincare",
@@ -1569,6 +1599,21 @@
    "no_feed_antigo": true
   },
   {
+   "id": "MEDICUBE-RETINOL-NMN-SERUM-30ML-loja",
+   "titulo": "Medicube Retinol NMN Boosting Serum 30ml - Sérum Facial Coreano com Retinol e NMN",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 279.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/406148406/serum-coreano-medicube-retinol-nmn-boosting-serum-b9661b72-ivulnc7v7j.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
    "id": "MEDICUBE-TXA-CAPSULE-55G-loja",
    "titulo": "Medicube TXA Niacinamide Capsule Cream 55g - Creme Facial Coreano em Cápsulas com TXA e Niacinamida",
    "categoria": "skincare",
@@ -1594,6 +1639,21 @@
    "preco": 269.9,
    "estoque": "in stock",
    "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/405672248/tonico-em-disco-coreano-medicube-pdrn-pink-collagen-toner-pad-3dd3ad23-gyqoargs88.jpg",
+   "grupo_do_site": "",
+   "tamanho_do_site": "",
+   "no_feed_antigo": true
+  },
+  {
+   "id": "MEDICUBE-ZERO-PORE-PAD-70-loja",
+   "titulo": "Medicube Zero Pore Pad 2.0 70 Unidades - Tônico em Disco Coreano para Poros e Cravos",
+   "categoria": "skincare",
+   "tipos_do_site": [
+    "Hidratantes",
+    "Hidratantes > Skincare Coreano"
+   ],
+   "preco": 279.9,
+   "estoque": "in stock",
+   "foto": "https://cdn.awsli.com.br/800x800/278/278816/produto/406148409/tonico-em-disco-coreano-medicube-zero-pore-pad-2-0-5d10b9a5-fgddafd22o.jpg",
    "grupo_do_site": "",
    "tamanho_do_site": "",
    "no_feed_antigo": true
