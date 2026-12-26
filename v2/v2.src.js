@@ -249,6 +249,22 @@
     carregaCon(function () { if (window.__lbCon.pegadaPagina) window.__lbCon.pegadaPagina(box, { id: id, nome: nome, t: t }); });
   }
 
+  /* ---------- BARRA DO CELULAR NA PÁGINA ESGOTADA (26/12/2026): quem chega do Google pela primeira vez ainda carrega o código do painel,
+     que mostrava "a partir de R$ 0,00 / Escolher". Aqui a barra vira "Esgotou por enquanto / Ver" já na primeira visita. ---------- */
+  function barraEsgotada() {
+    var p = d.getElementById('lbxComprar'), mt = d.querySelector('meta[name="twitter:data2"]');
+    if (!p || p.getAttribute('data-esg') || !mt || !/indispon/i.test(mt.getAttribute('content') || '')) return;
+    p.setAttribute('data-esg', '1'); p.innerHTML = p.innerHTML;   // elementos novos: o código antigo da barra deixa de mandar nela
+    var h = d.querySelector('#corpo .principal h1.nome-produto'), s = p.querySelector('small'), b = p.querySelector('b'), f = p.querySelector('button');
+    if (!s || !b || !f) return;
+    s.textContent = 'Esgotou por enquanto'; b.textContent = h && /^\s*Perfume/i.test(h.textContent || '') ? 'Parecidos à venda' : 'Avise-me quando chegar';
+    f.textContent = 'Ver'; f.className = '';
+    f.addEventListener('click', function () {
+      var z = d.getElementById('lbpg'); if (!z || z.hidden) z = [].filter.call(d.querySelectorAll('.avise-me'), function (x) { return x.offsetParent !== null; })[0];
+      if (z) window.scrollTo({ top: Math.max(0, z.getBoundingClientRect().top + window.pageYOffset - 130), behavior: 'smooth' });
+    });
+  }
+
   /* ---------- CONCIERGE NA SACOLA (06/12/2026): presente da casa, o que combina e dúvida antes de fechar ---------- */
   function sacola() {
     if (sacola.ja || !/^\/carrinho/.test(location.pathname)) return;
@@ -424,6 +440,6 @@
   }
   window.addEventListener('hashchange', function () { conciergeHash.ja = 0; conciergeHash(); });
 
-  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { kitsHome(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { kitProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { sacola(); } catch (e) {} try { conciergeHash(); } catch (e) {} try { camBusca(); } catch (e) {} }
+  function tudo() { try { buscaParecidos(); } catch (e) {} try { conciergeInicio(); } catch (e) {} try { kitsHome(); } catch (e) {} try { conciergeProduto(); } catch (e) {} try { kitProduto(); } catch (e) {} try { esgotado(); } catch (e) {} try { barraEsgotada(); } catch (e) {} try { sacola(); } catch (e) {} try { conciergeHash(); } catch (e) {} try { camBusca(); } catch (e) {} }
   pronto(function () { tudo(); setTimeout(tudo, 800); setTimeout(tudo, 2500); setTimeout(tudo, 6000); });
 })();
