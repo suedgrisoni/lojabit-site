@@ -84,7 +84,6 @@ def seo(x):
     T = N
     if x['k'] == 'relogio':
         T = 'Relógio %s %s' % (x['m'], x['n']) + (' ' + x['ref'] if x['ref'] and x['ref'] not in x['n'] else '')
-        T += ' - @LOJABIT' if len(T) <= 49 else ''
     if len(T) > 65: T = T[:65].rsplit(' ', 1)[0]
     D = '%s original: %s. Veja a ficha completa, para que ele serve e modelos parecidos na @LOJABIT.' if x['k'] == 'relogio' else '%s original: %s. Veja notas, como usar e opções parecidas na @LOJABIT.'
     return T, D % (('%s %s' % (x['m'], x['n'])) if x['k'] == 'relogio' else N, x['_h'])

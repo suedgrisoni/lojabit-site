@@ -43,7 +43,8 @@ PAIS = {'Abdul Samad Al Qurashi': 'Arábia Saudita', 'Al Wataniah': 'Emirados Á
         'Mugler': 'França', 'Diesel': 'Itália', 'Givenchy': 'França', 'Tom Ford': 'Estados Unidos', 'Marc Jacobs': 'Estados Unidos', 'Azzaro': 'França', 'Calvin Klein': 'Estados Unidos', 'Cacharel': 'França', 'Dolce & Gabbana': 'Itália',
         'Davidoff': 'Suíça', 'Guy Laroche': 'França', 'Paloma Picasso': 'França', 'Creed': 'França', 'Montale': 'França', 'Lattafa': 'Emirados Árabes Unidos', 'Parfums de Marly': 'França', 'Louis Vuitton': 'França', 'Acqua di Parma': 'Itália',
         'Narciso Rodriguez': 'Estados Unidos', 'Xerjoff': 'Itália', 'Armaf': 'Emirados Árabes Unidos', 'Burberry': 'Reino Unido', 'Lacoste': 'França', 'Ralph Lauren': 'Estados Unidos', 'Scuderia Ferrari': 'Itália', 'Antonio Banderas': 'Espanha',
-        'Elizabeth Arden': 'Estados Unidos', 'Issey Miyake': 'Japão', 'Lolita Lempicka': 'França', 'Cartier': 'França', 'Moschino': 'Itália', 'Joop!': 'Alemanha', 'Ted Lapidus': 'França', 'Marina de Bourbon': 'França', 'Mercedes-Benz': 'Alemanha'}
+        'Elizabeth Arden': 'Estados Unidos', 'Issey Miyake': 'Japão', 'Lolita Lempicka': 'França', 'Cartier': 'França', 'Moschino': 'Itália', 'Joop!': 'Alemanha', 'Ted Lapidus': 'França', 'Marina de Bourbon': 'França', 'Mercedes-Benz': 'Alemanha', 'Café Parfums': 'França', 'New Brand': '', 'Gilles Cantuel': 'França', 'Paris Elysees': 'França', 'Carrera': '', 'Naf Naf': 'França', 'Victorinox': 'Suíça', 'Ulric de Varens': 'França',
+        'Forum': 'Brasil', 'Benetton': 'Itália', 'Cooper Labs': 'Estados Unidos', "Mont'Anne": '', 'YZY Perfume': '', 'Linn Young': 'Países Baixos', 'Al Haramain': 'Emirados Árabes Unidos', 'Afnan': 'Emirados Árabes Unidos'}
 SLUG = {'Paco Rabanne': 'paco-rabanne', 'Carolina Herrera': 'carolina-herrera', 'Yves Saint Laurent': 'yves-saint-laurent', 'Dior': 'dior', 'Jean Paul Gaultier': 'jean-paul-gaultier', 'Tommy Hilfiger': 'tommy-hilfiger', 'Prada': 'prada',
         'Hugo Boss': 'hugo-boss', 'Giorgio Armani': 'giorgio-armani', 'Montblanc': 'montblanc', 'Chanel': 'chanel', 'Versace': 'versace', 'Lancôme': 'lancome', 'Kenzo': 'kenzo', 'Givenchy': 'givenchy', 'Azzaro': 'azzaro',
         'Calvin Klein': 'calvin-klein', 'Dolce & Gabbana': 'dolce-gabbana', 'Creed': 'creed', 'Montale': 'montale-paris', 'Lattafa': 'lattafa', 'Parfums de Marly': 'parfums-de-marly-pdm', 'Acqua di Parma': 'acqua-di-parma', 'Xerjoff': 'xerjoff', 'Armaf': 'armaf'}
@@ -86,7 +87,7 @@ def tam(x):
 
 
 def conc(x): return x['c'].replace(' Intense', '') if re.search('Intense|Le Parfum', x['n']) else x['c']
-def nome(x): return re.sub(r'\s+', ' ', 'Perfume %s %s %s' % (tipo(x), junto(x['m'], x['n']), conc(x)))
+def nome(x): return re.sub(r'\s+', ' ', 'Perfume %s %s %s' % (tipo(x), junto(x['m'], x['n']), conc(x))).replace('Eau de Toilette Eau de Toilette', 'Eau de Toilette').replace('Eau de Parfum Eau de Parfum', 'Eau de Parfum')
 
 
 _PAR = None
@@ -130,14 +131,14 @@ def liga(t, x):
             ant, dep = t[:m.start()], t[m.end():]
             colada = ant.endswith(E(marca) + ' ')
             if not colada and re.search(r"[A-ZÀ-Ú][\w'’]*\s$", re.sub(r"(?:^|(?<=[.:;] ))(?:Os?|A|Entre|Na|Veja) $", '', ant[-30:])): continue
-            if re.match(r'\s+(?!Eau\b)[A-Z0-9]', dep): continue
+            if re.match(r'\s+(?!Eau\b)[A-Z0-9]', dep) or re.match('\\s*\0', dep): continue  # nome composto já ligado logo depois
             perto = colada or marca == x['m'] or re.match(r'[^.;]{0,12}?,? (?:da|do|também da) ' + re.escape(E(marca)), dep)
             if not perto and (n in GENERICOS or len(n) < 6): continue
             usados.add(u); t = ant + troca(re.match(r'[\s\S]*', '<a href="%s%s"><strong>%s</strong></a>' % (LOJA, u, E(n)))) + dep; break
     return re.sub('\0(\\d+)\0', lambda m: guarda[int(m.group(1))], t)
 
 
-GENERICOS = {'Black', 'Blue', 'Blue Jeans', 'Eden', 'Escape', 'Romance', 'London', 'Higher', 'Tommy', 'Candy', 'Daisy', 'Legend', 'Emblem', 'Chrome', 'Animale'}
+GENERICOS = {'Black', 'Blue', 'Blue Jeans', 'Eden', 'Escape', 'Romance', 'London', 'Higher', 'Tommy', 'Candy', 'Daisy', 'Legend', 'Emblem', 'Chrome', 'Animale', 'Mademoiselle', 'Live', 'Watani', 'Hola'}
 FEITOS = os.path.join(AQUI, 'refazer_feitos.json')
 
 
@@ -154,6 +155,15 @@ def base_guia(x):
     fa = [i for i, f in enumerate(GP.FAM) if f in {NOME_BASE.get(k, k) for k in x['fam']}]
     oc = [k for k in ({'d': ['dia'], 'n': ['noite'], 'v': ['dia', 'noite', 'versatil']}[x['hora']] + {'c': ['calor'], 'f': ['frio'], 'a': ['calor', 'frio']}[x['est']] + (['marcante'] if x['pro'] >= 4 else []) + (['longa'] if x['fix'] >= 4 else []))]
     return {'i': x['id'], 'n': x['n'], 'm': x['m'], 't': {'Árabe': 'A', 'de Nicho': 'N'}.get(tipo(x), 'I'), 'fa': fa, 'o': [i for i, o in enumerate(GP.OC) if o in oc], 's': [[5, 0, 1]] if x['ml'].endswith('+') else [], 'x': x['fix'], 'j': x['pro'], 'c': x['c']}
+
+
+def oleo(d):
+    """Perfume em óleo não tem borrifador: troca as frases de borrifada e tira as linhas de decant."""
+    for a, b in ((r'que melhora com uma borrifada na roupa', 'que melhora na pele hidratada'), (r'borrife no pescoço e na roupa para render mais', 'passe uma gota nos pulsos e no pescoço, sem esfregar'),
+                 (r'(<li>)[^<]*borrifada[^<]*Veja (<a [^>]*>)[^<]*(</a>)[^<]*</li>', r'\1É óleo: uma ou duas gotas já bastam, nos pulsos, no pescoço e atrás das orelhas. Veja \2onde passar perfume\3.</li>'), (r'use menos borrifadas', 'use só uma gota'),
+                 (r'\s*<li>(?:Decants feitos|Comprou o frasco lacrado)[^\n]*</li>', '')):
+        d = re.sub(a, b, d)
+    return d
 
 
 def monta(x):
@@ -195,14 +205,17 @@ def monta(x):
     try: d = GP.aplica(d, GP.bloco(x['id']))
     finally: GP.BASE.pop(x['id'], None)
     nd, b = RP.aplica(d)
-    return (nd if b else d).replace('\r\n', '\n'), bool(b)
+    d = nd if b else d
+    if x['c'].startswith('Óleo'): d = oleo(d)
+    return d.replace('\r\n', '\n'), bool(b)
 
 
 def seo(x):
     q = x['n'] if x['m'].split()[-1] in x['n'].split() else x['n'] + ' ' + x['m']
     t = '%s %s: cheiro, fixação e parecidos' % (q, SIGLA.get(conc(x), ''))
     t = re.sub(r'\s+', ' ', t).replace(' :', ':')
-    if len(t) + 11 <= 70: t += ' - @LOJABIT'
+    t = re.sub(r' Eau de (?:Toilette|Parfum)(?=.* ED[TP]:)', '', t)
+    # a loja já põe " - @LOJABIT" no fim de todo título: não repetir
     f = [FAMS[k][1].lower() for k in x['fam']]
     de = '%s original: %s. Veja notas, fixação, quando usar e com que perfume ele parece na @LOJABIT.' % (q, x['_h'])
     if len(de) > 158: de = '%s original, %s. Notas, fixação, quando usar e perfumes parecidos na @LOJABIT.' % (q, e_lista(f))

@@ -1,519 +1,7 @@
 {
  "gerado": "2026-12-26",
  "criterio": "antigos que faltam texto: os que já trouxeram gente do Google primeiro, depois os outros únicos; \"feitos\" = já no ar como esgotados; \"repetidos\" = esperando o ok do Nevander para excluir; \"na_lixeira\" = repetidos já mandados para a lixeira do painel (26/12/2026); \"fora\" = itens que a loja não trabalha mais (não trazer)",
- "fila": [
-  {
-   "id": 401656186,
-   "nome": "Perfume Oil Charme D Oriente Quintessence Abdul Samad Al Qurashi",
-   "cliques": 4,
-   "impressoes": 22,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 400989449,
-   "nome": "Perfume Árabe Kit Asad Collection 4x25ml Lattafa Eau De Parfum",
-   "cliques": 1,
-   "impressoes": 145,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 217462530,
-   "nome": "Perfume Blue Window 100ml Linn Young Eau De Toilette",
-   "cliques": 0,
-   "impressoes": 70,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 400989489,
-   "nome": "Perfume Árabe Kit Yara Collection 4x25ml Lattafa Eau De Parfum",
-   "cliques": 0,
-   "impressoes": 65,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 369991213,
-   "nome": "Perfume Árabe Kit Turathi 90ml Gel de Banho 100ml Bálsamo pós baraba 90ml AFNAN Eau De Parfum",
-   "cliques": 0,
-   "impressoes": 27,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 76211933,
-   "nome": "Perfume Power of Seduction 200ml Antonio Banderas Eau De Toilette",
-   "cliques": 0,
-   "impressoes": 8,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37880627,
-   "nome": "Perufme Poker Face Edt 100ml Ted Lapidus Perfume Importado Original",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 14834792,
-   "nome": "Perufme Dis-Luí Extreme Pour Homme Eau de Parfum 100ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 79766199,
-   "nome": "Azzaro Mademoiselle Edt 30ml Perfume Importado Original Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 79758452,
-   "nome": "Azzaro Mademoiselle Tres Belle Edt 30ml Perfume Importado Original Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 61142487,
-   "nome": "CH Kings Edp 100ml Edição Limitada Perfume Importado Original Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 61330943,
-   "nome": "CH Leau Edt 100ml Carolina Herrera Perfume Importado Original Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37921651,
-   "nome": "Ch Privée Edp 80ml Carolina Herrera Perfume Importado Original Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37957589,
-   "nome": "Creme Hidratante Victorias Secret Vanilla Lace 236ml Loção",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 76572139,
-   "nome": "Drakkar Essence Edt 100ml Perfume Importado Original Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 81230146,
-   "nome": "Flower By Kenzo Legere Light Edt 30ml Kenzo Perfume Importado Original Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 81230616,
-   "nome": "Kenzo Aqua Homme Edt 30ml Kenzo Perfume Importado Original Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 94553265,
-   "nome": "Linterdit Edt 80ml Givenchy Perfume Importado Original Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 76728029,
-   "nome": "Mr Burberry Indigo Edt 100ml Perfume Importado Original Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 148849015,
-   "nome": "Perfume 212 Vip Rose Red Edp 80ml Carolina Herrera Perfume Original Importado",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 217419625,
-   "nome": "Perfume Al Wataniah Khususi Shagaf Al Ward 100ml Eau de Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 257315584,
-   "nome": "Perfume Al Wataniah Watani 100ml Eau de Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 13213521,
-   "nome": "Perfume Animale Black Animale Eau de Toilette Masculino 100 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 13466402,
-   "nome": "Perfume Animale Sport Eau de Toilette 100ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 79767601,
-   "nome": "Perfume Azzaro Mademoiselle Leau Tres Charmante Edt 30ml Perfume Importado Original",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 31682409,
-   "nome": "Perfume Benz Man 100ml Eau De Toilette Mercedes",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 216612373,
-   "nome": "Perfume Bvlgari Petits et Mamans 100ml Eau de Toilette",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 216614351,
-   "nome": "Perfume Bvlgari Splendida Magnolia sensuel 100ml Eau de Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 15721277,
-   "nome": "Perfume Café Café Parfums Café Eau de Toilette Masculino 100 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 216915263,
-   "nome": "Perfume Carolina Herrera Good Girl Superstars 80ml Eau de Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 157874334,
-   "nome": "Perfume Carolina Herrera Tradicional Edt 90ml Perfume Original Importado",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 14833336,
-   "nome": "Perfume Elixir Pour Homme Azzaro Eau de Toilette Masculino 100ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 217472432,
-   "nome": "Perfume Hola 100ml Eau De Parfum New Brand",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37862250,
-   "nome": "Perfume Importado Arsenal Blue Edp 100ml - Gilles Cantuel Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37862231,
-   "nome": "Perfume Importado Arsenal Grey Edp 100ml - Gilles Cantuel Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37953472,
-   "nome": "Perfume Importado Billion Woman Edt 100ml - Paris Elysees Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37919331,
-   "nome": "Perfume Importado Black Caviar For Men Edt 100ml - Paris Elysees Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 15757468,
-   "nome": "Perfume Importado Café Café Feminino Edt 100ml - Paris Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37884220,
-   "nome": "Perfume Importado Carrera Pour Homme Edt 100ml - Carrera Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 33640470,
-   "nome": "Perfume Importado Dior Homme Eau For Men Edt Masculino 100ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 34228320,
-   "nome": "Perfume Importado Dior Homme Sport Edt Masculino 125ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 12791038,
-   "nome": "Perfume Importado Fairy Juice Pink Edt 100ml - Naf Naf Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37937900,
-   "nome": "Perfume Importado Hugo Femme Edp 75ml - Hugo Boss Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37936613,
-   "nome": "Perfume Importado La Vie Est Belle En Rose Edp 100ml - Lancôme Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 61327190,
-   "nome": "Perfume Importado La Vie Est Belle Leclat Edt 100ml Lancome",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 32859546,
-   "nome": "Perfume Importado Lady Emblem Leau Montblanc Eau de Toilette Feminino 75ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 42258909,
-   "nome": "Perfume Importado Lextase Caresse De Roses Edp 80ml - Nina Ricci Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 26211171,
-   "nome": "Perfume Importado Mercedes Benz Club Extreme Edt 100ml - Mercedes-Benz Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 42265154,
-   "nome": "Perfume Importado Miss Dior Edt 100ml - Christian Dior Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 34228968,
-   "nome": "Perfume Importado Plus Plus Feminine Diesel Edt 75ml - Diesel Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 12789866,
-   "nome": "Perfume Importado S by Shakira Eau Florale Shakira Edt 80ml - Shakira Feminino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37884403,
-   "nome": "Perfume Importado Swiss Army Edt 100ml - Victor Inox Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 37862678,
-   "nome": "Perfume Importado Tom Ford Noir Edt 100ml - Tom Ford Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 26212343,
-   "nome": "Perfume Importado UDV Black Edt 100ml - Ulric de Varens Masculino",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 217449573,
-   "nome": "Perfume Jeans Blue 100ml Forum Eau De Toilette",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 220247093,
-   "nome": "Perfume King of Seduction Absolute 200ml Antonio Banderas Eau De Toilette",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 31701491,
-   "nome": "Perfume Lady Emblem Elixir Montblanc Eau de Parfum Feminino 75 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 8623027,
-   "nome": "Perfume Live Lacoste Eau de Toilette Masculino 100 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 15161010,
-   "nome": "Perfume Miss Gabriela Gabriela Sabatini Eau de Toilette Feminino 60 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 26212571,
-   "nome": "Perfume Miss Varens Ulric De Varens Eau de Toilette Feminino 30 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 15724482,
-   "nome": "Perfume Nightflight Joop! Eau de Toilette Masculino 125 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 19259834,
-   "nome": "Perfume Plus Plus Diesel Eau de Toilette Masculino 75 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 220246261,
-   "nome": "Perfume Ralph Lauren Polo Cologne Intense 118ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 14833250,
-   "nome": "Perfume Silver Black Azzaro Eau de Toilette Masculino 100 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 15159340,
-   "nome": "Perfume Silver Scent Deep Jacques Bogart Eau de Toilette Masculino 100 ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 155684007,
-   "nome": "Perfume Sisterland Blue Neroli Edt 80ml Benetton Perfume Original",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 217400304,
-   "nome": "Perfume The Original Natural Musk Oil 15ml",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 216752434,
-   "nome": "Perfume With love Mont'anne 100ml Eau De Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 257328957,
-   "nome": "Perfume Árabe Al Layl 100ml Al Wataniah Eau de Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 289035497,
-   "nome": "Perfume Árabe Haramain Amber Oud Gold Edition Extreme 100ml Al Haramain Eau De Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 284739307,
-   "nome": "Perfume Árabe Sultan Al Lail 100ml Al Wataniah Eau De Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 289033563,
-   "nome": "Perfume Árabe Supremacy ARMAF Extrait de Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  },
-  {
-   "id": 257318676,
-   "nome": "Perfume Árabe Thahaani 100ml Al Wataniah Eau De Parfum",
-   "cliques": 0,
-   "impressoes": 0,
-   "impressoes_28d": 0
-  }
- ],
+ "fila": [],
  "feitos": [
   {
    "id": 399444981,
@@ -2530,9 +2018,513 @@
    "cliques": 0,
    "impressoes": 0,
    "impressoes_28d": 0
+  },
+  {
+   "id": 401656186,
+   "nome": "Perfume Oil Charme D Oriente Quintessence Abdul Samad Al Qurashi",
+   "cliques": 4,
+   "impressoes": 22,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 400989449,
+   "nome": "Perfume Árabe Kit Asad Collection 4x25ml Lattafa Eau De Parfum",
+   "cliques": 1,
+   "impressoes": 145,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 217462530,
+   "nome": "Perfume Blue Window 100ml Linn Young Eau De Toilette",
+   "cliques": 0,
+   "impressoes": 70,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 400989489,
+   "nome": "Perfume Árabe Kit Yara Collection 4x25ml Lattafa Eau De Parfum",
+   "cliques": 0,
+   "impressoes": 65,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 369991213,
+   "nome": "Perfume Árabe Kit Turathi 90ml Gel de Banho 100ml Bálsamo pós baraba 90ml AFNAN Eau De Parfum",
+   "cliques": 0,
+   "impressoes": 27,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 76211933,
+   "nome": "Perfume Power of Seduction 200ml Antonio Banderas Eau De Toilette",
+   "cliques": 0,
+   "impressoes": 8,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37880627,
+   "nome": "Perufme Poker Face Edt 100ml Ted Lapidus Perfume Importado Original",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 14834792,
+   "nome": "Perufme Dis-Luí Extreme Pour Homme Eau de Parfum 100ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 79766199,
+   "nome": "Azzaro Mademoiselle Edt 30ml Perfume Importado Original Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 79758452,
+   "nome": "Azzaro Mademoiselle Tres Belle Edt 30ml Perfume Importado Original Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 61142487,
+   "nome": "CH Kings Edp 100ml Edição Limitada Perfume Importado Original Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 61330943,
+   "nome": "CH Leau Edt 100ml Carolina Herrera Perfume Importado Original Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37921651,
+   "nome": "Ch Privée Edp 80ml Carolina Herrera Perfume Importado Original Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37957589,
+   "nome": "Creme Hidratante Victorias Secret Vanilla Lace 236ml Loção",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 76572139,
+   "nome": "Drakkar Essence Edt 100ml Perfume Importado Original Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 81230146,
+   "nome": "Flower By Kenzo Legere Light Edt 30ml Kenzo Perfume Importado Original Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 81230616,
+   "nome": "Kenzo Aqua Homme Edt 30ml Kenzo Perfume Importado Original Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 94553265,
+   "nome": "Linterdit Edt 80ml Givenchy Perfume Importado Original Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 76728029,
+   "nome": "Mr Burberry Indigo Edt 100ml Perfume Importado Original Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 148849015,
+   "nome": "Perfume 212 Vip Rose Red Edp 80ml Carolina Herrera Perfume Original Importado",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 217419625,
+   "nome": "Perfume Al Wataniah Khususi Shagaf Al Ward 100ml Eau de Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 257315584,
+   "nome": "Perfume Al Wataniah Watani 100ml Eau de Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 13213521,
+   "nome": "Perfume Animale Black Animale Eau de Toilette Masculino 100 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 13466402,
+   "nome": "Perfume Animale Sport Eau de Toilette 100ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 79767601,
+   "nome": "Perfume Azzaro Mademoiselle Leau Tres Charmante Edt 30ml Perfume Importado Original",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 31682409,
+   "nome": "Perfume Benz Man 100ml Eau De Toilette Mercedes",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 216612373,
+   "nome": "Perfume Bvlgari Petits et Mamans 100ml Eau de Toilette",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 216614351,
+   "nome": "Perfume Bvlgari Splendida Magnolia sensuel 100ml Eau de Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 15721277,
+   "nome": "Perfume Café Café Parfums Café Eau de Toilette Masculino 100 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 216915263,
+   "nome": "Perfume Carolina Herrera Good Girl Superstars 80ml Eau de Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 157874334,
+   "nome": "Perfume Carolina Herrera Tradicional Edt 90ml Perfume Original Importado",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 14833336,
+   "nome": "Perfume Elixir Pour Homme Azzaro Eau de Toilette Masculino 100ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 217472432,
+   "nome": "Perfume Hola 100ml Eau De Parfum New Brand",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37862250,
+   "nome": "Perfume Importado Arsenal Blue Edp 100ml - Gilles Cantuel Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37862231,
+   "nome": "Perfume Importado Arsenal Grey Edp 100ml - Gilles Cantuel Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37953472,
+   "nome": "Perfume Importado Billion Woman Edt 100ml - Paris Elysees Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37919331,
+   "nome": "Perfume Importado Black Caviar For Men Edt 100ml - Paris Elysees Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 15757468,
+   "nome": "Perfume Importado Café Café Feminino Edt 100ml - Paris Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37884220,
+   "nome": "Perfume Importado Carrera Pour Homme Edt 100ml - Carrera Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 33640470,
+   "nome": "Perfume Importado Dior Homme Eau For Men Edt Masculino 100ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 34228320,
+   "nome": "Perfume Importado Dior Homme Sport Edt Masculino 125ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 12791038,
+   "nome": "Perfume Importado Fairy Juice Pink Edt 100ml - Naf Naf Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37937900,
+   "nome": "Perfume Importado Hugo Femme Edp 75ml - Hugo Boss Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37936613,
+   "nome": "Perfume Importado La Vie Est Belle En Rose Edp 100ml - Lancôme Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 61327190,
+   "nome": "Perfume Importado La Vie Est Belle Leclat Edt 100ml Lancome",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 32859546,
+   "nome": "Perfume Importado Lady Emblem Leau Montblanc Eau de Toilette Feminino 75ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 42258909,
+   "nome": "Perfume Importado Lextase Caresse De Roses Edp 80ml - Nina Ricci Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 26211171,
+   "nome": "Perfume Importado Mercedes Benz Club Extreme Edt 100ml - Mercedes-Benz Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 42265154,
+   "nome": "Perfume Importado Miss Dior Edt 100ml - Christian Dior Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 34228968,
+   "nome": "Perfume Importado Plus Plus Feminine Diesel Edt 75ml - Diesel Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 12789866,
+   "nome": "Perfume Importado S by Shakira Eau Florale Shakira Edt 80ml - Shakira Feminino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37884403,
+   "nome": "Perfume Importado Swiss Army Edt 100ml - Victor Inox Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 37862678,
+   "nome": "Perfume Importado Tom Ford Noir Edt 100ml - Tom Ford Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 26212343,
+   "nome": "Perfume Importado UDV Black Edt 100ml - Ulric de Varens Masculino",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 217449573,
+   "nome": "Perfume Jeans Blue 100ml Forum Eau De Toilette",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 220247093,
+   "nome": "Perfume King of Seduction Absolute 200ml Antonio Banderas Eau De Toilette",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 31701491,
+   "nome": "Perfume Lady Emblem Elixir Montblanc Eau de Parfum Feminino 75 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 8623027,
+   "nome": "Perfume Live Lacoste Eau de Toilette Masculino 100 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 15161010,
+   "nome": "Perfume Miss Gabriela Gabriela Sabatini Eau de Toilette Feminino 60 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 26212571,
+   "nome": "Perfume Miss Varens Ulric De Varens Eau de Toilette Feminino 30 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 15724482,
+   "nome": "Perfume Nightflight Joop! Eau de Toilette Masculino 125 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 220246261,
+   "nome": "Perfume Ralph Lauren Polo Cologne Intense 118ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 14833250,
+   "nome": "Perfume Silver Black Azzaro Eau de Toilette Masculino 100 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 15159340,
+   "nome": "Perfume Silver Scent Deep Jacques Bogart Eau de Toilette Masculino 100 ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 155684007,
+   "nome": "Perfume Sisterland Blue Neroli Edt 80ml Benetton Perfume Original",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 217400304,
+   "nome": "Perfume The Original Natural Musk Oil 15ml",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 216752434,
+   "nome": "Perfume With love Mont'anne 100ml Eau De Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 257328957,
+   "nome": "Perfume Árabe Al Layl 100ml Al Wataniah Eau de Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 289035497,
+   "nome": "Perfume Árabe Haramain Amber Oud Gold Edition Extreme 100ml Al Haramain Eau De Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 284739307,
+   "nome": "Perfume Árabe Sultan Al Lail 100ml Al Wataniah Eau De Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
+  },
+  {
+   "id": 257318676,
+   "nome": "Perfume Árabe Thahaani 100ml Al Wataniah Eau De Parfum",
+   "cliques": 0,
+   "impressoes": 0,
+   "impressoes_28d": 0
   }
  ],
- "repetidos": [],
+ "repetidos": [
+  {
+   "id": 289033563,
+   "nome": "Perfume Árabe Supremacy ARMAF Extrait de Parfum",
+   "fica": "Supremacy Not Only Intense (Afnan), à venda",
+   "motivo": "a foto é do Afnan Supremacy Not Only Intense, que já está no site"
+  }
+ ],
  "fora": [
   217625109,
   37954513,
@@ -2556,7 +2548,8 @@
   155681982
  ],
  "sem_foto": [
-  404533430
+  404533430,
+  19259834
  ],
  "na_lixeira": [
   26211971,
