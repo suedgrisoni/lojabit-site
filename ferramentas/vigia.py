@@ -110,8 +110,8 @@ def confere(url):
     if not t or not t.group(1).strip() or t.group(1).strip() == '@LOJABIT':
         p.append(('aviso', 'sem título para o Google'))
     caminho = url.replace(LOJA, '')
-    # /marca/ e /pagina/ recebem a descrição pelo código do site (código 1725073), que o curl não roda
-    if not caminho.startswith(('/marca/', '/pagina/')) and not re.search(r'<meta name="description" content="[^"]{20,}', h):
+    # /marca/ e /pagina/ recebem a descrição pelo código do site (código 1725073) e /ofertas pelo 1717284, que o curl não roda
+    if not caminho.startswith(('/marca/', '/pagina/')) and caminho.rstrip('/') != '/ofertas' and not re.search(r'<meta name="description" content="[^"]{20,}', h):
         p.append(('aviso', 'sem descrição para o Google'))
     for bloco in re.findall(r'<script[^>]*application/ld\+json[^>]*>([\s\S]*?)</script>', h):
         try:
@@ -237,6 +237,8 @@ def assets():
     out = []
     for u in sorted(urls):
         u = u.rstrip('\\')
+        if u.endswith('@'):              # endereço montado pelo código (o commit entra depois do @): não é um arquivo
+            continue
         cod, _, _ = baixa(u, so_status=True, tempo=30)
         if cod not in (200, 206):
             out.append((u, cod))

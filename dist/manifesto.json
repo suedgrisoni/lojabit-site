@@ -7,10 +7,10 @@
    "fonte": "454ab3b0d52ba402"
   },
   "cab.js": {
-   "bytes": 243274,
-   "sha256": "089805d8472aabf3a982376f0d6939cf01b344fc50cc5411f3644048be7a7aa5",
-   "minificado": false,
-   "fonte": "3af95041672fb86b"
+   "bytes": 217624,
+   "sha256": "be842234a8d1d2dbec480933ecf24aa820609e0199df019d2d94d447e90733d4",
+   "minificado": true,
+   "fonte": "c5f6d62e07a60607"
   },
   "rel.css": {
    "bytes": 28712,
