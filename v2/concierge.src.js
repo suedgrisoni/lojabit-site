@@ -1632,7 +1632,13 @@
       var pf = perfilPagina(d), base = POR[info.id];
       var f = base || { i: String(info.id), n: info.nome, t: info.t, g: pf.g, ac: pf.ac, notas: pf.notas, fams: [] };
       if (!f.notas.some(function (c) { return c.length; }) && !Object.keys(f.ac || {}).length) return some();
-      var cand = pegada(f, 8), mostra = cand.slice(0, 3), resto = cand.slice(3);
+      // 26/12/2026: primeiro os que a loja já indicou na descrição ("X esgotou: o que levar no lugar", ferramentas/esgotados.py: parecidos diretos na frente)
+      var pref = [];
+      [].forEach.call(d.querySelectorAll('#descricao li'), function (li) {
+        var a = li.querySelector('a[href]'); if (!a || !/\): (parecido direto|mesmo estilo)/.test(li.textContent || '')) return;
+        D.itens.forEach(function (q) { if (q.u === a.pathname && q.s.length && frascos(q).length && pref.indexOf(q) < 0) pref.push(q); });
+      });
+      var cand = pref.concat(pegada(f, 8).filter(function (q) { return pref.indexOf(q) < 0; })), mostra = cand.slice(0, 3), resto = cand.slice(3);
       if (!mostra.length) return some();
       box.querySelector('.lbpg-l').innerHTML = mostra.map(function (q) { return itemPg(f, q); }).join('');
       box.hidden = false; uso('pg_vista');
