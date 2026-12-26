@@ -65,13 +65,25 @@ class Loja:
     def __init__(self):
         self.req = _api()
 
+    _c = {}
+
+    def lote(self, tipo, ids):
+        """Lê de 50 em 50 e guarda: a rodada com centenas de esgotados cai de mais de uma hora para poucos minutos."""
+        ids = list(ids)
+        for k in range(0, len(ids), 50):
+            for o in self.get('/%s/set/%s' % (tipo, ';'.join(ids[k:k + 50]))).get('objects') or []:
+                self._c['/%s/%s' % (tipo, str(o.get('produto') or o['id']).rstrip('/').split('/')[-1])] = o
+
     def get(self, k):
+        if k in self._c:
+            return self._c[k]
         c, t = self.req('GET', k)
         if c != 200:
             raise RuntimeError('leitura de %s: %s' % (k, c))
         return json.loads(t)
 
     def put(self, k, corpo):
+        self._c.pop(k, None)                                                 # o que foi gravado é lido de novo
         c, t = self.req('PUT', k, corpo)
         if c != 200:
             raise RuntimeError('gravação de %s: %s %s' % (k, c, t[:150]))
@@ -317,6 +329,9 @@ class Outros:
         ms.sort(key=lambda a: -a[0]); out = ms[:n]
         if t in ('creme', 'body', 'kit') and ch:
             ig = [q for q in self.PR.itens if self.cheiro(q['n']) and self.cheiro(q['n']) == ch]
+            if not ig and t != 'kit':                                 # "Creme Hidratante Lancôme La Vie Est Belle" -> o perfume La Vie Est Belle, da mesma marca
+                nm = lambda q: sa(re.sub(r'\s+–\s+.*$', '', q['n']))
+                ig = sorted((q for q in self.PR.itens if len(nm(q)) > 3 and re.search(r'\b%s\b' % re.escape(nm(q)), sa(p['nome'])) and sa(q['m']) in sa(p['nome'])), key=lambda q: (-len(nm(q)), 'Parfum' not in q['c']))
             if t == 'kit' and not ig: ig = [q for q in self.PR.itens if self.cheiro(q['n']) & ch and sa(q['m']) in sa(p['nome'])]; out = [(9, 'Perfume ' + q['n'], q['u'], q['m'], ['da mesma linha']) for q in ig[:n]] + out[:max(0, n - len(ig))]
             elif ig: q = ig[0]; out = [(9, 'Perfume ' + q['n'], q['u'], q['m'], ['perfume de mesmo nome'])] + out[:n - 1]
         return out
@@ -421,6 +436,8 @@ def esgotar(L, PR, base, pid, gravar):
         if not e.get('gerenciado') or float(e.get('quantidade') or 0) > 0 or int(e.get('situacao_sem_estoque')) != -1:
             return 'ERRO: o estoque do %s não ficou zerado; o produto continua desativado' % i
     L.put('/produto/%s' % pid, {'categorias': [], 'descricao_completa': com_bloco(p.get('descricao_completa'), b)})
+    if 'not-searchable' in (p.get('tags') or []):                             # com essa marca a página dá 404 mesmo ativa
+        L.put('/produto/%s' % pid, {'tags': [t for t in p['tags'] if t != 'not-searchable']})
     L.put('/produto/%s' % pid, {'ativo': True})
     erro = confere_esgotado(p['url'])
     if erro:
@@ -455,6 +472,9 @@ def rodada(L, PR, base, gravar):
     if len(at) < 300:
         sys.exit('a API devolveu só %d produtos ativos: nada foi feito' % len(at))
     esg = base['esgotados']; OU = None
+    L._c = {}; L.lote('produto', esg)
+    fs = [f for i in esg if '/produto/' + i in L._c for f in L.filhos(L._c['/produto/' + i])]
+    L.lote('produto', fs); L.lote('produto_estoque', list(esg) + fs)
     # 1. voltou
     for pid in list(esg):
         p = L.get('/produto/%s' % pid)
@@ -547,6 +567,7 @@ def main():
         for i in ids: print(i, voltou(L, base, i, gravar))
     elif a[0] == '--reindicar':                                                # escolhe de novo os parecidos de quem já está esgotado
         at = L.ativos(); OU = Outros(at, PR); n = 0
+        L.lote('produto', ids or list(base['esgotados']))
         for i in ids or list(base['esgotados']):
             p = L.get('/produto/%s' % i)
             if p.get('removido') or not p.get('ativo'): continue

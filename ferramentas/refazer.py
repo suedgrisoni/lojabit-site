@@ -307,7 +307,7 @@ def main():
         ids = [i for i in a[2:] if i.isdigit()]
         if ids and x['id'] not in ids: continue
         c, t = req('GET', '/produto/' + x['id']); p = json.loads(t)
-        if p.get('removido') or 'Em resumo' in (p.get('descricao_completa') or '') and '--de-novo' not in a: print(x['id'], x['n'], '| já refeito ou excluído'); continue
+        if p.get('removido') or '<h3>Em resumo</h3>' in (p.get('descricao_completa') or '') and '--de-novo' not in a: print(x['id'], x['n'], '| já refeito ou excluído'); continue
         if '--de-novo' not in a: json.dump(p, open(os.path.join(bk, x['id'] + '.json'), 'w'), ensure_ascii=False)
         d, _ = monta(x); T, D = seo(x)
         c, t = req('PUT', '/produto/' + x['id'], {'nome': nome(x), 'descricao_completa': d})

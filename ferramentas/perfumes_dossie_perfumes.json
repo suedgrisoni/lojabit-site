@@ -23017,7 +23017,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "244827696": {
    "curto": "Coconut Passion",
@@ -23025,7 +23026,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "353380747": {
    "curto": "Velvet Petals Shimmer",
@@ -23033,7 +23035,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "353379796": {
    "curto": "Bare Vanilla Shimmer",
@@ -23041,7 +23044,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "353379045": {
    "curto": "Pure Seduction Shimmer",
@@ -23049,7 +23053,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "244827032": {
    "curto": "Pure Seduction",
@@ -23057,7 +23062,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "244814595": {
    "curto": "Temptation",
@@ -23065,7 +23071,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "244815050": {
    "curto": "Love Spell",
@@ -23073,7 +23080,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "244813327": {
    "curto": "Pure Seduction",
@@ -23081,7 +23089,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "380454693": {
    "curto": "Pure Seduction Shimmer",
@@ -23089,7 +23098,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "351289768": {
    "curto": "Bare Vanilla Shimmer",
@@ -23097,7 +23107,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "351288457": {
    "curto": "Velvet Petals Shimmer",
@@ -23105,7 +23116,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "37958264": {
    "curto": "Coconut Passion",
@@ -23113,7 +23125,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "168181325": {
    "curto": "Coconut Passion Noir",
@@ -23121,7 +23134,8 @@
    "casa": "Victoria's Secret",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "153138772": {
    "curto": "La Vie Est Belle",
@@ -23129,7 +23143,8 @@
    "casa": "Lancôme",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "234031828": {
    "curto": "Libre",
@@ -23137,7 +23152,8 @@
    "casa": "Yves Saint Laurent",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "217625814": {
    "curto": "Alien",
@@ -23145,7 +23161,8 @@
    "casa": "Mugler",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "corpo": true
   },
   "401203577": {
    "curto": "Qurashi Blend",
@@ -23159,6 +23176,619 @@
    "curto": "Durrat Al Aroos",
    "art": "o",
    "casa": "Al Wataniah",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "86953785": {
+   "curto": "Angel Muse",
+   "art": "o",
+   "casa": "Mugler",
+   "perf": [
+    "Quentin Bisch"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "76728570": {
+   "curto": "Brit Rhythm",
+   "art": "o",
+   "casa": "Burberry",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "94550634": {
+   "curto": "Aqva Marine",
+   "art": "o",
+   "casa": "Bvlgari",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "38152578": {
+   "curto": "Man Wood Essence",
+   "art": "o",
+   "casa": "Bvlgari",
+   "perf": [
+    "Alberto Morillas"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "72278313": {
+   "curto": "Kouros Silver",
+   "art": "o",
+   "casa": "Yves Saint Laurent",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "79773061": {
+   "curto": "Lady Million Privé",
+   "art": "o",
+   "casa": "Paco Rabanne",
+   "perf": [
+    "Anne Flipo"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "12790312": {
+   "curto": "Princesse Marina de Bourbon",
+   "art": "o",
+   "casa": "",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "26210572": {
+   "curto": "Anaïs Anaïs",
+   "art": "o",
+   "casa": "Cacharel",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "21598412": {
+   "curto": "Ange ou Démon Le Secret Elixir",
+   "art": "o",
+   "casa": "Givenchy",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "18485082": {
+   "curto": "Animale",
+   "art": "o",
+   "casa": "Animale",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "216593804": {
+   "curto": "Queen of Seduction",
+   "art": "o",
+   "casa": "Antonio Banderas",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "31700981": {
+   "curto": "Aqva Divina",
+   "art": "o",
+   "casa": "Bvlgari",
+   "perf": [
+    "Alberto Morillas"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "8621341": {
+   "curto": "Chrome United",
+   "art": "o",
+   "casa": "Azzaro",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "12789770": {
+   "curto": "Ralph Lauren Blue",
+   "art": "o",
+   "casa": "Ralph Lauren",
+   "perf": [
+    "Pierre Negrin"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "15163752": {
+   "curto": "Blue Seduction",
+   "art": "o",
+   "casa": "Antonio Banderas",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "31702078": {
+   "curto": "Eden",
+   "art": "o",
+   "casa": "Cacharel",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "14911984": {
+   "curto": "Catch...Me",
+   "art": "o",
+   "casa": "Cacharel",
+   "perf": [
+    "Dominique Ropion"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "18485299": {
+   "curto": "Cheap and Chic",
+   "art": "o",
+   "casa": "Moschino",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "19255333": {
+   "curto": "CK2",
+   "art": "o",
+   "casa": "Calvin Klein",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "149094078": {
+   "curto": "Coach for Men",
+   "art": "o",
+   "casa": "Coach",
+   "perf": [
+    "Anne Flipo",
+    "Bruno Jovanovic"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "216589309": {
+   "curto": "Armani Code Femme",
+   "art": "o",
+   "casa": "Giorgio Armani",
+   "perf": [
+    "Carlos Benaïm",
+    "Dominique Ropion",
+    "Olivier Polge"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "12792114": {
+   "curto": "Crystal Noir",
+   "art": "o",
+   "casa": "Versace",
+   "perf": [
+    "Antoine Lie"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "92156668": {
+   "curto": "Dolce & Gabbana Pour Femme",
+   "art": "o",
+   "casa": "Dolce & Gabbana",
+   "perf": [
+    "Michel Almairac"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "12789401": {
+   "curto": "Dolce Vita",
+   "art": "o",
+   "casa": "Dior",
+   "perf": [
+    "Pierre Bourdon"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "19257537": {
+   "curto": "Eau de Lacoste L.12.12 Noir",
+   "art": "o",
+   "casa": "Lacoste",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "26213931": {
+   "curto": "Deep Euphoria",
+   "art": "o",
+   "casa": "Calvin Klein",
+   "perf": [
+    "Honorine Blanc"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "12792591": {
+   "curto": "Fuel for Life Denim Collection Femme",
+   "art": "o",
+   "casa": "Diesel",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "8622928": {
+   "curto": "Joop! Homme Wild",
+   "art": "o",
+   "casa": "Joop!",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "18485350": {
+   "curto": "I Love Love",
+   "art": "o",
+   "casa": "Moschino",
+   "perf": [
+    "Olivier Cresp"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "38149971": {
+   "curto": "La Panthère",
+   "art": "o",
+   "casa": "",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "15750433": {
+   "curto": "Glow",
+   "art": "o",
+   "casa": "",
+   "perf": [
+    "Louise Turner"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "38422014": {
+   "curto": "Higher",
+   "art": "o",
+   "casa": "Dior",
+   "perf": [
+    "Olivier Gillotin",
+    "Olivier Pescheux"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "42259325": {
+   "curto": "L'Extase",
+   "art": "o",
+   "casa": "Nina Ricci",
+   "perf": [
+    "Francis Kurkdjian"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "37920225": {
+   "curto": "Orchid Soleil",
+   "art": "o",
+   "casa": "",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "18484988": {
+   "curto": "Red Door",
+   "art": "o",
+   "casa": "",
+   "perf": [
+    "Carlos Benaïm"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "8624128": {
+   "curto": "S by Shakira",
+   "art": "o",
+   "casa": "Shakira",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "216740456": {
+   "curto": "Invictus Platinum",
+   "art": "o",
+   "casa": "Paco Rabanne",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "31697988": {
+   "curto": "King of Seduction",
+   "art": "o",
+   "casa": "Antonio Banderas",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "18484503": {
+   "curto": "LouLou",
+   "art": "o",
+   "casa": "Cacharel",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "31701188": {
+   "curto": "L'Eau par Kenzo",
+   "art": "o",
+   "casa": "Kenzo",
+   "perf": [
+    "Olivier Cresp"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "16027355": {
+   "curto": "Miss Gabriela Night",
+   "art": "o",
+   "casa": "Gabriela Sabatini",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "26210238": {
+   "curto": "Noa",
+   "art": "o",
+   "casa": "Cacharel",
+   "perf": [
+    "Olivier Cresp"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "31681244": {
+   "curto": "Paloma Picasso",
+   "art": "o",
+   "casa": "",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "13213212": {
+   "curto": "Polo Blue Sport",
+   "art": "o",
+   "casa": "Ralph Lauren",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "15748893": {
+   "curto": "Laguna",
+   "art": "o",
+   "casa": "",
+   "perf": [
+    "Mark Buxton"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "21598042": {
+   "curto": "Seduction in Black",
+   "art": "o",
+   "casa": "Antonio Banderas",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "18473835": {
+   "curto": "Silver Scent Pure",
+   "art": "o",
+   "casa": "Jacques Bogart",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "86946178": {
+   "curto": "Candy Night",
+   "art": "o",
+   "casa": "Prada",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "76568419": {
+   "curto": "The Secret",
+   "art": "o",
+   "casa": "Antonio Banderas",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "61328938": {
+   "curto": "Wanted Girl",
+   "art": "o",
+   "casa": "Azzaro",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "61352903": {
+   "curto": "Yes I Am",
+   "art": "o",
+   "casa": "Cacharel",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "19255641": {
+   "curto": "Dolce & Gabbana Tradicional",
+   "art": "o",
+   "casa": "Dolce & Gabbana",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "18484585": {
+   "curto": "Femme Individuelle",
+   "art": "o",
+   "casa": "Montblanc",
+   "perf": [
+    "Michel Almairac"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "165075277": {
+   "curto": "Allure Homme Édition Blanche",
+   "art": "o",
+   "casa": "Chanel",
+   "perf": [
+    "Jacques Polge"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "148855092": {
+   "curto": "Scandal à Paris",
+   "art": "o",
+   "casa": "Jean Paul Gaultier",
+   "perf": [
+    "Daphné Bugey"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "148856285": {
+   "curto": "Scandal By Night",
+   "art": "o",
+   "casa": "Jean Paul Gaultier",
+   "perf": [
+    "Daphné Bugey"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "34669579": {
+   "curto": "Le Male Essence de Parfum",
+   "art": "o",
+   "casa": "Jean Paul Gaultier",
+   "perf": [
+    "Quentin Bisch"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "42265340": {
+   "curto": "Olympéa Legend",
+   "art": "o",
+   "casa": "Paco Rabanne",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "37936845": {
+   "curto": "Pure XS For Her",
+   "art": "o",
+   "casa": "Paco Rabanne",
+   "perf": [
+    "Quentin Bisch"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "67755067": {
+   "curto": "Lady Million Empire",
+   "art": "o",
+   "casa": "Paco Rabanne",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "157867319": {
+   "curto": "Lady Million Fabulous",
+   "art": "o",
+   "casa": "Paco Rabanne",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "15744062": {
+   "curto": "1 Million Intense",
+   "art": "o",
+   "casa": "Paco Rabanne",
+   "perf": [
+    "Christophe Raynaud",
+    "Olivier Pescheux"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "42258401": {
+   "curto": "Good Girl Légère",
+   "art": "o",
+   "casa": "Carolina Herrera",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "216637810": {
+   "curto": "Acqua di Giò Absolu",
+   "art": "o",
+   "casa": "Giorgio Armani",
+   "perf": [
+    "Alberto Morillas"
+   ],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "8624019": {
+   "curto": "Elixir by Shakira",
+   "art": "o",
+   "casa": "Shakira",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "151158984": {
+   "curto": "Boss in Motion",
+   "art": "o",
+   "casa": "Hugo Boss",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "18485209": {
+   "curto": "Lady Emblem",
+   "art": "o",
+   "casa": "Montblanc",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "19253837": {
+   "curto": "Man in Red",
+   "art": "o",
+   "casa": "Scuderia Ferrari",
+   "perf": [],
+   "vs": [],
+   "so_casa": "2026-12-26"
+  },
+  "86953068": {
+   "curto": "Brit Sheer",
+   "art": "o",
+   "casa": "Burberry",
    "perf": [],
    "vs": [],
    "so_casa": "2026-12-26"
