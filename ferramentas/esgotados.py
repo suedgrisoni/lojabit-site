@@ -414,6 +414,8 @@ def rodada(L, PR, base, gravar):
         base['atualizado'] = HOJE
         salvar(base)
     print('à venda: %d | esgotados no ar: %d | pendentes de padrão: %d' % (len([i for i in at if i not in esg]), len(esg), len(base_pend)))
+    fl = [x for x in ler_json(FILA, {'fila': []})['fila'] if str(x['id']) not in base['esgotados'] and str(x['id']) not in [str(y) for y in base.get('nao_mexer') or []]]
+    print('antigos na fila: %d' % len(fl))
 
 
 def main():
