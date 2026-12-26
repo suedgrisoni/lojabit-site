@@ -440,7 +440,8 @@ Pedidos do Nevander (as 10 melhorias depois do vídeo "uma página por dúvida")
   menus e filtros, mas segue no Google e na busca por nome), com o bloco "esgotou: o que levar no lugar" no alto da descrição (parecidos
   diretos primeiro, depois mesmo estilo, só o que está à venda). Quando volta a ter estoque, desfaz tudo e o produto fica igual a
   antes. Estado em `ferramentas/esgotados.json` (`nao_mexer`: ids que devem ficar fora do ar mesmo). `esgotados_fila.json`: os
-  desativados antigos que valem voltar assim, na ordem do Google (`--fila N`). Só entra quem está no padrão atual (Em resumo +
+  desativados antigos que valem voltar assim, na ordem do Google (`--trazer N` põe no ar os que já estão no padrão; `--fila N` lista os
+  que ainda precisam de texto). Só entra quem está no padrão atual (Em resumo +
   Estilo olfativo + Perguntas frequentes). Nunca exclui produto. Na página, a barra do celular (src/1717533) mostra "Esgotou por
   enquanto / Ver" e o bloco "Na mesma pegada" (v2/concierge) começa pelos indicados na descrição.
 

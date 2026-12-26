@@ -23,7 +23,8 @@ Uso (raiz do repositório, token em ~/.lb/li_token; sem --gravar só mostra):
   python3 ferramentas/esgotados.py --esgotar ID [ID ...] [--gravar]
   python3 ferramentas/esgotados.py --voltou ID [ID ...] [--gravar]
   python3 ferramentas/esgotados.py --mostrar ID          # só o bloco de parecidos
-  python3 ferramentas/esgotados.py --fila N              # próximos antigos que valem trazer para o padrão (ordem do Google)
+  python3 ferramentas/esgotados.py --trazer N [--gravar] # põe no ar como esgotados os N próximos antigos da fila que já estão no padrão
+  python3 ferramentas/esgotados.py --fila N              # os N próximos da fila que ainda precisam de texto (ordem do Google)
 """
 import datetime, html, json, os, re, subprocess, sys, time, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -422,17 +423,30 @@ def main():
     gravar = '--gravar' in a
     ids = [x for x in a if x.isdigit()]
     base = ler_json(ARQ, {'esgotados': {}, 'a_venda': [], 'pendentes': [], 'nao_mexer': []})
-    if a[0] == '--fila':
+    if a[0] in ('--fila', '--trazer'):
+        trazer = a[0] == '--trazer'
         n = int(ids[0]) if ids else 5
-        L = Loja(); k = 0
+        L = Loja(); achados = []; prontas = falta = 0
         for x in ler_json(FILA, {'fila': []})['fila']:
-            if str(x['id']) in base['esgotados'] or x.get('feito') or k >= n:
+            i = str(x['id'])
+            if i in base['esgotados'] or i in [str(y) for y in base.get('nao_mexer', [])]:
                 continue
-            p = L.get('/produto/%s' % x['id'])
+            p = L.get('/produto/%s' % i)
             if p.get('ativo') or p.get('removido'):
                 continue
-            k += 1
-            print('%s | %s | %s | Google 16 meses: %d cliques, %d impressões | falta: %s' % (x['id'], p['nome'], p['url'], x['cliques'], x['impressoes'], ', '.join(no_padrao(p)) or 'nada (é só --esgotar)'))
+            f = no_padrao(p)
+            prontas += not f; falta += bool(f)
+            if bool(f) != trazer and len(achados) < n:
+                achados.append((x, p, f))
+            if len(achados) >= n:
+                break
+        if trazer:
+            PR = Parecidos(L.ativos())
+            for x, p, f in achados: print(p['nome'], '|', esgotar(L, PR, base, str(x['id']), gravar))
+        else:
+            for x, p, f in achados:
+                print('%s | %s | %s | Google 16 meses: %d cliques, %d impressões | falta: %s' % (x['id'], p['nome'], p['url'], x['cliques'], x['impressoes'], ', '.join(f)))
+        if not achados: print('fila: nada %s' % ('pronto para trazer' if trazer else 'esperando texto'))
         return
     L = Loja()
     PR = None if a[0] == '--voltou' else Parecidos(L.ativos())
