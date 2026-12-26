@@ -22667,16 +22667,64 @@
    "art": "o",
    "casa": "Narcotica",
    "perf": [],
-   "vs": [],
-   "so_casa": "2026-12-26"
+   "hist": [
+    "O Limonata nasceu em 2025 pelas mãos de Claude Dir, o perfumista que assina os perfumes da Narcotica. A ideia veio da costa do Mediterrâneo em dia de sol: uma limonada italiana gelada, cheia de fruta, com a brisa do mar por perto. O nome não esconde nada, já que limonata é limonada em italiano.",
+    "O que surpreende é a mistura. A toranja abre fresca, a manga traz o lado suculento e as notas marinhas lembram o sal na pele depois do mar. Como toda a casa, ele sai em extrait de parfum, e o frasco quadrado de vidro grosso, com tampa dourada e letras brancas e douradas, faz um aceno à Itália."
+   ],
+   "vs": [
+    [
+     "Limonada em italiano",
+     "Limonata é como os italianos chamam a limonada, e o perfume quer lembrar justamente uma limonada de frutas tomada na costa."
+    ],
+    [
+     "Fruta e mar",
+     "A manga e a groselha-vermelha dividem espaço com notas marinhas, como se a limonada fosse servida à beira-mar."
+    ],
+    [
+     "Concentração máxima",
+     "Como todos os perfumes da Narcotica, o Limonata é um extrait de parfum, a concentração mais alta da perfumaria."
+    ]
+   ],
+   "fontes": [
+    "https://www.luckyscent.com/product/937006/limonata-by-narcotica",
+    "https://parfumexquis.com/blogs/news/limonata-narcotica-review-instant-vacation-vibes",
+    "https://parfumexquis.com/products/limonata"
+   ],
+   "data": "2026-12-26"
   },
   "401725055": {
    "curto": "Black Obsidian",
    "art": "o",
    "casa": "Aurora Scents",
    "perf": [],
-   "vs": [],
-   "so_casa": "2026-12-26"
+   "hist": [
+    "O Black Obsidian chegou em 2025 na Aurora Scents, e a ideia veio da força e do mistério da obsidiana negra, a pedra vulcânica que dá nome a ele. A casa queria um perfume escuro, elegante e magnético, com frescor de resinas, flores sofisticadas e um fundo terroso e moderno.",
+    "Ele abre fresco e resinoso, com bergamota e elemi, ganha o osmanto no coração e assenta no patchouli, num amadeirado aromático que combina com a noite. O frasco segue o nome: uma esfera negra com veios claros, como pedra polida, sobre um pedestal metálico trabalhado, numa caixa que imita mármore negro."
+   ],
+   "vs": [
+    [
+     "A pedra do nome",
+     "A obsidiana é um vidro vulcânico natural: nasce quando a lava esfria tão rápido que não chega a formar cristais."
+    ],
+    [
+     "Espelhos de pedra",
+     "Polida, a obsidiana virou espelho em culturas antigas, como entre os sacerdotes astecas, e também lâmina desde a Idade da Pedra."
+    ],
+    [
+     "Quase sempre negra",
+     "A obsidiana costuma ser negra, mas pode aparecer verde ou marrom e, mais raramente, em tons de amarelo, vermelho ou azul."
+    ],
+    [
+     "Força e mistério",
+     "A casa apresenta o Black Obsidian como um perfume de força, sofisticação e mistério."
+    ]
+   ],
+   "fontes": [
+    "https://aurorascents.com/products/aurora-scents-black-obsidian-eau-de-parfum-for-men-100ml",
+    "https://arabicparfums.com/en/products/black-obsidian-aurora-scents",
+    "https://en.wikipedia.org/wiki/Obsidian"
+   ],
+   "data": "2026-12-26"
   },
   "399590550": {
    "curto": "French Riviera",
@@ -23169,8 +23217,31 @@
    "art": "o",
    "casa": "Abdul Samad Al Qurashi",
    "perf": [],
-   "vs": [],
-   "so_casa": "2026-12-26"
+   "hist": [
+    "O Qurashi Blend leva no nome o sobrenome da família que fundou a Abdul Samad Al Qurashi, a casa saudita que nasceu do trabalho com o oud e o âmbar. Blend quer dizer mistura, e a ideia veio das gerações de perfumaria árabe e oriental que a família guarda. O resultado é um amadeirado floral almiscarado, fresco na entrada e quente no fundo.",
+    "Na pele, o limão abre claro, o lírio-do-vale traz um ar limpo e o oud com o âmbar aquece o fundo por muitas horas. A linha Al Qurashi Blend tem ainda uma versão em óleo perfumado, a Quintessence, e cresceu com o Qurashi Blend Royal, o Noir e o Blue, cada um com outra leitura da mesma mistura."
+   ],
+   "vs": [
+    [
+     "O sobrenome no frasco",
+     "Al Qurashi é o sobrenome da família que dá nome à casa, ligada ao oud, aos perfumes e ao incenso há mais de 150 anos."
+    ],
+    [
+     "Uma família de Blends",
+     "Além do original, a linha ganhou o Qurashi Blend Royal, o Noir e o Blue, cada um com um caminho próprio."
+    ],
+    [
+     "Também em óleo",
+     "A linha Al Qurashi Blend tem uma versão em óleo perfumado, a Quintessence, além do spray em eau de parfum."
+    ]
+   ],
+   "fontes": [
+    "https://www.intenseoud.com/en-gb/products/al-qurashi-blend-edp-90ml-0-5-oz-by-abdul-samad-al-qurashi",
+    "https://www.parfumo.com/Perfumes/Abdul_Samad_Al_Qurashi/al-qurashi-blend-parfum",
+    "https://www.intenseoud.com/en-ca/products/al-qurashi-blend-royal-eau-de-parfum-spray-90-ml-3-04-oz-by-abdul-samad-al-qurashi",
+    "https://www.parfumo.com/Perfumes/Abdul_Samad_Al_Qurashi/qurashi-blend-noir"
+   ],
+   "data": "2026-12-26"
   },
   "217446258": {
    "curto": "Durrat Al Aroos",
