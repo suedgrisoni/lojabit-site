@@ -434,7 +434,15 @@ Pedidos do Nevander (as 10 melhorias depois do vídeo "uma página por dúvida")
   Texto velho a procurar: lista `VELHOS` no começo do arquivo.
 - **Links que voltam** (`ferramentas/links_voltam.py`, 26/12/2026): `ferramentas/links/retirados.json` guarda cada trecho que perdeu o
   link porque o perfume saiu do ar (como está e como volta). Sem opção só mostra; `--gravar` devolve os trechos dos perfumes que
-  voltaram à venda (precisa do token em `~/.lb/li_token`). Trecho mexido depois não é tocado, só avisado. Ainda sem tarefa agendada.
+  voltaram à venda (precisa do token em `~/.lb/li_token`). Trecho mexido depois não é tocado, só avisado. Roda na tarefa diária do dossiê (passo 3B), se o Nevander colar o trecho.
+- **Produto esgotado fica no ar** (`ferramentas/esgotados.py`, 26/12/2026): quando um produto à venda é desativado no painel, a
+  `--rodada --gravar` da noite põe a página de volta como "Indisponível" (estoque gerenciado = 0, sem categorias: some da home, dos
+  menus e filtros, mas segue no Google e na busca por nome), com o bloco "esgotou: o que levar no lugar" no alto da descrição (parecidos
+  diretos primeiro, depois mesmo estilo, só o que está à venda). Quando volta a ter estoque, desfaz tudo e o produto fica igual a
+  antes. Estado em `ferramentas/esgotados.json` (`nao_mexer`: ids que devem ficar fora do ar mesmo). `esgotados_fila.json`: os
+  desativados antigos que valem voltar assim, na ordem do Google (`--fila N`). Só entra quem está no padrão atual (Em resumo +
+  Estilo olfativo + Perguntas frequentes). Nunca exclui produto. Na página, a barra do celular (src/1717533) mostra "Esgotou por
+  enquanto / Ver" e o bloco "Na mesma pegada" (v2/concierge) começa pelos indicados na descrição.
 
 ## Arquivos para IAs (llms.txt, agents.md) — 09/12/2026
 
