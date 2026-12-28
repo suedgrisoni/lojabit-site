@@ -409,13 +409,6 @@
     "pagina": "/perfume-naxos-100ml-xerjoff-eau-de-parfum"
    },
    {
-    "posicao": 17,
-    "perfume": "Tiziana Terenzi Kirkè Extrait de Parfum",
-    "genero": "unissex",
-    "grupo": "W26ULM4ZU",
-    "pagina": "/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum"
-   },
-   {
     "posicao": 18,
     "perfume": "Granado Yes, Nós Temos Banana Parfum",
     "genero": "unissex",
@@ -435,6 +428,13 @@
     "genero": "unissex",
     "grupo": "GRN985927E",
     "pagina": "/perfume-de-nicho-granado-neroli-eau-de-toilette"
+   },
+   {
+    "posicao": 21,
+    "perfume": "Granado Madrepérola Parfum",
+    "genero": "unissex",
+    "grupo": "GRN992932P",
+    "pagina": "/perfume-de-nicho-granado-madreperola-parfum"
    }
   ]
  },
