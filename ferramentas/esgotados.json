@@ -8259,6 +8259,59 @@
      "situacao_sem_estoque": -1
     }
    }
+  },
+  "399808637": {
+   "nome": "Perfume de Nicho Tiziana Terenzi Kirkè Extrait de Parfum",
+   "url": "https://www.lojabit.com/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum",
+   "desde": "2026-12-28",
+   "categorias": [
+    "/api/v1/categoria/24169173",
+    "/api/v1/categoria/24240537",
+    "/api/v1/categoria/24474615",
+    "/api/v1/categoria/24474618",
+    "/api/v1/categoria/24474624",
+    "/api/v1/categoria/24474627",
+    "/api/v1/categoria/24484483",
+    "/api/v1/categoria/24484486",
+    "/api/v1/categoria/24484487",
+    "/api/v1/categoria/24484495",
+    "/api/v1/categoria/24484496",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486799",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "399808637": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401121924": {
+     "gerenciado": false,
+     "quantidade": 1,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "401121922": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401121901": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "401121881": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
   }
  },
  "a_venda": [
@@ -8573,7 +8626,6 @@
   "399444892",
   "399590668",
   "399808511",
-  "399808637",
   "399808724",
   "399808848",
   "399808992",
@@ -9007,6 +9059,12 @@
   "406148407",
   "406148408",
   "406148409",
+  "406176942",
+  "406176947",
+  "406176952",
+  "406176957",
+  "406176967",
+  "406176972",
   "42254065",
   "61159280",
   "61329860",
@@ -9034,5 +9092,5 @@
   401028321,
   402259911
  ],
- "atualizado": "2026-12-27"
+ "atualizado": "2026-12-28"
 }
