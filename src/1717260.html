@@ -85,7 +85,11 @@ var APELIDOS=[[/\bone (?=mil)/g, '1 '], [/\bcdni\b/g, 'club de nuit intense'], [
 [/\bmy self( le)?\b/g,'myslf'],[/\b(bul?b+er+[iy]|burb+er+[iy]|bur?ber+[iy]|bulgberry)\b/g,'burberry'],[/\bburberry (ri|rit+|rit+[iy][nm]|rithy?m|r[iy]t[hm]+|ryth?m)\b/g,'burberry brit rhythm'],
 [/\bchanel (n|no|numero|num)? ?19\b/g,'chanel n19'],[/\bbl(ue|u|eu) chan(e|el|nel|ell)?\b/g,'bleu de chanel'],[/^one mi?$/g,'1 million'],
 [/\bclub (the |d[aeo] )?nut\b/g,'club de nuit'],[/\bnut? (?=eli)/g,'nuit '],[/\bpacific aut[ao]?\b/g,'pacific aura'],
-[/\brose seduction( vip)? pour( fem+e?)?\b/g,'rose seduction vip'],[/\bkingdom tradiciona(l|is)(?=\d|\b)/g,'kingdom ']];
+[/\brose seduction( vip)? pour( fem+e?)?\b/g,'rose seduction vip'],[/\bkingdom tradiciona(l|is)(?=\d|\b)/g,'kingdom '],
+/* 28/12/2026: erros de digitação do relatório da semana 21/12 a 27/12 (e os parecidos) */
+[/\b(wavas|wawas|uavas|hauaz|havaz)\b/g,'hawas'],[/\b(blek|bleck|blec)\b/g,'black'],[/\bmyse(l|lf|lfe)?\b/g,'myslf'],
+[/\blight (and|e|n) blue\b/g,'light blue'],[/\b(raciva|racivat|haciva|hacivate|hacivati|acivat)\b/g,'hacivat'],
+[/\b(jean paul |jean )?(gaultier|gautier|goltier) (?=le male\b)/g,''],[/\b(paco )?(rabanne|rabane|rabani) (?=1 mil)/g,'']];
 function norm(s) {
 return String(s).toLowerCase().replace(/['’´\x60]/g, ' ').normalize('NFD')
 .replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
