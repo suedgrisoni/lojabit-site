@@ -51,7 +51,7 @@ SLUG = {'Paco Rabanne': 'paco-rabanne', 'Carolina Herrera': 'carolina-herrera', 
 PORQUE = ['Perfume original, de distribuidores oficiais.', 'Decants feitos com seringa ou pipeta descartável, em frasco de vidro novo com borrifador e etiqueta.',
           'Comprou o frasco lacrado? Peça e enviamos grátis um decant de 3 ml do mesmo perfume para você testar sem abrir o lacre.',
           'Frete grátis em compras acima de R$ 200 para o Sudeste e acima de R$ 400 para as demais regiões. Envio por Correios (PAC e SEDEX), J&T e transportadoras, com o código de rastreio também no WhatsApp.',
-          'Retirada na loja em Volta Redonda (RJ) e entrega por motoboy na cidade; nas cidades vizinhas, Sedex.', 'Se quiser, enviamos foto ou vídeo do seu produto antes do envio.']
+          'Retirada na loja em Volta Redonda (RJ) e entrega por motoboy em Volta Redonda e Barra Mansa; nas outras cidades vizinhas, Sedex.', 'Se quiser, enviamos foto ou vídeo do seu produto antes do envio.']
 FORA = re.compile(r'\b(enjoativ|sint[ée]tic|qu[íi]mic|barat|pre[çc]o|r[ée]plica|contratipo|clone|dupe|inspirad[oa] (?:em|no|na)|(?<!o )sublime|suntuos|enigm[áa]tic|excepcional|incr[íi]vel|a noite inteira|o dia todo|g[êe]neros?\b|sexos?\b)', re.I)
 
 

@@ -12,7 +12,7 @@ P = lambda t: '<p>%s</p>\n' % t
 U = lambda v: '<ul>\n%s\n</ul>\n' % '\n'.join('\t<li>%s</li>' % (i if isinstance(i, str) else '<strong>%s:</strong> %s' % i) for i in v)
 PQ = ['Perfume original, de distribuidores oficiais e de importação própria.',
       'Frete grátis em compras acima de R$ 200 para o Sudeste e acima de R$ 400 para as demais regiões. Envio por Correios (PAC e SEDEX), J&amp;T e transportadoras, com o código de rastreio também no WhatsApp.',
-      'Retirada na loja em Volta Redonda (RJ) e entrega por motoboy na cidade; nas cidades vizinhas, Sedex.', 'Se quiser, enviamos foto ou vídeo do seu produto antes do envio.']
+      'Retirada na loja em Volta Redonda (RJ) e entrega por motoboy em Volta Redonda e Barra Mansa; nas outras cidades vizinhas, Sedex.', 'Se quiser, enviamos foto ou vídeo do seu produto antes do envio.']
 LAT = '<a href="%slattafa">Lattafa</a>' % L
 
 K = {

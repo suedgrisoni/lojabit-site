@@ -7,10 +7,10 @@
    "fonte": "454ab3b0d52ba402"
   },
   "cab.js": {
-   "bytes": 220598,
-   "sha256": "33db84b6540caad3401c21f86c20f1e02e62c1de4519296b4d6a1c18aaa92376",
+   "bytes": 220602,
+   "sha256": "03f23f77fc2de0730ba8551ed420dd974c45b81daec1bb6fdc2cc799e7c58038",
    "minificado": true,
-   "fonte": "eb37077b0608b611"
+   "fonte": "c62d7f44f3656556"
   },
   "rel.css": {
    "bytes": 28712,
@@ -43,10 +43,10 @@
    "fonte": "4fc461232ac9ca5a"
   },
   "rod.js": {
-   "bytes": 431309,
-   "sha256": "013b30439c842734a9cbe05f7b3350d5f20d1a7bfaec2245f6e717841ee31c0f",
+   "bytes": 431353,
+   "sha256": "4bba51c6aafe75c29165f993d4be4905d374566963772dca4abfdd2181ab6fe1",
    "minificado": true,
-   "fonte": "223682b8340de241"
+   "fonte": "8987db1755f97587"
   }
  },
  "codigos": [

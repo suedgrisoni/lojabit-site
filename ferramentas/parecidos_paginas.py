@@ -124,7 +124,7 @@ def montar(e, P):
             ', '.join('<a href="%s">%s</a>' % (u, html.escape(n.lower())) for n, (_, u) in fams[:-1]) + (' e ' if len(fams) > 1 else '') + '<a href="%s">%s</a>' % (fams[-1][1][1], html.escape(fams[-1][0].lower())))
     h += ('<h2>Por que comprar na <strong>@LOJABIT</strong></h2>\n\n<ul>\n\t<li>Perfumes 100% originais, de distribuidores oficiais e importação própria.</li>\n'
           '\t<li>Perfumaria familiar e independente desde 2014, em Volta Redonda (RJ).</li>\n\t<li>10% off no Pix ou até 3x sem juros no cartão.</li>\n'
-          '\t<li>Frete grátis acima de R$ 200 no Sudeste e de R$ 400 no resto do Brasil, retirada na loja e motoboy em Volta Redonda e região.</li>\n</ul>\n')
+          '\t<li>Frete grátis acima de R$ 200 no Sudeste e de R$ 400 no resto do Brasil, motoboy em Volta Redonda e Barra Mansa e retirada na loja.</li>\n</ul>\n')
     texto = re.sub(r'<[^>]+>', ' ', h)
     if PROIBIDO.search(texto):
         erros.append('palavra proibida no texto: ' + PROIBIDO.search(texto).group(0))

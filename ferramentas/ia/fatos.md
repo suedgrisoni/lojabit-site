@@ -51,7 +51,7 @@ Todos os produtos são originais, de distribuidores oficiais e de importação p
 - Pagamento aprovado até as 13h (horário de Brasília), de segunda a sexta: o pedido é enviado no mesmo dia. Depois das 13h, aos sábados, domingos e feriados: no próximo dia útil.
 - Aprovação: Pix na hora; cartão normalmente em minutos (alguns pedidos passam por análise de segurança); boleto de 1 a 3 dias úteis.
 - Formas de envio: Correios (PAC e SEDEX) para todo o Brasil, J&T e outras transportadoras parceiras. As opções para cada CEP aparecem na sacola.
-- Motoboy em Volta Redonda: 1 dia útil, R$ 20, em todos os bairros.
+- Motoboy em Volta Redonda: 1 dia útil, R$ 20, em todos os bairros. Barra Mansa também tem entrega por motoboy (Nevander, 29/12/2026). Nas outras cidades vizinhas, Sedex.
 - Cidades vizinhas (Barra Mansa, Resende, Itatiaia, Pinheiral, Piraí, Arrozal, Barra do Piraí, Porto Real, Quatis, Rio Claro, Valença e Vassouras): Sedex postado no mesmo dia (pagamento aprovado até as 13h, de segunda a sexta), que costuma chegar no dia seguinte.
 - Retirada na loja, sem frete: escolha "Retirar na loja" na sacola e aguarde o aviso de que o pedido está pronto. Leve documento com foto; outra pessoa pode retirar se o nome dela for informado antes.
 - Frete grátis: compras acima de R$ 200 com entrega no Sudeste (ES, MG, RJ e SP) e acima de R$ 400 nas demais regiões.
