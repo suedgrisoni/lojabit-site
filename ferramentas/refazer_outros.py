@@ -27,7 +27,7 @@ _inf = RD.infere_cats; RD.infere_cats = lambda x: x.get('cats') or _inf(x)
 PAIS = dict(PAIS, **{"Victoria's Secret": 'Estados Unidos', 'Isabelle La Belle': 'Emirados Árabes Unidos', 'Seiko': 'Japão', 'Orient': 'Japão', 'Tissot': 'Suíça', 'Invicta': 'marca fundada na Suíça, hoje com sede nos Estados Unidos'})
 MARCA_PG = {"Victoria's Secret": 'hidratante-victorias-secret'}
 PQ = ['Frete grátis em compras acima de R$ 200 para o Sudeste e acima de R$ 400 para as demais regiões. Envio por Correios (PAC e SEDEX), J&amp;T e transportadoras, com o código de rastreio também no WhatsApp.',
-      'Retirada na loja em Volta Redonda (RJ) e entrega por motoboy na cidade e região.', 'Se quiser, enviamos foto ou vídeo do seu produto antes do envio.']
+      'Retirada na loja em Volta Redonda (RJ) e entrega por motoboy na cidade; nas cidades vizinhas, Sedex.', 'Se quiser, enviamos foto ou vídeo do seu produto antes do envio.']
 
 
 def ler(arq):

@@ -44,14 +44,14 @@ PAIS = {'Abdul Samad Al Qurashi': 'Arábia Saudita', 'Al Wataniah': 'Emirados Á
         'Davidoff': 'Suíça', 'Guy Laroche': 'França', 'Paloma Picasso': 'França', 'Creed': 'França', 'Montale': 'França', 'Lattafa': 'Emirados Árabes Unidos', 'Parfums de Marly': 'França', 'Louis Vuitton': 'França', 'Acqua di Parma': 'Itália',
         'Narciso Rodriguez': 'Estados Unidos', 'Xerjoff': 'Itália', 'Armaf': 'Emirados Árabes Unidos', 'Burberry': 'Reino Unido', 'Lacoste': 'França', 'Ralph Lauren': 'Estados Unidos', 'Scuderia Ferrari': 'Itália', 'Antonio Banderas': 'Espanha',
         'Elizabeth Arden': 'Estados Unidos', 'Issey Miyake': 'Japão', 'Lolita Lempicka': 'França', 'Cartier': 'França', 'Moschino': 'Itália', 'Joop!': 'Alemanha', 'Ted Lapidus': 'França', 'Marina de Bourbon': 'França', 'Mercedes-Benz': 'Alemanha', 'Café Parfums': 'França', 'New Brand': '', 'Gilles Cantuel': 'França', 'Paris Elysees': 'França', 'Carrera': '', 'Naf Naf': 'França', 'Victorinox': 'Suíça', 'Ulric de Varens': 'França',
-        'Forum': 'Brasil', 'Benetton': 'Itália', 'Cooper Labs': 'Estados Unidos', "Mont'Anne": '', 'YZY Perfume': '', 'Linn Young': 'Países Baixos', 'Al Haramain': 'Emirados Árabes Unidos', 'Afnan': 'Emirados Árabes Unidos'}
+        'Forum': 'Brasil', 'Benetton': 'Itália', 'Cooper Labs': 'Estados Unidos', "Mont'Anne": '', 'YZY Perfume': '', 'Kajal Perfumes Paris': 'França', 'Linn Young': 'Países Baixos', 'Al Haramain': 'Emirados Árabes Unidos', 'Afnan': 'Emirados Árabes Unidos'}
 SLUG = {'Paco Rabanne': 'paco-rabanne', 'Carolina Herrera': 'carolina-herrera', 'Yves Saint Laurent': 'yves-saint-laurent', 'Dior': 'dior', 'Jean Paul Gaultier': 'jean-paul-gaultier', 'Tommy Hilfiger': 'tommy-hilfiger', 'Prada': 'prada',
         'Hugo Boss': 'hugo-boss', 'Giorgio Armani': 'giorgio-armani', 'Montblanc': 'montblanc', 'Chanel': 'chanel', 'Versace': 'versace', 'Lancôme': 'lancome', 'Kenzo': 'kenzo', 'Givenchy': 'givenchy', 'Azzaro': 'azzaro',
         'Calvin Klein': 'calvin-klein', 'Dolce & Gabbana': 'dolce-gabbana', 'Creed': 'creed', 'Montale': 'montale-paris', 'Lattafa': 'lattafa', 'Parfums de Marly': 'parfums-de-marly-pdm', 'Acqua di Parma': 'acqua-di-parma', 'Xerjoff': 'xerjoff', 'Armaf': 'armaf'}
 PORQUE = ['Perfume original, de distribuidores oficiais.', 'Decants feitos com seringa ou pipeta descartável, em frasco de vidro novo com borrifador e etiqueta.',
           'Comprou o frasco lacrado? Peça e enviamos grátis um decant de 3 ml do mesmo perfume para você testar sem abrir o lacre.',
           'Frete grátis em compras acima de R$ 200 para o Sudeste e acima de R$ 400 para as demais regiões. Envio por Correios (PAC e SEDEX), J&T e transportadoras, com o código de rastreio também no WhatsApp.',
-          'Retirada na loja em Volta Redonda (RJ) e entrega por motoboy na cidade e região.', 'Se quiser, enviamos foto ou vídeo do seu produto antes do envio.']
+          'Retirada na loja em Volta Redonda (RJ) e entrega por motoboy na cidade; nas cidades vizinhas, Sedex.', 'Se quiser, enviamos foto ou vídeo do seu produto antes do envio.']
 FORA = re.compile(r'\b(enjoativ|sint[ée]tic|qu[íi]mic|barat|pre[çc]o|r[ée]plica|contratipo|clone|dupe|inspirad[oa] (?:em|no|na)|(?<!o )sublime|suntuos|enigm[áa]tic|excepcional|incr[íi]vel|a noite inteira|o dia todo|g[êe]neros?\b|sexos?\b)', re.I)
 
 

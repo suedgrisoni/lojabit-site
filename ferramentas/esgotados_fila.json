@@ -2517,14 +2517,7 @@
    "impressoes_28d": 0
   }
  ],
- "repetidos": [
-  {
-   "id": 289033563,
-   "nome": "Perfume Árabe Supremacy ARMAF Extrait de Parfum",
-   "fica": "Supremacy Not Only Intense (Afnan), à venda",
-   "motivo": "a foto é do Afnan Supremacy Not Only Intense, que já está no site"
-  }
- ],
+ "repetidos": [],
  "fora": [
   217625109,
   37954513,
@@ -2606,6 +2599,7 @@
   297516204,
   297523225,
   216589309,
-  301812348
+  301812348,
+  289033563
  ]
 }
