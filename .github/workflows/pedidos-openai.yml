@@ -1,0 +1,71 @@
+# Pedidos pagos do site -> OpenAI Ads (anúncios no ChatGPT), pela API de conversões (29/12/2026).
+# A Loja Integrada não deixa colocar script nas páginas de checkout e de pedido finalizado, então o pixel do site
+# não enxerga a compra. Esta rotina lê os pedidos pagos na API da Loja Integrada e manda cada um, uma única vez,
+# como o evento "Pedido no site" da OpenAI. Detalhes e regras de privacidade: ferramentas/openai/LEIA.md.
+#
+# Precisa de dois segredos do repositório (Settings > Secrets and variables > Actions):
+#   LI_TOKEN         o conteúdo do arquivo LI.txt (token da API da Loja Integrada)
+#   OPENAI_ADS_KEY   chave de conversão criada em ads.openai.com > Conversões > Chaves de conversão
+# Sem os dois a rotina termina sem fazer nada e sem erro.
+#
+# O repositório é público: o registro das rodadas não mostra quantidade de pedidos, valores nem dado de cliente.
+name: Pedidos do site para a OpenAI (anúncios no ChatGPT)
+
+on:
+  schedule:
+    # o GitHub não garante o horário; duas chances por hora bastam (a OpenAI aceita evento de até 7 dias atrás)
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'enviar = manda os pedidos novos | validar = a OpenAI só confere o formato | seco = não fala com a OpenAI'
+        type: choice
+        options:
+          - enviar
+          - validar
+          - seco
+        default: enviar
+
+concurrency:
+  group: pedidos-openai
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            ferramentas/openai
+      - name: Recuperar a lista de pedidos já enviados
+        uses: actions/cache/restore@v4
+        with:
+          path: estado-openai
+          key: pedidos-openai-${{ github.run_id }}
+          restore-keys: |
+            pedidos-openai-
+      - name: Mandar os pedidos pagos novos
+        id: enviar
+        env:
+          LI_TOKEN: ${{ secrets.LI_TOKEN }}
+          OPENAI_ADS_KEY: ${{ secrets.OPENAI_ADS_KEY }}
+          MODO: ${{ inputs.modo || 'enviar' }}
+        run: |
+          case "$MODO" in
+            validar) extra="--validar" ;;
+            seco) extra="--seco" ;;
+            *) extra="" ;;
+          esac
+          python3 ferramentas/openai/pedidos.py --estado estado-openai $extra
+      - name: Guardar a lista de pedidos já enviados
+        if: always() && steps.enviar.outputs.mudou == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: estado-openai
+          key: pedidos-openai-${{ github.run_id }}
