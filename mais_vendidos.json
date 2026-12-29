@@ -1,6 +1,6 @@
 {
  "fonte": "ordem \"mais vendidos\" das páginas de categoria do site (o site não informa o período)",
- "lido_em": "2026-12-28",
+ "lido_em": "2026-12-29",
  "paginas": {
   "grife": "https://www.lojabit.com/perfumes-importados",
   "arabe": "https://www.lojabit.com/perfumes-arabes",
@@ -409,28 +409,28 @@
     "pagina": "/perfume-naxos-100ml-xerjoff-eau-de-parfum"
    },
    {
-    "posicao": 18,
+    "posicao": 17,
     "perfume": "Granado Yes, Nós Temos Banana Parfum",
     "genero": "unissex",
     "grupo": "GRN992000P",
     "pagina": "/perfume-de-nicho-granado-yes-nos-temos-banana-parfum"
    },
    {
-    "posicao": 19,
+    "posicao": 18,
     "perfume": "Granado Rosa Sublime Parfum",
     "genero": "feminino",
     "grupo": "GRN983565P",
     "pagina": "/perfume-de-nicho-granado-rosa-sublime-parfum"
    },
    {
-    "posicao": 20,
+    "posicao": 19,
     "perfume": "Granado Neroli Eau de Toilette",
     "genero": "unissex",
     "grupo": "GRN985927E",
     "pagina": "/perfume-de-nicho-granado-neroli-eau-de-toilette"
    },
    {
-    "posicao": 21,
+    "posicao": 20,
     "perfume": "Granado Madrepérola Parfum",
     "genero": "unissex",
     "grupo": "GRN992932P",
@@ -499,6 +499,7 @@
    "/perfume-importado-yves-saint-laurent-libre",
    "/perfume-importado-carolina-herrera-bad-boy",
    "/perfume-importado-chanel-bleu-de-chanel-parfum",
+   "/perfume-importado-mykonos-glitch-extrait-de-parfum",
    "/perfume-importado-giorgio-armani-armani-code-pour-femme",
    "/perfume-importado-yves-saint-laurent-libre-le-parfum",
    "/perfume-importado-versace-pour-homme",
@@ -747,6 +748,12 @@
    "/perfume-arabes-como-moiselle-100ml-eau-de-parfum-maison-alhambra",
    "/perfume-arabes-fakhar-100ml-eau-de-parfum-lattafa",
    "/perfume-arabe-salvo-eau-de-parfum-100ml-maison-alhambra",
+   "/perfume-arabe-maison-asrar-vanilla-seduction-eau-de-parfum",
+   "/perfume-arabe-maison-asrar-milky-way-eau-de-parfum",
+   "/perfume-arabe-maison-asrar-rose-eau-de-parfum",
+   "/perfume-arabe-lattafa-habik-eau-de-parfum",
+   "/perfume-arabe-maison-asrar-librae-eau-de-parfum",
+   "/perfume-arabe-niche-emarati-classic-stone-eau-de-parfum",
    "/perfume-arabe-lattafa-musamam-black-intense-edp-perfume-da-cobra",
    "/perfume-arabe-riiffs-seasons-rise-eau-de-parfum",
    "/perfume-arabe-riiffs-taif-extrait-de-parfum",
@@ -893,13 +900,7 @@
    "/perfume-arabe-her-confession-100ml-lattafa-eau-de-parfum",
    "/perfume-arabe-dalal-100ml-lattafa-eau-de-parfum",
    "/perfume-arabe-mindset-100ml-maison-alhambra-eau-de-parfum",
-   "/perfume-arabe-italia-pour-homme-100ml-rayhaan-eau-de-parfum",
-   "/perfume-arabe-jasoor-100ml-lattafa-eau-de-parfum",
-   "/perfume-arabe-club-de-nuit-maleka-105ml-armaf-eau-de-parfum",
-   "/perfume-arabe-galactic-men-elixir-100ml-maison-alhambra-eau-de-parfum",
-   "/perfume-arabe-la-vivacite-100ml-maison-alhambra-eau-de-parfum",
-   "/perfume-arabe-aether-extrait-100ml-french-avenue-extrait-de-parfum",
-   "/perfume-arabe-dania-exclusive-80ml-orientica-extrait-de-parfum"
+   "/perfume-arabe-italia-pour-homme-100ml-rayhaan-eau-de-parfum"
   ],
   "nicho": [
    "/perfume-vibrato-100ml-sospiro-eau-de-parfum",
@@ -918,7 +919,6 @@
    "/perfume-lucius-maximus-fragrance-du-bois-parfum",
    "/perfume-atomic-rose-90ml-initio-parfums-prive-eau-de-parfum",
    "/perfume-naxos-100ml-xerjoff-eau-de-parfum",
-   "/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum",
    "/perfume-de-nicho-granado-yes-nos-temos-banana-parfum",
    "/perfume-de-nicho-granado-rosa-sublime-parfum",
    "/perfume-de-nicho-granado-neroli-eau-de-toilette",

@@ -1,11 +1,11 @@
 {
- "quando": "2026-12-28 22:10 UTC",
- "perfumes": 662,
- "itens_no_feed": 2424,
- "decants": 1866,
- "frascos": 461,
- "antigos_escondidos": 759,
- "perfumes_com_decant_ou_variacao": 642,
+ "quando": "2026-12-29 04:16 UTC",
+ "perfumes": 669,
+ "itens_no_feed": 2455,
+ "decants": 1887,
+ "frascos": 471,
+ "antigos_escondidos": 766,
+ "perfumes_com_decant_ou_variacao": 649,
  "frascos_avulsos": 20,
  "outros": {
   "bodysplash": 27,
@@ -15,7 +15,7 @@
   "skincare": 11
  },
  "fora_do_feed": 0,
- "fotos_geradas_agora": 0,
+ "fotos_geradas_agora": 30,
  "sem_foto_ainda": 0,
  "mais_vendidos": {
   "maisvendido-arabe-feminino": 10,
@@ -24,6 +24,6 @@
   "maisvendido-grife-masculino": 10,
   "maisvendido-nicho": 20
  },
- "mais_vendidos_lido_em": "2026-12-28",
+ "mais_vendidos_lido_em": "2026-12-29",
  "erros": []
 }

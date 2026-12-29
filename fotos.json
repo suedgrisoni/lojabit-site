@@ -9840,6 +9840,13 @@
    "foto": "perfume-arabe-lattafa-asad-elixir-decant-5ml.jpg",
    "h": "f32a78ebb6",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/KYLG5A569/frasco-100ml.jpg",
+   "etq": "ASAD ELIXIR",
+   "h": "ddd35a8e06",
+   "origem": "gerada",
+   "quando": "2026-12-29"
   }
  },
  "KZKFBT5AN": {
@@ -10135,6 +10142,36 @@
    "foto": "perfume-arabe-lattafa-asad-zanzibar-decant-5ml.jpg",
    "h": "e52eebb38d",
    "origem": "pc"
+  }
+ },
+ "LATTAFA-HABIK-WOMEN": {
+  "decant-10": {
+   "arq": "img/LATTAFA-HABIK-WOMEN/decant-10ml.jpg",
+   "etq": "HABIK",
+   "h": "b0cdd79418",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-30": {
+   "arq": "img/LATTAFA-HABIK-WOMEN/decant-30ml.jpg",
+   "etq": "HABIK",
+   "h": "46772112ef",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-5": {
+   "arq": "img/LATTAFA-HABIK-WOMEN/decant-5ml.jpg",
+   "etq": "HABIK",
+   "h": "4f40fae557",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "frasco-100": {
+   "arq": "img/LATTAFA-HABIK-WOMEN/frasco-100ml.jpg",
+   "etq": "HABIK",
+   "h": "5f673f5306",
+   "origem": "gerada",
+   "quando": "2026-12-29"
   }
  },
  "LATTAFA-MAAHIR": {
@@ -10749,6 +10786,126 @@
    "quando": "2026-12-11"
   }
  },
+ "MAISONASRAR-LIBRAE": {
+  "decant-10": {
+   "arq": "img/MAISONASRAR-LIBRAE/decant-10ml.jpg",
+   "etq": "LIBRAE",
+   "h": "68645b5a4c",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-30": {
+   "arq": "img/MAISONASRAR-LIBRAE/decant-30ml.jpg",
+   "etq": "LIBRAE",
+   "h": "2495dd6d20",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-5": {
+   "arq": "img/MAISONASRAR-LIBRAE/decant-5ml.jpg",
+   "etq": "LIBRAE",
+   "h": "e16d11e3f0",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "frasco-100": {
+   "arq": "img/MAISONASRAR-LIBRAE/frasco-100ml.jpg",
+   "etq": "LIBRAE",
+   "h": "0cd3a45a25",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  }
+ },
+ "MAISONASRAR-MILKY-WAY": {
+  "decant-10": {
+   "arq": "img/MAISONASRAR-MILKY-WAY/decant-10ml.jpg",
+   "etq": "MILKY WAY",
+   "h": "cd14252f0f",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-30": {
+   "arq": "img/MAISONASRAR-MILKY-WAY/decant-30ml.jpg",
+   "etq": "MILKY WAY",
+   "h": "a457cc2229",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-5": {
+   "arq": "img/MAISONASRAR-MILKY-WAY/decant-5ml.jpg",
+   "etq": "MILKY WAY",
+   "h": "b541d41dc7",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "frasco-100": {
+   "arq": "img/MAISONASRAR-MILKY-WAY/frasco-100ml.jpg",
+   "etq": "MILKY WAY",
+   "h": "97a883c366",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  }
+ },
+ "MAISONASRAR-ROSE": {
+  "decant-10": {
+   "arq": "img/MAISONASRAR-ROSE/decant-10ml.jpg",
+   "etq": "ROSÉ",
+   "h": "d6694c2746",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-30": {
+   "arq": "img/MAISONASRAR-ROSE/decant-30ml.jpg",
+   "etq": "ROSÉ",
+   "h": "de7a986169",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-5": {
+   "arq": "img/MAISONASRAR-ROSE/decant-5ml.jpg",
+   "etq": "ROSÉ",
+   "h": "e35899bc99",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "frasco-110": {
+   "arq": "img/MAISONASRAR-ROSE/frasco-110ml.jpg",
+   "etq": "ROSÉ",
+   "h": "1519e0589b",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  }
+ },
+ "MAISONASRAR-VANILLA-SEDUCTION": {
+  "decant-10": {
+   "arq": "img/MAISONASRAR-VANILLA-SEDUCTION/decant-10ml.jpg",
+   "etq": "VANILLA SEDUCTION",
+   "h": "467a3a046a",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-30": {
+   "arq": "img/MAISONASRAR-VANILLA-SEDUCTION/decant-30ml.jpg",
+   "etq": "VANILLA SEDUCTION",
+   "h": "64e90a2e26",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-5": {
+   "arq": "img/MAISONASRAR-VANILLA-SEDUCTION/decant-5ml.jpg",
+   "etq": "VANILLA SEDUCTION",
+   "h": "64f12dfcbf",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "frasco-100": {
+   "arq": "img/MAISONASRAR-VANILLA-SEDUCTION/frasco-100ml.jpg",
+   "etq": "VANILLA SEDUCTION",
+   "h": "b081f47821",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  }
+ },
  "MAST-ROME-EXTRADOSE-PF": {
   "decant-10": {
    "arq": "img/MAST-ROME-EXTRADOSE-PF/decant-10ml.jpg",
@@ -11300,6 +11457,36 @@
    "quando": "2026-12-11"
   }
  },
+ "MYKONOS-GLITCH": {
+  "decant-10": {
+   "arq": "img/MYKONOS-GLITCH/decant-10ml.jpg",
+   "etq": "GLITCH",
+   "h": "604a37fa6e",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-30": {
+   "arq": "img/MYKONOS-GLITCH/decant-30ml.jpg",
+   "etq": "GLITCH",
+   "h": "4bfdd97d0c",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-5": {
+   "arq": "img/MYKONOS-GLITCH/decant-5ml.jpg",
+   "etq": "GLITCH",
+   "h": "880c77d0b7",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "frasco-100": {
+   "arq": "img/MYKONOS-GLITCH/frasco-100ml.jpg",
+   "etq": "GLITCH",
+   "h": "2fb91cdb7e",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  }
+ },
  "N3GSNWTKY": {
   "decant-10": {
    "arq": "img/N3GSNWTKY/decant-10ml.jpg",
@@ -11453,6 +11640,36 @@
    "h": "096d07a069",
    "origem": "gerada",
    "quando": "2026-12-26"
+  }
+ },
+ "NICHE-EMARATI-CLASSIC-STONE": {
+  "decant-10": {
+   "arq": "img/NICHE-EMARATI-CLASSIC-STONE/decant-10ml.jpg",
+   "etq": "CLASSIC STONE",
+   "h": "dc29bfc258",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-30": {
+   "arq": "img/NICHE-EMARATI-CLASSIC-STONE/decant-30ml.jpg",
+   "etq": "CLASSIC STONE",
+   "h": "37582ad0e5",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "decant-5": {
+   "arq": "img/NICHE-EMARATI-CLASSIC-STONE/decant-5ml.jpg",
+   "etq": "CLASSIC STONE",
+   "h": "8d1256bda9",
+   "origem": "gerada",
+   "quando": "2026-12-29"
+  },
+  "frasco-100": {
+   "arq": "img/NICHE-EMARATI-CLASSIC-STONE/frasco-100ml.jpg",
+   "etq": "CLASSIC STONE",
+   "h": "f8e3a9c027",
+   "origem": "gerada",
+   "quando": "2026-12-29"
   }
  },
  "NINA-RICCI-BELLA": {
@@ -14297,6 +14514,13 @@
    "foto": "perfume-arabe-lattafa-fakhar-black-decant-5ml.jpg",
    "h": "091fbb3882",
    "origem": "pc"
+  },
+  "frasco-100": {
+   "arq": "img/TZY63Q757/frasco-100ml.jpg",
+   "etq": "FAKHAR BLACK",
+   "h": "85860318bc",
+   "origem": "gerada",
+   "quando": "2026-12-29"
   }
  },
  "TZZHFXQSW": {
