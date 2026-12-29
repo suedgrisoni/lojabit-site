@@ -1,14 +1,14 @@
-@401730977|Kajal Perfumes Paris|Kajal III|Eau de Parfum|2023|Kévin Mathys|U|100+|Cítricos,Aromáticos,Ambarados|3|3|c|d
+@401730977|Kajal Perfumes Paris|Kajal III|Eau de Parfum|2023||U|100+|Cítricos,Aromáticos,Ambarados|4|3|c|d
 t: de Nicho
 F: Cítrico Aromático; cítrico, aromático, fresco especiado, ambarado e almiscarado
 T: limonada, toranja e raspa de limão
 C: alecrim, néroli, lavanda e gengibre
 B: ambroxan, almíscar, patchouli e âmbar
 h: limonada com gás, toranja e gengibre em frasco de joia
-i: Três quer dizer passado, presente e futuro na coleção Arqam, a dos números. Kévin Mathys levou essa ideia para um cítrico cheio de energia, lançado pela Kajal Perfumes Paris em 2023.
+i: Três quer dizer passado, presente e futuro na coleção Arqam, a dos números. A Kajal Perfumes Paris levou essa ideia para um cítrico cheio de energia, lançado em 2023.
 s: Abra uma limonada com gás bem gelada e esprema meia toranja por cima. É assim que ele começa. O alecrim e o gengibre dão a mordida, o néroli deixa tudo limpo, e o ambroxan com âmbar aquece a pele sem apagar o frescor.
 e: limonada, toranja e raspa de limão, borbulhante / alecrim, gengibre e néroli, aromática / ambroxan, almíscar e âmbar, limpo e morno
-p: Quem gosta do Tygar, da Bvlgari, vai se sentir em casa com essa toranja vibrante sobre ambroxan: veja a página de perfumes parecidos com Tygar. Um caminho árabe na mesma direção é o Turathi, da Afnan.
+p: Quem gosta do Tygar, da Bvlgari, vai se sentir em casa com essa toranja vibrante sobre ambroxan: veja a página de perfumes parecidos com Tygar. Um caminho árabe na mesma direção é o Turathi, da Afnan. Nas resenhas também aparecem o Vibrato, da Sospiro, no mesmo time dos cítricos com fundo ambarado, e o Ingenious Ginger, da Goldfield & Banks, para quem quer o gengibre ainda mais em destaque.
 q: Primavera, verão, trabalho, viagens e almoços ao ar livre. No calor, a limonada fica ainda mais viva.
 f: Kajal III é masculino ou feminino?|É compartilhável. O cítrico com alecrim agrada a quem usa perfume masculino, e o néroli com almíscar deixa o conjunto limpo e fácil para todos.
 x: retangular, em preto translúcido, com triângulos cor de cobre e tampa em estrela de oito pontas
