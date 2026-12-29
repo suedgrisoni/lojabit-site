@@ -6,6 +6,8 @@
 #   esconder.csv  lista dos produtos antigos do catálogo LOJABIT 2022 que já têm produto novo no feed.csv
 #                 (saem das lojas; os anúncios continuam iguais);
 #   outros.json   o que entrou além dos perfumes com decant e o que ficou de fora, com o motivo;
+#   openai.csv    o mesmo catálogo do feed.csv no formato da OpenAI Ads (anúncios de produto no ChatGPT, 29/12/2026);
+#                 a OpenAI lê pelo endereço raw.githubusercontent.com/suedgrisoni/lojabit-site/loja/openai.csv;
 #   mais_vendidos.json  os mais vendidos de cada família, na ordem "mais vendidos" das páginas do site (15/12/2026).
 #                 Os escolhidos saem no feed.csv com o custom_label_4 preenchido; as categorias "Mais vendidos"
 #                 das lojas são conjuntos da Meta filtrados por esse rótulo.
@@ -54,7 +56,7 @@ jobs:
             "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/loja
           cd /tmp/loja
           git sparse-checkout init --no-cone
-          printf '/fotos.json\n/feed.csv\n/esconder.csv\n/status.json\n/mais_vendidos.json\n/outros.json\n/LEIA.md\n' > .git/info/sparse-checkout
+          printf '/fotos.json\n/feed.csv\n/openai.csv\n/esconder.csv\n/status.json\n/mais_vendidos.json\n/outros.json\n/LEIA.md\n' > .git/info/sparse-checkout
           git checkout -q loja
           # o gerador só precisa saber quais fotos existem: lista os arquivos do ramo sem baixar o conteúdo
           git ls-tree -r --name-only HEAD img > /tmp/fotos-existentes.txt
@@ -68,8 +70,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # --sparse: as fotos antigas não foram baixadas e continuam no ramo como estão
           # só publica se o catálogo mudou de verdade (preço, estoque, produto ou foto nova)
-          if [ -z "$(git status --porcelain -- fotos.json feed.csv esconder.csv mais_vendidos.json outros.json)" ] && [ ! -s novas.txt ]; then echo "Nada mudou."; exit 0; fi
-          git add --sparse fotos.json feed.csv esconder.csv status.json mais_vendidos.json outros.json
+          if [ -z "$(git status --porcelain -- fotos.json feed.csv openai.csv esconder.csv mais_vendidos.json outros.json)" ] && [ ! -s novas.txt ]; then echo "Nada mudou."; exit 0; fi
+          git add --sparse fotos.json feed.csv openai.csv esconder.csv status.json mais_vendidos.json outros.json
           if [ -s novas.txt ]; then xargs -d '\n' git add --sparse -- < novas.txt; fi
           git commit -q -m "Catálogo das lojas: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
           if [ "$RAMO_SAIDA" = "loja" ]; then git push -q origin loja; else git push -q --force origin "HEAD:refs/heads/$RAMO_SAIDA"; fi

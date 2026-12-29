@@ -17,6 +17,8 @@ na pasta do ramo "loja":
                 para NÃO entrarem nos anúncios de catálogo que já rodam);
   esconder.csv  lista dos produtos antigos do catálogo LOJABIT 2022 que já têm produto novo no feed.csv
                 (saem das LOJAS, mini_shops, e continuam nos anúncios);
+  openai.csv    o mesmo catálogo do feed.csv no formato da OpenAI Ads (anúncios de produto no ChatGPT, 29/12/2026),
+                com utm_source=chatgpt nos links e um título por tamanho;
   outros.json   o que entrou além dos perfumes com decant (frascos avulsos, relógios, hidratantes, kits)
                 e o que ficou de fora, com o motivo;
   fotos.json    de onde veio cada foto; img/<grupo>/...  as fotos;
@@ -620,6 +622,130 @@ def linhas_do_grupo(gid, g, fotos, pasta):
     return linhas
 
 
+# ---------------------------------------------------------------- feed da OpenAI (anúncios no ChatGPT)
+# Pedido do Nevander (29/12/2026): o catálogo atualizado também no feed de produtos da OpenAI Ads.
+# openai.csv sai das MESMAS linhas do feed.csv (mesmo preço, estoque e foto), só que no formato da OpenAI
+# (https://developers.openai.com/commerce/specs/file-upload/products): item_id, url, image_url, in_stock...
+# Diferenças de propósito:
+#   - o link leva utm_source=chatgpt (as vendas não se misturam com as das lojas da Meta);
+#   - cada tamanho tem o seu título ("Decant 5 ml · ...", "Frasco lacrado 100 ml · ..."), para ninguém achar
+#     que o preço do decant é o do frasco;
+#   - a descrição não fala das "abas" das lojas da Meta.
+# A OpenAI lê o arquivo pelo endereço fixo BASE_URL + 'openai.csv' (Ads Manager > Feeds de produtos > URL hospedada).
+OPENAI_CAMPOS = ['item_id', 'group_id', 'listing_has_variations', 'variant_dict', 'title', 'description', 'url',
+                 'brand', 'seller_name', 'seller_url', 'image_url', 'additional_image_urls', 'price', 'sale_price',
+                 'availability', 'condition', 'product_category', 'size', 'gender', 'return_policy',
+                 'target_countries', 'is_eligible_search', 'is_eligible_checkout', 'is_ads_eligible']
+OPENAI_LOJA = 'LOJABIT'
+OPENAI_SITE = 'https://www.lojabit.com'
+OPENAI_TROCAS = 'https://www.lojabit.com/pagina/trocas-devolucoes-e-garantia.html'
+OPENAI_QUEM = 'Vendido pela LOJABIT, perfumaria com loja física em Volta Redonda (RJ) desde 2014.'
+OPENAI_FAMILIA = {'nicho': 'Nicho', 'arabe': 'Árabes', 'grife': 'Designers'}
+OPENAI_OUTROS = {'relogio': 'Relógios', 'hidratante': 'Hidratantes', 'bodysplash': 'Body splash', 'kit': 'Kits',
+                 'skincare': 'Skincare'}
+OPENAI_GENERO = {'masculino': 'male', 'feminino': 'female', 'unissex': 'unisex'}
+OPENAI_PRECO = re.compile(r'^\d+\.\d\d BRL$')
+
+
+def link_chatgpt(url):
+    """Link do produto com a origem dos anúncios do ChatGPT, mantendo o ?sku= da variação."""
+    base, _, q = url.partition('?')
+    params = [p for p in q.split('&') if p and not p.startswith('utm_')]
+    params = ['utm_source=chatgpt', 'utm_medium=cpc', 'utm_campaign=catalogo_chatgpt'] + params
+    return base + '?' + '&'.join(params)
+
+
+def uma_linha(s, limite):
+    s = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s or '')).strip()
+    if len(s) <= limite:
+        return s
+    corte = s.rfind('. ', 0, limite)
+    return s[:corte + 1] if corte > limite // 2 else s[:limite].rstrip()
+
+
+def linhas_openai(linhas):
+    """Converte as linhas do feed.csv para o formato da OpenAI. Linha sem dado obrigatório fica de fora."""
+    saida, vistos = [], set()
+    for l in linhas:
+        iid, tipo = (l.get('id') or '').strip(), l.get('custom_label_0') or ''
+        titulo, tam = (l.get('title') or '').strip(), (l.get('size') or '').strip()
+        # o texto do site vem depois do primeiro parágrafo (que fala das abas das lojas da Meta)
+        desc_meta = l.get('description') or ''
+        base = desc_meta.split('\n\n', 1)[1] if '\n\n' in desc_meta else ''
+        if tipo in ('decant', 'frasco'):
+            nome = titulo.split(' · ', 1)[1] if ' · ' in titulo else titulo
+            ml = re.search(r'(\d+(?:[.,]\d+)?)\s*ml', tam)
+            if not ml:
+                continue
+            tam = ml.group(1) + ' ml'
+            fam = OPENAI_FAMILIA.get(l.get('custom_label_1') or '', '')
+            if tipo == 'decant':
+                titulo = f'Decant {tam} · {nome}'
+                desc = (f'Decant de {tam} de {nome}: perfume original, retirado do frasco original para um frasquinho '
+                        f'de vidro com borrifador. É a forma de provar o perfume no dia a dia antes de comprar o '
+                        f'frasco inteiro. {OPENAI_QUEM}')
+                cat = ' > '.join(x for x in ('Perfumes', fam, 'Decants') if x)
+            else:
+                titulo = f'Frasco lacrado {tam} · {nome}'
+                desc = f'Frasco lacrado de fábrica, {tam}: {nome}, perfume original. {OPENAI_QUEM}'
+                cat = ' > '.join(x for x in ('Perfumes', fam, 'Frascos lacrados') if x)
+            if base:
+                desc += ' ' + base
+        else:
+            desc = (desc_meta or titulo) + ' ' + OPENAI_QUEM
+            fam = OPENAI_FAMILIA.get(l.get('custom_label_1') or '', '')
+            cat = OPENAI_OUTROS.get(tipo) or ' > '.join(x for x in ('Perfumes', fam) if x)
+        url, img = l.get('link') or '', (l.get('image_link') or '').strip()
+        preco_, promo = (l.get('price') or '').strip(), (l.get('sale_price') or '').strip()
+        marca = (l.get('brand') or '').strip()
+        if (not iid or iid in vistos or not titulo or not marca or not url.startswith('https://')
+                or not img.startswith('https://') or not OPENAI_PRECO.match(preco_) or float(preco_[:-4]) <= 0):
+            continue
+        if not (OPENAI_PRECO.match(promo) and 0 < float(promo[:-4]) < float(preco_[:-4])):
+            promo = ''
+        vistos.add(iid)
+        saida.append({
+            'item_id': iid, 'group_id': '', 'listing_has_variations': '', 'variant_dict': '',
+            '_grupo': (l.get('item_group_id') or '').strip(),
+            'title': uma_linha(titulo, 150), 'description': uma_linha(desc, 5000), 'url': link_chatgpt(url),
+            'brand': marca[:70], 'seller_name': OPENAI_LOJA, 'seller_url': OPENAI_SITE,
+            'image_url': img,
+            'additional_image_urls': ','.join(u.strip() for u in (l.get('additional_image_link') or '').split(',')
+                                              if u.strip().startswith('https://') and u.strip() != img),
+            'price': preco_, 'sale_price': promo,
+            'availability': 'in_stock' if l.get('availability') == 'in stock' else 'out_of_stock',
+            'condition': 'new', 'product_category': cat, 'size': tam,
+            'gender': OPENAI_GENERO.get(l.get('custom_label_2') or '', ''),
+            'return_policy': OPENAI_TROCAS, 'target_countries': 'BR',
+            'is_eligible_search': 'true', 'is_eligible_checkout': 'false', 'is_ads_eligible': 'true',
+        })
+    # variações: só agrupa quando o grupo tem 2 ou mais tamanhos, todos preenchidos e diferentes
+    por_grupo = {}
+    for s in saida:
+        if s['_grupo']:
+            por_grupo.setdefault(s['_grupo'], []).append(s)
+    for gid, itens in por_grupo.items():
+        tams = [s['size'] for s in itens]
+        if len(itens) < 2 or not all(tams) or len(set(tams)) != len(tams) or any(s['item_id'] == gid for s in itens):
+            continue
+        for s in itens:
+            s['group_id'], s['listing_has_variations'] = gid, 'true'
+            s['variant_dict'] = json.dumps({'Tamanho': s['size']}, ensure_ascii=False)
+    return saida
+
+
+def gravar_openai(pasta, linhas):
+    """Grava o openai.csv. Devolve (itens gravados, erro). Nunca levanta erro: não pode parar o feed das lojas."""
+    try:
+        oa = linhas_openai(linhas)
+        if len(oa) < MIN_GRUPOS:
+            return 0, f'feed da OpenAI: só {len(oa)} itens válidos, arquivo anterior mantido'
+        escrever_csv(os.path.join(pasta, 'openai.csv'), OPENAI_CAMPOS, oa)
+        return len(oa), ''
+    except Exception as e:
+        return 0, f'feed da OpenAI: {e}'
+
+
 def escrever_csv(caminho_csv, campos, linhas):
     tmp = caminho_csv + '.tmp'
     with open(tmp, 'w', newline='', encoding='utf-8') as f:
@@ -640,8 +766,15 @@ def main():
     ap.add_argument('--lista', help='arquivo com as fotos que já existem no ramo (git ls-tree)')
     ap.add_argument('--base', default=os.path.join(AQUI, '..', '..', 'concierge', 'base.json'),
                     help='base do concierge, usada só para o gênero na lista de mais vendidos')
+    ap.add_argument('--so-openai', action='store_true',
+                    help='só refaz o openai.csv a partir do feed.csv que já está na pasta (não lê o site)')
     a = ap.parse_args()
     pasta = a.dir
+    if a.so_openai:
+        with open(os.path.join(pasta, 'feed.csv'), newline='', encoding='utf-8') as f:
+            n, erro = gravar_openai(pasta, list(csv.DictReader(f)))
+        print(erro or f'openai.csv: {n} itens')
+        sys.exit(1 if erro else 0)
     if a.lista and os.path.exists(a.lista):
         EXISTENTES.update(l.strip() for l in open(a.lista, encoding='utf-8') if l.strip())
     arq_fotos = os.path.join(pasta, 'fotos.json')
@@ -697,6 +830,7 @@ def main():
 
     extras = linhas_outros(outros)
     escrever_csv(os.path.join(pasta, 'feed.csv'), CAMPOS, linhas + extras)
+    n_openai, erro_openai = gravar_openai(pasta, linhas + extras)   # mesmo catálogo, no formato da OpenAI Ads
 
     # produtos antigos (feed do site usado nos anúncios) que já têm produto novo aqui: saem das lojas, não dos anúncios
     fb = ET.fromstring(baixar(a.fb)).findall('.//item')
@@ -730,13 +864,13 @@ def main():
     status = {
         'quando': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()),
         'perfumes': len(grupos), 'itens_no_feed': len(linhas) + len(extras), 'decants': n_dec,
-        'frascos': len(linhas) - n_dec, 'antigos_escondidos': len(antigos),
+        'frascos': len(linhas) - n_dec, 'itens_openai': n_openai, 'antigos_escondidos': len(antigos),
         'perfumes_com_decant_ou_variacao': n_com_decant, 'frascos_avulsos': len(avulsos),
         'outros': {c: sum(1 for d in outros if d['cat'] == c) for c in sorted({d['cat'] for d in outros})},
         'fora_do_feed': len(fora),
         'fotos_geradas_agora': geradas, 'sem_foto_ainda': len([1 for x in pendentes if not x[1]]),
         'mais_vendidos': {r: len(v) for r, v in sorted(escolhidos.items())}, 'mais_vendidos_lido_em': lido_em,
-        'erros': (erros_mv + erros)[:30],
+        'erros': (erros_mv + erros + ([erro_openai] if erro_openai else []))[:30],
     }
     json.dump(status, open(os.path.join(pasta, 'status.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     with open(os.path.join(pasta, 'novas.txt'), 'w', encoding='utf-8') as f:
