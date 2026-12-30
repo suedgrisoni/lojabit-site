@@ -663,61 +663,6 @@
     }
    }
   },
-  "399445131": {
-   "nome": "Perfume de Nicho Nishane Hacivat Extrait de Parfum",
-   "url": "https://www.lojabit.com/perfume-de-nicho-nishane-hacivat",
-   "desde": "2026-12-26",
-   "categorias": [
-    "/api/v1/categoria/24169173",
-    "/api/v1/categoria/24169178",
-    "/api/v1/categoria/24474615",
-    "/api/v1/categoria/24474618",
-    "/api/v1/categoria/24474620",
-    "/api/v1/categoria/24474623",
-    "/api/v1/categoria/24474624",
-    "/api/v1/categoria/24474625",
-    "/api/v1/categoria/24474627",
-    "/api/v1/categoria/24484480",
-    "/api/v1/categoria/24484483",
-    "/api/v1/categoria/24484493",
-    "/api/v1/categoria/24484495",
-    "/api/v1/categoria/24484497",
-    "/api/v1/categoria/24486829",
-    "/api/v1/categoria/24495076"
-   ],
-   "estoque": {
-    "399445131": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    },
-    "401116202": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    },
-    "401116189": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    },
-    "401116177": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    },
-    "401116167": {
-     "gerenciado": true,
-     "quantidade": 1,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": -1
-    }
-   }
-  },
   "402347992": {
    "nome": "Relógio Masculino Citizen Garrison Eco-Drive Estilo Militar 37mm Mostrador Preto BM8180-03E",
    "url": "https://www.lojabit.com/relogio-masculino-citizen-eco-drive-field-watch-bm8180-03e",
@@ -8259,6 +8204,23 @@
      "situacao_sem_estoque": -1
     }
    }
+  },
+  "405672249": {
+   "nome": "Medicube Kojic Acid Turmeric Brightening Gel Mask 4 Unidades - Máscara Facial Coreana em Gel com Ácido Kójico",
+   "url": "https://www.lojabit.com/mascara-facial-coreana-medicube-kojic-acid-turmeric-brightening-gel-mask-4-unidades",
+   "desde": "2026-12-30",
+   "categorias": [
+    "/api/v1/categoria/17263784",
+    "/api/v1/categoria/24516880"
+   ],
+   "estoque": {
+    "405672249": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
   }
  },
  "a_venda": [
@@ -8571,6 +8533,7 @@
   "399291253",
   "399291339",
   "399444892",
+  "399445131",
   "399590668",
   "399808511",
   "399808637",
@@ -8975,7 +8938,6 @@
   "405672246",
   "405672247",
   "405672248",
-  "405672249",
   "405743467",
   "405743476",
   "405743481",
@@ -9041,5 +9003,5 @@
   401028321,
   402259911
  ],
- "atualizado": "2026-12-29"
+ "atualizado": "2026-12-30"
 }
