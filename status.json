@@ -1,19 +1,19 @@
 {
- "quando": "2026-12-30 16:30 UTC",
- "perfumes": 671,
- "itens_no_feed": 2462,
- "decants": 1893,
- "frascos": 472,
- "itens_openai": 2462,
+ "quando": "2026-12-30 22:28 UTC",
+ "perfumes": 672,
+ "itens_no_feed": 2452,
+ "decants": 1890,
+ "frascos": 466,
+ "itens_openai": 2452,
  "antigos_escondidos": 768,
- "perfumes_com_decant_ou_variacao": 651,
+ "perfumes_com_decant_ou_variacao": 652,
  "frascos_avulsos": 20,
  "outros": {
   "bodysplash": 27,
   "hidratante": 25,
   "kit": 9,
   "relogio": 25,
-  "skincare": 11
+  "skincare": 10
  },
  "fora_do_feed": 0,
  "fotos_geradas_agora": 0,

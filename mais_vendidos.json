@@ -188,13 +188,6 @@
     "pagina": "/perfume-arabe-jean-lowe-fantasme-maison-alhambra-eau-de-parfum"
    },
    {
-    "posicao": 9,
-    "perfume": "Lattafa Victoria Eau de Parfum",
-    "genero": "masculino",
-    "grupo": "P6XSMRM7D",
-    "pagina": "/perfume-arabe-victoria-100ml-lattafa-eau-de-parfum"
-   },
-   {
     "posicao": 10,
     "perfume": "Maison Alhambra Salvo Elixir Eau de Parfum",
     "genero": "masculino",
@@ -221,6 +214,13 @@
     "genero": "masculino",
     "grupo": "PHASJ243Q",
     "pagina": "/perfume-arabe-pacific-pour-homme-aura-rayhaan-eau-de-parfum"
+   },
+   {
+    "posicao": 17,
+    "perfume": "Lattafa Opulent Dubai Eau de Parfum",
+    "genero": "masculino",
+    "grupo": "Q7FAEAA8D",
+    "pagina": "/perfume-arabe-opulent-dubai-100ml-lattafa-eau-de-parfum"
    }
   ],
   "maisvendido-arabe-feminino": [
