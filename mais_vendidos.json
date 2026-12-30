@@ -1,6 +1,6 @@
 {
  "fonte": "ordem \"mais vendidos\" das páginas de categoria do site (o site não informa o período)",
- "lido_em": "2026-12-29",
+ "lido_em": "2026-12-30",
  "paginas": {
   "grife": "https://www.lojabit.com/perfumes-importados",
   "arabe": "https://www.lojabit.com/perfumes-arabes",
@@ -410,31 +410,31 @@
    },
    {
     "posicao": 17,
+    "perfume": "Tiziana Terenzi Kirkè Extrait de Parfum",
+    "genero": "unissex",
+    "grupo": "W26ULM4ZU",
+    "pagina": "/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum"
+   },
+   {
+    "posicao": 18,
     "perfume": "Granado Yes, Nós Temos Banana Parfum",
     "genero": "unissex",
     "grupo": "GRN992000P",
     "pagina": "/perfume-de-nicho-granado-yes-nos-temos-banana-parfum"
    },
    {
-    "posicao": 18,
+    "posicao": 19,
     "perfume": "Granado Rosa Sublime Parfum",
     "genero": "feminino",
     "grupo": "GRN983565P",
     "pagina": "/perfume-de-nicho-granado-rosa-sublime-parfum"
    },
    {
-    "posicao": 19,
+    "posicao": 20,
     "perfume": "Granado Neroli Eau de Toilette",
     "genero": "unissex",
     "grupo": "GRN985927E",
     "pagina": "/perfume-de-nicho-granado-neroli-eau-de-toilette"
-   },
-   {
-    "posicao": 20,
-    "perfume": "Granado Madrepérola Parfum",
-    "genero": "unissex",
-    "grupo": "GRN992932P",
-    "pagina": "/perfume-de-nicho-granado-madreperola-parfum"
    }
   ]
  },
@@ -919,6 +919,7 @@
    "/perfume-lucius-maximus-fragrance-du-bois-parfum",
    "/perfume-atomic-rose-90ml-initio-parfums-prive-eau-de-parfum",
    "/perfume-naxos-100ml-xerjoff-eau-de-parfum",
+   "/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum",
    "/perfume-de-nicho-granado-yes-nos-temos-banana-parfum",
    "/perfume-de-nicho-granado-rosa-sublime-parfum",
    "/perfume-de-nicho-granado-neroli-eau-de-toilette",
@@ -939,6 +940,7 @@
    "/perfume-ani-x-nishane-extrait-de-parfum",
    "/perfume-blue-ocean-body-oud-abdul-samad-al-qurashi-extrait-de-parfum",
    "/perfume-qurahi-blend-royal-abdul-samad-al-qurashi-eau-de-parfum",
+   "/perfume-pacific-rock-moss-goldfield-banks-australia-eau-de-parfum",
    "/perfume-red-tobacco-intense-mancera-eau-de-parfum",
    "/perfume-cedrat-boise-mancera-eau-de-parfum",
    "/perfume-de-nicho-nishane-hacivat-x",
@@ -1035,8 +1037,7 @@
    "/perfume-bouquet-lilas-50ml-conde-parfum-eau-de-parfum",
    "/perfume-boisee-rouge-50ml-conde-parfum-eau-de-parfum",
    "/perfume-ambre-beige-50ml-conde-parfum-eau-de-parfum",
-   "/perfume-dragon-boadicea-the-victorious-eau-de-parfum",
-   "/perfume-pacific-rock-moss-goldfield-banks-australia-eau-de-parfum"
+   "/perfume-dragon-boadicea-the-victorious-eau-de-parfum"
   ]
  }
 }
