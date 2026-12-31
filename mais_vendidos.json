@@ -341,7 +341,7 @@
    {
     "posicao": 8,
     "perfume": "Nishane Hacivat Extrait de Parfum",
-    "genero": "unissex",
+    "genero": "masculino",
     "grupo": "WRWPLKF6R",
     "pagina": "/perfume-de-nicho-nishane-hacivat"
    },
@@ -388,13 +388,6 @@
     "pagina": "/perfume-althair-parfums-de-marly-eau-de-parfum"
    },
    {
-    "posicao": 15,
-    "perfume": "Fragrance Du Bois Lucius Maximus Parfum",
-    "genero": "unissex",
-    "grupo": "WJRXPZATT",
-    "pagina": "/perfume-lucius-maximus-fragrance-du-bois-parfum"
-   },
-   {
     "posicao": 16,
     "perfume": "Initio Atomic Rose Eau de Parfum",
     "genero": "unissex",
@@ -435,6 +428,13 @@
     "genero": "unissex",
     "grupo": "GRN985927E",
     "pagina": "/perfume-de-nicho-granado-neroli-eau-de-toilette"
+   },
+   {
+    "posicao": 22,
+    "perfume": "Granado Madrepérola Parfum",
+    "genero": "unissex",
+    "grupo": "GRN992932P",
+    "pagina": "/perfume-de-nicho-granado-madreperola-parfum"
    }
   ]
  },
