@@ -174,13 +174,6 @@
     "pagina": "/perfume-arabe-asad-elixir-100ml-lattafa-eau-de-parfum"
    },
    {
-    "posicao": 5,
-    "perfume": "Rayhaan Cedrus Blanc Eau de Parfum",
-    "genero": "masculino",
-    "grupo": "GYHYSEMHL",
-    "pagina": "/perfume-arabe-cedrus-blanc-rayhaan-eau-de-parfum"
-   },
-   {
     "posicao": 7,
     "perfume": "Maison Alhambra Jean Lowe Fantasme Eau de Parfum",
     "genero": "masculino",
@@ -221,6 +214,13 @@
     "genero": "masculino",
     "grupo": "Q7FAEAA8D",
     "pagina": "/perfume-arabe-opulent-dubai-100ml-lattafa-eau-de-parfum"
+   },
+   {
+    "posicao": 19,
+    "perfume": "Lattafa Pride Art of Universe Eau de Parfum",
+    "genero": "masculino",
+    "grupo": "N5WH66TC2",
+    "pagina": "/perfume-arabe-art-of-universe-100ml-lattafa-eau-de-parfum"
    }
   ],
   "maisvendido-arabe-feminino": [
@@ -309,13 +309,6 @@
     "genero": "unissex",
     "grupo": "9SVYDUZ2B",
     "pagina": "/perfume-de-nicho-nishane-deziro"
-   },
-   {
-    "posicao": 3,
-    "perfume": "Carolina Herrera Cedar Chic Eau de Parfum",
-    "genero": "masculino",
-    "grupo": "P88TGM7FA",
-    "pagina": "/perfume-cedar-chic-carolina-herrera-eau-de-parfum"
    },
    {
     "posicao": 4,
@@ -435,6 +428,13 @@
     "genero": "feminino",
     "grupo": "GRN983565P",
     "pagina": "/perfume-de-nicho-granado-rosa-sublime-parfum"
+   },
+   {
+    "posicao": 21,
+    "perfume": "Granado Neroli Eau de Toilette",
+    "genero": "unissex",
+    "grupo": "GRN985927E",
+    "pagina": "/perfume-de-nicho-granado-neroli-eau-de-toilette"
    }
   ]
  },
