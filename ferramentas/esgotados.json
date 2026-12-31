@@ -433,59 +433,6 @@
     }
    }
   },
-  "400988442": {
-   "nome": "Perfume de Nicho Fragrance Du Bois Lucius Parfum",
-   "url": "https://www.lojabit.com/perfume-de-nicho-fragrance-du-bois-lucius",
-   "desde": "2026-12-26",
-   "categorias": [
-    "/api/v1/categoria/24169173",
-    "/api/v1/categoria/24354619",
-    "/api/v1/categoria/24474615",
-    "/api/v1/categoria/24474620",
-    "/api/v1/categoria/24474623",
-    "/api/v1/categoria/24474627",
-    "/api/v1/categoria/24484480",
-    "/api/v1/categoria/24484482",
-    "/api/v1/categoria/24484485",
-    "/api/v1/categoria/24484495",
-    "/api/v1/categoria/24484496",
-    "/api/v1/categoria/24484497",
-    "/api/v1/categoria/24486796",
-    "/api/v1/categoria/24495076"
-   ],
-   "estoque": {
-    "400988442": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    },
-    "401121106": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    },
-    "401121100": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    },
-    "401121095": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    },
-    "401121079": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
-    }
-   }
-  },
   "284750516": {
    "nome": "Perfume Árabe Maison Alhambra Delilah Eau de Parfum",
    "url": "https://www.lojabit.com/perfume-arabes-delilah-100ml-eau-de-parfum-maison-alhambra",
@@ -1214,23 +1161,6 @@
      "quantidade": 1,
      "situacao_em_estoque": 0,
      "situacao_sem_estoque": -1
-    }
-   }
-  },
-  "404533425": {
-   "nome": "Creme Hidratante Maison Alhambra Delilah 110g",
-   "url": "https://www.lojabit.com/creme-hidratante-maison-alhambra-delilah-110g",
-   "desde": "2026-12-26",
-   "categorias": [
-    "/api/v1/categoria/17263784",
-    "/api/v1/categoria/24359880"
-   ],
-   "estoque": {
-    "404533425": {
-     "gerenciado": false,
-     "quantidade": 0,
-     "situacao_em_estoque": 0,
-     "situacao_sem_estoque": 0
     }
    }
   },
@@ -8221,6 +8151,58 @@
      "situacao_sem_estoque": 0
     }
    }
+  },
+  "404510712": {
+   "nome": "Perfume Árabe Rayhaan Cedrus Blanc Eau de Parfum",
+   "url": "https://www.lojabit.com/perfume-arabe-cedrus-blanc-rayhaan-eau-de-parfum",
+   "desde": "2026-12-31",
+   "categorias": [
+    "/api/v1/categoria/22896367",
+    "/api/v1/categoria/22896392",
+    "/api/v1/categoria/22896393",
+    "/api/v1/categoria/24123074",
+    "/api/v1/categoria/24474614",
+    "/api/v1/categoria/24474620",
+    "/api/v1/categoria/24474622",
+    "/api/v1/categoria/24474623",
+    "/api/v1/categoria/24474625",
+    "/api/v1/categoria/24484480",
+    "/api/v1/categoria/24484497",
+    "/api/v1/categoria/24486873",
+    "/api/v1/categoria/24495076"
+   ],
+   "estoque": {
+    "404510712": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "404510829": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    },
+    "404510825": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "404510820": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": -1
+    },
+    "404510817": {
+     "gerenciado": false,
+     "quantidade": 0,
+     "situacao_em_estoque": 0,
+     "situacao_sem_estoque": 0
+    }
+   }
   }
  },
  "a_venda": [
@@ -8584,6 +8566,7 @@
   "400987798",
   "400987851",
   "400988063",
+  "400988442",
   "400989197",
   "400989232",
   "400989318",
@@ -8758,7 +8741,6 @@
   "404508524",
   "404508929",
   "404509970",
-  "404510712",
   "404511185",
   "404511669",
   "404511996",
@@ -8773,6 +8755,7 @@
   "404517296",
   "404517502",
   "404533424",
+  "404533425",
   "404533426",
   "404533427",
   "404533428",
@@ -9003,5 +8986,5 @@
   401028321,
   402259911
  ],
- "atualizado": "2026-12-30"
+ "atualizado": "2026-12-31"
 }
