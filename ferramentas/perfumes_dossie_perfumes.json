@@ -22941,7 +22941,7 @@
   "401850206": {
    "curto": "Blue Heart",
    "art": "o",
-   "casa": "",
+   "casa": "Thameen London",
    "perf": [],
    "vs": [],
    "so_casa": "2026-12-26"
@@ -22951,8 +22951,28 @@
    "art": "o",
    "casa": "Sospiro",
    "perf": [],
-   "vs": [],
-   "so_casa": "2026-12-26"
+   "vs": [
+    [
+     "Licor no topo",
+     "A abertura traz amaretto, o licor italiano com sabor de amêndoa, junto do rum escuro."
+    ],
+    [
+     "Benjoim-do-sião",
+     "No fundo está o benjoim-do-sião, uma resina que puxa o perfume para tons de baunilha, caramelo e amêndoa tostada."
+    ]
+   ],
+   "hist": [
+    "O Il Padrino chegou em 2025 e faz parte da coleção Classica da Sospiro. Leva a assinatura de Nathalie Templer e Salah Al Zarooni, e o nome quer dizer o padrinho em italiano. A ideia é a de uma força tranquila, feita de confiança e discrição, que se revela aos poucos, como um legado contado em voz baixa.",
+    "Rum escuro e amaretto abrem o perfume, e o fundo fica quente e envolvente, com baunilha e benjoim. É um oriental pensado para passar segurança e acolhimento, com uma elegância serena e atemporal."
+   ],
+   "fontes": [
+    "https://sospirointernational.com/products/il-padrino",
+    "https://fragrancenet.com/fragrances/sospiro/sospiro-il-padrino/eau-de-parfum",
+    "https://ephyr.ca/products/il-padrino",
+    "https://olfastory.com/it/profumo/sospiro-perfumes-il-padrino",
+    "https://ferwer.com/il-padrino-eau-de-parfum-unisex"
+   ],
+   "data": "2027-01-01"
   },
   "400019667": {
    "curto": "Azrak",
@@ -22961,8 +22981,27 @@
    "perf": [
     "Christian Provenzano"
    ],
-   "vs": [],
-   "so_casa": "2026-12-26"
+   "vs": [
+    [
+     "Oceano sem sal",
+     "Mesmo nascendo das cores do mar, a fórmula não tem notas salgadas nem aquáticas: o azul vem das frutas, das flores e das madeiras."
+    ],
+    [
+     "Cor no frasco",
+     "O frasco tem acabamento azul com o escudo dourado da Boadicea the Victorious, a mesma ideia do nome levada para o vidro."
+    ]
+   ],
+   "hist": [
+    "O Azrak chegou em 2013 com a assinatura de Christian Provenzano. O nome vem da palavra árabe para azul, e a ideia veio das cores do oceano e da luz do sol sobre a água, contadas com frutas, flores e madeiras.",
+    "A abertura tem abacaxi e limão, o coração traz rosa com especiarias e o fundo assenta em oud e madeiras. O resultado é um perfume compartilhável, fresco e elegante ao mesmo tempo, que funciona do dia à noite."
+   ],
+   "fontes": [
+    "https://www.harrods.com/en-gb/p/boadicea-the-victorious-azrak-pure-parfum-100ml-000000000005868649",
+    "https://fragranceatelier.com/products/azrak",
+    "https://ferwer.fr/azrak-eau-de-parfum-unisexe",
+    "https://perfume.fm/en/perfumes/boadicea-the-victorious-azrak"
+   ],
+   "data": "2027-01-01"
   },
   "403886228": {
    "curto": "Aqua de Dora",
@@ -23010,9 +23049,38 @@
    "curto": "Phantom Parfum",
    "art": "o",
    "casa": "Paco Rabanne",
-   "perf": [],
-   "vs": [],
-   "so_casa": "2026-12-26"
+   "perf": [
+    "Juliette Karagueuzoglou",
+    "Dominique Ropion",
+    "Anne Flipo"
+   ],
+   "vs": [
+    [
+     "Lançado em duas etapas",
+     "Ele chegou primeiro às lojas de aeroporto e ao site da marca, em 1º de julho de 2023, e ao resto do mundo em 1º de setembro."
+    ],
+    [
+     "Frasco recarregável",
+     "O frasco de 150 ml pode ser reabastecido com o refil de 200 ml, sem precisar ser descartado."
+    ],
+    [
+     "Lavanda em trio",
+     "No coração está um trio de lavandas, que dá ao perfume o lado aromático e cremoso."
+    ]
+   ],
+   "hist": [
+    "O Phantom Parfum chegou em julho de 2023, dois anos depois do Phantom original, como a versão mais misteriosa e noturna da linha. Foi criado por três perfumistas da IFF, Juliette Karagueuzoglou, Dominique Ropion e Anne Flipo, em torno de lavanda, baunilha e vetiver, com a ideia de capturar o magnetismo da noite.",
+    "Os ingredientes principais vêm de origens nobres: lavanda da França, fava de baunilha negra de Madagascar e vetiver do Haiti, numa fórmula quase toda feita de ingredientes naturais. O frasco-robô da linha trocou o prata pelo preto fosco, e o rosto da campanha é o ator britânico Charlie Heaton, da série Stranger Things."
+   ],
+   "fontes": [
+    "https://www.beautypackaging.com/contents/view_breaking-news/2023-05-12/paco-rabanne-taps-charlie-heaton-as-global-ambassador-for-phantom-parfum/",
+    "https://sheerluxe.com/beauty/bath-body/the-fragrance-were-gifting-this-christmas",
+    "https://www.tendance-parfums.com/phantom-parfum-paco-rabanne.html",
+    "https://www.zalora.com.ph/blog/beauty/paco-rabanne-phantom-perfume",
+    "https://www.sephora.fr/p/phantom-parfum---extrait-de-parfum-696817.html",
+    "https://www.rabanne.com/uk/en_GB/fragrance/p/phantom-parfum--000000000065188737"
+   ],
+   "data": "2027-01-01"
   },
   "400341093": {
    "curto": "Club de Nuit Intense Man Pure Parfum",
@@ -23152,7 +23220,8 @@
    "casa": "Abdul Samad Al Qurashi",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "pular": "2027-01-01"
   },
   "401728055": {
    "curto": "Pas Ce Soir Extrait",
@@ -23360,7 +23429,8 @@
    "casa": "Abdul Samad Al Qurashi",
    "perf": [],
    "vs": [],
-   "so_casa": "2026-12-26"
+   "so_casa": "2026-12-26",
+   "pular": "2027-01-01"
   },
   "403184417": {
    "curto": "Energizer",

@@ -194,7 +194,7 @@ p: Quem gosta dele costuma gostar dos perfumes parecidos com Hacivat e dos perfu
 q: Trabalho, festas, viagens e jantares, em qualquer estação.
 f: Al Dana é parecido com qual perfume?|Ele segue a linha do Hacivat, com abacaxi, cítricos e madeira, e acrescenta incenso e um toque defumado.
 x: preto canelado em espiral, com faixa prateada e tampa em gota
-@216756978|Paco Rabanne|Phantom Parfum|Parfum|||M|150|Aromáticos,Baunilha,Amadeirados|5|4|f|n
+@216756978|Paco Rabanne|Phantom Parfum|Parfum|2023|Juliette Karagueuzoglou, Dominique Ropion, Anne Flipo|M|150|Aromáticos,Baunilha,Amadeirados|5|4|f|n
 F: Amadeirado Aromático; lavanda, baunilha, amadeirado, aromático e fresco especiado
 T: bergamota, limão, ruibarbo e cardamomo
 C: lavanda, gerânio, patchouli e cedro

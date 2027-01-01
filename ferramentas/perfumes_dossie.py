@@ -255,7 +255,13 @@ def main():
     elif a[0] == '--sem-historia':
         cl = {str(x['id']): x for x in carrega('esgotados_fila.json', {}).get('fila', [])}
         cl.update({str(x['id']): x for x in carrega('esgotados_fila.json', {}).get('feitos', [])})
-        L = [i for i, v in PERFUMES['produtos'].items() if v.get('so_casa') and not v.get('hist') and i not in OUTROS and v.get('perf') is not None and not v.get('corpo')]
+        import datetime
+        def _pulado(v):                                  # 01/01/2027: sem fonte confiável ({"pular": data}) volta depois de 60 dias, como na --fila
+            try:
+                return (datetime.date.today() - datetime.date.fromisoformat(v['pular'])).days < 60
+            except Exception:
+                return False
+        L = [i for i, v in PERFUMES['produtos'].items() if v.get('so_casa') and not v.get('hist') and i not in OUTROS and v.get('perf') is not None and not v.get('corpo') and not _pulado(v)]
         L.sort(key=lambda i: (-(cl.get(i) or {}).get('cliques', 0), -(cl.get(i) or {}).get('impressoes', 0)))
         print('páginas sem história própria: %d' % len(L))
         for i in L[:int(a[1]) if len(a) > 1 else 5]:
