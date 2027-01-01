@@ -1,6 +1,6 @@
 {
  "fonte": "ordem \"mais vendidos\" das páginas de categoria do site (o site não informa o período)",
- "lido_em": "2026-12-31",
+ "lido_em": "2027-01-01",
  "paginas": {
   "grife": "https://www.lojabit.com/perfumes-importados",
   "arabe": "https://www.lojabit.com/perfumes-arabes",
@@ -9,70 +9,70 @@
  "escolhidos": {
   "maisvendido-grife-masculino": [
    {
-    "posicao": 2,
+    "posicao": 1,
     "perfume": "Ralph Lauren Polo Green Eau de Toilette",
     "genero": "masculino",
     "grupo": "PL237MLEDT2",
     "pagina": "/perfume-importado-ralph-lauren-polo-green"
    },
    {
-    "posicao": 5,
+    "posicao": 4,
     "perfume": "Dolce & Gabbana Light Blue Pour Homme Eau de Parfum",
     "genero": "masculino",
     "grupo": "DOLCE-GABBANA-LIGHT-BLUE-POUR-HOMME-EDP",
     "pagina": "/perfume-importado-dolce-gabbana-light-blue-pour-homme-eau-de-parfum"
    },
    {
-    "posicao": 6,
+    "posicao": 5,
     "perfume": "Dior Sauvage Eau de Toilette",
     "genero": "masculino",
     "grupo": "SAUEDT200ML",
     "pagina": "/perfume-importado-dior-sauvage-eau-de-toilette"
    },
    {
-    "posicao": 7,
+    "posicao": 6,
     "perfume": "Stronger With You Intensely EDP – Perfume dos Anéis",
     "genero": "masculino",
     "grupo": "JFFE5WAH9",
     "pagina": "/perfume-stronger-with-you-intensely-100ml-emporio-armani-eau-de-parfum"
    },
    {
-    "posicao": 8,
+    "posicao": 7,
     "perfume": "Carolina Herrera 212 VIP Black Eau de Parfum",
     "genero": "masculino",
     "grupo": "EC8QGJWHN2",
     "pagina": "/perfume-importado-carolina-herrera-212-vip-black"
    },
    {
-    "posicao": 9,
+    "posicao": 8,
     "perfume": "Dior Sauvage Parfum",
     "genero": "masculino",
     "grupo": "CSXDGG84D",
     "pagina": "/perfume-sauvage-100ml-christian-dior-parfum"
    },
    {
-    "posicao": 10,
+    "posicao": 9,
     "perfume": "Chanel Bleu de Chanel Eau de Parfum",
     "genero": "masculino",
     "grupo": "G9R6W6P2Q",
     "pagina": "/perfume-bleu-edp-100ml"
    },
    {
-    "posicao": 11,
+    "posicao": 10,
     "perfume": "The Most Wanted EDP Intense – Perfume Tambor de Revólver",
     "genero": "masculino",
     "grupo": "DZL2PP85B",
     "pagina": "/perfume-azzaro-the-most-wanted-100ml-azzaro-eau-de-parfum-intense"
    },
    {
-    "posicao": 12,
+    "posicao": 11,
     "perfume": "1 Million Royal Parfum – Perfume da Barra de Ouro",
     "genero": "masculino",
     "grupo": "JYT9XSWXS",
     "pagina": "/perfume-paco-rabanne-one-1-million-royal-200ml-eau-de-parfum"
    },
    {
-    "posicao": 14,
+    "posicao": 13,
     "perfume": "Azzaro Sport Eau de Toilette",
     "genero": "masculino",
     "grupo": "B088WCR8M3",
@@ -81,70 +81,70 @@
   ],
   "maisvendido-grife-feminino": [
    {
-    "posicao": 3,
+    "posicao": 2,
     "perfume": "Lancôme La Vie Est Belle Vanille Nude Eau de Parfum",
     "genero": "feminino",
     "grupo": "LANCOME-LA-VIE-EST-BELLE-VANILLE-NUDE",
     "pagina": "/perfume-importado-lancome-la-vie-est-belle-vanille-nude"
    },
    {
-    "posicao": 4,
+    "posicao": 3,
     "perfume": "Mugler Angel Eau de Parfum",
     "genero": "feminino",
     "grupo": "PYNWHFP3K",
     "pagina": "/perfume-importado-angel-edp-100ml"
    },
    {
-    "posicao": 13,
+    "posicao": 12,
     "perfume": "Lancôme La Vie Est Belle EDP – Perfume do Lacinho",
     "genero": "feminino",
     "grupo": "3TV7EMN9R",
     "pagina": "/perfume-lancome-la-vie-est-belle-100ml-eau-de-parfum"
    },
    {
-    "posicao": 16,
+    "posicao": 15,
     "perfume": "Lancôme Idôle Eau de Parfum",
     "genero": "feminino",
     "grupo": "M7CJ4NXMG",
     "pagina": "/perfume-importado-lancome-idole"
    },
    {
-    "posicao": 17,
+    "posicao": 16,
     "perfume": "Good Girl EDP – Perfume do Sapatinho",
     "genero": "feminino",
     "grupo": "2S39BPQXE",
     "pagina": "/perfume-importado-carolina-herrera-good-girl"
    },
    {
-    "posicao": 19,
+    "posicao": 18,
     "perfume": "Classique EDP – Perfume do Corpinho",
     "genero": "feminino",
     "grupo": "6E6E5BASZ",
     "pagina": "/perfume-importado-classique-edp-100ml-jean-paul-gaultier"
    },
    {
-    "posicao": 22,
+    "posicao": 21,
     "perfume": "Chanel Nº19 Eau de Toilette",
     "genero": "feminino",
     "grupo": "CHANEL-N19-EDT",
     "pagina": "/perfume-importado-chanel-n19-eau-de-toilette"
    },
    {
-    "posicao": 23,
+    "posicao": 22,
     "perfume": "Nina Ricci Bella Eau de Toilette",
     "genero": "feminino",
     "grupo": "NINA-RICCI-BELLA",
     "pagina": "/perfume-importado-nina-ricci-bella"
    },
    {
-    "posicao": 25,
+    "posicao": 24,
     "perfume": "Chanel Coco Mademoiselle Eau de Parfum",
     "genero": "feminino",
     "grupo": "CHANEL-COCO-MADEMOISELLE-EDP",
     "pagina": "/perfume-importado-chanel-coco-mademoiselle-eau-de-parfum"
    },
    {
-    "posicao": 26,
+    "posicao": 25,
     "perfume": "Britney Spears Fantasy Eau de Parfum",
     "genero": "feminino",
     "grupo": "BRITNEY-SPEARS-FANTASY",
@@ -174,49 +174,49 @@
     "pagina": "/perfume-arabe-asad-elixir-100ml-lattafa-eau-de-parfum"
    },
    {
-    "posicao": 7,
+    "posicao": 6,
     "perfume": "Maison Alhambra Jean Lowe Fantasme Eau de Parfum",
     "genero": "masculino",
     "grupo": "WWPWUJ26S",
     "pagina": "/perfume-arabe-jean-lowe-fantasme-maison-alhambra-eau-de-parfum"
    },
    {
-    "posicao": 10,
+    "posicao": 9,
     "perfume": "Maison Alhambra Salvo Elixir Eau de Parfum",
     "genero": "masculino",
     "grupo": "URZX9AFVP",
     "pagina": "/perfume-arabe-salvo-elixir-60ml-maison-alhambra-eau-de-parfum"
    },
    {
-    "posicao": 11,
+    "posicao": 10,
     "perfume": "Armaf Club de Nuit Iconic Eau de Parfum",
     "genero": "masculino",
     "grupo": "TY8YPQ5RE",
     "pagina": "/perfume-arabe-armaf-club-de-nuit-iconic-eau-de-parfum-105ml"
    },
    {
-    "posicao": 13,
+    "posicao": 12,
     "perfume": "Maison Asrar Vanilla Voyage Eau de Parfum",
     "genero": "masculino",
     "grupo": "B52TW5VAK",
     "pagina": "/perfume-arabe-vanilla-voyage-maison-asrar-eau-de-parfum"
    },
    {
-    "posicao": 16,
+    "posicao": 15,
     "perfume": "Rayhaan Pacific Aura Pour Homme Eau de Parfum",
     "genero": "masculino",
     "grupo": "PHASJ243Q",
     "pagina": "/perfume-arabe-pacific-pour-homme-aura-rayhaan-eau-de-parfum"
    },
    {
-    "posicao": 17,
+    "posicao": 16,
     "perfume": "Lattafa Opulent Dubai Eau de Parfum",
     "genero": "masculino",
     "grupo": "Q7FAEAA8D",
     "pagina": "/perfume-arabe-opulent-dubai-100ml-lattafa-eau-de-parfum"
    },
    {
-    "posicao": 19,
+    "posicao": 18,
     "perfume": "Lattafa Pride Art of Universe Eau de Parfum",
     "genero": "masculino",
     "grupo": "N5WH66TC2",
@@ -232,63 +232,63 @@
     "pagina": "/perfume-arabe-club-de-nuit-woman-armaf-eau-de-parfum"
    },
    {
-    "posicao": 8,
+    "posicao": 7,
     "perfume": "Lattafa Mayar Natural Intense Eau de Parfum",
     "genero": "feminino",
     "grupo": "ZAPU2NGKR",
     "pagina": "/perfume-arabe-mayar-natural-intense-100ml-lattafa-eau-de-parfum"
    },
    {
-    "posicao": 12,
+    "posicao": 11,
     "perfume": "Al Wataniah Sabah Al Ward Eau de Parfum",
     "genero": "feminino",
     "grupo": "XU2L98UEN",
     "pagina": "/perfume-al-wataniah-khususi-sabah-al-ward-100ml-eau-de-parfum"
    },
    {
-    "posicao": 18,
+    "posicao": 17,
     "perfume": "Lattafa Yara Elixir Eau de Parfum",
     "genero": "feminino",
     "grupo": "NE3JNXUZ6",
     "pagina": "/perfume-arabe-yara-elixir-100ml-lattafa-eau-de-parfum"
    },
    {
-    "posicao": 27,
+    "posicao": 26,
     "perfume": "Lattafa Ansaam Gold Eau de Parfum",
     "genero": "feminino",
     "grupo": "H6JGF8THN",
     "pagina": "/perfume-arabe-ansaam-gold-100ml-lattafa-eau-de-parfum"
    },
    {
-    "posicao": 28,
+    "posicao": 27,
     "perfume": "Lattafa Yara Rosa Eau de Parfum",
     "genero": "feminino",
     "grupo": "22VUB9GGN",
     "pagina": "/perfumes-arabe-lattafa-yara-100ml-eau-de-parfum"
    },
    {
-    "posicao": 37,
+    "posicao": 36,
     "perfume": "Ard Al Zaafaran Rafeef Eau de Parfum",
     "genero": "feminino",
     "grupo": "UDC53CD49",
     "pagina": "/perfume-arabe-rafeef-ard-al-zaafaran-eau-de-parfum"
    },
    {
-    "posicao": 40,
+    "posicao": 39,
     "perfume": "Rayhaan Divine Eau de Parfum",
     "genero": "feminino",
     "grupo": "5DT5YKX7V",
     "pagina": "/perfume-arabe-divine-rayhaan-eau-de-parfum"
    },
    {
-    "posicao": 45,
+    "posicao": 44,
     "perfume": "Armaf Club de Nuit Woman Extrait de Parfum",
     "genero": "feminino",
     "grupo": "PFS2X4VBR",
     "pagina": "/perfume-arabe-club-de-nuit-woman-armaf-extrait-de-parfum"
    },
    {
-    "posicao": 46,
+    "posicao": 45,
     "perfume": "Armaf Infinity Gold Eau de Parfum",
     "genero": "feminino",
     "grupo": "V8BYNPJAR",
@@ -311,25 +311,32 @@
     "pagina": "/perfume-de-nicho-nishane-deziro"
    },
    {
-    "posicao": 4,
+    "posicao": 3,
     "perfume": "Roja Parfums Burlington 1819 Eau de Parfum",
     "genero": "unissex",
     "grupo": "9DXRLQGDZ",
     "pagina": "/perfume-burlington-1819-roja-parfums-eau-de-parfum"
    },
    {
-    "posicao": 5,
+    "posicao": 4,
     "perfume": "Fragrance Du Bois Tropiques Parfum",
     "genero": "unissex",
     "grupo": "GSQ5NVYYN",
     "pagina": "/perfume-de-nicho-fragrance-du-bois-tropiques"
    },
    {
-    "posicao": 6,
+    "posicao": 5,
     "perfume": "Jo Malone London English Pear & Freesia Eau de Cologne",
     "genero": "unissex",
     "grupo": "NKG32H8C7",
     "pagina": "/perfume-english-pear-freesia-cologne-100ml-jo-malone-london-eau-de-toilette"
+   },
+   {
+    "posicao": 6,
+    "perfume": "Fragrance Du Bois Lucius Parfum",
+    "genero": "unissex",
+    "grupo": "4BHX9DPSD",
+    "pagina": "/perfume-de-nicho-fragrance-du-bois-lucius"
    },
    {
     "posicao": 7,
@@ -388,59 +395,51 @@
     "pagina": "/perfume-althair-parfums-de-marly-eau-de-parfum"
    },
    {
-    "posicao": 16,
+    "posicao": 15,
     "perfume": "Initio Atomic Rose Eau de Parfum",
     "genero": "unissex",
     "grupo": "AEPRTGLS5",
     "pagina": "/perfume-atomic-rose-90ml-initio-parfums-prive-eau-de-parfum"
    },
    {
-    "posicao": 17,
+    "posicao": 16,
     "perfume": "Xerjoff Naxos Eau de Parfum",
     "genero": "unissex",
     "grupo": "2NNJ827RP",
     "pagina": "/perfume-naxos-100ml-xerjoff-eau-de-parfum"
    },
    {
-    "posicao": 18,
+    "posicao": 17,
     "perfume": "Tiziana Terenzi Kirkè Extrait de Parfum",
     "genero": "unissex",
     "grupo": "W26ULM4ZU",
     "pagina": "/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum"
    },
    {
-    "posicao": 19,
+    "posicao": 18,
     "perfume": "Granado Yes, Nós Temos Banana Parfum",
     "genero": "unissex",
     "grupo": "GRN992000P",
     "pagina": "/perfume-de-nicho-granado-yes-nos-temos-banana-parfum"
    },
    {
-    "posicao": 20,
+    "posicao": 19,
     "perfume": "Granado Rosa Sublime Parfum",
     "genero": "feminino",
     "grupo": "GRN983565P",
     "pagina": "/perfume-de-nicho-granado-rosa-sublime-parfum"
    },
    {
-    "posicao": 21,
+    "posicao": 20,
     "perfume": "Granado Neroli Eau de Toilette",
     "genero": "unissex",
     "grupo": "GRN985927E",
     "pagina": "/perfume-de-nicho-granado-neroli-eau-de-toilette"
-   },
-   {
-    "posicao": 22,
-    "perfume": "Granado Madrepérola Parfum",
-    "genero": "unissex",
-    "grupo": "GRN992932P",
-    "pagina": "/perfume-de-nicho-granado-madreperola-parfum"
    }
   ]
  },
  "ordem": {
   "grife": [
-   "/perfume-cedar-chic-carolina-herrera-eau-de-parfum",
    "/perfume-importado-ralph-lauren-polo-green",
    "/perfume-importado-lancome-la-vie-est-belle-vanille-nude",
    "/perfume-importado-angel-edp-100ml",
@@ -658,14 +657,14 @@
    "/perfume-versace-eros-100ml",
    "/perfume-importado-calvin-klein-eternity",
    "/perfume-hypnotic-poison-dior",
-   "/perfume-importado-carolina-herrera-ch"
+   "/perfume-importado-carolina-herrera-ch",
+   "/perfume-cedar-chic-carolina-herrera-eau-de-parfum"
   ],
   "arabe": [
    "/perfume-arabe-vulcan-feu-100ml-french-avenue-eau-de-parfum",
    "/perfume-arabe-armaf-club-de-nuit-intense-man-eau-de-parfum",
    "/perfume-arabe-club-de-nuit-woman-armaf-eau-de-parfum",
    "/perfume-arabe-asad-elixir-100ml-lattafa-eau-de-parfum",
-   "/perfume-arabe-cedrus-blanc-rayhaan-eau-de-parfum",
    "/perfume-arabe-club-de-nuit-elite-armaf-eau-de-parfum",
    "/perfume-arabe-jean-lowe-fantasme-maison-alhambra-eau-de-parfum",
    "/perfume-arabe-mayar-natural-intense-100ml-lattafa-eau-de-parfum",
@@ -900,15 +899,16 @@
    "/perfume-arabe-her-confession-100ml-lattafa-eau-de-parfum",
    "/perfume-arabe-dalal-100ml-lattafa-eau-de-parfum",
    "/perfume-arabe-mindset-100ml-maison-alhambra-eau-de-parfum",
-   "/perfume-arabe-italia-pour-homme-100ml-rayhaan-eau-de-parfum"
+   "/perfume-arabe-italia-pour-homme-100ml-rayhaan-eau-de-parfum",
+   "/perfume-arabe-jasoor-100ml-lattafa-eau-de-parfum"
   ],
   "nicho": [
    "/perfume-vibrato-100ml-sospiro-eau-de-parfum",
    "/perfume-de-nicho-nishane-deziro",
-   "/perfume-cedar-chic-carolina-herrera-eau-de-parfum",
    "/perfume-burlington-1819-roja-parfums-eau-de-parfum",
    "/perfume-de-nicho-fragrance-du-bois-tropiques",
    "/perfume-english-pear-freesia-cologne-100ml-jo-malone-london-eau-de-toilette",
+   "/perfume-de-nicho-fragrance-du-bois-lucius",
    "/perfume-hundred-silent-ways-100ml-nishane-extrait-de-parfum",
    "/perfume-de-nicho-nishane-hacivat",
    "/perfume-de-nicho-granado-patchouli-eau-de-toilette",
@@ -917,7 +917,6 @@
    "/perfume-de-nicho-pernoire-anelo",
    "/perfume-mojave-ghost-byredo-eau-de-parfum",
    "/perfume-althair-parfums-de-marly-eau-de-parfum",
-   "/perfume-lucius-maximus-fragrance-du-bois-parfum",
    "/perfume-atomic-rose-90ml-initio-parfums-prive-eau-de-parfum",
    "/perfume-naxos-100ml-xerjoff-eau-de-parfum",
    "/perfume-kirke-100ml-tiziana-terenzi-extrait-de-parfum",
@@ -1038,6 +1037,8 @@
    "/perfume-bouquet-lilas-50ml-conde-parfum-eau-de-parfum",
    "/perfume-boisee-rouge-50ml-conde-parfum-eau-de-parfum",
    "/perfume-ambre-beige-50ml-conde-parfum-eau-de-parfum",
+   "/perfume-cedar-chic-carolina-herrera-eau-de-parfum",
+   "/perfume-lucius-maximus-fragrance-du-bois-parfum",
    "/perfume-dragon-boadicea-the-victorious-eau-de-parfum"
   ]
  }
