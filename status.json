@@ -1,5 +1,5 @@
 {
- "quando": "2027-01-02 01:39 UTC",
+ "quando": "2027-01-02 08:30 UTC",
  "perfumes": 670,
  "itens_no_feed": 2465,
  "decants": 1887,
@@ -25,6 +25,6 @@
   "maisvendido-grife-masculino": 10,
   "maisvendido-nicho": 20
  },
- "mais_vendidos_lido_em": "2027-01-01",
+ "mais_vendidos_lido_em": "2027-01-02",
  "erros": []
 }
